@@ -3,13 +3,23 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const engine=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8').split('<script id="geometry">')[1].split('</script>')[0];
-const {defaults,bores,readDesign,designCode,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}=
-  Function(engine+';return {defaults,bores,readDesign,designCode,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}')();
-const sample={...defaults(),reach:0,mode:'vase',lid:true,mount:'bambu',bore:bores.bambu,front:{...defaults().front,style:'corner'},side:{...defaults().side,style:'corner'}};
+const {defaults,bores,readDesign,designCode,designURL,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}=
+  Function(engine+';return {defaults,bores,readDesign,designCode,designURL,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}')();
+const legacy={...defaults(),pattern:'bamboo',reach:0};
+const sample={...legacy,mode:'vase',lid:true,mount:'bambu',bore:bores.bambu,front:{...defaults().front,style:'corner'},side:{...defaults().side,style:'corner'}};
 assert.equal(defaults().reach,8);
-assert.equal(designCode(defaults()),'J8YJ');
-assert.deepEqual(readDesign('AKc'),{...defaults(),reach:0});
-assert.equal(designCode({...defaults(),reach:0}),'AKc');
+assert.equal(defaults().pattern,'plain');
+assert.equal(designCode(defaults()),'J8A1EI');
+assert.deepEqual(readDesign('J8YJ'),{...legacy,reach:8});
+assert.deepEqual(readDesign('AKc'),legacy);
+assert.equal(designCode(legacy),'AKc');
+const current=designURL(designCode(defaults()));
+const edited=designURL('J8A1EI','https://ondondon.github.io/design-soul-lamps/?lang=yue-HK&mode=vase&lid=1&v=old#AKc');
+assert.ok(current.searchParams.has('v'));
+assert.equal(edited.searchParams.get('v'),current.searchParams.get('v'));
+assert.equal(edited.searchParams.get('lang'),'yue-HK');
+assert.equal(edited.searchParams.has('mode')||edited.searchParams.has('lid'),false);
+assert.deepEqual(readDesign(edited.hash.slice(1)),defaults());
 assert.deepEqual(readDesign("AEk1uO"),sample);
 for(const p of [defaults(),sample,{...defaults(),reach:0,mount:'e14',bore:29.5,bulb:44},
   {...sample,mode:'panels',h:235,gap:45,wood:2,t:1.3,bar:3.2,pattern:'diamond',fit:.25,side:{style:'twin',spacing:2,tone:3}}]){

@@ -338,7 +338,18 @@ const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const mh001={diameter:59.6,height:8};
 const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=8;
-const defaults=()=>({reach:defaultReach,w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,ledD:mh001.diameter,ledH:mh001.height,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+// Use a short release key so a shared design opens with a compatible decoder.
+// Keep the design itself in the fragment, including for offline exports.
+const linkVersion='4';
+const designerBase='https://ondondon.github.io/design-soul-lamps/';
+function designURL(code,base=designerBase){
+  const url=new URL(base);
+  for(const key of ['mode','lid'])url.searchParams.delete(key);
+  url.searchParams.set('v',linkVersion);
+  url.hash=code;
+  return url;
+}
+const defaults=()=>({reach:defaultReach,w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,ledD:mh001.diameter,ledH:mh001.height,mount:'none',bore:0,pattern:'plain',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
 const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
@@ -1433,7 +1444,7 @@ function exportParts(p,writePart=stl){
       screens[row.filename]=writePart(row.a);
       guide.push(row.filename+' × '+row.count+' · '+row.label+(row.a.rects?' · '+latticeStyles[p[row.a.axis].style]+' · '+woods[row.a.tone][0]:''));
     }
-    guide.push(fit(p)+' mm '+timberText.fit,'https://ondondon.github.io/design-soul-lamps/#'+designCode(p));
+    guide.push(fit(p)+' mm '+timberText.fit,designURL(designCode(p)).href);
     return zip({...screens,'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')});
   }
   for(const a of parts.slice(6)){
@@ -3055,9 +3066,7 @@ shareInput.onclick=()=>shareInput.select();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shareBox.hidden)hideShare()});
 function replaceDesignURL(code){
   clearTimeout(syncTimer);syncTimer=null;
-  const url=new URL(location.href);
-  for(const key of ['v','mode','lid'])url.searchParams.delete(key);
-  url.hash=code;
+  const url=designURL(code,location.href);
   if(url.href!==location.href){
     try{history.replaceState(null,'',url)}catch{} // Local files or browser rate limit.
   }
@@ -3073,8 +3082,8 @@ function trackDesign(){
 }
 shareButton.onclick=async()=>{
   const code=designCode(p);
-  const base=offline||location.hostname==="ondondon.github.io"?'https://ondondon.github.io/design-soul-lamps/':location.origin+location.pathname;
-  const link=base+'#'+code;
+  const base=offline||location.hostname==='ondondon.github.io'?designerBase:location.origin+location.pathname;
+  const link=designURL(code,base).href;
   replaceDesignURL(code);
   hideShare();
   const revision=shareRevision;

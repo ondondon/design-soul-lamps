@@ -6,12 +6,12 @@
 
 Gestalte deine Laterne im Browser in 3D und lade die Teile für den Druck herunter.
 
-[![Zum Designer](https://img.shields.io/badge/Zum%20Designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=de)
+[![Zum Designer](https://img.shields.io/badge/Zum%20Designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#J8A1EI)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=de&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="Spiralvasenschirm mit Deckel und Einzelteile der Variante mit vier Platten" width="49%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=de&amp;lid=1#build"><img src="images/andon-exploded.png" alt="Spiralvasenschirm mit Deckel und Einzelteile der Variante mit vier Platten" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&amp;lang=de&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="Spiralvasenschirm mit Deckel und Einzelteile der Variante mit vier Platten" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&amp;lang=de&amp;lid=1#build"><img src="images/andon-exploded.png" alt="Spiralvasenschirm mit Deckel und Einzelteile der Variante mit vier Platten" width="49%"></a>
 
 *3D-Vorschau im Designer · Spiralvasenschirm mit Deckel und Einzelteile der Variante mit vier Platten*
 
@@ -33,7 +33,7 @@ Im Vasenmodus entsteht eine durchgehende Fläche. Für ein Bambusmuster am Bett 
 
 Ob der Pfosten leicht in die Aufnahme gleitet, zeigt kein Bildschirm. Drucke eine Ecke und teile dein Filament, die Passung und ein Foto des stromlosen Probeaufbaus mit uns. So hilfst du uns beim nächsten Entwurf.
 
-**[Eckgitter ausprobieren](https://ondondon.github.io/design-soul-lamps/?lang=de#lattice)** · **[Spiralvase ansehen](https://ondondon.github.io/design-soul-lamps/?lang=de&mode=vase&lid=1)** · **[Probedruck teilen](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+**[Eckgitter ausprobieren](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#lattice)** · **[Spiralvase ansehen](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de&mode=vase&lid=1)** · **[Probedruck teilen](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
 
 > [!WARNING]
 > **Prototyp ohne Probedruck.** Nur zum stromlosen Anprobieren. Belastbarkeit, Wärmeverhalten und elektrische Sicherheit sind ungeprüft. Kabelkanal und elektrische Zugentlastung fehlen.
@@ -44,14 +44,14 @@ Ob der Pfosten leicht in die Aufnahme gleitet, zeigt kein Bildschirm. Drucke ein
 
 ### Stück für Stück zur hohen Leuchte
 
-**[Überstand](https://ondondon.github.io/design-soul-lamps/?lang=de#J8YJ)** · Beim Start und nach dem Zurücksetzen stehen die Leisten an jedem Ende 8 mm über. Der Rahmen mit 120 × 120 × 240 mm misst außen 136 × 136 × 256 mm.
+**[Überstand](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#J8A1EI)** · Beim Start und nach dem Zurücksetzen ist der Schirm glatt und die Leisten stehen an jedem Ende 8 mm über. Der Rahmen mit 120 × 120 × 240 mm misst außen 136 × 136 × 256 mm.
 
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=de#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=de#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
-**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=de#K87B1EQ)** · Lass die Leisten an jedem Ende 6 bis 16 mm überstehen. Verbinde die Überblattungen mit Vierkantstiften. Tippe auf die Asanoha-Dreiecke und gestalte das Blattmuster. Drucke jedes Gitter flach in einem Stück.
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#K87B1EQ)** · Lass die Leisten an jedem Ende 6 bis 16 mm überstehen. Verbinde die Überblattungen mit Vierkantstiften. Tippe auf die Asanoha-Dreiecke und gestalte das Blattmuster. Drucke jedes Gitter flach in einem Stück.
 
-**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=de#M37VK87LNVvHoBK2wp)** · Der Segmentmodus teilt die Höhe gleichmäßig auf, bis 960 mm ohne Füße und Kappen. Breite und Tiefe müssen vollständig aufs Druckbett passen. Jedes Segment trägt das gleiche Muster. Der Halter sitzt nur im untersten Segment.
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#M37VK87LNVvHoBK2wp)** · Der Segmentmodus teilt die Höhe gleichmäßig auf, bis 960 mm ohne Füße und Kappen. Breite und Tiefe müssen vollständig aufs Druckbett passen. Jedes Segment trägt das gleiche Muster. Der Halter sitzt nur im untersten Segment.
 
 Vorbilder · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
 
@@ -61,7 +61,7 @@ Wähle **Hoch** (120 × 120 × 240 mm), **Quadrat** (150 × 150 × 166 mm) oder 
 
 Oben kannst du zwischen neun Sprachen wechseln. Dein Entwurf bleibt erhalten. Die Standardsprache ist Englisch. Der Browser erzeugt die Modelle lokal, ohne Anmeldung oder Upload.
 
-Mit **Link kopieren** teilst du Maße, Schirm, Gitter, Holztöne, Spiel und Halter. Alle mit dem Link können eine eigene Kopie ohne Passwort öffnen. Spätere Änderungen lassen den ursprünglichen Link unverändert. [Spiralvase mit Deckel, Eckgitter und Bambu-LED-Halter ansehen](https://ondondon.github.io/design-soul-lamps/#AEk1uO).
+Mit **Link kopieren** teilst du Maße, Schirm, Gitter, Holztöne, Spiel und Halter. Alle mit dem Link können eine eigene Kopie ohne Passwort öffnen. Spätere Änderungen lassen den ursprünglichen Link unverändert. [Spiralvase mit Deckel, Eckgitter und Bambu-LED-Halter ansehen](https://ondondon.github.io/design-soul-lamps/?v=4#AEk1uO).
 
 ![Sechs Muster für die Schirmplatten](images/andon-shades.jpg)
 
@@ -75,17 +75,17 @@ Für die vier Platten stehen Bambus, Shoji, Rauten, Rillen, Rippen und eine glat
 - **Spiralvase** ergibt einen glatten oder gerillten Schirm. Probiere zuerst den 10 mm hohen Ring. Slice die massive STL des Rings oder des Schirms jeweils aufrecht und allein auf einer Platte. Wähle 1 Wand, 0 Deck- und Bodenschichten, 0 % Füllung und keine Stützen. Die voreingestellte Außenlinienbreite beträgt 0,45 mm. Prüfe, ob beide Enden offen sind. Verwende die Pfosten mit einer Nut und die passenden Gitter.
 - **Deckel** für beide Verfahren optional. Im Normalmodus mit der glatten Seite nach unten drucken. Der Deckel erhöht die Gesamthöhe um 1,2 mm. Standardmäßig bleibt der Schirm oben offen.
 
-Drucke alle übrigen Teile im Normalmodus. Runde Halter gibt es für [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=de#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?lang=de#e27) und [E14](https://ondondon.github.io/design-soul-lamps/?lang=de#e14). Die frei wählbare Öffnung sitzt weiterhin in einer rechteckigen Platte. Elektrische Teile dienen nur der Vorschau.
+Drucke alle übrigen Teile im Normalmodus. Runde Halter gibt es für [Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#e27) und [E14](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#e14). Die frei wählbare Öffnung sitzt weiterhin in einer rechteckigen Platte. Elektrische Teile dienen nur der Vorschau.
 
-**[Vierkrallenring](https://ondondon.github.io/design-soul-lamps/?lang=de#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+**[Vierkrallenring](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 Die Scheibe im CAD misst Ø59,6 × 8 mm. Bei 0,1 mm Spiel je Seite beträgt das Innenmaß 59,8 mm, die mittlere Öffnung Ø51,6 mm. Durchmesser und Randhöhe nachmessen. Testring separat im Normalmodus mit Krallen nach oben drucken. Stromlos mit dem Kabel zwischen zwei Krallen testen. Bei Widerstand stoppen.
 
 ## Passprobe und Aufbau
 
-> [Überstand](https://ondondon.github.io/design-soul-lamps/?lang=de#J8YJ) · Für den Rahmen mit Überstand gilt die Teileliste im Designer. Die folgenden Schritte gelten für den bündigen Rahmen. [Bündig](https://ondondon.github.io/design-soul-lamps/?lang=de#AKc)
+> [Überstand](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#J8A1EI) · Für den Rahmen mit Überstand gilt die Teileliste im Designer. Die folgenden Schritte gelten für den bündigen Rahmen. [Bündig](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#AA1uN)
 
-1. Teste unter [Aufbau](https://ondondon.github.io/design-soul-lamps/?lang=de#build) den 9-mm-Pfosten in der 9,2-mm-Aufnahme. Das Spiel beträgt standardmäßig 0,1 mm je Seite und ist von 0,05 bis 0,4 mm einstellbar.
+1. Teste unter [Aufbau](https://ondondon.github.io/design-soul-lamps/?v=4&lang=de#build) den 9-mm-Pfosten in der 9,2-mm-Aufnahme. Das Spiel beträgt standardmäßig 0,1 mm je Seite und ist von 0,05 bis 0,4 mm einstellbar.
 2. Drucke Bodenrahmen, vier Pfosten, den umgedrehten Deckrahmen und den Schirm. Drucke jedes gewählte Gitter zweimal. Die LED-Krallen zeigen nach oben. Erhöhte Halter umgedreht drucken.
 3. Stecke die Pfosten mit den Auflagen nach innen in den Bodenrahmen. Schiebe die Platten ein oder setze den ganzen Schirm zwischen die Pfosten. Lege den Halter auf die vier Auflagen, schiebe die Gitter ein und setze den Deckrahmen und gegebenenfalls den Deckel auf. Stütze beim Tragen den Boden.
 

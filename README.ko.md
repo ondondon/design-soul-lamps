@@ -6,14 +6,14 @@
 
 브라우저에서 일본식 등롱 ‘안돈’을 디자인하고, 3D 프린팅용 부품 파일을 내려받으세요.
 
-[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=ko)
+[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#J8A1EI)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 [출력·조립 가이드(중국어·영어)](web/README.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
 
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="덮개가 있는 일체형 갓과 4장 분리형 조립도" width="49%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko&amp;lid=1#build"><img src="images/andon-exploded.png" alt="덮개가 있는 일체형 갓과 4장 분리형 조립도" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&amp;lang=ko&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="덮개가 있는 일체형 갓과 4장 분리형 조립도" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&amp;lang=ko&amp;lid=1#build"><img src="images/andon-exploded.png" alt="덮개가 있는 일체형 갓과 4장 분리형 조립도" width="49%"></a>
 
 *디자이너 미리보기 · 덮개가 있는 일체형 갓과 4장 분리형 조립도*
 
@@ -35,7 +35,7 @@
 
 짧은 기둥이 홈에 부드럽게 들어가는지는 화면으로 알 수 없습니다. 모서리 하나를 시험 출력해 필라멘트 종류와 끼울 때의 느낌, 전원 없이 조립한 사진을 공유해 주세요. 다음 설계에 반영하겠습니다.
 
-**[모서리 장식 보기](https://ondondon.github.io/design-soul-lamps/?lang=ko#lattice)** · **[화병 모드 보기](https://ondondon.github.io/design-soul-lamps/?lang=ko&mode=vase&lid=1)** · **[시험 출력 공유](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+**[모서리 장식 보기](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#lattice)** · **[화병 모드 보기](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko&mode=vase&lid=1)** · **[시험 출력 공유](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
 
 > [!WARNING]
 > **시제품 단계이며, 아직 실물로 시험 출력하지 않았습니다.** 형상은 자동 검사를 통과했지만 실물 출력, 하중, 내열, 전기 시험은 하지 않았습니다. 배선 홈이나 전기 부품 고정 장치도 없습니다. 파일은 전원을 연결하지 않는 가조립 용도로만 사용하세요.
@@ -46,14 +46,14 @@
 
 ### 한 층씩 쌓아 올리는 등
 
-**[돌출 가로대](https://ondondon.github.io/design-soul-lamps/?lang=ko#J8YJ)** · 새 디자인과 초기화 시 각 끝이 8 mm 돌출됩니다. 본체 120 × 120 × 240 mm의 전체 크기는 136 × 136 × 256 mm입니다.
+**[돌출 가로대](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#J8A1EI)** · 새 디자인과 초기화 시 민무늬 갓을 사용하며 각 끝이 8 mm 돌출됩니다. 본체 120 × 120 × 240 mm의 전체 크기는 136 × 136 × 256 mm입니다.
 
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
-**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=ko#K87B1EQ)** · 가로대 끝을 6~16 mm 돌출시키고 반턱맞춤으로 겹친 뒤 사각 핀을 꽂으세요. 아사노하의 삼각형을 눌러 모서리부터 잎 무늬를 채워 보세요. 격자는 한 면씩 통째로 눕혀 출력합니다.
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#K87B1EQ)** · 가로대 끝을 6~16 mm 돌출시키고 반턱맞춤으로 겹친 뒤 사각 핀을 꽂으세요. 아사노하의 삼각형을 눌러 모서리부터 잎 무늬를 채워 보세요. 격자는 한 면씩 통째로 눕혀 출력합니다.
 
-**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=ko#M37VK87LNVvHoBK2wp)** · 분할 출력은 높이를 균등하게 나눕니다. 발과 마개를 제외한 높이는 최대 960 mm입니다. 전체 폭과 깊이가 출력 범위 안에 들어가야 합니다. 각 단은 같은 무늬이며 트레이는 첫 단에만 놓습니다.
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#M37VK87LNVvHoBK2wp)** · 분할 출력은 높이를 균등하게 나눕니다. 발과 마개를 제외한 높이는 최대 960 mm입니다. 전체 폭과 깊이가 출력 범위 안에 들어가야 합니다. 각 단은 같은 무늬이며 트레이는 첫 단에만 놓습니다.
 
 참고 · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
 
@@ -90,15 +90,15 @@
 
 기본 언어는 영어입니다. 상단 메뉴에서 언어를 바꿔도 설계는 유지되며 선택한 언어가 저장됩니다.
 
-상단의 **링크 복사** 버튼으로 치수, 갓, 격자, 나무 색상, 여유 간격과 트레이 설정을 공유하세요. 링크가 있으면 누구나 비밀번호 없이 열 수 있습니다. 각자 수정해도 원래 링크의 설계는 유지됩니다. [덮개와 모서리 장식, Bambu LED 트레이를 갖춘 화병 모드 보기](https://ondondon.github.io/design-soul-lamps/#AEk1uO).
+상단의 **링크 복사** 버튼으로 치수, 갓, 격자, 나무 색상, 여유 간격과 트레이 설정을 공유하세요. 링크가 있으면 누구나 비밀번호 없이 열 수 있습니다. 각자 수정해도 원래 링크의 설계는 유지됩니다. [덮개와 모서리 장식, Bambu LED 트레이를 갖춘 화병 모드 보기](https://ondondon.github.io/design-soul-lamps/?v=4#AEk1uO).
 
-1. **[디자이너](https://ondondon.github.io/design-soul-lamps/?lang=ko)** 를 열고 세로형, 정사각형, 가로형 프리셋 중 하나를 고릅니다.
+1. **[디자이너](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#J8A1EI)** 를 열고 세로형, 정사각형, 가로형 프리셋 중 하나를 고릅니다.
 2. 치수를 조정하고 갓 무늬와 프레임 마감을 고릅니다.
 3. 필요하면 「나무 격자」에서 격자를 추가하고 「조명 트레이」에서 트레이를 고릅니다.
 4. 「조립」을 열고 끼움 시험편을 먼저 출력해 끼움 정도를 확인합니다.
 5. 슬라이스용 **STL 부품 묶음** 또는 조립 확인용 **3MF 조립** 파일을 내려받습니다.
 
-바로 가기: [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=ko#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=ko#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=ko#e14) · [격자 예시](https://ondondon.github.io/design-soul-lamps/?lang=ko#lattice) · [조립과 출력](https://ondondon.github.io/design-soul-lamps/?lang=ko#build)
+바로 가기: [Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#e14) · [격자 예시](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#lattice) · [조립과 출력](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#build)
 
 ## 크기와 범위
 
@@ -123,7 +123,7 @@
 
 ## 갓 출력과 윗덮개
 
-[화병 모드 예시](https://ondondon.github.io/design-soul-lamps/?lang=ko&mode=vase&lid=1#bambu)
+[화병 모드 예시](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko&mode=vase&lid=1#bambu)
 
 - **패널 4장** — 기본값은 패널 네 장입니다. 무늬를 위로 출력하고 안쪽 홈에 끼우세요. 일체형 갓은 전용 단일 홈 기둥 및 격자와 함께 사용하세요. 기둥 안쪽에 갓을 놓고 홈에는 격자만 끼웁니다. 치수가 같으면 위아래 프레임과 트레이를 공유합니다.
 - **화병 모드** — 솔리드 형태의 shade-vase STL만 별도 플레이트에 세우고 Bambu Studio에서 나선형 화병 모드를 켜세요. 벽 1개, 채우기 0%, 지지대 없음, 상하단 0층으로 설정하고 외벽 선폭을 설계값(기본 0.45 mm)에 맞추세요. 양끝이 열린 연속 벽을 확인하고 먼저 10 mm 링을 시험 출력하세요. 나머지는 일반 모드입니다. 3MF는 조립 참고용입니다.
@@ -135,12 +135,12 @@
 
 | 무늬 | 모양 |
 |---|---|
-| **대나무 발**(기본) | 가는 세로 대살과 일정한 간격의 가로줄 |
+| **대나무 발** | 가는 세로 대살과 일정한 간격의 가로줄 |
 | **쇼지 격자** | 직사각형 창호 격자 |
 | **마름모** | 비스듬히 접힌 면 |
 | **세로 홈** | 세로 방향 홈 |
 | **가로 골** | 층층이 쌓인 가로 띠 |
-| **민무늬** | 매끈한 면 |
+| **민무늬**(기본) | 매끈한 면 |
 
 - 입체 무늬는 성김, 보통, 촘촘 세 단계로 고를 수 있으며, 면 크기에 맞춰 무늬가 온전히 들어가도록 조정됩니다.
 - 무늬는 STL과 3MF 모두에 실제 형상으로 출력됩니다.
@@ -149,7 +149,7 @@
 
 ## 나무 격자
 
-**[모서리 장식 예시 열기](https://ondondon.github.io/design-soul-lamps/?lang=ko#lattice)**
+**[모서리 장식 예시 열기](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#lattice)**
 
 ![나무 격자 7종과 격자 없음](images/andon-grilles.jpg)
 
@@ -174,7 +174,7 @@
 | **사용자 지정 구멍** | 원하는 지름의 둥근 구멍 | 8~200 mm | 직접 측정 |
 | **없음** | 바닥 없음, 트레이 없음 | 해당 없음 | 해당 없음 |
 
-**[4발 고정 링](https://ondondon.github.io/design-soul-lamps/?lang=ko#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+**[4발 고정 링](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 제조사 CAD의 원판은 Ø59.6 × 8 mm입니다. 한쪽 여유가 0.1 mm이면 클립 안쪽 폭은 59.8 mm입니다. 외경과 바닥부터 테두리까지 높이를 재세요. 일반 모드로 클립이 위로 향하게 시험 링을 출력하세요. 전원을 분리하고 선을 클립 사이에 놓으세요. 빡빡하면 중단하세요. 시험 링과 트레이는 겹치지 않습니다.
 
@@ -185,7 +185,7 @@
 
 ## 부품과 출력
 
-> [돌출 가로대](https://ondondon.github.io/design-soul-lamps/?lang=ko#J8YJ) · 돌출형은 조립 화면의 부품 목록을 따르세요. 아래는 평평한 프레임용입니다. [기본](https://ondondon.github.io/design-soul-lamps/?lang=ko#AKc)
+> [돌출 가로대](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#J8A1EI) · 돌출형은 조립 화면의 부품 목록을 따르세요. 아래는 평평한 프레임용입니다. [기본](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ko#AA1uN)
 
 | 부품 | 개수 | 출력 방향 |
 |---|---|---|
