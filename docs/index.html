@@ -165,6 +165,12 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 #inventory button span:first-child{flex:1;text-align:left}
 #inventory .sizes{font-size:11px;white-space:nowrap}
 @media(max-width:380px){#printOptions button{font-size:11px}#printOptions .segment{width:64%}}
+#ledSize{padding:10px 12px;margin-top:10px;background:#f5efe6;border-radius:8px;font-size:13px}
+#ledSize .row{gap:6px;flex-wrap:wrap}
+#ledSize p{margin-bottom:0}
+#holderViews button{white-space:normal;overflow-wrap:anywhere;min-width:0}
+#holderViews button[hidden]{display:none}
+#testClaws{color:var(--red)}
 </style>
 <main>
 <header>
@@ -210,6 +216,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row"><strong id="holderName"></strong><a id="product" target="_blank" rel="noopener">Reference product ↗</a></div>
 <p id="holderDims"></p><div id="bulbSize"></div><p id="cover"></p>
 <div class="segment" id="holderViews" role="group" aria-label="Light source views">
+<button data-view="clips" hidden></button>
 <button data-view="fixture">Inside</button><button data-view="orbit">Full shade</button><button data-view="base">Opening</button></div>
 <label id="inFrame"><input id="showHolder" type="checkbox" checked> Show preview hardware in the exploded view</label>
 </div>
@@ -270,6 +277,10 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row split"><label for="mount">Light tray</label>
 <select id="mount"><option value="none">None · open base</option><option value="bambu">Bambu LED Kit</option><option value="e27">E27</option><option value="e14">E14</option><option value="custom">Custom opening</option></select></div>
 <div id="opening" hidden></div>
+<div id="ledSize" hidden>
+<div class="row"><strong id="clipTitle"></strong><button class="plain" id="testClaws"></button></div>
+<div id="ledFields"></div><p id="clipMeasure"></p>
+</div>
 <p id="info"></p>
 <div class="split">
 <div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">10 parts</span></div>
@@ -294,8 +305,8 @@ const LANG=(()=>{
 })();
 const L=(...s)=>s[LANG]??s[0];
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
-const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
-const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+const bores={none:0,bambu:59,e27:40.5,e14:29.5,custom:45};
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,ledD:59,ledH:18,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
 const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
@@ -303,7 +314,7 @@ function fit(p){return p.fit??joint.slack}
 function trayMargin(p){return joint.setback+p.s+joint.extension+fit(p)}
 function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
 function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
-function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?19.6:0}
+function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?joint.plate+(p.ledH??18):0}
 function headroom(p){return p.h-2*p.s-p.gap-fit(p)-sourceTop(p)}
 function raised(p){return p.mount==='e27'||p.mount==='e14'}
 function validate(p){
@@ -330,11 +341,28 @@ function validate(p){
     "Deja al menos 4 mm abajo y 24 mm para la pantalla.",
     "Prévoyez au moins 4 mm sous l’abat-jour et 24 mm pour sa hauteur.",
     "Unten mindestens 4 mm und für den Schirm mindestens 24 mm lassen.");
-  if(p.mount==='bambu'&&(p.bore<59.2||p.bore>62))return L('The LED pocket adjusts from 59.2 to 62 mm. For other hardware choose a custom opening.',"燈盤凹位可調 59.2–62 mm。其他配件請選擇自訂圓孔。",'灯盘凹位可调 59.2–62 mm。其他配件请选自定义圆孔。','LED 用のくぼみは 59.2〜62 mm で調整できます。他の器具はカスタム丸穴を選んでください。','LED 홈은 59.2~62 mm 범위에서 조절할 수 있습니다. 다른 부품은 사용자 지정 구멍을 선택하세요.',
-    "燈盤凹位可以較到 59.2–62 mm。用其他配件就揀「自訂圓孔」。",
-    "El rebaje LED admite de 59,2 a 62 mm. Para otras piezas elige un orificio a medida.",
-    "Le logement LED se règle de 59,2 à 62 mm. Pour d’autres pièces, choisissez un trou sur mesure.",
-    "Die LED-Aussparung ist von 59,2 bis 62 mm einstellbar. Für andere Teile eine eigene Öffnung wählen.");
+  if(p.mount==='bambu'){
+    const clip=clipProfile(p);
+    if(!(p.bore>=57&&p.bore<=61&&clip.height>=8&&clip.height<=20))return L("Measure the LED rim. Enter Ø57–61 mm and a height of 8–20 mm.",
+    "請量度燈盤外緣，輸入直徑 57–61 mm、高度 8–20 mm。",
+    "请测量灯盘外缘，输入直径 57–61 mm、高度 8–20 mm。",
+    "外径 57〜61 mm、縁の高さ 8〜20 mm を入力してください。",
+    "테두리 지름 57–61 mm, 높이 8–20 mm를 입력하세요.",
+    "度吓燈盤外邊，直徑可以填 57–61 mm，邊高 8–20 mm。",
+    "Mide el borde LED. Introduce Ø57–61 mm y una altura de 8–20 mm.",
+    "Mesurez le bord LED. Saisissez Ø57–61 mm et une hauteur de 8–20 mm.",
+    "LED-Rand messen. Ø57–61 mm und Höhe 8–20 mm eingeben.");
+    if(Math.min(p.w,p.d)/2-trayMargin(p)<clip.outer+1.2||p.h-2*p.s-p.gap-fit(p)<clip.top+.2)
+      return L("Allow room for the four clips. Widen or raise the frame, or reduce the lower gap.",
+    "四爪空間不足，請加闊或加高外框，或減少下方留空。",
+    "四爪空间不足，请加宽或加高外框，或减小底部留空。",
+    "爪の空間が足りません。枠を広げるか高くするか、下の空きを減らしてください。",
+    "클립 공간이 부족합니다. 틀을 넓히거나 높이거나 아래 여백을 줄이세요.",
+    "四隻爪唔夠位，加闊或加高個框，或者減少下面留空。",
+    "Falta espacio para las pinzas. Ensancha o eleva el marco o reduce el hueco inferior.",
+    "Élargissez ou rehaussez le cadre, ou réduisez l’espace en bas pour les griffes.",
+    "Mehr Platz für die vier Krallen schaffen. Rahmen verbreitern oder erhöhen oder unteren Abstand verkleinern.");
+  }
   if(p.mount!=='none'&&p.bore>plateLimit(p))
     return L('The tray is too narrow. Widen the frame, reduce the post size or keep the opening within '+(plateLimit(p))+' mm.',"托板太窄，請加闊外框、減小柱寬或將孔徑減至 "+(plateLimit(p))+" mm 以內。",'托板太窄，请加宽外框、减小柱粗或将孔径减至 '+(plateLimit(p))+' mm 以内。','トレイが狭すぎます。フレームを広げる、柱を細くする、または穴径を '+(plateLimit(p))+' mm 以下にしてください。','트레이가 너무 좁습니다. 프레임을 넓히거나, 기둥을 가늘게 하거나, 구멍을 '+(plateLimit(p))+' mm 이하로 줄이세요.',
     "托板太窄，試吓加闊個框、較幼啲柱，或者將個窿收細到 "+(plateLimit(p))+" mm 以內。",
@@ -395,12 +423,33 @@ function postMesh(a,flat){
     return [a.x+x,a.y+y,a.z+z-joint.seat];
   });
 }
+// LED dimensions are measured at the housing rim, from the bearing surface.
+// Polygon apothems (not vertex radii) define the gap across opposite claws.
+function clipProfile(p){
+  const height=p.ledH??18, gap=fit(p), r=p.bore/2, z=joint.plate+height+gap;
+  const factor=1/Math.cos(Math.PI/128);
+  const reach=height<12?.45:.75, wall=height<12?1.2:1.6;
+  const levels=[[joint.plate,0],[z,0],[z+reach,-reach],
+    [z+reach+.4,-reach],[z+2*reach+.8,.4]].map(([z,d])=>[z,(r+gap+d)*factor]);
+  return {height,diameter:p.bore,outer:(r+gap+wall)*factor,hole:p.bore-8,
+    levels,top:levels.at(-1)[0],gap,centres:[0,32,64,96]};
+}
+function clipKey(p){return 'bambu-4claw-D'+p.bore+'-H'+p.ledH+'-fit-'+fit(p)}
+function testRing(p){
+  const ring=adapter(p),r=ring.clip.outer;
+  ring.corners=[];ring.w=ring.d=2*r;
+  ring.outer=ring.inner.map(v=>v.map(x=>x*2*r/ring.clip.hole));
+  return ring;
+}
 function adapter(p){
   const b=trayMargin(p), t=joint.plate;
   const a=part('adapter-'+p.mount,0,0,p.s+p.gap,p.w-2*b,p.d-2*b,t,0,p.bore);
-  a.recess=p.mount==='bambu';
+  if(p.mount==='bambu'){
+    a.clip=clipProfile(p);a.h=a.clip.top;
+    a.inner=a.inner.map(v=>v.map(x=>x*a.clip.hole/p.bore));
+  }
   if(raised(p)){a.raised=true;a.h+=30}
-  if(a.raised||a.recess)spokeOutline(a);
+  if(a.raised||a.clip)spokeOutline(a);
   return a;
 }
 // A round seat with four narrow arms terminating on the corner ledges.
@@ -408,10 +457,10 @@ function adapter(p){
 function spokeOutline(a){
   a.inner=a.inner.slice(48).concat(a.inner.slice(0,48)); // Start at +X.
   const X=a.w/2,Y=a.d/2;
-  const radius=a.recess?a.bore/2+1.8:Math.max(a.bore/2+2,a.name==='adapter-e27'?29.5:23.5);
+  const radius=a.clip?a.clip.outer:Math.max(a.bore/2+2,a.name==='adapter-e27'?29.5:23.5);
   const k=Math.max(4,Math.min(28,Math.round(Math.atan2(Y-3,X-3)*64/Math.PI)));
   const corners=[k,64-k,64+k,128-k];
-  const outer=a.inner.map(([x,y])=>[x*radius*2/a.bore,y*radius*2/a.bore]);
+  const outer=a.inner.map(([x,y])=>[x*radius*2/(a.clip?.hole??a.bore),y*radius*2/(a.clip?.hole??a.bore)]);
   for(const [i,[x,y]] of [[X,Y],[-X,Y],[-X,-Y],[X,-Y]].entries()){
     const A=[x,y-6*Math.sign(y)],B=[x-6*Math.sign(x),y];
     outer.splice(corners[i]-1,3,...(i%2?[B,[x,y],A]:[A,[x,y],B]));
@@ -424,26 +473,50 @@ function spokeMesh(a,flat){
   const vertices=[],faces=[],n=a.inner.length;
   const point=([x,y],z)=>vertices.push(flat?[x+a.w/2,a.d/2+(a.raised?-y:y),a.raised?a.h-z:z]:[x,y,z+a.z])-1;
   const quad=(i,j,k,l)=>faces.push([i,j,k],[k,l,i]);
-  const ring=a.outer.slice(),omit=new Set(),base=a.raised?30:0;
+  const ring=a.outer.slice(),omit=new Set(),base=a.raised?30:0,deck=base+joint.plate;
   for(const i of a.corners){
     for(let k=-2;k<2;k++)omit.add(i+k);
     for(let k=1;k<4;k++)ring[i-2+k]=ring[i-2].map((x,j)=>x+(ring[i+2][j]-x)*k/4);
   }
-  const low=ring.map(p=>point(p,base)),top=ring.map(p=>point(p,a.h));
-  const lower=a.inner.map(p=>point(p,a.recess?1.6:base)),upper=a.inner.map(p=>point(p,a.h));
-  const floor=a.recess?point([0,0],0):null,seat=a.recess?point([0,0],1.6):null;
+  const low=ring.map(p=>point(p,base)),top=ring.map(p=>point(p,deck));
+  const lower=a.inner.map(p=>point(p,base)),upper=a.inner.map(p=>point(p,deck));
+  const roots=new Set();
+  let rim=upper;
+  if(a.clip){
+    // Four five-vertex arcs share the annular deck. Leave the root faces
+    // out so each cantilever is part of the same solid as the ring.
+    const {levels,centres}=a.clip;
+    const at=(i,r,z)=>point([Math.cos(i*Math.PI/64)*r,Math.sin(i*Math.PI/64)*r],z);
+    rim=a.inner.map((_,i)=>at(i,levels[0][1],deck));
+    for(const centre of centres){
+      const ids=[-2,-1,0,1,2].map(o=>(centre+o+n)%n);
+      for(const i of ids.slice(0,-1))roots.add(i);
+      let inside=ids.map(i=>rim[i]),outside=ids.map(i=>top[i]);
+      for(const [z,r] of levels.slice(1)){
+        const nextIn=ids.map(i=>at(i,r,z)),nextOut=ids.map(i=>point(ring[i],z));
+        for(let k=0;k<4;k++){
+          quad(outside[k],outside[k+1],nextOut[k+1],nextOut[k]);
+          quad(inside[k+1],inside[k],nextIn[k],nextIn[k+1]);
+        }
+        quad(inside[0],outside[0],nextOut[0],nextIn[0]);
+        quad(outside[4],inside[4],nextIn[4],nextOut[4]);
+        inside=nextIn;outside=nextOut;
+      }
+      for(let k=0;k<4;k++)quad(outside[k],outside[k+1],inside[k+1],inside[k]);
+    }
+  }
   for(let i=0;i<n;i++){
     const j=(i+1)%n;
     if(!omit.has(i))quad(low[i],low[j],top[j],top[i]);
-    quad(top[i],top[j],upper[j],upper[i]);
+    if(!roots.has(i))quad(top[i],top[j],rim[j],rim[i]);
+    if(a.clip)quad(rim[i],rim[j],upper[j],upper[i]);
     quad(lower[j],lower[i],upper[i],upper[j]);
-    if(a.recess)faces.push([floor,low[j],low[i]],[seat,lower[i],lower[j]]);
-    else quad(low[j],low[i],lower[i],lower[j]);
+    quad(low[j],low[i],lower[i],lower[j]);
   }
   for(const i of a.corners){
     const [A,T,B]=a.outer.slice(i-1,i+2);
-    const l=point(A,base),r=point(B,base),L=point(A,a.h),R=point(B,a.h);
-    const tip=point(T,a.h),foot=point(T,0);
+    const l=point(A,base),r=point(B,base),L=point(A,deck),R=point(B,deck);
+    const tip=point(T,deck),foot=point(T,0);
     for(let j=i-2;j<i+2;j++){
       faces.push([top[j],j<i?L:R,top[j+1]],[low[j+1],j<i?l:r,low[j]]);
     }
@@ -811,8 +884,7 @@ function mesh(p,flat=false){
   if(p.lid)return lidMesh(p,flat);
   if(p.name==='base'||p.name==='crown')return frameMesh(p,flat);
   if(p.name==='post')return postMesh(p,flat);
-  if(p.raised)return spokeMesh(p,flat);
-  if(p.recess)return spokeMesh(p,flat);
+  if(p.raised||p.clip)return spokeMesh(p,flat);
   if(p.rects)return grilleMesh(p,flat);
   if(p.wall)return wallMesh(p,flat);
   const n=p.outer.length, vertices=[],faces=[];
@@ -899,6 +971,28 @@ function zip(files){
   const n=directory.length/2;
   return new Blob([...data,...directory,pack(0x4b50,0x0605,0,0,n,n,...u32(ds),...u32(off),0)],{type:'application/zip'});
 }
+const clipName=L("Four-claw ring",
+    "四爪托環",
+    "四爪托环",
+    "四つ爪リング",
+    "4발 고정 링",
+    "四爪托環",
+    "Aro de 4 pinzas",
+    "Bague à 4 griffes",
+    "Vierkrallenring");
+const clipNote=L("Print flat, clips up. Measure the outer diameter and rim height from the underside. Try the ring without power. Position the cable between claws. Stop if it binds or pinches.",
+    "平放打印，四爪朝上。量度外徑及底面至外緣頂部的高度。斷電試拼，電線置於兩爪之間。如過緊或夾線，請停止。",
+    "平放打印，四爪朝上。测量外径和底面至外缘顶部的高度。断电试装，电线放在两爪之间。过紧或夹线时请停止。",
+    "爪を上にして平置きで印刷。外径と底から縁までの高さを測り、通電せずに試してください。ケーブルは爪の間へ。きつい場合や挟む場合は中止してください。",
+    "클립을 위로 두고 평평하게 출력하세요. 외경과 바닥부터 테두리까지의 높이를 재세요. 전원을 분리하고 선을 클립 사이에 놓으세요. 끼우기 어렵거나 선이 끼면 중단하세요.",
+    "四隻爪向上平印。度燈盤外徑，同埋由底面到外邊頂嘅高度。唔好接電，條線放喺兩隻爪中間。太緊或者夾線就停，唔好硬撳。",
+    "Imprime en plano con las pinzas hacia arriba. Mide el diámetro exterior y la altura del borde desde la base. Prueba sin corriente con el cable entre dos pinzas. No fuerces el encaje ni aprietes el cable.",
+    "Imprimez à plat, griffes en haut. Mesurez le diamètre extérieur et la hauteur du bord depuis le dessous. Essayez hors tension avec le câble entre deux griffes. Arrêtez si ça force ou pince le câble.",
+    "Flach mit Krallen nach oben drucken. Außendurchmesser und Randhöhe ab Unterseite messen. Stromlos mit Kabel zwischen zwei Krallen testen. Bei Widerstand oder gequetschtem Kabel stoppen.");
+function clipDims(p){
+  const c=clipProfile(p);
+  return clipName+' · LED Ø'+c.diameter+' × '+c.height+' mm · ↔ Ø'+(p.bore+2*fit(p)).toFixed(2)+' mm · ⌀'+c.hole+' mm';
+}
 const credit='Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/ (CC BY 4.0)';
 // Part counts and build orientation share the same part catalogue as the ZIP.
 function printList(model){
@@ -907,7 +1001,7 @@ function printList(model){
     const post=a.name==='post',plate=a.name.startsWith('adapter-');
     const id=a.rects?'grille-'+a.axis:a.name;
     if(list.some(row=>row.id===id))continue;
-    const label=a.lid?L('Top diffuser',"透光頂片",'透光顶片','天板','윗덮개',
+    const label=a.clip?clipName:a.lid?L('Top diffuser',"透光頂片",'透光顶片','天板','윗덮개',
     "透光頂片",
     "Difusor superior",
     "Diffuseur supérieur",
@@ -1009,11 +1103,7 @@ function assemblySteps(p){
     "由罩內放入托板，坐喺罩底四個托角上。",
     "Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas. ",
     "Posez le support à l’intérieur de l’abat-jour sur les quatre appuis d’angle. ",
-    "Halter im Schirm auf die vier Eckauflagen legen. ")+(p.mount==='bambu'?L('Pocket facing up.',"圓凹位朝上。",'圆凹位朝上。','くぼみを上に向けます。','홈이 위를 향하게 합니다.',
-    "圓凹位朝上。",
-    "Rebaje hacia arriba.",
-    "Logement vers le haut.",
-    "Vertiefung nach oben."):raised(p)?L('Hollow side facing down.',"中空面朝下。",'中空面朝下。','中空側を下に向けます。','빈 쪽이 아래를 향하게 합니다.',
+    "Halter im Schirm auf die vier Eckauflagen legen. ")+(p.mount==='bambu'?clipDims(p)+' · '+clipNote:raised(p)?L('Hollow side facing down.',"中空面朝下。",'中空面朝下。','中空側を下に向けます。','빈 쪽이 아래를 향하게 합니다.',
     "中空面朝下。",
     "Lado hueco hacia abajo.",
     "Côté creux vers le bas.",
@@ -1046,6 +1136,10 @@ function sampleZip(p,files){
   const samples=isVase(p)?{'grille-post.stl':encodeStl(guide),'shade-vase-test-10mm-spiral-only.stl':stl({...vasePart(p),h:10})}:
     {'dual-track-post.stl':encodeStl(guide),'shade-strip.stl':encodeStl(wallMesh({...wallPart(p,0,1),w:24,h:20},true))};
   const strip=boxesMesh([[0,0,0,24,20,2]],(x,y,z)=>[x,y,z]);
+  if(p.mount==='bambu'&&!validate(p)){
+    samples['bambu-4claw-test-only.stl']=stl(testRing(p));
+    samples['bambu-4claw.txt']=clipDims(p)+'\n'+clipNote;
+  }
   return zip({...samples,'grille-strip.stl':encodeStl(strip),
     'socket.stl':files?.socket??encodeStl(block),'short-post.stl':files?.stub??encodeStl(stub),
     'README.txt':(isVase(p)?vaseTest+' '+vaseNote(p):guideNote)+'\n'+L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.',"柱寬 "+(s)+" mm，槽深 4 mm，每邊間隙 "+(fit(p))+" mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。",'柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.',
@@ -1284,6 +1378,24 @@ function paintPattern(a,length){
 }
 // Reference silhouettes only. Hardware must never enter assembly(), STL or 3MF.
 // Source dimensions and the limits of the approximation are listed in web/README.md.
+const clipGapText=L("Inside span",
+    "爪內距",
+    "爪内距",
+    "爪の内寸",
+    "클립 안쪽 폭",
+    "爪內距",
+    "Luz interior",
+    "Entre griffes",
+    "Innenmaß");
+const holeText=L("Opening",
+    "中心孔",
+    "中心孔",
+    "中央穴",
+    "중앙 구멍",
+    "中間個窿",
+    "Orificio",
+    "Trou",
+    "Öffnung");
 const holders={
   bambu:{label:'Bambu LED',name:'Bambu LED Lamp Kit 001',diameter:59,height:18,ring:0,
     link:'https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001'},
@@ -1301,8 +1413,11 @@ const holders={
     link:'https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white'}
 };
 // Stacked surfaces of revolution in the same orthographic projection as the frame.
-function drawHolder(c,id,x,y,scale,tilt,angle,on){
-  const spec=holders[id],r=spec.diameter/2,ring=spec.ring/2,h=spec.height;
+function previewSpec(){
+  return p.mount==='bambu'?{...holders.bambu,diameter:p.bore,height:p.ledH}:holders[p.mount];
+}
+function drawHolder(c,id,x,y,scale,tilt,angle,on,spec=holders[id]){
+  const r=spec.diameter/2,ring=spec.ring/2,h=spec.height;
   const T=Math.max(.012,Math.sin(tilt)),E=Math.cos(tilt);
   c.save();c.translate(x,y);c.scale(scale,scale);
   const ivory=['#92887a','#d6cdbf','#fffdf5','#e3dccf','#b4a797','#817669'];
@@ -1341,7 +1456,7 @@ function drawHolder(c,id,x,y,scale,tilt,angle,on){
     band(0,1,r-2,r-1,alloy);
     band(1,3,r-1,r,alloy);
     band(3,h-2,r,r,alloy);
-    band(h-2,h,r,r-1.4,alloy,'#efeae1');
+    band(h-.4,h,r,r-.35,alloy,'#efeae1');
     disk(h,r-2.4,'#645c52');
     disk(h,r-3.1,'#d4c5ac');
     const g=c.createRadialGradient(-4,-E*h-1,.2,0,-E*h,r);
@@ -1496,8 +1611,8 @@ function render(){
   const [bottom,top]=model,posts=model.slice(2,6),grilles=model.filter(a=>a.rects);
   const walls=model.filter(a=>a.wall),vase=model.find(a=>a.vase),shade=vase||walls[0],lid=model.find(a=>a.lid);
   const insert=model.find(a=>a.name.startsWith('adapter-'));
-  const fixture=view==='fixture',spec=holders[p.mount];
-  if(insert&&base)insert.z=0;
+  const fixture=view==='fixture',spec=previewSpec(),focus=view==='clips'&&!!insert?.clip;
+  if(insert&&(base||focus))insert.z=0;
   const panelOffset=split?Math.max(p.w,p.d)*(vase&&!grilles.length?.22:.43):0;
   if(split)for(const a of walls){
     a.x+=a.uy*panelOffset*.48;a.y-=a.ux*panelOffset*.48;
@@ -1515,7 +1630,7 @@ function render(){
     for(const a of posts){a.x+=Math.sign(a.x)*spread;a.y+=Math.sign(a.y)*spread;a.z+=spread*.6}
   }
   const C=Math.cos(yaw),S=Math.sin(yaw),E=Math.cos(pitch),T=Math.sin(pitch);
-  const w=p.w+2*panelOffset,d=p.d+2*panelOffset,h=base?(insert?.h||s):overallHeight(p)+spread*(lid?3.35:2.4);
+  const w=focus?insert.w:p.w+2*panelOffset,d=focus?insert.d:p.d+2*panelOffset,h=base||focus?(insert?.h||s):overallHeight(p)+spread*(lid?3.35:2.4);
   const width=Math.abs(C)*w+Math.abs(S)*d,depth=Math.abs(S)*w+Math.abs(C)*d;
   const zoom=Math.min(W*.79/width,H*(small?.66:.695)/(h*E+depth*T),Math.min(H,W)*.0065+3.5);
   const cx=W/2,cy=H*(small?.515:.49),floor=cy+zoom*h*E/2;
@@ -1531,10 +1646,12 @@ function render(){
     if(lit)glow(cx,floor,W*.54,Math.max(H*.15,zoom*depth*T),'#ffd799de');
   }
   ctx.save();ctx.globalAlpha=.26;ctx.fillStyle=ctx.createPattern(tex.noise,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
+  if(!focus&&!base){
   const foot=bottom.outer.map(([x,y])=>project(x,y,0));
   ctx.save();ctx.shadowColor='#1c0f08b0';ctx.shadowBlur=17*dpi;ctx.shadowOffsetY=5*dpi;
   ctx.lineJoin='round';ctx.lineWidth=Math.max(1,s*zoom*.6);ctx.strokeStyle='#2514089c';ctx.beginPath();trace(foot);ctx.stroke();ctx.restore();
-  if(lit&&!base&&!fixture){
+  }
+  if(lit&&!focus&&!base&&!fixture){
     const center=project(0,0,shade.z+shade.h*.44);
     glow(...center,width*zoom*.88,(shade.h*E+depth*T)*zoom*.82,'#ffbb5960');
   }
@@ -1622,10 +1739,9 @@ function render(){
   }
   function tray(){
     if(!insert)return;
-    if(insert.recess){
-      const shoulder={...insert,inner:[],h:1.6};
-      paintPart(shoulder);
-      paintPart({...insert,z:insert.z+1.6,h:1.4});
+    if(insert.clip){
+      paintPart({...insert,h:joint.plate});
+      paintClaws(false);
     }else if(insert.raised){
       // Only the top 3 mm forms the circular bore.
       for(const i of insert.corners)paintPart({...insert,outer:insert.outer.slice(i-1,i+2),inner:[],h:30});
@@ -1633,9 +1749,34 @@ function render(){
       paintPart({...insert,z:insert.z+30,h:3});
     }else paintPart(insert);
   }
+  // Use the STL profile for the near and far pairs. Hardware goes between them.
+  function paintClaws(near){
+    if(!insert?.clip)return;
+    const {centres,levels,outer}=insert.clip;
+    const radial=(i,r,z)=>project(r*Math.cos(i*Math.PI/64),r*Math.sin(i*Math.PI/64),insert.z+z);
+    function patch(loop,color){
+      ctx.beginPath();trace(loop);ctx.fillStyle=color;ctx.fill();
+      ctx.strokeStyle='#47251270';ctx.lineWidth=.55;ctx.stroke();
+    }
+    for(const i of centres){
+      const theta=i*Math.PI/64;
+      if((Math.sin(yaw-theta)>=0)!==near)continue;
+      const row=(z,r)=>[-2,-1,0,1,2].map(t=>radial(i+t,r,z));
+      const side=Math.cos(yaw-theta)>0?-2:2;
+      const section=levels.map(([z,r])=>radial(i+side,r,z));
+      const top=levels.at(-1)[0];
+      patch([...section,radial(i+side,outer,top),radial(i+side,outer,joint.plate)],'#8c5733');
+      for(let k=1;k<levels.length;k++){
+        const [z0,r0]=levels[k-1],[z1,r1]=levels[k];
+        patch([...row(z0,near?outer:r0),...row(z1,near?outer:r1).reverse()],
+          near?'#bd8756':k===4?'#efc992':'#986540');
+      }
+      patch([...row(top,outer),...row(...levels.at(-1)).reverse()],'#f7d29d');
+    }
+  }
   function hardware(){
     if(!insert||!spec||(!fixture&&!$('#showHolder').checked))return;
-    const z=insert.z+insert.h-(insert.recess?1.4:28.55);
+    const z=insert.z+(insert.clip?joint.plate:insert.h-28.55);
     ctx.save();
     if(insert.raised&&!fixture){
       // Clip to the seat when the stand is viewed from above.
@@ -1644,7 +1785,7 @@ function render(){
       ctx.ellipse(cx,y,zoom*spec.ring/2,Math.max(.05,T*zoom*spec.ring/2),0,0,2*Math.PI);
       ctx.clip();
     }
-    drawHolder(ctx,p.mount,...project(0,0,z),zoom,pitch,yaw,lit);
+    drawHolder(ctx,p.mount,...project(0,0,z),zoom,pitch,yaw,lit,spec);
     ctx.restore();
     if(insert.raised){
       const [x,y]=project(0,0,z+spec.height);
@@ -1662,7 +1803,12 @@ function render(){
       }
     }
   }
-  if(base)tray();
+  if(focus||base){
+    tray();
+    if(focus)hardware();
+    paintClaws(true);
+    if(focus)return;
+  }
   function pillar(a){
     const i=-Math.sign(a.x),j=-Math.sign(a.y);
     paintPart(a);
@@ -1746,6 +1892,7 @@ function render(){
     sorted.filter(a=>rank(a)<0).forEach(pillar);
     tray();
     if(fixture||split)hardware();
+    paintClaws(true);
     if(split)grilles.filter(a=>a.uy*S+a.ux*C<0).forEach(paintGrille);
     if(vase)paintVase(vase);
     walls.slice().sort((a,b)=>rank(a)-rank(b)).forEach(paintWall);
@@ -1769,11 +1916,7 @@ function render(){
     dim(cx,Y-14,(base&&insert?insert.w:p.w)*zoom,(base&&insert?+insert.w.toFixed(1):p.w)+' mm',false);
     dim(X-16,cy,(base&&insert?insert.d*zoom:(cy-Y)*2),(base?(insert?+insert.d.toFixed(1):p.d):overallHeight(p))+' mm',true);
     if(base){
-      const label=insert?(insert.recess?L('Pocket Ø ',"凹位 Ø ",'凹位 Ø ','くぼみ Ø ','홈 Ø ',
-    "凹位 Ø ",
-    "Rebaje Ø ",
-    "Logement Ø ",
-    "Mulde Ø ")+p.bore:'Ø '+p.bore+' mm'):L('Open base',"通底",'通底','底なし','바닥 없음',
+      const label=insert?(insert.clip?clipGapText+' Ø'+(p.bore+2*fit(p)).toFixed(2)+' mm':'Ø '+p.bore+' mm'):L('Open base',"通底",'通底','底なし','바닥 없음',
     "通底",
     "Base abierta",
     "Socle ouvert",
@@ -1793,7 +1936,24 @@ const labels=L(["Width", "Depth", "Height", "Lower gap", "Post size", "Shade wal
     ["Ancho","Fondo","Altura","Hueco inferior","Poste","Pared","Orificio Ø","Listón mm","Altura bombilla"],
     ["Largeur","Profondeur","Hauteur","Espace bas","Montant","Paroi","Trou Ø","Latte mm","Hauteur ampoule"],
     ["Breite","Tiefe","Höhe","Abstand unten","Pfosten","Wandstärke","Öffnung Ø","Leiste mm","Lampenhöhe"]);
-const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',4,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2],['bulb',25,140,1]];
+labels.push(L("LED Ø",
+    "燈盤外徑",
+    "灯盘外径",
+    "外径",
+    "외경",
+    "燈盤外徑",
+    "Ø LED",
+    "Ø LED",
+    "LED Ø"),L("Rim height",
+    "燈盤邊高",
+    "灯盘边高",
+    "縁の高さ",
+    "테두리 높이",
+    "燈盤邊高",
+    "Altura borde",
+    "Haut. bord",
+    "Randhöhe"));
+const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',4,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2],['bulb',25,140,1],['ledD',57,61,.1],['ledH',8,20,.1]];
 for(const [i,[key,min,max,step]] of fields.entries()){
   const row=document.createElement('div');row.className='slider';
   row.innerHTML='<label for="'+key+'">'+labels[i]+'</label><input type="range" aria-label="'+labels[i]+L(' slider',"滑桿",'滑块',' スライダー',' 슬라이더',
@@ -1805,7 +1965,7 @@ for(const [i,[key,min,max,step]] of fields.entries()){
     " en mm",
     " en mm",
     " in mm")+'">';
-  $(key==='bulb'?'#bulbSize':key==='bar'?'#barControl':key==='bore'?'#opening':'#sliders').append(row);
+  $(key.startsWith('led')?'#ledFields':key==='bulb'?'#bulbSize':key==='bar'?'#barControl':key==='bore'?'#opening':'#sliders').append(row);
   const [slider,num]=row.querySelectorAll('input');
   controls[key]=[slider,num];
   for(const input of [slider,num]){
@@ -1815,6 +1975,7 @@ for(const [i,[key,min,max,step]] of fields.entries()){
       let v=input.value===''?p[key]:+input.value;
       v=Math.min(+input.max,Math.max(min,v));
       p[key]=Number((Math.round(v/step)*step).toFixed(1));
+      if(key==='ledD'&&p.mount==='bambu')p.bore=p.ledD;
       if(key==='bar'&&view==='base')setView('orbit');
       if(key==='bore'&&view==='layout')setView('base');
       update(final?null:input);
@@ -1846,12 +2007,12 @@ function selectEditor(page){
   $('#holderPage').hidden=page!=='holder';$('#buildPage').hidden=page!=='build';
   if(page==='build')setView('parts');
   else if(page==='holder')setView(holders[p.mount]?'fixture':'base');
-  else if(['base','layout','fixture'].includes(view))setView('orbit');
+  else if(['base','layout','fixture','clips'].includes(view))setView('orbit');
   holderUI();
 }
 function chooseHolder(id){
   if(!Object.hasOwn(bores,id))return;
-  p.mount=id;p.bore=bores[id];p.bulb=id==='e14'?44:60;
+  p.mount=id;p.bore=id==='bambu'?p.ledD:bores[id];p.bulb=id==='e14'?44:60;
   $('#showHolder').checked=true;
   if(holders[id])selectEditor('holder');
   setView(holders[id]?'fixture':'base');
@@ -1864,10 +2025,34 @@ for(const [id,spec] of Object.entries(holders)){
   btn.dataset.holder=id;btn.append(icon,spec.label);
   btn.onclick=()=>chooseHolder(id);$('#holderCards').append(btn);
 }
-$('#showHolder').onchange=()=>{setView('parts');update()};
+const clipTab=$('[data-view=clips]');
+clipTab.textContent=L("Claws",
+    "四爪特寫",
+    "四爪特写",
+    "爪の拡大",
+    "클립 확대",
+    "近睇四爪",
+    "Pinzas",
+    "Griffes",
+    "Krallen");
+$('#clipTitle').textContent=clipName;
+$('#testClaws').textContent=L("↓ Test ring STL",
+    "↓ 試印環 STL",
+    "↓ 试印环 STL",
+    "↓ 試作リング STL",
+    "↓ 시험 링 STL",
+    "↓ 試印個環 STL",
+    "↓ Aro de prueba STL",
+    "↓ Bague test STL",
+    "↓ Testring STL");
+$('#testClaws').onclick=()=>{
+  if(p.mount==='bambu'&&!validate(p))saveFile(new Blob([stl(testRing(p))],{type:'model/stl'}),clipKey(p)+'-test-only.stl');
+};
+$('#showHolder').onchange=()=>{if(view!=='clips')setView('parts');update()};
 $('#noHolder').onclick=()=>chooseHolder('none');
 function holderUI(){
-  const spec=holders[p.mount];
+  const spec=previewSpec();
+  $('[data-view=clips]').hidden=p.mount!=='bambu';
   all('#holderCards button').forEach(b=>pressed(b,b.dataset.holder===p.mount));
   $('#holderDetail').hidden=!spec;
   let hint=L('Pick one to preview it in 3D. The removable tray switches with it.',"選擇款式以預覽立體模型，托板將隨之切換。",'选一款查看立体示意，会一并切换可拆托板。','種類を選ぶと立体プレビューが表示され、取り外し式トレイも切り替わります。','종류를 고르면 3D로 미리 볼 수 있고, 분리형 트레이도 함께 바뀝니다.',
@@ -1886,11 +2071,7 @@ function holderUI(){
     " · aro exterior Ø"+(spec.ring)+" mm",
     " · bague extérieure Ø"+(spec.ring)+" mm",
     " · Außenring Ø"+(spec.ring)+" mm"):'');
-    if(p.mount==='bambu')hint=L('The tray has a Ø'+(p.bore)+' mm pocket, 1.4 mm deep, with a closed floor. There is no cable channel or lock. Test the fit first.',"托板有 Ø"+(p.bore)+" mm 凹位、深 1.4 mm，底面封閉。未設走線槽或鎖扣，請先試拼。",'托板有 Ø'+(p.bore)+' mm 凹位、深 1.4 mm，底面封闭。未设走线槽或锁扣，请先试拼。','トレイには Ø'+(p.bore)+' mm、深さ 1.4 mm のくぼみがあり、底は閉じています。配線溝やロックはありません。先に仮組みしてください。','트레이에는 Ø'+(p.bore)+' mm, 깊이 1.4 mm의 홈이 있고 바닥은 막혀 있습니다. 배선 홈이나 잠금 장치는 없습니다. 먼저 가조립해 보세요.',
-    "托板有 Ø"+(p.bore)+" mm 凹位、深 1.4 mm，底面封閉。未設走線槽或鎖扣，請先試拼。",
-    "Rebaje de Ø"+(p.bore)+" mm, profundidad 1,4 mm y fondo cerrado. Sin canal para cable ni cierre. Prueba el ajuste primero.",
-    "Logement de Ø"+(p.bore)+" mm, profondeur 1,4 mm, fond fermé. Aucun passage de câble ni verrou. Vérifiez d’abord l’ajustement.",
-    "Mulde Ø"+(p.bore)+" mm, 1,4 mm tief, Boden geschlossen. Ohne Kabelkanal oder Verriegelung. Erst Passung prüfen.");
+    if(p.mount==='bambu')hint=clipNote;
     else if(p.bore<spec.diameter)hint=L('The opening is smaller than the reference body, so the socket cannot pass through it.',"開孔小於參考座身，座身無法穿過。",'开孔小于参考本体，不能当作可穿过的安装孔。','穴が参考本体より小さいため、ソケットを通せません。','구멍이 참고 본체보다 작아 소켓이 통과할 수 없습니다.',
     "開孔細過參考本體，唔可以當作可穿過嘅安裝孔。",
     "El cuerpo de referencia no cabe por el orificio.",
@@ -1919,7 +2100,7 @@ function holderUI(){
     "L’ampoule est indicative. Saisissez sa hauteur réelle hors douille.",
     "Leuchtmittel nur zur Ansicht. Tatsächliche Höhe über der Fassung eingeben."):''):'';
   $('#holderHint').textContent=hint;
-  $('#info').textContent=p.mount==='none'?L('Open centre with no plate or retaining ring. Use the Tray view to check the opening.',"中央通空，無底板、無固定環。可選擇「托板俯視」檢查開口。",'中央通空，无底板、无固定环。可选「托板俯视」检查开口。','中央は開いており、底板も固定リングもありません。「トレイ上面」で開口を確認できます。','가운데가 뚫려 있고 바닥판이나 고정 링이 없습니다. 「트레이 위」 보기에서 개구부를 확인하세요.',
+  $('#info').textContent=p.mount==='bambu'?($('#holderPage').hidden?clipNote:''):p.mount==='none'?L('Open centre with no plate or retaining ring. Use the Tray view to check the opening.',"中央通空，無底板、無固定環。可選擇「托板俯視」檢查開口。",'中央通空，无底板、无固定环。可选「托板俯视」检查开口。','中央は開いており、底板も固定リングもありません。「トレイ上面」で開口を確認できます。','가운데가 뚫려 있고 바닥판이나 고정 링이 없습니다. 「트레이 위」 보기에서 개구부를 확인하세요.',
     "中央通空，無底板、無固定環。可揀「托板俯視」檢查開口。",
     "Centro abierto sin placa ni aro. Comprueba el hueco en Soporte.",
     "Centre ouvert sans plaque ni bague. Vérifiez l’ouverture dans la vue Support.",
@@ -2109,14 +2290,15 @@ function update(editing){
   all('#wood button').forEach((b,i)=>pressed(b,i===p.wood));
   showLattice();
   $('#material').textContent=woods[p.wood][0];$('#mount').value=p.mount;
-  $('#opening').hidden=p.mount==='none';
+  $('#opening').hidden=p.mount==='none'||p.mount==='bambu';
+  $('#ledSize').hidden=p.mount!=='bambu';
+  if(p.mount==='bambu'){
+    $('#clipMeasure').textContent=clipGapText+' Ø'+(p.bore+2*fit(p)).toFixed(2)+' mm · '+holeText+' Ø'+(p.bore-8).toFixed(1)+' mm';
+    $('#testClaws').disabled=!!validate(p);
+  }
   holderUI();
   const large=buildInfo();
-  $('#opening label').textContent=p.mount==='bambu'?L('Pocket Ø',"凹位直徑",'凹位直径','くぼみの直径','홈 지름',
-    "凹位直徑",
-    "Rebaje Ø",
-    "Logement Ø",
-    "Mulde Ø"):L('Opening Ø',"圓孔直徑",'圆孔直径','丸穴の直径','구멍 지름',
+  $('#opening label').textContent=L('Opening Ø',"圓孔直徑",'圆孔直径','丸穴の直径','구멍 지름',
     "圓孔直徑",
     "Orificio Ø",
     "Trou Ø",
@@ -2144,6 +2326,15 @@ function update(editing){
 function markView(){
   all('[data-view]').forEach(b=>pressed(b,b.dataset.view===view));
   $('#fixtureLabel').hidden=view!=='fixture';
+  $('#inFrame').lastChild.textContent=' '+(view==='clips'?L("Show LED disc",
+    "顯示燈盤",
+    "显示灯盘",
+    "LEDを表示",
+    "LED 표시",
+    "睇埋燈盤",
+    "Mostrar LED",
+    "Afficher la LED",
+    "LED zeigen"):(I18N['Show preview hardware in the exploded view'][LANG-1]||'Show preview hardware in the exploded view'));
   $('.hint').textContent=view==='fixture'?L('Tray rests on four corner ledges · open below',"托板由四角承托 · 下方留空",'托板由四角承托 · 下方留空','トレイは四隅で支持 · 下は空き','트레이는 네 모서리로 지지 · 아래는 비어 있음',
     "托板由四角承托 · 下方留空",
     "Soporte en cuatro esquinas · fondo abierto",
@@ -2167,8 +2358,8 @@ function markView(){
     "Ziehen zum Drehen · Pfeiltasten zur Feinjustierung");
 }
 function setView(v){
-  view=v;yaw=v==='front'||v==='base'?0:v==='fixture'?.25:.73;
-  pitch=v==='fixture'?.12:v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
+  view=v;yaw=v==='clips'?.55:v==='front'||v==='base'?0:v==='fixture'?.25:.73;
+  pitch=v==='clips'?.47:v==='fixture'?.12:v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
   markView();draw();
 }
 all('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
@@ -2240,7 +2431,7 @@ async function download(mode,row){
   if(exporting||(mode!=='coupon'&&validate(p)))return;
   // Freeze settings so the filename and model always refer to the same revision.
   const design=JSON.parse(JSON.stringify(p)),gap=fit(design),fitText=$('#fitNote').textContent;
-  const key='-fit-'+gap+'mm';
+  const key=(design.mount==='bambu'?'-'+clipKey(design):'-fit-'+gap)+'mm';
   const variant=(isVase(design)?'vase-'+design.vaseStyle+'-'+vaseLine(design):'4panel-'+channels(design).depth.toFixed(1))+'mm-'+(design.lid?'lid':'open');
   const shadeOnly=row&&(row.a.rects||row.a.wall||row.a.vase||row.a.lid);
   const useCad=!offline&&!shadeOnly;
@@ -2311,6 +2502,7 @@ const query=new URLSearchParams(location.search);
 if(query.get('mode')==='vase')p.mode='vase';
 if(query.get('lid')==='1')p.lid=true;
 if(saved?.p){p={...defaults(),...saved.p};lit=saved.lit;scope=saved.scope;selectEditor(saved.page||'shape');setView(saved.view||'orbit');update()}
+else if(entry==='claws'){chooseHolder('bambu');setView('clips')}
 else if(entry==='vase'){p.mode='vase';selectEditor('shape');update()}
 else if(Object.hasOwn(holders,entry))chooseHolder(entry);
 else if(entry==='build'){selectEditor('build');update()}

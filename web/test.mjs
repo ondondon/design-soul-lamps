@@ -16,12 +16,12 @@ for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
   for(const [mount,diameter] of Object.entries(bores)){
     const bore=mount==='custom'?Math.min(200,plateLimit({w,d,s,t})):diameter;
     const p={w,d,h,gap,s,t,mount,bore};
-    if(validate(p)){assert.ok(headroom(p)<2||bore>plateLimit(p)||(mount==='e27'&&plateLimit(p)<57)||(mount==='e14'&&plateLimit(p)<45));continue}
+    if(validate(p)){assert.ok((mount==='bambu'&&plateLimit(p)<62)||headroom(p)<2||bore>plateLimit(p)||(mount==='e27'&&plateLimit(p)<57)||(mount==='e14'&&plateLimit(p)<45));continue}
     const parts=assembly(p);
     assert.equal(parts.length,mount==='none'?10:11);
     if(mount!=='none'){
       assert.equal(parts.at(-1).name,'adapter-'+mount);
-      assert.equal(parts.at(-1).recess,mount==='bambu');
+      assert.equal(Boolean(parts.at(-1).clip),mount==='bambu');
       const tray=parts.at(-1),shade=parts[6];
       assert.equal(tray.z,shade.z);
       assert.ok(tray.w<shade.w&&tray.d<parts[7].w);
@@ -51,7 +51,7 @@ for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
         a.inner?.length?4*a.inner[0][0]*a.inner[0][1]:0;
       const volume=a.wall?a.w*a.depth*a.h:(a.w*a.d-voidArea)*a.h;
       assert.ok(sixVolume>0);
-      if(a.wall||(a.bore&&!a.recess&&!a.raised))assert.ok(volume>0 && Math.abs(sixVolume/6-volume)<1e-5);
+      if(a.wall||(a.bore&&!a.clip&&!a.raised))assert.ok(volume>0 && Math.abs(sixVolume/6-volume)<1e-5);
       const flat=mesh(a,true);
       for(const axis of [0,1,2])assert.ok(Math.abs(Math.min(...flat.vertices.map(v=>v[axis])))<1e-5);
       if(a.name==='post')assert.equal(Math.max(...flat.vertices.map(v=>v[0])),h-2*s+2*joint.seat);
@@ -187,3 +187,4 @@ assert.ok(validate({...defaults(),mount:'e27',bore:40.5,bulb:100,gap:90}));
 await import('./sculta-test.mjs');
 await import('./vase-test.mjs');
 await import('./locale-test.mjs');
+await import('./claw-test.mjs');
