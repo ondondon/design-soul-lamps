@@ -98,6 +98,26 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
   .stage{position:sticky;top:0;max-height:100svh}
   .choices{margin:9px 0 12px}
 }
+#editors,.segment{display:flex;align-items:center;background:#eee9e1;border-radius:8px;padding:3px;gap:2px}
+#editors{margin-bottom:17px}
+#editors button,.segment button{flex:1;border:0;border-radius:6px;white-space:nowrap}
+#editors button{padding:8px 2px;letter-spacing:.6px;font-weight:600}
+#editors button[aria-pressed=true],.segment button[aria-pressed=true]{background:#fffcf7;color:var(--red);box-shadow:0 1px 4px #58361226}
+.segment button{font-size:13px;padding:4px 13px}
+#grillePicker{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+#grillePicker button{flex-direction:column;font-size:12px;gap:4px;padding:6px;background:#fffdf9}
+#grillePicker [aria-pressed=true]{background:#f5e7d8;color:var(--red);border-color:var(--red)}
+#grillePicker svg{width:100%;max-width:48px;height:54px;display:block}
+#gridTools .row{margin-bottom:10px}
+#gridTools .slider{margin:0 0 10px}
+#tone{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#tone button[data-tone="-1"]{padding:4px 9px;border-radius:16px;font-size:12px}
+#tone button[data-tone="-1"][aria-pressed=true]{color:var(--red);border-color:var(--red)}
+#tone button:not([data-tone="-1"]){width:23px;height:23px;border:2px solid var(--paper);background:var(--tone);padding:0;border-radius:50%;box-shadow:0 0 0 1px #d6cfc3}
+#tone button:not([data-tone="-1"])[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--red)}
+#panelSummary{background:#f1ede6;border-radius:6px;padding:8px 12px;white-space:pre-line}
+#wood button{padding:0}
+@media(max-width:390px){.segment button{padding-inline:9px}#tone{gap:5px}#wood{gap:5px}.material{gap:7px}}
 </style>
 <main>
 <header>
@@ -115,6 +135,25 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 </div>
 </section>
 <section class="panel">
+<div id="editors" role="group" aria-label="編輯項目">
+<button data-page="shape">尺寸與罩壁</button><button data-page="lattice">木色間格</button>
+</div>
+<div id="latticePage" hidden>
+<div class="row"><h2>木格柵</h2><button class="plain" id="example">回角配素面</button></div>
+<div class="row" style="margin-top:12px"><span>套用面向</span>
+<div class="segment" id="target" role="group" aria-label="套用面向"><button data-target="both">四面</button><button data-target="front">前後</button><button data-target="side">左右</button></div></div>
+<div id="grillePicker" role="group" aria-label="間格款式"></div>
+<div id="gridTools">
+<div class="row"><span>間格疏密</span><div class="segment" id="spacing" role="group" aria-label="間格疏密">
+<button data-space="0">疏</button><button data-space="1">中</button><button data-space="2">密</button></div></div>
+<div id="barControl"></div>
+<div class="row"><span>格柵木色</span><div id="tone" role="group" aria-label="格柵木色"></div></div>
+</div>
+<p id="panelSummary" aria-live="polite"></p>
+<p>格柵厚 2 mm，四面共用條闊。每組格柵平放印兩件，再黏合到燈罩外側。實物顏色由線材決定。</p>
+</div>
+<div id="shapePage">
+
 <div class="row"><h2>外形尺寸 <small>MM</small></h2><button class="plain" id="reset">↺ &nbsp; 重設</button></div>
 <div class="choices" id="presets">
 <button><i class="lineicon"></i>直身</button><button><i class="lineicon" style="width:14px;height:14px"></i>方形</button><button><i class="lineicon" style="width:19px;height:12px"></i>橫長</button>
@@ -126,16 +165,17 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div id="patterns" role="group" aria-label="罩壁紋"></div>
 <p id="relief-note" aria-live="polite"></p>
 </div>
+</div>
 <div class="row split"><span>木框效果</span><div class="material"><span id="material" class="muted"></span><div id="wood"></div></div></div>
 <div class="row split"><label for="mount">燈座接口</label>
 <select id="mount"><option value="none">無接口 · 通底</option><option value="bambu">Bambu LED Kit</option><option value="e27">E27</option><option value="e14">E14</option><option value="custom">自訂圓孔</option></select></div>
 <div id="opening" hidden></div>
 <p id="info"></p>
 <div class="split">
-<div class="row"><strong class="mono" id="measure"></strong><span class="muted">7 件組裝</span></div>
+<div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">7 件組裝</span></div>
 <p id="notice" role="status"></p>
 <div class="actions"><button class="primary" id="stl">↓ &nbsp; STL 分件包</button><button id="mf">↓ &nbsp; 3MF 組裝</button></div>
-<p>STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木色、纖維同光效只供預覽。</p>
+<p id="partNote">STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木色、纖維同光效只供預覽。</p>
 </div>
 </section>
 </div>
@@ -145,7 +185,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 // Millimetres. CCW outlines, Z up. The same outlines drive the 3D view and both exporters.
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
-const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0,pattern:'bamboo',density:'normal'});
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 function validate(p){
   if(p.gap>p.h-2*p.s-24)return '請縮短下方留空，燈罩最少要高 24 mm。';
   if(p.mount!=='none' && p.bore>Math.min(p.w,p.d)-2*p.s)
@@ -264,6 +304,90 @@ function reliefMesh(a,flat){
   }
   return {vertices,faces};
 }
+// Decorative layouts are separate, flat-printable panels, bonded at assembly.
+const woods=[['胡桃木','#67432e'],['白橡木','#c79a68'],['墨黑','#393333'],['櫻桃木','#93492e'],['淺楓木','#e0bb86']];
+const latticeStyles={none:'無',corner:'回角',offset:'錯落',shoji:'障子',slats:'直櫺',bands:'橫格',twin:'雙線',well:'井字'};
+const latticeOptions=()=>({style:'none',tone:-1,spacing:1});
+function grilleLayout(W,H,opt,bar){
+  if(opt.style==='none')return [];
+  const b=Math.min(bar,W/12,H/9), w=W-2*b,h=H-2*b;
+  // Rectangles are in face coordinates, viewed from outside, origin at bottom left.
+  const rects=[[0,0,W,b],[0,H-b,W,H],[0,b,b,H-b],[W-b,b,W,H-b]];
+  function v(x,y0=0,y1=1){const X=b+x*w;rects.push([X-b/2,b+y0*h,X+b/2,b+y1*h])}
+  function u(y,x0=0,x1=1){const Y=b+y*h;rects.push([b+x0*w,Y-b/2,b+x1*w,Y+b/2])}
+  const space=[1.45,1,.72][opt.spacing];
+  const count=(span,pitch)=>Math.max(2,Math.min(Math.round(span/(pitch*space)),Math.floor(span/(b+2))));
+  const repeat=(n,fn)=>{for(let i=1;i<n;i++)fn(i/n)};
+  const x=[.23,.30,.36][opt.spacing],y=Math.max(1.38*b/h,[.16,.12,.09][opt.spacing]);
+  switch(opt.style){
+    case 'corner':
+      v(x);v(1-x);
+      u(1-y,0,1-x*.48);u(1-2*y,0,.5);
+      u(y,x*.48,1);u(2*y,.5,1);break;
+    case 'offset':{
+      const a=[.24,.29,.34][opt.spacing],c=1-a;
+      v(a,.37,1);v(.52,0,.78);v(c,.78,1);
+      u(.37,0,1);u(.78,a,1);u(.18,0,.52);u(.60,.52,1);break;
+    }
+    case 'shoji':repeat(count(w,34),v);repeat(count(h,18),u);break;
+    case 'slats':repeat(count(w,9),v);break;
+    case 'bands':repeat(count(h,22),u);break;
+    case 'twin':{
+      const d=Math.max(1.65*b/w,.07),e=Math.max(1.65*b/h,.06);
+      for(const center of [.27,.73]){v(center-d/2);v(center+d/2)}
+      const z=Math.max(e/2+.7*b/h,[.24,.18,.13][opt.spacing]);
+      for(const center of [z,1-z]){u(center-e/2);u(center+e/2)}
+      break;
+    }
+    case 'well':v(x);v(1-x);u(x);u(1-x);break;
+  }
+  return rects.map(r=>r.map(n=>+n.toFixed(5)));
+}
+function grillePart(p,shade,i){
+  const axis=i%2?'side':'front',opt=p[axis]??latticeOptions();
+  if(opt.style==='none')return null;
+  const w=(i%2?shade.d:shade.w)-.4,h=shade.h,depth=2;
+  const [ux,uy]=[[1,0],[0,1],[-1,0],[0,-1]][i],distance=(i%2?shade.w:shade.d)/2;
+  return {name:'grille-'+['front','right','back','left'][i],axis,ux,uy,w,h,depth,
+    x:uy*distance,y:-ux*distance,z:shade.z,tone:opt.tone<0?p.wood:opt.tone,
+    rects:grilleLayout(w,h,opt,p.bar)};
+}
+function panelPoint(a,u,v,t){
+  return [a.x+a.ux*(u-a.w/2)+a.uy*t,a.y+a.uy*(u-a.w/2)-a.ux*t,a.z+v];
+}
+// Exact planar union on the sorted rectangle edges. Only expose boundary faces,
+// so every intersection prints solid without coincident internal shells.
+function grilleMesh(a,flat){
+  const axis=k=>[...new Set(a.rects.flatMap(r=>[r[k],r[k+2]]))].sort((x,y)=>x-y);
+  const xs=axis(0),ys=axis(1),cells=new Set(),vertices=[],faces=[],ids=new Map();
+  const key=(i,j)=>j*xs.length+i;
+  for(const [x0,y0,x1,y1] of a.rects){
+    for(let i=xs.indexOf(x0);i<xs.indexOf(x1);i++)
+      for(let j=ys.indexOf(y0);j<ys.indexOf(y1);j++)cells.add(key(i,j));
+  }
+  function point(i,j,z){
+    const id=2*key(i,j)+z;
+    if(!ids.has(id)){
+      const pt=[xs[i],ys[j],z*a.depth];
+      ids.set(id,vertices.push(flat?pt:panelPoint(a,...pt))-1);
+    }
+    return ids.get(id);
+  }
+  function quad(a,b,c,d){faces.push([a,b,c],[c,d,a])}
+  for(const cell of cells){
+    const i=cell%xs.length,j=Math.floor(cell/xs.length);
+    const loop=z=>[point(i,j,z),point(i+1,j,z),point(i+1,j+1,z),point(i,j+1,z)];
+    const bot=loop(0),top=loop(1);
+    quad(...top);quad(...bot.slice().reverse());
+    const neighbors=[key(i,j-1),key(i+1,j),key(i,j+1),key(i-1,j)];
+    neighbors.forEach((other,k)=>{
+      if(!cells.has(other)){
+        const n=(k+1)%4;quad(bot[k],bot[n],top[n],top[k]);
+      }
+    });
+  }
+  return {vertices,faces};
+}
 function assembly(p){
   const {w,d,h,s,t,gap}=p;
   const pattern=p.pattern??'plain',density=p.density??'normal';
@@ -274,9 +398,14 @@ function assembly(p){
   Object.assign(parts[2],{pattern,density,inset});
   for(const a of [-1,1])for(const b of [-1,1])
     parts.push(part('post',a*(w-s)/2,b*(d-s)/2,s,s,s,h-2*s));
+  for(let i=0;i<4;i++){
+    const panel=grillePart(p,parts[2],i);
+    if(panel)parts.push(panel);
+  }
   return parts;
 }
 function mesh(p,flat=false){
+  if(p.rects)return grilleMesh(p,flat);
   if(p.name==='shade'&&p.pattern!=='plain')return reliefMesh(p,flat);
   const n=p.outer.length, vertices=[],faces=[];
   for(const loop of [p.outer,p.inner])for(const z of [0,p.h])for(const [x,y] of loop)
@@ -330,28 +459,40 @@ function zip(files){
 const credit='Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/ (CC BY 4.0)';
 function exportParts(p){
   const parts=assembly(p);
-  return zip({'base.stl':stl(parts[0]),'crown.stl':stl(parts[1]),'shade.stl':stl(parts[2]),'post-print-4.stl':stl(parts[3]),
-    'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\nPrint 4 posts, 1 of each other part. Glue shade under crown, then the posts in each corner. Check fit before bonding. Prototype only.\n柱件印四支，其餘各一件。先試拼，再將燈罩置中黏喺頂框下面，四角各黏一支柱，最後裝底框。圓孔只係預留位，未驗證配合。\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
+  const screens={},guide=[];
+  for(const a of parts.slice(7)){
+    const path='grille-'+a.axis+'-print-2.stl';
+    if(screens[path])continue;
+    screens[path]=stl(a);
+    guide.push(path+' × 2 / '+woods[a.tone][0]+' '+woods[a.tone][1]+' / '+latticeStyles[p[a.axis].style]);
+  }
+  if(guide.length)guide.push('Front = 前後，Side = 左右。格柵平放打印，對齊罩壁外側後黏合。','Print each listed panel twice, flat. Bond the panels to the outside of the shade.');
+  return zip({...screens,'base.stl':stl(parts[0]),'crown.stl':stl(parts[1]),'shade.stl':stl(parts[2]),'post-print-4.stl':stl(parts[3]),
+    'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')+'\nPrint 4 posts, 1 of each other part. Glue shade under crown, then the posts in each corner. Check fit before bonding. Prototype only.\n柱件印四支，其餘各一件。先試拼，再將燈罩置中黏喺頂框下面，四角各黏一支柱，最後裝底框。圓孔只係預留位，未驗證配合。\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
 }
 function export3mf(p){
   const parts=assembly(p);
+  const group=parts.length+1;
+  const colors=[...woods,['Shade','#ffe2b0']];
+  const materials='<basematerials id="20">'+colors.map(([name,color])=>'<base name="'+name+'" displaycolor="'+color.toUpperCase()+'"/>').join('')+'</basematerials>';
   const objects=parts.map((part,i)=>{
+    const color=part.name==='shade'?woods.length:(part.tone??p.wood??0);
     const m=mesh(part);
     const points=m.vertices.map(v=>v.map(n=>+n.toFixed(5))).map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
     const tris=m.faces.map(f=>'<triangle v1="'+f[0]+'" v2="'+f[1]+'" v3="'+f[2]+'"/>').join('');
-    return '<object id="'+(i+1)+'" name="'+part.name+'" type="model"><mesh><vertices>'+points+'</vertices><triangles>'+tris+'</triangles></mesh></object>';
+    return '<object id="'+(i+1)+'" name="'+part.name+'" type="model" pid="20" pindex="'+color+'"><mesh><vertices>'+points+'</vertices><triangles>'+tris+'</triangles></mesh></object>';
   }).join('');
   const refs=parts.map((_,i)=>'<component objectid="'+(i+1)+'"/>').join('');
   return zip({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
   '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rId1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
-  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(p.pattern??'plain')+' '+(p.density??'normal')+'</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+objects+'<object id="8" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="8"/></build></model>'});
+  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(p.pattern??'plain')+' '+(p.density??'normal')+'</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+materials+objects+'<object id="'+group+'" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="'+group+'"/></build></model>'});
 }
 </script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const canvas=$('canvas'),ctx=canvas.getContext('2d');
-const woods=[['胡桃木','#67432e'],['白橡木','#c79a68'],['墨黑','#393333']];
-let p=defaults(),wood=0,lit=true,view='orbit',yaw=.73,pitch=.16;
+
+let p=defaults(),lit=true,view='orbit',yaw=.73,pitch=.16;
 let seed=53;
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 function makeTexture(kind){
@@ -467,7 +608,11 @@ function render(){
   ctx.setTransform(dpi,0,0,dpi,0,0);
   const base=view==='base',split=view==='parts',s=p.s,small=H<530;
   const model=assembly(validate(p)?{...p,gap:Math.min(p.gap,p.h-2*s-24),mount:'none'}:p);
-  const [bottom,top,shade,...posts]=model;
+  const [bottom,top,shade]=model,posts=model.slice(3,7),grilles=model.slice(7);
+  const panelOffset=split?Math.max(p.w,p.d)*.20:0;
+  for(const a of grilles){
+    a.x+=a.uy*panelOffset;a.y-=a.ux*panelOffset;a.z+=panelOffset*.45;
+  }
   const spread=split?Math.max(p.w,p.d)*.22:0;
   if(split){
     top.z+=spread*1.4;shade.z+=spread*.4;
@@ -503,7 +648,7 @@ function render(){
     const outer=rectangle(a.w,a.d);
     const inner=a.inner;
     const oTop=map(outer,a.h),iTop=map(inner,a.h);
-    const tint=woods[wood][1];
+    const tint=woods[p.wood][1];
     function side(loop,inside){
       const lo=map(loop,0),hi=map(loop,a.h);
       for(let i=0;i<loop.length;i++){
@@ -551,12 +696,47 @@ function render(){
       ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.lineWidth=.65;ctx.strokeStyle='#ffe5b954';ctx.stroke();
     }
   }
+  function paintGrille(a){
+    const facing=a.uy*S+a.ux*C;
+    if(!split&&facing<.0001)return;
+    const t=facing>=0?a.depth:0;
+    const map=(u,v,d)=>project(...panelPoint(a,u,v,d));
+    // Render the lip and the apertures from the same rectangles as the STL union.
+    const color=woods[a.tone][1];
+    const A=map(0,0,t),B=map(1,0,t),D=map(0,1,t);
+    function layer(z,front){
+      const O=map(0,0,z);
+      ctx.save();ctx.transform(B[0]-A[0],B[1]-A[1],D[0]-A[0],D[1]-A[1],O[0],O[1]);
+      ctx.beginPath();
+      for(const [x,y,r,h] of a.rects)ctx.rect(x,y,r-x,h-y);
+      ctx.fillStyle=front?color:'#38251c';ctx.fill();
+      if(front){
+        ctx.clip();ctx.fillStyle=a.uy?'#25120530':'#ffd69a0e';ctx.fillRect(0,0,a.w,a.h);
+        ctx.globalAlpha=.58;ctx.drawImage(tex.wood,0,0,a.w,a.h);ctx.globalAlpha=1;
+        for(const [x,y,r,h] of a.rects){
+          ctx.fillStyle='#ffc78e58';ctx.fillRect(x,h-.24,r-x,.24);
+          ctx.fillStyle='#29130555';ctx.fillRect(x,y,.23,h-y);
+        }
+      }
+      ctx.restore();
+    }
+    if(Math.abs(facing)<.0001){
+      const u=(a.ux*S-a.uy*C)>0?a.w:0;
+      ctx.beginPath();trace([map(u,0,0),map(u,a.h,0),map(u,a.h,a.depth),map(u,0,a.depth)]);
+      ctx.fillStyle=color;ctx.fill();return;
+    }
+    const steps=Math.max(2,Math.ceil(a.depth*zoom));
+    for(let k=0;k<steps;k++)layer(a.depth-t+(2*t-a.depth)*k/steps,false);
+    layer(t,true);
+  }
   paintPart(bottom);
   if(!base){
     const rank=a=>a.x*S-a.y*C;
     const sorted=posts.slice().sort((a,b)=>rank(a)-rank(b));
     sorted.filter(a=>rank(a)<0).forEach(paintPart);
+    if(split)grilles.filter(a=>a.uy*S+a.ux*C<0).forEach(paintGrille);
     paintPart(shade);
+    grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
     sorted.filter(a=>rank(a)>=0).forEach(paintPart);
     paintPart(top);
   }
@@ -586,12 +766,12 @@ function draw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()});
 }
 const controls={};
-const labels=['外闊','外深','總高','下方留空','框柱粗度','罩壁厚度','圓孔直徑'];
-const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',0,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1]];
+const labels=['外闊','外深','總高','下方留空','框柱粗度','罩壁厚度','圓孔直徑','條闊 mm'];
+const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',0,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2]];
 for(const [i,[key,min,max,step]] of fields.entries()){
   const row=document.createElement('div');row.className='slider';
   row.innerHTML='<label for="'+key+'">'+labels[i]+'</label><input type="range" aria-label="'+labels[i]+'滑桿"><input type="number" id="'+key+'" inputmode="decimal" aria-label="'+labels[i]+'毫米">';
-  $(key==='bore'?'#opening':'#sliders').append(row);
+  $(key==='bar'?'#barControl':key==='bore'?'#opening':'#sliders').append(row);
   const [slider,num]=row.querySelectorAll('input');
   controls[key]=[slider,num];
   for(const input of [slider,num]){
@@ -601,6 +781,7 @@ for(const [i,[key,min,max,step]] of fields.entries()){
       let v=input.value===''?p[key]:+input.value;
       v=Math.min(+input.max,Math.max(min,v));
       p[key]=Number((Math.round(v/step)*step).toFixed(1));
+      if(key==='bar'&&view==='base')setView('orbit');
       if(key==='bore'&&p.bore!==bores[p.mount])p.mount='custom';
       update(final?null:input);
     };
@@ -624,9 +805,67 @@ for(const [id,pattern] of Object.entries(patterns)){
   $('#patterns').append(button);
 }
 all('#density button').forEach(b=>b.onclick=()=>changeShade('density',b.dataset.density));
+let scope='both';
+function selectEditor(page){
+  $('#shapePage').hidden=page!=='shape';$('#latticePage').hidden=page!=='lattice';
+  all('#editors button').forEach(b=>pressed(b,b.dataset.page===page));
+  if(page==='lattice'&&view==='base')setView('orbit');
+}
+all('#editors button').forEach(b=>b.onclick=()=>selectEditor(b.dataset.page));
+function gridEdit(key,value){
+  if(scope!=='side')p.front[key]=value;
+  if(scope!=='front')p.side[key]=value;
+  if(view==='base')setView('orbit');
+  update();
+}
+function latticeDemo(){
+  p={...defaults(),pattern:'plain',gap:18,h:230};
+  p.front.style=p.side.style='corner';scope='both';lit=true;
+  selectEditor('lattice');setView('orbit');update();
+}
+$('#example').onclick=()=>{
+  p.pattern='plain';scope='both';
+  p.front={...latticeOptions(),style:'corner'};p.side={...p.front};
+  setView('orbit');update();
+};
+all('#target button').forEach(b=>b.onclick=()=>{scope=b.dataset.target;update()});
+all('#spacing button').forEach(b=>b.onclick=()=>gridEdit('spacing',+b.dataset.space));
+for(const [id,label] of Object.entries(latticeStyles)){
+  const b=document.createElement('button');
+  b.dataset.style=id;
+  const bars=grilleLayout(88,120,{style:id,spacing:1},4);
+  b.innerHTML='<svg viewBox="0 0 88 120" aria-hidden="true"><rect width="88" height="120" fill="#f8e6bf"/>'+
+    bars.map(([x,y,r,t])=>'<rect x="'+x+'" y="'+(120-t)+'" width="'+(r-x)+'" height="'+(t-y)+'" fill="#644130"/>').join('')+'</svg>'+label;
+  b.onclick=()=>gridEdit('style',id);$('#grillePicker').append(b);
+}
+for(const [i,[label,color]] of [['跟木框',''],...woods].entries()){
+  const b=document.createElement('button');
+  if(!i)b.textContent=label;
+  b.dataset.tone=i-1;b.title=label;b.setAttribute('aria-label','間格 '+label);
+  b.style.setProperty('--tone',color);b.onclick=()=>gridEdit('tone',i-1);$('#tone').append(b);
+}
+function showLattice(){
+  const active=scope==='both'?[p.front,p.side]:[p[scope]];
+  const selected=(key,value)=>active.every(opt=>opt[key]===value);
+  all('#target button').forEach(b=>pressed(b,scope===b.dataset.target));
+  all('#grillePicker button').forEach(b=>pressed(b,selected('style',b.dataset.style)));
+  all('#spacing button').forEach(b=>pressed(b,selected('spacing',+b.dataset.space)));
+  all('#tone button').forEach(b=>pressed(b,selected('tone',+b.dataset.tone)));
+  $('#gridTools').hidden=selected('style','none');
+  const describe=(opt,side)=>{
+    if(opt.style==='none')return side+'　無間格';
+    const name=woods[opt.tone<0?p.wood:opt.tone][0];
+    return side+'　'+latticeStyles[opt.style]+' · '+['疏','中','密'][opt.spacing]+' · '+name;
+  };
+  $('#panelSummary').textContent=[describe(p.front,'前後'),describe(p.side,'左右')].join('\n');
+  const n=[p.front,p.side].filter(opt=>opt.style!=='none').length;
+  $('#pieceCount').textContent=(7+n*2)+' 件組裝';
+  $('#partNote').textContent=n?'格柵每款檔案印兩件，柱件印四支，其餘各一件。3MF 含分件配色，請喺切片軟件核對線材。未經實物試印。':
+    'STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木色、纖維同光效只供預覽。';
+}
 woods.forEach(([name,color],i)=>{
   const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--tone',color);
-  b.onclick=()=>{wood=i;update()};$('#wood').append(b);
+  b.onclick=()=>{p.wood=i;update()};$('#wood').append(b);
 });
 all('#presets button').forEach((b,i)=>b.onclick=()=>{
   [p.w,p.d,p.h,p.gap,p.s,p.t]=presets[i];setView('orbit');update();
@@ -634,8 +873,11 @@ all('#presets button').forEach((b,i)=>b.onclick=()=>{
 function update(editing){
   const maxGap=p.h-2*p.s-24;
   p.gap=Math.min(maxGap,p.gap);
+  const barLimit=Math.min(4.8,Math.floor((p.h-2*p.s-p.gap)*5/9)/5);
+  p.bar=Math.min(p.bar,barLimit);
   for(const [key,[r,n]] of Object.entries(controls)){
     if(key==='bore'&&p.mount==='none')continue;
+    if(key==='bar')r.max=n.max=barLimit;
     if(key==='gap')r.max=n.max=maxGap;
     r.value=p[key];if(n!==editing)n.value=p[key];
     r.style.setProperty('--pos',(100*(p[key]-r.min)/(r.max-r.min))+'%');
@@ -648,8 +890,9 @@ function update(editing){
   });
   $('#relief-note').textContent=p.pattern==='plain'?'素面平滑，布紋只供預覽。':
     patterns[p.pattern].label+'浮雕會印出，壁厚 '+p.t.toFixed(1)+'–'+(p.t+relief).toFixed(1)+' mm。';
-  all('#wood button').forEach((b,i)=>pressed(b,i===wood));
-  $('#material').textContent=woods[wood][0];$('#mount').value=p.mount;
+  all('#wood button').forEach((b,i)=>pressed(b,i===p.wood));
+  showLattice();
+  $('#material').textContent=woods[p.wood][0];$('#mount').value=p.mount;
   $('#opening').hidden=p.mount==='none';
   $('#info').textContent=p.mount==='none'?'中央通空，無底板、無固定環。可揀「底座俯視」檢查開口。':'底板厚 '+p.s+' mm，只留圓孔。預設孔徑未核實，請量實物並自行預留公差。';
   $('#measure').textContent=[p.w,p.d,p.h].join(' × ')+' mm';
@@ -671,7 +914,7 @@ function setView(v){
 all('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $('#mount').onchange=e=>{p.mount=e.target.value;p.bore=bores[p.mount];setView('base');update()};
 $('#light').onclick=()=>{lit=!lit;update()};
-$('#reset').onclick=()=>{p=defaults();lit=true;wood=0;setView('orbit');update()};
+$('#reset').onclick=()=>{p=defaults();lit=true;scope='both';setView('orbit');update()};
 function orbit(dx,dy){
   if(view==='base')return;
   if(view==='front'){view='orbit';markView()}
@@ -693,10 +936,14 @@ function download(mf){
   if(validate(p))return;
   const file=mf?export3mf(p):exportParts(p),url=URL.createObjectURL(file);
   const link=document.createElement('a');
-  link.href=url;link.download='andon-'+p.pattern+'-'+(p.pattern==='plain'?'':p.density+'-')+[p.w,p.d,p.h].join('x')+'-'+p.mount+(p.bore?'-'+p.bore:'')+(mf?'.3mf':'-stl.zip');
+  const grilleKey=[p.front,p.side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?p.wood:o.tone)).join('-');
+  const suffix=grilleKey==='none-none'?'':grilleKey+'-'+p.bar+'mm-';
+  link.href=url;link.download='andon-'+suffix+p.pattern+'-'+(p.pattern==='plain'?'':p.density+'-')+[p.w,p.d,p.h].join('x')+'-'+p.mount+(p.bore?'-'+p.bore:'')+(mf?'.3mf':'-stl.zip');
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 $('#stl').onclick=()=>download(false);$('#mf').onclick=()=>download(true);
-new ResizeObserver(draw).observe(canvas);update();
+new ResizeObserver(draw).observe(canvas);
+if(globalThis.location?.hash==='#lattice')latticeDemo();
+else{selectEditor('shape');update()}
 </script>
 </html>

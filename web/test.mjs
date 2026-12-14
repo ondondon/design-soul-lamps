@@ -95,3 +95,55 @@ for(const pattern of Object.keys(patterns)){
   if(pattern!=='plain')assert.equal(seen.size,3);
 }
 console.log(count+' dimension/mount cases and '+textures+' shade cases passed');
+
+// Each opposing pair shares one flat STL. Both panels are separate 3MF components.
+const {latticeStyles}=Function(engine+';return {latticeStyles}')();
+let panels=0;
+for(const style of Object.keys(latticeStyles)){
+  if(style==='none')continue;
+  for(const spacing of [0,1,2])for(const [caseId,dims] of [
+    ['sample',{w:120,d:103,h:230,gap:18,bar:2.4}],
+    ['short',{w:90,d:97,h:95,gap:39,s:16,bar:2.6}],
+    ['long',{w:300,d:90,h:450,gap:0,s:7,bar:4.8}],
+    ['thin',{w:91,d:135,h:120,gap:10,s:8,bar:1.2}]
+  ]){
+    const settings={...defaults(),...dims,pattern:'plain',
+      front:{style,spacing,tone:2},side:{style,spacing,tone:1}};
+    const parts=assembly(settings);
+    assert.equal(parts.length,11);
+    for(const a of parts.slice(7)){
+      const m=mesh(a,true),placed=mesh(a);
+      assert.deepEqual(m.faces,placed.faces);
+      assert.equal(a.tone,a.axis==='front'?2:1);
+      const points=new Set(),edges=new Set();
+      for(const [i,[u,v,t]] of m.vertices.entries()){
+        points.add([u,v,t].map(Math.fround).join(','));
+        assert.ok(u>=0&&u<=a.w+.0001&&v>=0&&v<=a.h+.0001&&(t===0||t===2));
+        const [x,y,z]=placed.vertices[i];
+        assert.ok(Math.abs(x)<=settings.w/2&&Math.abs(y)<=settings.d/2);
+        assert.equal(z,a.z+v);
+        const distance=a.axis==='front'?Math.abs(y)-parts[2].d/2:Math.abs(x)-parts[2].w/2;
+        assert.ok(Math.abs(distance-t)<1e-5);
+      }
+      assert.equal(points.size,m.vertices.length);
+      for(const tri of m.faces)for(let j=0;j<3;j++){
+        const i=tri[j],k=tri[(j+1)%3];
+        assert.notEqual(i,k);
+        assert.ok(!edges.has(i+':'+k));
+        edges.add(i+':'+k);
+      }
+      for(const edge of edges)assert.ok(edges.has(edge.split(':').reverse().join(':')));
+      panels++;
+    }
+    if(out&&caseId==='sample')for(const [ext,fn] of [['3mf',export3mf],['zip',exportParts]]){
+      writeFileSync(join(out,'grille-'+style+'-'+spacing+'.'+ext),new Uint8Array(await fn(settings).arrayBuffer()));
+    }
+  }
+}
+const mixed={...defaults(),front:{style:'corner',tone:-1,spacing:1},wood:3};
+assert.equal(assembly(mixed).length,9);
+assert.equal(assembly(mixed)[7].tone,3);
+if(out)for(const [ext,fn] of [['3mf',export3mf],['zip',exportParts]]){
+  writeFileSync(join(out,'grille-mixed.'+ext),new Uint8Array(await fn(mixed).arrayBuffer()));
+}
+console.log(panels+' grille parts passed');

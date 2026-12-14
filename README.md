@@ -4,13 +4,23 @@
 
 Design a Japanese lantern in your browser and download the parts for 3D printing. Start with a tall, square or wide frame, then adjust the dimensions in millimetres.
 
+## Wood lattice panels
+
+**[Try the stepped corner design](https://ondondon.github.io/design-soul-lamps/#lattice)** · Choose a layout and wood tone for all four faces or set the front/back and left/right pairs separately. Combine any lattice with the shade textures below.
+
+![Seven lattice layouts and a bare shade](images/andon-grilles.jpg)
+
+Top row from left to right shows stepped corners, offset panels, shoji and vertical slats. Bottom row shows horizontal rails, paired lines, a four-bar grid and no lattice. Set the spacing and shared bar width. Panels are 2 mm deep.
+
+## Shade textures
+
 ![Six Andon shade patterns in the live preview](images/andon-shades.jpg)
 
 From top left, the designs are **bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain**. Choose open, medium or fine spacing on any raised pattern. The STL and 3MF files include the relief. The wall setting is the minimum thickness, with up to 0.4 mm added at the ridges.
 
 1. Set the width, depth, height, lower gap, post size and shade thickness.
-2. Choose an open base or a circular opening. Use the base view to check the hole and the exploded view to see how the seven parts fit together.
-3. Download the **STL bundle** for slicing or the **3MF assembly** for reference. Print the post four times and each other part once.
+2. Choose an open base or a circular opening. Use the base view to check the hole and the exploded view to see how the parts fit together.
+3. Download the **STL bundle** for slicing or the **3MF assembly** for reference. Print four posts, two copies of each included grille file and one copy of each remaining part. The 3MF includes base colours. Assign the actual filaments in your slicer.
 
 The mount diameters are provisional. Measure your hardware and check the fit before assembly. The enclosure has not been test printed. Wood grain, fabric and lighting are preview effects.
 
