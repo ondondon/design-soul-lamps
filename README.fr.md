@@ -48,6 +48,8 @@ Choisissez **Haut** (120 × 120 × 240 mm), **Carré** (150 × 150 × 166 mm) ou
 
 Le sélecteur en haut de page propose neuf langues et conserve votre modèle. L’anglais est la langue par défaut. Tout est généré dans le navigateur, sans compte ni envoi de modèle.
 
+Cliquez sur **Copier le lien** pour partager les dimensions, l’abat-jour, les grilles, les teintes, le jeu et le support. Toute personne disposant du lien peut ouvrir sa copie sans mot de passe. Les modifications ultérieures ne changent pas le lien initial. [Essayer le mode vase avec couvercle, grille et support Bambu LED](https://ondondon.github.io/design-soul-lamps/#AEk1uO).
+
 ![Six motifs pour les panneaux](images/andon-shades.jpg)
 
 Les quatre panneaux se déclinent en bambou, shoji, losanges, cannelures, stries et finition unie. Essayez les sept grilles et les cinq teintes de bois. Vous pouvez distinguer les faces avant et arrière des côtés. Le filament détermine la couleur réelle.

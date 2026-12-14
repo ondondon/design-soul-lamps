@@ -77,6 +77,8 @@ One short post and a corner socket tell us something a render can’t. Does the 
 
 The designer opens in English by default. Changing language keeps the current design. The menu remembers your choice. Link directly with `?lang=yue-HK`, `?lang=zh-HK`, `?lang=zh-CN`, `?lang=ja`, `?lang=ko`, `?lang=es`, `?lang=fr`, `?lang=de` or `?lang=en`.
 
+**Copy link** in the header captures the current design, including dimensions, shade, grilles, wood tones, clearances and light tray. Anyone with the link can open and edit their own copy without a password. Later edits leave the original link unchanged. [Try a spiral shade with a lid, corner lattice and Bambu LED tray](https://ondondon.github.io/design-soul-lamps/#AEk1uO).
+
 1. Open the **[designer](https://ondondon.github.io/design-soul-lamps/)** and pick the tall, square or wide preset.
 2. Adjust the dimensions, then choose a shade texture and wood tone.
 3. Optional: add lattice panels under **Lattice** and choose a light tray under **Light tray**.

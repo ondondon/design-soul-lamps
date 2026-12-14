@@ -48,6 +48,8 @@ Elige **Alto** (120 × 120 × 240 mm), **Cuadrado** (150 × 150 × 166 mm) o **A
 
 Cambia entre los nueve idiomas en la parte superior sin perder el diseño. El idioma inicial es el inglés. Todo se genera en el navegador, sin cuenta ni subida de modelos.
 
+Pulsa **Copiar enlace** para compartir medidas, pantalla, celosías, tonos, holgura y soporte. Cualquier persona con el enlace puede abrir su copia sin contraseña. Los cambios posteriores no alteran el enlace original. [Prueba la pantalla en espiral con tapa, celosía y soporte Bambu LED](https://ondondon.github.io/design-soul-lamps/#AEk1uO).
+
 ![Seis relieves para los paneles](images/andon-shades.jpg)
 
 Los cuatro paneles admiten bambú, shoji, rombos, estrías, nervios o acabado liso. Prueba siete diseños de celosía y cinco tonos de madera, con ajustes independientes para frente y dorso y para los laterales. El filamento determina el color final.

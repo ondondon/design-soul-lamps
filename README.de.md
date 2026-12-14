@@ -48,6 +48,8 @@ Wähle **Hoch** (120 × 120 × 240 mm), **Quadrat** (150 × 150 × 166 mm) oder 
 
 Oben kannst du zwischen neun Sprachen wechseln. Dein Entwurf bleibt erhalten. Die Standardsprache ist Englisch. Der Browser erzeugt die Modelle lokal, ohne Anmeldung oder Upload.
 
+Mit **Link kopieren** teilst du Maße, Schirm, Gitter, Holztöne, Spiel und Halter. Alle mit dem Link können eine eigene Kopie ohne Passwort öffnen. Spätere Änderungen lassen den ursprünglichen Link unverändert. [Spiralvase mit Deckel, Eckgitter und Bambu-LED-Halter ansehen](https://ondondon.github.io/design-soul-lamps/#AEk1uO).
+
 ![Sechs Muster für die Schirmplatten](images/andon-shades.jpg)
 
 Für die vier Platten stehen Bambus, Shoji, Rauten, Rillen, Rippen und eine glatte Fläche zur Wahl. Kombiniere sieben Gittermuster mit fünf Holztönen. Vorder- und Rückseite lassen sich getrennt von den Seiten gestalten. Die tatsächliche Farbe bestimmt das Filament.
