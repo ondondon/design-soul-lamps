@@ -118,6 +118,31 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 #panelSummary{background:#f1ede6;border-radius:6px;padding:8px 12px;white-space:pre-line}
 #wood button{padding:0}
 @media(max-width:390px){.segment button{padding-inline:9px}#tone{gap:5px}#wood{gap:5px}.material{gap:7px}}
+#holderCards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+#holderCards button{flex-direction:column;gap:2px;padding:6px 3px 9px;background:#f1ede5;color:#564338;font-weight:600;min-width:0}
+#holderCards button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--red);border-color:var(--red);background:#f5e4d4;color:var(--red)}
+#holderCards canvas{width:100%;height:auto;position:static;pointer-events:none}
+#holderDetail{padding:14px;background:#f2eee6;border-radius:8px;font-size:13px}
+#product{color:var(--red);font-size:12px}
+#holderViews{margin:12px 0;background:#e4ddd2}
+#holderViews button{padding:6px 2px;font-size:12px}
+#inFrame{display:flex;align-items:center;gap:6px;cursor:pointer}
+#inFrame input{accent-color:var(--red)}
+#holderHint{color:#8d4329;font-size:13px}
+#fixtureLabel{position:absolute;top:17%;width:100%;text-align:center;pointer-events:none;color:#fff5e0;letter-spacing:1px;text-shadow:0 1px 5px #301b09}
+#fixtureLabel span{padding:5px 12px;border-radius:20px;background:#2d20185e;font-size:12px}
+@media(max-width:760px){#fixtureLabel{top:52px}#fixtureLabel span{font-size:11px}#editors button{font-size:13px}}
+#editors button{font-size:13px;letter-spacing:0;padding-inline:2px}
+#inventory{margin:9px 0 12px}
+#inventory button{border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;justify-content:space-between;padding:8px 0;font-size:13px}
+#inventory button:hover{color:var(--red)}
+#inventory .sizes{font:12px ui-monospace,monospace;color:var(--muted)}
+#buildViews{margin:10px 0}
+#steps{margin:8px 0;padding-left:21px;font-size:13px;line-height:1.75}
+#steps li::marker{color:var(--red)}
+#fixtureLabel{top:12%}
+@media(max-width:760px){#fixtureLabel{top:48px}#editors button{font-size:12px}.views button{padding-inline:9px}}
+@media(max-width:380px){#editors button{font-size:11px}.views button{padding-inline:6px}}
 </style>
 <main>
 <header>
@@ -129,14 +154,38 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <canvas tabindex="0" aria-label="行燈 3D 預覽，可拖動或按方向鍵旋轉"></canvas>
 <div class="caption"><small>01 &nbsp;/&nbsp; 和の灯</small><h1>行燈 <i>Andon</i></h1></div>
 <button id="light" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>亮燈</span></button>
+<div id="fixtureLabel" hidden><span></span></div>
 <div class="hint">拖動旋轉 &nbsp; · &nbsp; 方向鍵微調</div>
 <div class="views" role="group" aria-label="視角">
-<button data-view="orbit" aria-pressed="true">立體</button><button data-view="front">正面</button><button data-view="parts">拆件</button><button data-view="base">底座俯視</button>
+<button data-view="orbit" aria-pressed="true">立體</button><button data-view="front">正面</button><button data-view="parts">拆件</button><button data-view="base">托板俯視</button>
 </div>
 </section>
 <section class="panel">
 <div id="editors" role="group" aria-label="編輯項目">
-<button data-page="shape">尺寸與罩壁</button><button data-page="lattice">木色間格</button>
+<button data-page="shape">尺寸罩壁</button><button data-page="lattice">木色間格</button><button data-page="holder">燈座</button><button data-page="build">拆裝打印</button>
+</div>
+<div id="holderPage" hidden>
+<div class="row"><h2>燈座試擺</h2><button class="plain" id="noHolder">移除接口</button></div>
+<div id="holderCards" role="group" aria-label="燈座款式"></div>
+<div id="holderDetail" hidden>
+<div class="row"><strong id="holderName"></strong><a id="product" target="_blank" rel="noopener">實物參考 ↗</a></div>
+<p id="holderDims"></p><div id="bulbSize"></div><p id="cover"></p>
+<div class="segment" id="holderViews" role="group" aria-label="燈座視角">
+<button data-view="fixture">透視罩底</button><button data-view="orbit">完整燈罩</button><button data-view="base">睇開孔</button></div>
+<label id="inFrame"><input id="showHolder" type="checkbox" checked> 拆件圖顯示燈座示意</label>
+</div>
+<p id="holderHint" aria-live="polite"></p>
+<p>燈座只供對照比例，細節係示意。STL 同 3MF 包括可拆托板，唔包含燈座、燈膽或電氣配件。</p>
+</div>
+<div id="buildPage" hidden>
+<div class="row"><h2>拆裝與打印</h2><button class="plain" id="sample">↓ 試插小樣</button></div>
+<div class="segment" id="buildViews">
+<button data-view="parts">拆件圖</button><button data-view="layout">打印方向</button><button data-view="orbit">組裝圖</button>
+</div>
+<p>撳零件下載單件 STL。長闊高按打印方向顯示，單位 mm。頂框反轉印，架高托座亦係面朝下印。</p>
+<div id="inventory"></div>
+<ol id="steps"></ol>
+<p>試插小樣包括一個角槽同短柱，預留每邊 0.25 mm。全套靠插槽同自重定位，無鎖扣，移動要托底。未經實物試印，只供無電試拼。</p>
 </div>
 <div id="latticePage" hidden>
 <div class="row"><h2>木格柵</h2><button class="plain" id="example">回角配素面</button></div>
@@ -150,7 +199,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row"><span>格柵木色</span><div id="tone" role="group" aria-label="格柵木色"></div></div>
 </div>
 <p id="panelSummary" aria-live="polite"></p>
-<p>格柵厚 2 mm，四面共用條闊。每組格柵平放印兩件，再黏合到燈罩外側。實物顏色由線材決定。</p>
+<p>格柵厚 2 mm，四面共用條闊。每組格柵平放印兩件，從上方插入柱槽。實物顏色由線材決定。</p>
 </div>
 <div id="shapePage">
 
@@ -175,7 +224,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">7 件組裝</span></div>
 <p id="notice" role="status"></p>
 <div class="actions"><button class="primary" id="stl">↓ &nbsp; STL 分件包</button><button id="mf">↓ &nbsp; 3MF 組裝</button></div>
-<p id="partNote">STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木色、纖維同光效只供預覽。</p>
+<p id="partNote">STL 包含上框、底框、燈罩同柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維同光效只供預覽。</p>
 </div>
 </section>
 </div>
@@ -186,11 +235,128 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
 const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+// Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
+const joint={setback:1.8,slack:.25,seat:4,ledge:3.2,lip:2.2,plate:3,skirt:4};
+// The tray seats on the same corner ledges as the shade, inside its clear opening.
+function trayMargin(p){return p.s+joint.setback+.3+p.t+((p.pattern??'plain')==='plain'?0:relief)+.35}
+function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
+function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
+function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?19.6:0}
+function headroom(p){return p.h-2*p.s-p.gap-.4-sourceTop(p)}
+function raised(p){return p.mount==='e27'||p.mount==='e14'}
 function validate(p){
-  if(p.gap>p.h-2*p.s-24)return '請縮短下方留空，燈罩最少要高 24 mm。';
-  if(p.mount!=='none' && p.bore>Math.min(p.w,p.d)-2*p.s)
-    return '孔徑太大，請減至 '+(Math.min(p.w,p.d)-2*p.s)+' mm 或加闊底框。';
+  if(raised(p)){
+    const ring=p.mount==='e27'?56:44;
+    if(plateLimit(p)<ring+1)return '雙環燈座所需空間不足，請加闊外框或減小柱粗。';
+    if(p.bore>=ring||p.bore<(p.mount==='e27'?40:28))return '孔徑要容納座身，同時細過外環。其他尺寸請選自訂圓孔。';
+  }
+  if(raised(p)&&headroom(p)<2)return '罩壁未能完全遮住示意燈膽。請將總高加至 '+Math.ceil(2*p.s+p.gap+sourceTop(p)+2.4)+' mm，或縮短下方留空、改用較短燈膽。';
+  if(p.gap<4||p.gap>p.h-2*p.s-24)return '下方留空最少 4 mm，罩身位置最少 24 mm。';
+  if(p.mount==='bambu'&&(p.bore<59.2||p.bore>62))return '燈盤凹位可調 59.2–62 mm。其他配件請揀自訂圓孔。';
+  if(p.mount!=='none'&&p.bore>plateLimit(p))
+    return '托板太窄，請加闊外框、減小柱粗或將孔徑減至 '+plateLimit(p)+' mm 以內。';
   return '';
+}
+// Rectangular solid union/difference on exact face coordinates. The exposed
+// quads alone are triangulated and adjacent cells share their corner indices.
+function boxesMesh(boxes,transform){
+  const axes=[0,1,2].map(k=>[...new Set(boxes.flatMap(b=>[b[k],b[k+3]]))].sort((a,b)=>a-b));
+  const [X,Y,Z]=axes,ys=X.length,zs=ys*Y.length,fill=new Set(),verts=new Map();
+  const vertices=[],faces=[],key=(i,j,k)=>i+ys*j+zs*k;
+  for(const box of boxes){
+    const [l,b,d,r,t,u]=box.slice(0,6).map((v,i)=>axes[i%3].indexOf(v));
+    for(let i=l;i<r;i++)for(let j=b;j<t;j++)for(let k=d;k<u;k++){
+      if(box[6])fill.delete(key(i,j,k));else fill.add(key(i,j,k));
+    }
+  }
+  function vertex(q){
+    if(!verts.has(q))verts.set(q,vertices.push(transform(X[q%ys],Y[Math.floor(q/ys)%Y.length],Z[Math.floor(q/zs)]))-1);
+    return verts.get(q);
+  }
+  for(const q of fill){
+    function wall(dir,o,a,b){
+      if(fill.has(q+dir))return;
+      const [i,j,k,l]=[o,o+a,o+a+b,o+b].map(n=>vertex(q+n));
+      faces.push([i,j,k],[k,l,i]);
+    }
+    wall(-1,0,zs,ys);wall(1,1,ys,zs);wall(-ys,0,1,zs);wall(ys,ys,zs,1);
+    wall(-zs,0,ys,1);wall(zs,zs,1,ys);
+  }
+  return {vertices,faces};
+}
+function frameMesh(a,flat){
+  const X=a.w/2,Y=a.d/2,s=a.h,b=s+joint.skirt,crown=a.name==='crown';
+  const hole=b+(crown?1.5:0);
+  const boxes=[[-X,-Y,0,X,Y,s],[-X+hole,-Y+hole,0,X-hole,Y-hole,s,true]];
+
+  const m=joint.setback-joint.slack,n=joint.setback+s+joint.slack;
+  for(const i of [-1,1])for(const j of [-1,1]){
+    const x=i<0?-X+m:X-n,y=j<0?-Y+m:Y-n;
+    boxes.push([x,y,s-joint.seat,x+n-m,y+n-m,s,true]);
+  }
+  // Both print pocket side up. Rotate the crown around X for assembly.
+  return boxesMesh(boxes,(x,y,z)=>flat?[x+X,y+Y,z]:crown?[x,-y,a.z+s-z]:[x,y,z]);
+}
+function postMesh(a,flat){
+  const s=a.w,k=joint.seat+a.gap,end=a.h+joint.seat;
+  const boxes=[[0,0,0,s,s,end+joint.seat],[0,0,k-joint.ledge,s+7,s+7,k],
+    [0,0,k,s+joint.lip,s-2.05,end],[0,0,k,s-2.05,s+joint.lip,end]];
+  return boxesMesh(boxes,(u,v,z)=>{
+    if(flat)return [z,u,v];
+    let x=u-s/2,y=v-s/2;
+    for(let i=0;i<a.turn;i++)[x,y]=[-y,x];
+    return [a.x+x,a.y+y,a.z+z-joint.seat];
+  });
+}
+function adapter(p){
+  const b=trayMargin(p), t=joint.plate;
+  const a=part('adapter-'+p.mount,0,0,p.s+p.gap,p.w-2*b,p.d-2*b,t,0,p.bore);
+  a.recess=p.mount==='bambu';
+  if(raised(p)){a.raised=true;a.h+=30;a.outer=standLoop(a.w,a.d,1.5)}
+  return a;
+}
+// Blind pocket. The solid floor also screens the LED from below.
+// Raised holders share the same footprint and have cropped corners to clear
+// the shade ledges. Print the continuous face down, open underside up.
+function standLoop(w,d,trim){
+  const corners=rectangle(w,d),loop=[];
+  for(let i=0;i<4;i++){
+    const [x,y]=corners[i],[u,v]=corners[(i+1)%4],L=Math.hypot(u-x,v-y);
+    loop.push([x-Math.sign(x)*trim/2,y-Math.sign(y)*trim/2]);
+    for(let j=0;j<=30;j++){
+      const f=(trim+(L-2*trim)*j/30)/L;
+      loop.push([x+f*(u-x),y+f*(v-y)]);
+    }
+  }
+  return loop;
+}
+function standMesh(a,flat){
+  const inner=standLoop(a.w-4,a.d-4,1.5);
+  const rings=[[a.outer,0],[a.outer,a.h],[a.inner,a.h],[a.inner,30],[inner,30],[inner,0]];
+  const vertices=[],faces=[],n=a.outer.length;
+  for(const [loop,z] of rings)for(const [x,y] of loop)
+    vertices.push(flat?[x+a.w/2,a.d/2-y,a.h-z]:[x,y,z+a.z]);
+  for(let i=0;i<rings.length;i++)for(let j=0;j<n;j++){
+    const k=(i+1)%rings.length,l=(j+1)%n;
+    faces.push([i*n+j,i*n+l,k*n+l],[k*n+l,k*n+j,i*n+j]);
+  }
+  return {vertices,faces};
+}
+function puckMesh(a,flat){
+  const vertices=[],faces=[],n=a.outer.length;
+  const rings=[[a.outer,0],[a.outer,a.h],[a.inner,a.h],[a.inner,1.6]];
+  for(const [loop,z] of rings)for(const [x,y] of loop)
+    vertices.push(flat?[x+a.w/2,y+a.d/2,z]:[x,y,z+a.z]);
+  const low=vertices.push(flat?[a.w/2,a.d/2,0]:[0,0,a.z])-1;
+  const high=vertices.push(flat?[a.w/2,a.d/2,1.6]:[0,0,a.z+1.6])-1;
+  for(let j=0;j<n;j++){
+    const l=(j+1)%n;
+    for(let i=0;i<3;i++){
+      const k=i+1;faces.push([i*n+j,i*n+l,k*n+l],[k*n+l,k*n+j,i*n+j]);
+    }
+    faces.push([low,l,j],[high,3*n+j,3*n+l]);
+  }
+  return {vertices,faces};
 }
 function rectangle(w,d){
   return [[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]];
@@ -392,19 +558,27 @@ function assembly(p){
   const {w,d,h,s,t,gap}=p;
   const pattern=p.pattern??'plain',density=p.density??'normal';
   const inset=t+(pattern==='plain'?0:relief);
-  const parts=[part('base',0,0,0,w,d,s,s,p.mount==='none'?0:p.bore),
-    part('crown',0,0,h-s,w,d,s,s+3),
-    part('shade',0,0,s+gap,w-2*s-.6,d-2*s-.6,h-2*s-gap,inset)];
+  const edge=s+joint.setback;
+  const parts=[part('base',0,0,0,w,d,s,s+joint.skirt),
+    part('crown',0,0,h-s,w,d,s,s+joint.skirt+1.5),
+    part('shade',0,0,s+gap,w-2*edge-.6,d-2*edge-.6,h-2*s-gap-.4,inset)];
   Object.assign(parts[2],{pattern,density,inset});
-  for(const a of [-1,1])for(const b of [-1,1])
-    parts.push(part('post',a*(w-s)/2,b*(d-s)/2,s,s,s,h-2*s));
+  for(const [turn,[a,b]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
+    const post=part('post',a*((w-s)/2-joint.setback),b*((d-s)/2-joint.setback),s,s,s,h-2*s);
+    parts.push({...post,gap,turn});
+  }
   for(let i=0;i<4;i++){
     const panel=grillePart(p,parts[2],i);
     if(panel)parts.push(panel);
   }
+  if(p.mount!=='none')parts.push(adapter(p));
   return parts;
 }
 function mesh(p,flat=false){
+  if(p.name==='base'||p.name==='crown')return frameMesh(p,flat);
+  if(p.name==='post')return postMesh(p,flat);
+  if(p.raised)return standMesh(p,flat);
+  if(p.recess)return puckMesh(p,flat);
   if(p.rects)return grilleMesh(p,flat);
   if(p.name==='shade'&&p.pattern!=='plain')return reliefMesh(p,flat);
   const n=p.outer.length, vertices=[],faces=[];
@@ -423,8 +597,9 @@ function mesh(p,flat=false){
   if(!p.inner.length){quad(3,2,1,0);quad(4,5,6,7)}
   return {vertices,faces};
 }
-function stl(p){
-  const {vertices,faces}=mesh(p,true),buf=new Uint8Array(84+50*faces.length),dv=new DataView(buf.buffer);
+function stl(p){return encodeStl(mesh(p,true))}
+function encodeStl({vertices,faces}){
+  const buf=new Uint8Array(84+50*faces.length),dv=new DataView(buf.buffer);
   dv.setUint32(80,faces.length,true);
   let off=84;
   for(const f of faces){
@@ -457,18 +632,50 @@ function zip(files){
   return new Blob([...data,...directory,pack(0x4b50,0x0605,0,0,n,n,...u32(ds),...u32(off),0)],{type:'application/zip'});
 }
 const credit='Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/ (CC BY 4.0)';
+// Part counts and build orientation share the same part catalogue as the ZIP.
+function printList(model){
+  const list=[];
+  for(const a of model){
+    const post=a.name==='post',plate=a.name.startsWith('adapter-');
+    const id=a.rects?'grille-'+a.axis:a.name;
+    if(list.some(row=>row.id===id))continue;
+    const label=plate?(a.raised?'架高托座':'燈座托板'):({base:'底框',post:'角柱',shade:'燈罩',crown:'頂框','grille-front':'前後格柵','grille-side':'左右格柵'})[id];
+    const count=post?4:a.rects?2:1;
+    const sizes=post?[a.h+joint.seat*2,a.w+7,a.w+7]:a.rects?[a.w,a.h,a.depth]:[a.w,a.d,a.h];
+    const dims=sizes.map(v=>Math.round(v*10)/10).join(' × ');
+    list.push({a,id,label,count,dims,sizes,filename:id+(count>1?'-print-'+count:'')+'.stl'});
+  }
+  return list;
+}
+function assemblySteps(p){
+  const list=['底框槽口向上。底框中央留空，唔放燈座。',
+    '四支柱短端插入底框，承托角朝內，長滑槽朝上。',
+    '由上放入燈罩，落到四角承托位。'];
+  if(p.mount!=='none')list.push('由罩內放入托板，坐喺罩底四個托角上。'+(p.mount==='bambu'?'圓凹位朝上。':raised(p)?'中空面朝下。':''));
+  if([p.front,p.side].some(o=>o&&o.style!=='none'))list.push('先對準格柵兩邊嘅柱槽，再由上滑到底。');
+  list.push('頂框槽口向下，對準四支柱合上。拆卸時反向操作。');
+  return list;
+}
+function sampleZip(p){
+  const s=p.s,b=s+4,c=2-joint.slack;
+  const block=boxesMesh([[0,0,0,b,b,s],[c,c,s-joint.seat,b-c,b-c,s,true]],(x,y,z)=>[x,y,z]);
+  const stub=boxesMesh([[0,0,0,22,s,s]],(x,y,z)=>[x,y,z]);
+  return zip({'socket.stl':encodeStl(block),'short-post.stl':encodeStl(stub),
+    'README.txt':'柱粗 '+s+' mm，槽深 4 mm，每邊鬆位 0.25 mm。按原方向印，短柱試插角槽，確認配合後再印整套。\nThis corner coupon and short post are for an unpowered fit check. Print as oriented.'});
+}
 function exportParts(p){
   const parts=assembly(p);
-  const screens={},guide=[];
+  const screens={},guide=assemblySteps(p);
   for(const a of parts.slice(7)){
+    if(!a.rects){screens[a.name+'.stl']=stl(a);continue}
     const path='grille-'+a.axis+'-print-2.stl';
     if(screens[path])continue;
     screens[path]=stl(a);
     guide.push(path+' × 2 / '+woods[a.tone][0]+' '+woods[a.tone][1]+' / '+latticeStyles[p[a.axis].style]);
   }
-  if(guide.length)guide.push('Front = 前後，Side = 左右。格柵平放打印，對齊罩壁外側後黏合。','Print each listed panel twice, flat. Bond the panels to the outside of the shade.');
+  if(parts.some(a=>a.rects))guide.push('Front = 前後，Side = 左右。格柵平放打印，由上滑入柱槽。','Print each listed panel twice, flat. Slide into the post guides from above.');
   return zip({...screens,'base.stl':stl(parts[0]),'crown.stl':stl(parts[1]),'shade.stl':stl(parts[2]),'post-print-4.stl':stl(parts[3]),
-    'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')+'\nPrint 4 posts, 1 of each other part. Glue shade under crown, then the posts in each corner. Check fit before bonding. Prototype only.\n柱件印四支，其餘各一件。先試拼，再將燈罩置中黏喺頂框下面，四角各黏一支柱，最後裝底框。圓孔只係預留位，未驗證配合。\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
+    'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')+'\nPrint 4 posts, 2 of each grille, 1 of each remaining part. Print as oriented. Fit the posts with ledges facing inward. Lower the shade, then its tray inside the shade onto the corner ledges. Slide in the grilles and place the crown pockets down. Lift the crown off to disassemble. Gravity fit only. No electrical hardware provided.\n柱印四支，格柵每款檔印兩件，其餘各一件。先插柱（承托向內、近底），放燈罩、由罩內放入托板、滑入格柵，最後頂框槽口向下合上。無鎖扣，移動時托底。只供無電試拼，未經實物測試。\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
 }
 function export3mf(p){
   const parts=assembly(p);
@@ -598,6 +805,156 @@ function paintPattern(a,length){
   }
   ctx.restore();
 }
+// Reference silhouettes only. Hardware must never enter assembly(), STL or 3MF.
+// Source dimensions and the limits of the approximation are listed in web/README.md.
+const holders={
+  bambu:{label:'Bambu LED',name:'Bambu LED Lamp Kit 001',diameter:59,height:18,ring:0,
+    link:'https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001'},
+  e27:{label:'E27',name:'E27 雙環燈座',diameter:40,height:54,ring:56,
+    link:'https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white'},
+  e14:{label:'E14',name:'E14 雙環燈座',diameter:28,height:54,ring:44,
+    link:'https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white'}
+};
+// Stacked surfaces of revolution in the same orthographic projection as the frame.
+function drawHolder(c,id,x,y,scale,tilt,angle,on){
+  const spec=holders[id],r=spec.diameter/2,ring=spec.ring/2,h=spec.height;
+  const T=Math.max(.012,Math.sin(tilt)),E=Math.cos(tilt);
+  c.save();c.translate(x,y);c.scale(scale,scale);
+  const ivory=['#92887a','#d6cdbf','#fffdf5','#e3dccf','#b4a797','#817669'];
+  const plastic=['#665a51','#c7beb1','#fbf8ec','#d5c9b5','#b4a58d','#695e53'];
+  const alloy=['#40382e','#b3ac9e','#fef8eb','#b5aa99','#7f776b','#393532'];
+  const brass=['#523017','#b07a39','#ffe1a0','#b78247','#70431c','#332315'];
+  function shine(R,palette){
+    const g=c.createLinearGradient(-R,0,R,0);
+    palette.forEach((k,i)=>g.addColorStop([0,.09,.28,.55,.85,1][i],k));return g;
+  }
+  function disk(z,R,color,stroke){
+    c.beginPath();c.ellipse(0,-z*E,R,R*T,0,0,Math.PI*2);
+    c.fillStyle=color;c.fill();
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=.22;c.stroke()}
+  }
+  function band(z,z2,a,b,palette,cap){
+    c.beginPath();c.ellipse(0,-z*E,a,a*T,0,0,Math.PI);
+    c.lineTo(-b,-z2*E);c.ellipse(0,-z2*E,b,b*T,0,Math.PI,0,true);
+    c.closePath();c.fillStyle=shine(Math.max(a,b),palette);c.fill();
+    disk(z2,b,cap||'#eee6d9','#7c6d583d');
+  }
+  function flange(z){
+    band(z,z+.75,ring-.75,ring,plastic);
+    band(z+.75,z+4,ring,ring,ivory);
+    for(let j=0;j<80;j++){
+      const t=j*Math.PI*2/80+angle;
+      if(Math.sin(t)<=0)continue;
+      const u=ring*Math.cos(t),v=ring*T*Math.sin(t);
+      c.beginPath();c.moveTo(u,v-(z+.9)*E);c.lineTo(u,v-(z+4)*E);
+      c.strokeStyle='#68574763';c.lineWidth=.42;c.stroke();
+    }
+    band(z+4,z+4.55,ring,ring-.55,plastic,'#f7f2e9');
+    disk(z+4.56,r+.9,'#877b6b');
+  }
+  if(id==='bambu'){
+    band(0,1,r-2,r-1,alloy);
+    band(1,3,r-1,r,alloy);
+    band(3,h-2,r,r,alloy);
+    band(h-2,h,r,r-1.4,alloy,'#efeae1');
+    disk(h,r-2.4,'#645c52');
+    disk(h,r-3.1,'#d4c5ac');
+    const g=c.createRadialGradient(-4,-E*h-1,.2,0,-E*h,r);
+    g.addColorStop(0,on?'#fffef0':'#faf9f4');g.addColorStop(1,on?'#ffd88e':'#c9c5bc');
+    if(on){c.shadowColor='#ffcb72';c.shadowBlur=scale*4}
+    disk(h,r-4,g);c.shadowBlur=0;
+  }else{
+    band(0,2,r*.48,r*.55,plastic);
+    band(2,8,r*.55,r-.85,ivory);
+    band(8,15,r-.85,r-.85,ivory);
+    band(15,17,r-.85,r,plastic);
+    band(17,18,r,r-.7,alloy);
+    band(18,h-1,r-.7,r-.7,ivory);
+    for(let j=18;j<h-2;j+=2.1){
+      band(j,j+.55,r-.7,r,plastic);
+      band(j+.55,j+1.35,r,r-.7,ivory);
+    }
+    // Repaint the barrel over each projecting ring for correct depth ordering.
+    for(const z of [21,28.55]){
+      flange(z);
+      band(z+4.55,h-.65,r-.7,r-.7,ivory);
+      for(let j=z+5;j<h-2;j+=2.1){
+        band(j,j+.6,r-.7,r,plastic);
+        band(j+.6,j+1.4,r,r-.7,ivory);
+      }
+    }
+    band(h-1,h,r-.7,r-1,ivory,'#faf6ef');
+    const inner=id==='e27'?13.5:7;
+    disk(h,inner+1.5,'#665c4f');
+    disk(h,inner+.8,shine(inner,brass));
+    disk(h,inner,'#382720');
+    c.save();c.beginPath();c.ellipse(0,-h*E,inner,inner*T,0,0,Math.PI*2);c.clip();
+    for(let i=0;i<5;i++){
+      c.beginPath();c.ellipse(0,-(h-1.1-i*2.8)*E,inner-.15,inner*T,0,0,Math.PI*2);
+      c.strokeStyle=shine(inner,brass);c.lineWidth=1.3;c.stroke();
+    }
+    c.restore();
+  }
+  c.restore();
+}
+function saveFile(file,filename){
+  const url=URL.createObjectURL(file),link=document.createElement('a');
+  link.href=url;link.download=filename;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('#sample').onclick=()=>saveFile(sampleZip(p),'andon-fit-'+p.s+'mm.zip');
+function buildInfo(){
+  const error=validate(p);
+  const rows=error?[]:printList(assembly(p));
+  $('#pieceCount').textContent=error?'請調整尺寸':rows.reduce((n,r)=>n+r.count,0)+' 件組裝';
+  $('#partNote').textContent='按「拆裝打印」睇件數同方向。3MF 係組裝參考，切片請用分件 STL。燈座示意唔會匯出。';
+  const container=$('#inventory');container.innerHTML='';
+  for(const row of rows){
+    const b=document.createElement('button');
+    b.innerHTML='<span>'+row.label+' × '+row.count+'</span><span class="sizes">'+row.dims+'</span><span>↓</span>';
+    b.onclick=()=>saveFile(new Blob([stl(row.a)],{type:'model/stl'}),row.filename);container.append(b);
+  }
+  $('#steps').innerHTML=assemblySteps(p).map(t=>'<li>'+t+'</li>').join('');
+  return rows.some(r=>Math.max(...r.sizes)>250);
+}
+// Each tile shows a single file in its own coordinate system, not a packed bed.
+function layoutPreview(model,W,H){
+  ctx.fillStyle='#4a382f';ctx.fillRect(0,0,W,H);
+  if(!model.length){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('請先調整尺寸',W/2,H/2);return}
+  const rows=printList(model),cols=rows.length>6?3:2,n=Math.ceil(rows.length/cols);
+  const narrow=H<530,margin=W*.045,top=narrow?68:110,bottom=narrow?58:108;
+  const cw=(W-2*margin)/cols,ch=(H-top-bottom)/n;
+  for(const [i,row] of rows.entries()){
+    const [w,d]=row.sizes,x=margin+i%cols*cw,y=top+Math.floor(i/cols)*ch;
+    ctx.fillStyle='#f7d9b20f';ctx.fillRect(x+3,y+3,cw-6,ch-6);
+    const scale=Math.min((cw-26)/w,(ch-(narrow?32:57))/d);
+    if(scale<=0)continue;
+    ctx.save();ctx.translate(x+cw/2-w*scale/2,y+(ch-(narrow?14:23)+d*scale)/2);
+    ctx.scale(scale,-scale);
+    ctx.fillStyle=row.a.name==='shade'?'#ffe1a6':'#d0a475';
+    if(row.a.name==='shade'){
+      ctx.fillRect(0,0,w,d);ctx.fillStyle='#574337';
+      const b=Math.max(row.a.inset,1.5/scale);
+      ctx.fillRect(b,b,w-2*b,d-2*b);
+    }else{
+      const m=mesh(row.a,true);
+      ctx.beginPath();
+      for(const f of m.faces){
+        const [a,b,c]=f.map(k=>m.vertices[k]);
+        if((b[0]-a[0])*(c[1]-a[1])>(c[0]-a[0])*(b[1]-a[1]))trace([a,b,c]);
+      }
+      ctx.fill();
+      if(row.a.name==='base'||row.a.name==='crown'){
+        ctx.fillStyle='#765035';
+        for(const i of [joint.setback,w-row.a.h-joint.setback])for(const j of [joint.setback,d-row.a.h-joint.setback])
+          ctx.fillRect(i,j,row.a.h,row.a.h);
+      }
+    }
+    ctx.restore();ctx.fillStyle='#fff2de';ctx.textAlign='center';
+    ctx.font=(narrow?'11':'14')+'px sans-serif';
+    ctx.fillText(row.label+' × '+row.count,x+cw/2,y+ch-(narrow?8:14),cw-10);
+  }
+}
 function render(){
   const W=canvas.clientWidth,H=canvas.clientHeight;
   if(!W||!H)return;
@@ -608,18 +965,23 @@ function render(){
   ctx.setTransform(dpi,0,0,dpi,0,0);
   const base=view==='base',split=view==='parts',s=p.s,small=H<530;
   const model=assembly(validate(p)?{...p,gap:Math.min(p.gap,p.h-2*s-24),mount:'none'}:p);
-  const [bottom,top,shade]=model,posts=model.slice(3,7),grilles=model.slice(7);
+  if(view==='layout'){layoutPreview(validate(p)?[]:model,W,H);return}
+  const [bottom,top,shade]=model,posts=model.slice(3,7),grilles=model.filter(a=>a.rects);
+  const insert=model.find(a=>a.name.startsWith('adapter-'));
+  const fixture=view==='fixture',spec=holders[p.mount];
+  if(insert&&base)insert.z=0;
   const panelOffset=split?Math.max(p.w,p.d)*.20:0;
   for(const a of grilles){
-    a.x+=a.uy*panelOffset;a.y-=a.ux*panelOffset;a.z+=panelOffset*.45;
+    a.x+=a.uy*panelOffset;a.y-=a.ux*panelOffset;a.z+=panelOffset*1.925;
   }
   const spread=split?Math.max(p.w,p.d)*.22:0;
   if(split){
-    top.z+=spread*1.4;shade.z+=spread*.4;
+    if(insert)insert.z+=spread*.7;
+    top.z+=spread*2.4;shade.z+=spread*1.75;
     for(const a of posts){a.x+=Math.sign(a.x)*spread;a.y+=Math.sign(a.y)*spread;a.z+=spread*.6}
   }
   const C=Math.cos(yaw),S=Math.sin(yaw),E=Math.cos(pitch),T=Math.sin(pitch);
-  const w=p.w+2*spread,d=p.d+2*spread,h=base?s:p.h+spread*1.4;
+  const w=p.w+2*spread,d=p.d+2*spread,h=base?(insert?.h||s):p.h+spread*2.4;
   const width=Math.abs(C)*w+Math.abs(S)*d,depth=Math.abs(S)*w+Math.abs(C)*d;
   const zoom=Math.min(W*.79/width,H*(small?.66:.695)/(h*E+depth*T),Math.min(H,W)*.0065+3.5);
   const cx=W/2,cy=H*(small?.515:.49),floor=cy+zoom*h*E/2;
@@ -638,14 +1000,14 @@ function render(){
   const foot=bottom.outer.map(([x,y])=>project(x,y,0));
   ctx.save();ctx.shadowColor='#1c0f08b0';ctx.shadowBlur=17*dpi;ctx.shadowOffsetY=5*dpi;
   ctx.lineJoin='round';ctx.lineWidth=Math.max(1,s*zoom*.6);ctx.strokeStyle='#2514089c';ctx.beginPath();trace(foot);ctx.stroke();ctx.restore();
-  if(lit&&!base){
+  if(lit&&!base&&!fixture){
     const center=project(0,0,shade.z+shade.h*.44);
     glow(...center,width*zoom*.88,(shade.h*E+depth*T)*zoom*.82,'#ffbb5960');
   }
   function paintPart(a){
     const paper=a.name==='shade',post=a.name==='post';
     const map=(loop,z)=>loop.map(([x,y])=>project(x+a.x,y+a.y,z+a.z));
-    const outer=rectangle(a.w,a.d);
+    const outer=a.raised?a.outer.filter((_,i)=>i%32===1||i%32===31):rectangle(a.w,a.d);
     const inner=a.inner;
     const oTop=map(outer,a.h),iTop=map(inner,a.h);
     const tint=woods[p.wood][1];
@@ -664,8 +1026,8 @@ function render(){
           [[0,'#bb8860'],[.085,'#efd0a7'],[.4,'#ffedca'],[.75,'#fff4db'],[.98,'#ffdbac'],[1,'#c28f63']]:
           [[0,'#99856e'],[.12,'#d0bd9f'],[.9,'#ddcaae'],[1,'#b49b80']]));
           fill(gradient(ctx.createLinearGradient(0,0,length,0),[[0,'#73361555'],[.18,'#984f2208'],[.6,'#fff5da44'],[.92,'#9a501310'],[1,'#83452242']]));
-          if(!inside)paintPattern(a,length);
-          else if(a.pattern==='bamboo')fill('#eda14566');
+          if(!inside&&!fixture)paintPattern(a,length);
+          else if(!fixture&&a.pattern==='bamboo')fill('#eda14566');
           if(i%2)fill('#9a47121f');
           if(inside)fill(lit?'#ffc36a4a':'#3e2f2444');
           if(lit)fill('rgba(101,50,24,'+Math.max(0,(p.t-1)*.14)+')');
@@ -676,7 +1038,7 @@ function render(){
           if(post){
             fill(gradient(ctx.createLinearGradient(0,0,0,a.h),[[0,'#1a080768'],[.61,'#0000'],[.82,lit?'#f99c4338':'#0000'],[1,'#1a080738']]));
             ctx.drawImage(tex.wood,0,0,Math.min(length*7,512),512,0,0,length,a.h);
-          }else if(!a.bore||!inside){
+          }else if(!a.raised&&(!a.bore||!inside)){
             ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
             ctx.drawImage(tex.wood,0,0,Math.min(a.h*7,512),512,0,0,a.h,length);ctx.restore();
           }
@@ -729,15 +1091,80 @@ function render(){
     for(let k=0;k<steps;k++)layer(a.depth-t+(2*t-a.depth)*k/steps,false);
     layer(t,true);
   }
-  paintPart(bottom);
+  if(!(base&&insert))paintPart(bottom);
+  // Four upward-facing pockets in the base.
+  if(!(base&&insert))for(const post of posts){
+    const x=Math.sign(post.x)*((p.w-s)/2-joint.setback),y=Math.sign(post.y)*((p.d-s)/2-joint.setback);
+    ctx.beginPath();trace(rectangle(s+.5,s+.5).map(([u,v])=>project(u+x,v+y,s)));
+    ctx.fillStyle='#261910';ctx.fill();
+  }
+  function tray(){
+    if(!insert)return;
+    if(insert.recess){
+      const shoulder=part('seat',0,0,insert.z,insert.w,insert.d,1.6);
+      paintPart(shoulder);
+      paintPart({...insert,z:insert.z+1.6,h:1.4});
+    }else if(insert.raised){
+      // Only the top 3 mm forms the circular bore.
+      paintPart({...insert,inner:standLoop(insert.w-4,insert.d-4,1.5),h:30});
+      ctx.beginPath();trace(insert.inner.map(([x,y])=>project(x,y,insert.z+30)));ctx.fillStyle='#382518';ctx.fill();
+      paintPart({...insert,z:insert.z+30,h:3});
+    }else paintPart(insert);
+  }
+  function hardware(){
+    if(!insert||!spec||(!fixture&&!$('#showHolder').checked))return;
+    const z=insert.z+insert.h-(insert.recess?1.4:28.55);
+    ctx.save();
+    if(insert.raised){
+      // The opaque face hides the lower part of a socket in the assembly view.
+      const y=project(0,0,insert.z+insert.h)[1];
+      ctx.beginPath();ctx.rect(0,0,W,y);
+      ctx.ellipse(cx,y,zoom*spec.ring/2,Math.max(.05,T*zoom*spec.ring/2),0,0,2*Math.PI);
+      ctx.clip();
+    }
+    drawHolder(ctx,p.mount,...project(0,0,z),zoom,pitch,yaw,lit);
+    ctx.restore();
+    if(insert.raised){
+      const [x,y]=project(0,0,z+spec.height);
+      const bh=bulbHeight(p)*zoom*E,br=(p.mount==='e27'?25:17.5)*zoom,n=br*.42;
+      if(bh>1){
+        ctx.save();ctx.translate(x,y);
+        if(lit)glow(0,-bh*.56,br*2.4,bh,'#ffc6728c');
+        ctx.beginPath();ctx.moveTo(-n,0);
+        ctx.bezierCurveTo(-n,-bh*.27,-br,-bh*.34,-br,-bh*.61);
+        ctx.bezierCurveTo(-br,-bh*1.13,br,-bh*1.13,br,-bh*.61);
+        ctx.bezierCurveTo(br,-bh*.34,n,-bh*.27,n,0);
+        ctx.closePath();
+        ctx.fillStyle=gradient(ctx.createLinearGradient(-br,0,br,0),lit?[[0,'#ffca76'],[.45,'#ffffee'],[1,'#ffdf9e']]:[[0,'#c3c0ba'],[.5,'#fffefa'],[1,'#b6aea4']]);
+        ctx.fill();ctx.restore();
+      }
+    }
+  }
+  if(base)tray();
+  function pillar(a){
+    const i=-Math.sign(a.x),j=-Math.sign(a.y);
+    paintPart(a);
+    paintPart(part('ledge',a.x+i*3.5,a.y+j*3.5,a.z+a.gap-joint.ledge,s+7,s+7,joint.ledge));
+    paintPart(part('guide',a.x+i*(s+joint.lip)/2,a.y-j*1.025,a.z+a.gap,joint.lip,s-2.05,a.h-a.gap));
+    paintPart(part('guide',a.x-i*1.025,a.y+j*(s+joint.lip)/2,a.z+a.gap,s-2.05,joint.lip,a.h-a.gap));
+  }
   if(!base){
     const rank=a=>a.x*S-a.y*C;
     const sorted=posts.slice().sort((a,b)=>rank(a)-rank(b));
-    sorted.filter(a=>rank(a)<0).forEach(paintPart);
+    sorted.filter(a=>rank(a)<0).forEach(pillar);
+    tray();
+    if(fixture||split)hardware();
     if(split)grilles.filter(a=>a.uy*S+a.ux*C<0).forEach(paintGrille);
-    paintPart(shade);
-    grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
-    sorted.filter(a=>rank(a)>=0).forEach(paintPart);
+    if(fixture){
+      ctx.save();ctx.globalAlpha=.055;paintPart(shade);ctx.restore();
+      ctx.save();ctx.strokeStyle='#fff1cecf';ctx.lineWidth=1.4;ctx.setLineDash([5,4]);
+      for(const z of [shade.z,shade.z+shade.h]){
+        ctx.beginPath();trace(shade.outer.map(([x,y])=>project(x,y,z)));ctx.stroke();
+      }
+      ctx.restore();
+    }else paintPart(shade);
+    if(!fixture)grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
+    sorted.filter(a=>rank(a)>=0).forEach(pillar);
     paintPart(top);
   }
   if(base||view==='front'){
@@ -752,10 +1179,10 @@ function render(){
       }
       ctx.stroke();ctx.fillText(value,0,0);ctx.restore();
     }
-    dim(cx,Y-14,width*zoom,p.w+' mm',false);
-    dim(X-16,cy,(cy-Y)*2,(base?p.d:p.h)+' mm',true);
+    dim(cx,Y-14,(base&&insert?insert.w:p.w)*zoom,(base&&insert?+insert.w.toFixed(1):p.w)+' mm',false);
+    dim(X-16,cy,(base&&insert?insert.d*zoom:(cy-Y)*2),(base?(insert?+insert.d.toFixed(1):p.d):p.h)+' mm',true);
     if(base){
-      const label=bottom.bore?'Ø '+p.bore+' mm':'通底';
+      const label=insert?(insert.recess?'凹位 Ø '+p.bore:'Ø '+p.bore+' mm'):'通底';
       const size=ctx.measureText(label).width+16;
       ctx.fillStyle='#2a1c14da';ctx.fillRect(cx-size/2,cy-11,size,22);ctx.fillStyle='#fff';ctx.fillText(label,cx,cy);
     }
@@ -766,12 +1193,12 @@ function draw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()});
 }
 const controls={};
-const labels=['外闊','外深','總高','下方留空','框柱粗度','罩壁厚度','圓孔直徑','條闊 mm'];
-const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',0,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2]];
+const labels=['外闊','外深','總高','下方留空','框柱粗度','罩壁厚度','圓孔直徑','條闊 mm','燈膽露高'];
+const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',4,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2],['bulb',25,140,1]];
 for(const [i,[key,min,max,step]] of fields.entries()){
   const row=document.createElement('div');row.className='slider';
   row.innerHTML='<label for="'+key+'">'+labels[i]+'</label><input type="range" aria-label="'+labels[i]+'滑桿"><input type="number" id="'+key+'" inputmode="decimal" aria-label="'+labels[i]+'毫米">';
-  $(key==='bar'?'#barControl':key==='bore'?'#opening':'#sliders').append(row);
+  $(key==='bulb'?'#bulbSize':key==='bar'?'#barControl':key==='bore'?'#opening':'#sliders').append(row);
   const [slider,num]=row.querySelectorAll('input');
   controls[key]=[slider,num];
   for(const input of [slider,num]){
@@ -782,7 +1209,7 @@ for(const [i,[key,min,max,step]] of fields.entries()){
       v=Math.min(+input.max,Math.max(min,v));
       p[key]=Number((Math.round(v/step)*step).toFixed(1));
       if(key==='bar'&&view==='base')setView('orbit');
-      if(key==='bore'&&p.bore!==bores[p.mount])p.mount='custom';
+      if(key==='bore'&&view==='layout')setView('base');
       update(final?null:input);
     };
     input.oninput=()=>change(false);
@@ -809,7 +1236,50 @@ let scope='both';
 function selectEditor(page){
   $('#shapePage').hidden=page!=='shape';$('#latticePage').hidden=page!=='lattice';
   all('#editors button').forEach(b=>pressed(b,b.dataset.page===page));
-  if(page==='lattice'&&view==='base')setView('orbit');
+  $('#holderPage').hidden=page!=='holder';$('#buildPage').hidden=page!=='build';
+  if(page==='build')setView('parts');
+  else if(page==='holder')setView(holders[p.mount]?'fixture':'base');
+  else if(['base','layout','fixture'].includes(view))setView('orbit');
+  holderUI();
+}
+function chooseHolder(id){
+  if(!Object.hasOwn(bores,id))return;
+  p.mount=id;p.bore=bores[id];p.bulb=id==='e14'?44:60;
+  $('#showHolder').checked=true;
+  if(holders[id])selectEditor('holder');
+  setView(holders[id]?'fixture':'base');
+  update();
+}
+for(const [id,spec] of Object.entries(holders)){
+  const btn=document.createElement('button'),icon=document.createElement('canvas');
+  icon.width=240;icon.height=180;icon.setAttribute('aria-hidden','true');
+  drawHolder(icon.getContext('2d'),id,120,id==='bambu'?110:151,2.55,.52,.4,true);
+  btn.dataset.holder=id;btn.append(icon,spec.label);
+  btn.onclick=()=>chooseHolder(id);$('#holderCards').append(btn);
+}
+$('#showHolder').onchange=()=>{setView('parts');update()};
+$('#noHolder').onclick=()=>chooseHolder('none');
+function holderUI(){
+  const spec=holders[p.mount];
+  all('#holderCards button').forEach(b=>pressed(b,b.dataset.holder===p.mount));
+  $('#holderDetail').hidden=!spec;
+  let hint='揀一款睇立體示意，會一併切換可拆托板。';
+  if(spec){
+    $('#holderName').textContent=spec.name;$('#product').href=spec.link;
+    $('#holderDims').textContent='本體 Ø'+spec.diameter+' × 高 '+spec.height+' mm'+(spec.ring?'　外環 Ø'+spec.ring+' mm':'');
+    if(p.mount==='bambu')hint='托板有 Ø'+p.bore+' mm 凹位、深 1.4 mm，底面封閉。未設走線槽或鎖扣，請先試拼。';
+    else if(p.bore<spec.diameter)hint='開孔細過參考本體，唔可以當作可穿過嘅安裝孔。';
+    else if(p.bore>=spec.ring)hint='開孔大過或等於外環，底板托唔住外環。';
+    else hint='按 Creative Cables 雙環款比例試擺。托板架高 30 mm，底部中空。實物尺寸及雙環位置須另行核對。';
+    if(validate(p))hint=validate(p);
+  }
+  $('#bulbSize').hidden=!raised(p);
+  $('#cover').textContent=spec&&!validate(p)?'燈源藏喺罩底，頂部餘位約 '+headroom(p).toFixed(1)+' mm。'+(raised(p)?'燈膽係示意尺寸，請輸入實際露出高度。':''):'';
+  $('#holderHint').textContent=hint;
+  $('#info').textContent=p.mount==='none'?'中央通空，無底板、無固定環。可揀「托板俯視」檢查開口。':
+    (raised(p)?'中空托座高 33 mm，面板厚 3 mm。':'可拆托板厚 3 mm。')+(spec&&$('#holderPage').hidden?hint:'孔徑未經試裝，請量實物再調整。');
+  $('#fixtureLabel').hidden=!(view==='fixture'&&spec);
+  $('#fixtureLabel span').textContent=spec?spec.label+' · 罩內透視 · 虛線為罩邊':'';
 }
 all('#editors button').forEach(b=>b.onclick=()=>selectEditor(b.dataset.page));
 function gridEdit(key,value){
@@ -858,10 +1328,7 @@ function showLattice(){
     return side+'　'+latticeStyles[opt.style]+' · '+['疏','中','密'][opt.spacing]+' · '+name;
   };
   $('#panelSummary').textContent=[describe(p.front,'前後'),describe(p.side,'左右')].join('\n');
-  const n=[p.front,p.side].filter(opt=>opt.style!=='none').length;
-  $('#pieceCount').textContent=(7+n*2)+' 件組裝';
-  $('#partNote').textContent=n?'格柵每款檔案印兩件，柱件印四支，其餘各一件。3MF 含分件配色，請喺切片軟件核對線材。未經實物試印。':
-    'STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木色、纖維同光效只供預覽。';
+
 }
 woods.forEach(([name,color],i)=>{
   const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--tone',color);
@@ -876,7 +1343,7 @@ function update(editing){
   const barLimit=Math.min(4.8,Math.floor((p.h-2*p.s-p.gap)*5/9)/5);
   p.bar=Math.min(p.bar,barLimit);
   for(const [key,[r,n]] of Object.entries(controls)){
-    if(key==='bore'&&p.mount==='none')continue;
+    if(key==='bore'&&p.mount==='none'||key==='bulb'&&!raised(p))continue;
     if(key==='bar')r.max=n.max=barLimit;
     if(key==='gap')r.max=n.max=maxGap;
     r.value=p[key];if(n!==editing)n.value=p[key];
@@ -894,29 +1361,32 @@ function update(editing){
   showLattice();
   $('#material').textContent=woods[p.wood][0];$('#mount').value=p.mount;
   $('#opening').hidden=p.mount==='none';
-  $('#info').textContent=p.mount==='none'?'中央通空，無底板、無固定環。可揀「底座俯視」檢查開口。':'底板厚 '+p.s+' mm，只留圓孔。預設孔徑未核實，請量實物並自行預留公差。';
+  holderUI();
+  const large=buildInfo();
+  $('#opening label').textContent=p.mount==='bambu'?'凹位直徑':'圓孔直徑';
   $('#measure').textContent=[p.w,p.d,p.h].join(' × ')+' mm';
   const error=validate(p);
-  $('#notice').textContent=error||(Math.max(p.w,p.d,p.h-2*p.s)>250?'有分件長過 250 mm，請核對打印範圍。':'');
+  $('#notice').textContent=error||(large?'有分件長過 250 mm，請核對打印範圍。':'');
   $('#stl').disabled=$('#mf').disabled=!!error;
   pressed($('#light'),lit);$('#light span').textContent=lit?'亮燈':'熄燈';
   draw();
 }
 function markView(){
   all('[data-view]').forEach(b=>pressed(b,b.dataset.view===view));
-  $('.hint').textContent=view==='base'?'只顯示底框':view==='parts'?'拆件示意 · 拖動旋轉':'拖動旋轉 · 方向鍵微調';
+  $('#fixtureLabel').hidden=view!=='fixture';
+  $('.hint').textContent=view==='fixture'?'托板由四角承托 · 下方留空':view==='layout'?'單件打印方向 · 各圖比例獨立':view==='base'?'俯視托板或通底框':view==='parts'?'拆件示意 · 拖動旋轉':'拖動旋轉 · 方向鍵微調';
 }
 function setView(v){
-  view=v;yaw=v==='front'||v==='base'?0:.73;
-  pitch=v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
+  view=v;yaw=v==='front'||v==='base'?0:v==='fixture'?.25:.73;
+  pitch=v==='fixture'?.12:v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
   markView();draw();
 }
 all('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-$('#mount').onchange=e=>{p.mount=e.target.value;p.bore=bores[p.mount];setView('base');update()};
+$('#mount').onchange=e=>chooseHolder(e.target.value);
 $('#light').onclick=()=>{lit=!lit;update()};
 $('#reset').onclick=()=>{p=defaults();lit=true;scope='both';setView('orbit');update()};
 function orbit(dx,dy){
-  if(view==='base')return;
+  if(view==='base'||view==='layout')return;
   if(view==='front'){view='orbit';markView()}
   yaw+=dx;pitch=Math.max(0,Math.min(1.42,pitch+dy));draw();
 }
@@ -943,7 +1413,10 @@ function download(mf){
 }
 $('#stl').onclick=()=>download(false);$('#mf').onclick=()=>download(true);
 new ResizeObserver(draw).observe(canvas);
-if(globalThis.location?.hash==='#lattice')latticeDemo();
+const entry=globalThis.location?.hash?.slice(1);
+if(Object.hasOwn(holders,entry))chooseHolder(entry);
+else if(entry==='build'){selectEditor('build');update()}
+else if(entry==='lattice')latticeDemo();
 else{selectEditor('shape');update()}
 </script>
 </html>

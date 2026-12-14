@@ -4,21 +4,35 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 const src=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
 const engine=src.split('<script id="geometry">')[1].split('</script>')[0];
-const {defaults,presets,bores,patterns,densities,assembly,validate,mesh,exportParts,export3mf}=
-  Function(engine+';return {defaults,presets,bores,patterns,densities,assembly,validate,mesh,exportParts,export3mf}')();
+const {defaults,presets,bores,joint,plateLimit,headroom,patterns,densities,assembly,validate,mesh,exportParts,export3mf}=
+  Function(engine+';return {defaults,presets,bores,joint,plateLimit,headroom,patterns,densities,assembly,validate,mesh,exportParts,export3mf}')();
 const out=process.argv[2];
 if(out)mkdirSync(out,{recursive:true});
 assert.ok(validate({...defaults(),mount:'custom',bore:110}));
 assert.ok(validate({...defaults(),gap:230}));
 let count=0;
-const dimensions=[...presets,[90,90,95,0,16,2],[300,90,450,412,7,.8],[90,300,200,70,9,1.1],[300,300,450,0,7,1.2]];
+const dimensions=[...presets,[90,90,95,4,16,2],[300,90,450,412,7,.8],[90,300,200,70,9,1.1],[300,300,450,4,7,1.2]];
 for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
   for(const [mount,diameter] of Object.entries(bores)){
-    const bore=mount==='custom'?Math.min(200,w-2*s,d-2*s):diameter;
+    const bore=mount==='custom'?Math.min(200,plateLimit({w,d,s,t})):diameter;
     const p={w,d,h,gap,s,t,mount,bore};
-    if(validate(p)){assert.ok(bore>Math.min(w,d)-2*s);continue}
+    if(validate(p)){assert.ok(headroom(p)<2||bore>plateLimit(p)||(mount==='e27'&&plateLimit(p)<57)||(mount==='e14'&&plateLimit(p)<45));continue}
     const parts=assembly(p);
-    assert.equal(parts.length,7);
+    assert.equal(parts.length,mount==='none'?7:8);
+    if(mount!=='none'){
+      assert.equal(parts.at(-1).name,'adapter-'+mount);
+      assert.equal(parts.at(-1).recess,mount==='bambu');
+      const tray=parts.at(-1),shade=parts[2];
+      assert.equal(tray.z,shade.z);
+      assert.ok(tray.w<shade.w-2*shade.inset&&tray.d<shade.d-2*shade.inset);
+      assert.ok(tray.w>w-2*(s+joint.setback+7));
+      assert.ok(headroom(p)>=2);
+    }
+    assert.ok(parts[2].z+parts[2].h<h-s);
+    {
+      const [first,...others]=parts.slice(3,7).map(post=>mesh(post,true));
+      for(const next of others)assert.deepEqual(next,first);
+    }
     for(const a of parts){
       const {vertices:v,faces:f}=mesh(a);
       const edges=new Set();
@@ -36,7 +50,11 @@ for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
       const voidArea=a.bore?16*a.bore*a.bore*Math.sin(Math.PI/64):
         a.inner.length?4*a.inner[0][0]*a.inner[0][1]:0;
       const volume=(a.w*a.d-voidArea)*a.h;
-      assert.ok(volume>0 && Math.abs(sixVolume/6-volume)<1e-5);
+      assert.ok(sixVolume>0);
+      if(a.name==='shade'||(a.bore&&!a.recess&&!a.raised))assert.ok(volume>0 && Math.abs(sixVolume/6-volume)<1e-5);
+      const flat=mesh(a,true);
+      for(const axis of [0,1,2])assert.ok(Math.abs(Math.min(...flat.vertices.map(v=>v[axis])))<1e-5);
+      if(a.name==='post')assert.equal(Math.max(...flat.vertices.map(v=>v[0])),h-2*s+2*joint.seat);
     }
     for(const [ext,blob] of [['3mf',export3mf(p)],['zip',exportParts(p)]]){
       const bytes=new Uint8Array(await blob.arrayBuffer());
@@ -104,7 +122,7 @@ for(const style of Object.keys(latticeStyles)){
   for(const spacing of [0,1,2])for(const [caseId,dims] of [
     ['sample',{w:120,d:103,h:230,gap:18,bar:2.4}],
     ['short',{w:90,d:97,h:95,gap:39,s:16,bar:2.6}],
-    ['long',{w:300,d:90,h:450,gap:0,s:7,bar:4.8}],
+    ['long',{w:300,d:90,h:450,gap:4,s:7,bar:4.8}],
     ['thin',{w:91,d:135,h:120,gap:10,s:8,bar:1.2}]
   ]){
     const settings={...defaults(),...dims,pattern:'plain',
@@ -147,3 +165,17 @@ if(out)for(const [ext,fn] of [['3mf',export3mf],['zip',exportParts]]){
   writeFileSync(join(out,'grille-mixed.'+ext),new Uint8Array(await fn(mixed).arrayBuffer()));
 }
 console.log(panels+' grille parts passed');
+
+for(const mount of ['bambu','e27','e14']){
+  for(const gap of [4,28,66,93]){
+    const p={...defaults(),h:260,mount,bore:bores[mount],gap};
+    assert.equal(validate(p),'');
+    const parts=assembly(p),tray=parts.at(-1);
+    assert.equal(tray.z,parts[2].z);
+    assert.equal(tray.z,p.s+gap);
+    assert.ok(headroom(p)>=2);
+    assert.equal(printableCount(parts),8);
+    function printableCount(parts){return parts.filter(a=>!a.name.includes('bulb')&&!a.name.includes('socket')).length}
+  }
+}
+assert.ok(validate({...defaults(),mount:'e27',bore:40.5,bulb:100,gap:90}));
