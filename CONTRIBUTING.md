@@ -1,13 +1,7 @@
-# Contributing
+# Contributing to Andon
 
-Thanks for helping! Useful contributions:
+- **Test prints.** Use the test print issue template. Include your dimensions, printer, filament, slicer settings and photos of the assembled fit.
+- **Mount measurements.** Share the hardware model, measured diameter, final hole size and clearance. Include a photo of the measurement where possible.
+- **Design changes.** Edit [docs/index.html](docs/index.html). Keep the preview, STL parts and 3MF assembly consistent. Add cases to [web/test.mjs](web/test.mjs) for new geometry or limits.
 
-1. **Test prints.** Print a preset and open an issue with photos, printer, filament and settings. Tell us if the mount fit.
-2. **Verified dimensions.** Measured your Bambu LED kit or E27/E14 holder? Send a PR to `scad/lib/interface.scad` with your caliper readings and a photo.
-3. **New styles.** Add a branch to `style_r()` in `scad/lib/shell.scad`, add a preset to `presets/styles.json`, and add a preview image.
-4. **New interfaces.** Add an entry to `interface_dims()` and document it in `docs/interfaces.md`.
-
-Rules:
-- Keep shells manifold. Run `openscad -o test.stl ...` and check it reports `Simple: yes`.
-- Keep parameters Customizer-friendly (`// [min:step:max]` comments).
-- One feature per pull request.
+Before submitting a pull request, run `node web/test.mjs` with Node 20 or newer. Open the designer locally and try the base and exploded views. Check both download options. See the [print guide](web/README.md) for assembly details.

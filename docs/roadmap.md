@@ -1,17 +1,9 @@
-# Roadmap
+# Andon roadmap
 
-## v0.2 — Fit
-- Verify all three mount interfaces on real hardware
-- Weighted table base + cable channel for the Bambu LED kit
+[Try the designer](https://ondondon.github.io/design-soul-lamps/)
 
-## v0.3 — Family
-- Pendant shade (light pointing down) + ceiling canopy
-- Wall sconce (half shade)
-
-## v0.4 — Light guide
-- Room type (living, bedroom, dining, study) × mood (warm ambient, reading, accent)
-- Output: recommended style, wall thickness, filament colour and translucency
-
-## Web generator — [Andon prototype](index.html) available
-- Browser sliders with live 3D preview, one-click 3MF export
-- No OpenSCAD install needed
+- [x] Adjustable frame and shade with live 3D preview
+- [x] Open base and customisable circular openings
+- [x] STL parts and assembled 3MF export
+- [ ] Verify dimensions and assembly with test prints
+- [ ] Check mount clearances against physical hardware
