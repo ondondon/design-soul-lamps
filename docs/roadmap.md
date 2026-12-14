@@ -12,6 +12,6 @@
 - Room type (living, bedroom, dining, study) × mood (warm ambient, reading, accent)
 - Output: recommended style, wall thickness, filament colour and translucency
 
-## v0.5 — Web generator
+## Web generator — [Andon prototype](index.html) available
 - Browser sliders with live 3D preview, one-click 3MF export
 - No OpenSCAD install needed

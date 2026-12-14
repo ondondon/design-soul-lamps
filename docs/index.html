@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ef">
+<title>行燈 Andon · Design Soul Lamps</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#322b23;--paper:#faf8f3;--red:#994a31;--line:#dfd9cf;--muted:#746b5f}
+body{margin:0;background:#eeebe4;color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif}
+main{max-width:1460px;margin:auto;background:var(--paper)}
+header,.row,.actions,.views,button,.brand,footer,.choices,.slider{display:flex;align-items:center}
+header,.row,footer{justify-content:space-between}
+header{height:62px;padding:0 3.2%;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font:600 15px Georgia,serif;letter-spacing:2px}
+.logo{background:var(--red);color:#fff7e1;padding:4px;border-radius:4px;width:30px;height:34px}
+a{color:inherit;text-underline-offset:3px}
+header a{font-size:13px;text-decoration:none;display:flex;align-items:center;gap:7px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,35%,430px)}
+.stage{position:relative;background:#604937;min-height:565px;isolation:isolate;overflow:hidden;color:#fff7e5}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+.caption{position:absolute;left:5%;top:5%;pointer-events:none;text-shadow:0 1px 10px #41261366}
+small,.mono{font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1.5px}
+h1{font:400 32px/1.3 'Songti TC','Noto Serif TC',serif;letter-spacing:5px;margin:5px 0}
+h1 i{font:italic 24px Georgia,serif;letter-spacing:1px;opacity:.85}
+button,select,input{color:inherit;font:inherit}
+button,select,input[type=range]{cursor:pointer}
+button{justify-content:center;gap:7px;background:transparent;border:1px solid var(--line);border-radius:7px;padding:8px 11px;transition:.15s}
+button:hover,select:hover{border-color:var(--red)}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #d27a4b}
+.views{gap:5px;background:#291f19b8;border:1px solid #ffffff25;backdrop-filter:blur(8px);border-radius:25px;padding:4px;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
+.views button,#light{border:0;border-radius:20px;color:inherit;font-size:13px;padding:8px 15px}
+.views button[aria-pressed=true],#light[aria-pressed=true]{background:#fff5e1;color:#513c2e}
+.views button:hover{background-color:#ffffff26}
+#light{position:absolute;right:5%;top:5%;background:#2f241b88}
+.hint{bottom:79px;left:0;right:0;text-align:center;position:absolute;pointer-events:none;font-size:12px;letter-spacing:1px;text-shadow:0 1px 6px #341d0e}
+.panel{padding:22px clamp(18px,2.35vw,34px);align-self:center}
+h2{font-size:17px;font-weight:600;letter-spacing:1px;margin:0}
+.plain{border:0;font-size:13px;color:var(--muted);padding:4px 0}
+.plain:hover{color:var(--red)}
+.choices{gap:7px;margin:12px 0 15px}
+.choices button{flex:1;padding:8px 3px;font-size:13px;border-radius:6px}
+.choices button[aria-pressed=true]{background:#efe5db;border-color:#a56449;color:#863d27}
+.lineicon{display:inline-block;border:1.4px solid currentColor;width:10px;height:17px;box-shadow:inset 0 -3px var(--paper),inset 0 -4px currentColor}
+.slider{gap:14px;min-height:37px}
+.slider label{width:65px;font-size:13px}
+input[type=range]{margin:0;min-width:40px;flex:1;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--pos),#e1dcd3 var(--pos));accent-color:var(--red)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;border:2px solid var(--red);background:var(--paper)}
+input[type=number]{appearance:textfield;border:1px solid var(--line);background:#fffdf8;border-radius:5px;text-align:center;width:59px;font:14px/1.5 ui-monospace,monospace;padding:4px 0}
+input::-webkit-inner-spin-button{appearance:none}
+.split{border-top:1px solid var(--line);padding-top:15px;margin-top:14px}
+.muted,footer{font-size:12px;color:var(--muted)}
+#wood{gap:8px;display:flex}
+#wood button{border-radius:50%;background:var(--tone);width:22px;height:22px;border:2px solid var(--paper);padding:0;box-shadow:0 0 0 1px #d6cfc3}
+#wood button[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--red)}
+.material{display:flex;align-items:center;gap:12px}
+select{background:#fffdf9;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:13px;max-width:70%}
+#mount{width:62%}
+#opening{margin-top:8px}
+p{margin:8px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+#notice{color:var(--red)}
+.actions{gap:8px;margin:12px 0 5px}
+.actions button{min-height:44px;flex:1;font-weight:500}
+.actions .primary{flex:1.15;background:var(--red);color:white;border:1px solid var(--red)}
+.primary:hover{background:#7b3722}
+button:disabled{opacity:.42;cursor:not-allowed}
+#measure{letter-spacing:.3px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:15px 3%;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(min-width:761px){.grid{min-height:calc(100svh - 113px)}.stage{max-height:1100px}}
+@media(max-width:760px){
+header{height:48px;padding:0 16px}.brand{font-size:13px}.logo{width:25px;height:29px}.grid{display:block}
+.stage{min-height:0;height:clamp(305px,46svh,510px);position:sticky;top:0;z-index:2}
+.panel{padding:17px 21px}h1{font-size:23px;letter-spacing:3px}h1 i{font-size:17px}
+.views{bottom:10px}.views button,#light{font-size:12px;padding:6px 11px}.hint{display:none}.caption small{font-size:9px}
+input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}.caption{top:12px}#light{top:14px}
+}
+@media(max-height:550px){.stage{position:relative}}
+</style>
+<main>
+<header>
+<div class="brand"><svg class="logo" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4 12 1l9 3v20l-9 3-9-3zm0 0 9 3 9-3M12 7v20m-9-9 9 3 9-3"/></svg> DESIGN SOUL</div>
+<a href="https://github.com/ondondon/design-soul-lamps" target="_blank" rel="noopener">GitHub 開源 ↗</a>
+</header>
+<div class="grid">
+<section class="stage">
+<canvas tabindex="0" aria-label="行燈 3D 預覽，可拖動或按方向鍵旋轉"></canvas>
+<div class="caption"><small>01 &nbsp;/&nbsp; 和の灯</small><h1>行燈 <i>Andon</i></h1></div>
+<button id="light" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>亮燈</span></button>
+<div class="hint">拖動旋轉 &nbsp; · &nbsp; 方向鍵微調</div>
+<div class="views" role="group" aria-label="視角">
+<button data-view="orbit" aria-pressed="true">立體</button><button data-view="front">正面</button><button data-view="parts">拆件</button><button data-view="base">底座俯視</button>
+</div>
+</section>
+<section class="panel">
+<div class="row"><h2>外形尺寸 <small>MM</small></h2><button class="plain" id="reset">↺ &nbsp; 重設</button></div>
+<div class="choices" id="presets">
+<button><i class="lineicon"></i>直身</button><button><i class="lineicon" style="width:14px;height:14px"></i>方形</button><button><i class="lineicon" style="width:19px;height:12px"></i>橫長</button>
+</div>
+<div id="sliders"></div>
+<div class="row split"><span>木框效果</span><div class="material"><span id="material" class="muted"></span><div id="wood"></div></div></div>
+<div class="row split"><label for="mount">燈座接口</label>
+<select id="mount"><option value="none">無接口 · 通底</option><option value="bambu">Bambu LED Kit</option><option value="e27">E27</option><option value="e14">E14</option><option value="custom">自訂圓孔</option></select></div>
+<div id="opening" hidden></div>
+<p id="info"></p>
+<div class="split">
+<div class="row"><strong class="mono" id="measure"></strong><span class="muted">7 件組裝</span></div>
+<p id="notice" role="status"></p>
+<div class="actions"><button class="primary" id="stl">↓ &nbsp; STL 分件包</button><button id="mf">↓ &nbsp; 3MF 組裝</button></div>
+<p>STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木紋、布紋同光效只供預覽。</p>
+</div>
+</section>
+</div>
+<footer><span>© Design Soul &nbsp; · &nbsp; Hong Kong</span><span>Code MIT &nbsp; / &nbsp; Design CC BY 4.0</span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/web/README.md" target="_blank" rel="noopener">試印指南 ↗</a></footer>
+</main>
+<script id="geometry">
+// Millimetres. CCW outlines, Z up. The same outlines drive the 3D view and both exporters.
+const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
+const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0});
+function validate(p){
+  if(p.gap>p.h-2*p.s-24)return '請縮短下方留空，燈罩最少要高 24 mm。';
+  if(p.mount!=='none' && p.bore>Math.min(p.w,p.d)-2*p.s)
+    return '孔徑太大，請減至 '+(Math.min(p.w,p.d)-2*p.s)+' mm 或加闊底框。';
+  return '';
+}
+function rectangle(w,d){
+  return [[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]];
+}
+function part(name,x,y,z,w,d,h,inset=0,bore=0){
+  let outer=rectangle(w,d),inner=[];
+  if(inset&&!bore)inner=rectangle(w-2*inset,d-2*inset);
+  if(bore){
+    const corners=outer;outer=[];
+    for(let i=0;i<128;i++){
+      const a=(i/64-.75)*Math.PI, j=i>>5,t=(i%32)/32;
+      outer.push(corners[j].map((v,k)=>v+(corners[(j+1)%4][k]-v)*t));
+      inner.push([Math.cos(a)*bore/2,Math.sin(a)*bore/2]);
+    }
+  }
+  return {name,x,y,z,w,d,h,outer,inner,bore};
+}
+function assembly(p){
+  const {w,d,h,s,t,gap}=p;
+  const parts=[part('base',0,0,0,w,d,s,s,p.mount==='none'?0:p.bore),
+    part('crown',0,0,h-s,w,d,s,s+3),
+    part('shade',0,0,s+gap,w-2*s-.6,d-2*s-.6,h-2*s-gap,t)];
+  for(const a of [-1,1])for(const b of [-1,1])
+    parts.push(part('post',a*(w-s)/2,b*(d-s)/2,s,s,s,h-2*s));
+  return parts;
+}
+function mesh(p,flat=false){
+  const n=p.outer.length, vertices=[],faces=[];
+  for(const loop of [p.outer,p.inner])for(const z of [0,p.h])for(const [x,y] of loop)
+    vertices.push(flat?(p.name==='post'?[z,x+p.w/2,y+p.d/2]:[x+p.w/2,y+p.d/2,z]):[x+p.x,y+p.y,z+p.z]);
+  function quad(a,b,c,d){faces.push([a,b,c],[c,d,a])}
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    quad(i,j,j+n,i+n);
+    if(p.inner.length){
+      quad(j+2*n,i+2*n,i+3*n,j+3*n);
+      quad(i+n,j+n,j+3*n,i+3*n);
+      quad(j,i,i+2*n,j+2*n);
+    }
+  }
+  if(!p.inner.length){quad(3,2,1,0);quad(4,5,6,7)}
+  return {vertices,faces};
+}
+function stl(p){
+  const {vertices,faces}=mesh(p,true),buf=new Uint8Array(84+50*faces.length),dv=new DataView(buf.buffer);
+  dv.setUint32(80,faces.length,true);
+  let off=84;
+  for(const f of faces){
+    const [a,b,c]=f.map(i=>vertices[i]),u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);
+    const normal=[0,1,2].map(i=>u[(i+1)%3]*v[(i+2)%3]-u[(i+2)%3]*v[(i+1)%3]);
+    for(const x of [...normal.map(x=>x/Math.hypot(...normal)),...a,...b,...c]){
+      dv.setFloat32(off,x,true);off+=4;
+    }
+    off+=2;
+  }
+  return buf;
+}
+// Minimal ZIP32 writer, stored entries. No remote libraries or upload of model data.
+function zip(files){
+  const data=[],directory=[],encode=s=>new TextEncoder().encode(s);
+  const pack=(...args)=>new Uint8Array(args.flatMap(n=>[n&255,n>>>8&255]));
+  const u32=n=>[n&65535,n>>>16];
+  let off=0,ds=0;
+  for(const [path,value] of Object.entries(files)){
+    const name=encode(path),bytes=typeof value==='string'?encode(value):value;
+    let crc=-1;
+    for(const b of bytes){crc^=b;for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+    const common=[20,0x800,0,0,33,...u32(~crc),...u32(bytes.length),...u32(bytes.length),name.length,0];
+    const local=pack(0x4b50,0x0403,...common);
+    const central=pack(0x4b50,0x0201,20,...common,0,0,0,0,0,...u32(off));
+    directory.push(central,name);ds+=central.length+name.length;
+    data.push(local,name,bytes);off+=local.length+name.length+bytes.length;
+  }
+  const n=directory.length/2;
+  return new Blob([...data,...directory,pack(0x4b50,0x0605,0,0,n,n,...u32(ds),...u32(off),0)],{type:'application/zip'});
+}
+const credit='Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/ (CC BY 4.0)';
+function exportParts(p){
+  const parts=assembly(p);
+  return zip({'base.stl':stl(parts[0]),'crown.stl':stl(parts[1]),'shade.stl':stl(parts[2]),'post-print-4.stl':stl(parts[3]),
+    'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\nPrint 4 posts, 1 of each other part. Glue shade under crown, then the posts in each corner. Check fit before bonding. Prototype only.\n柱件印四支，其餘各一件。先試拼，再將燈罩置中黏喺頂框下面，四角各黏一支柱，最後裝底框。圓孔只係預留位，未驗證配合。\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
+}
+function export3mf(p){
+  const parts=assembly(p);
+  const objects=parts.map((part,i)=>{
+    const m=mesh(part);
+    const points=m.vertices.map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
+    const tris=m.faces.map(f=>'<triangle v1="'+f[0]+'" v2="'+f[1]+'" v3="'+f[2]+'"/>').join('');
+    return '<object id="'+(i+1)+'" name="'+part.name+'" type="model"><mesh><vertices>'+points+'</vertices><triangles>'+tris+'</triangles></mesh></object>';
+  }).join('');
+  const refs=parts.map((_,i)=>'<component objectid="'+(i+1)+'"/>').join('');
+  return zip({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
+  '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rId1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
+  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+objects+'<object id="8" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="8"/></build></model>'});
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const woods=[['胡桃木','#67432e'],['白橡木','#c79a68'],['墨黑','#393333']];
+let p=defaults(),wood=0,lit=true,view='orbit',yaw=.73,pitch=.16;
+let seed=53;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+function makeTexture(kind){
+  const tile=document.createElement('canvas');tile.width=tile.height=512;
+  const c=tile.getContext('2d');
+  const img=c.createImageData(512,512);
+  for(let i=0;i<img.data.length;i+=4){
+    const v=rnd()<.5?255:0;
+    img.data[i]=img.data[i+1]=img.data[i+2]=v;
+    img.data[i+3]=rnd()*(kind==='wood'?20:27);
+  }
+  c.putImageData(img,0,0);
+  if(kind==='wood'){
+    for(let i=0;i<510;i++){
+      const x=rnd()*512,y=rnd()*512;
+      c.strokeStyle=rnd()<.6?'#25150626':'#ffdc9f18';
+      c.lineWidth=rnd()*2+.1;
+      c.beginPath();c.moveTo(x,-10);
+      c.bezierCurveTo(x+8,y/2,x-14,y,x+3,520);c.stroke();
+    }
+  }
+  if(kind==='linen'){
+    for(let k=0;k<2;k++){
+      c.translate(512,0);c.rotate(Math.PI/2);
+      for(let i=0;i<400;i++){
+        const x=rnd()*512,y=rnd()*512;
+        c.fillStyle=rnd()<.5?'#93532a28':'#fff8d944';
+        c.fillRect(x,y-260,rnd()*1.7+.3,rnd()*540);
+      }
+    }
+  }
+  return tile;
+}
+const tex={wood:makeTexture('wood'),linen:makeTexture('linen'),noise:makeTexture('noise')};
+function gradient(g,stops){
+  for(const [offset,color] of stops)g.addColorStop(offset,color);
+  return g;
+}
+function glow(x,y,w,h,color){
+  ctx.save();ctx.translate(x,y);ctx.scale(w,h);
+  ctx.fillStyle=gradient(ctx.createRadialGradient(0,0,0,0,0,1),[[0,color],[1,'transparent']]);
+  ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function trace(loop){
+  ctx.moveTo(...loop[0]);for(const point of loop.slice(1))ctx.lineTo(...point);ctx.closePath();
+}
+function render(){
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  if(!W||!H)return;
+  const dpi=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(W*dpi)||canvas.height!==Math.round(H*dpi)){
+    canvas.width=Math.round(W*dpi);canvas.height=Math.round(H*dpi);
+  }
+  ctx.setTransform(dpi,0,0,dpi,0,0);
+  const base=view==='base',split=view==='parts',s=p.s,small=H<530;
+  const model=assembly(validate(p)?{...p,gap:Math.min(p.gap,p.h-2*s-24),mount:'none'}:p);
+  const [bottom,top,shade,...posts]=model;
+  const spread=split?Math.max(p.w,p.d)*.22:0;
+  if(split){
+    top.z+=spread*1.4;shade.z+=spread*.4;
+    for(const a of posts){a.x+=Math.sign(a.x)*spread;a.y+=Math.sign(a.y)*spread;a.z+=spread*.6}
+  }
+  const C=Math.cos(yaw),S=Math.sin(yaw),E=Math.cos(pitch),T=Math.sin(pitch);
+  const w=p.w+2*spread,d=p.d+2*spread,h=base?s:p.h+spread*1.4;
+  const width=Math.abs(C)*w+Math.abs(S)*d,depth=Math.abs(S)*w+Math.abs(C)*d;
+  const zoom=Math.min(W*.79/width,H*(small?.66:.695)/(h*E+depth*T),Math.min(H,W)*.0065+3.5);
+  const cx=W/2,cy=H*(small?.515:.49),floor=cy+zoom*h*E/2;
+  const project=(x,y,z)=>[cx+zoom*(C*x+S*y),floor+zoom*(T*(S*x-C*y)-E*z)];
+  const ground=Math.max(H*.48,floor-depth*T*zoom*.55-H*.04);
+  ctx.fillStyle=gradient(ctx.createLinearGradient(0,0,W,H),lit?[[0,'#3a2e27'],[.5,'#785e4c'],[1,'#4c392d']]:[[0,'#655e54'],[.6,'#a79c8d'],[1,'#766a5b']]);
+  ctx.fillRect(0,0,W,H);
+  if(lit)glow(cx-W*.13,cy,W*.64,H*.68,'#ffbe7e6e');
+  if(!base&&pitch<.9){
+    ctx.fillStyle=gradient(ctx.createLinearGradient(0,ground,0,H),lit?[[0,'#91694b'],[1,'#39281f']]:[[0,'#9a8066'],[1,'#524739']]);
+    ctx.fillRect(0,ground,W,H-ground);
+    ctx.save();ctx.globalAlpha=.3;ctx.translate(0,H);ctx.rotate(-Math.PI/2);ctx.drawImage(tex.wood,0,0,H-ground,W);ctx.restore();
+    if(lit)glow(cx,floor,W*.54,Math.max(H*.15,zoom*depth*T),'#ffd799de');
+  }
+  ctx.save();ctx.globalAlpha=.26;ctx.fillStyle=ctx.createPattern(tex.noise,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
+  const foot=bottom.outer.map(([x,y])=>project(x,y,0));
+  ctx.save();ctx.shadowColor='#1c0f08b0';ctx.shadowBlur=17*dpi;ctx.shadowOffsetY=5*dpi;
+  ctx.lineJoin='round';ctx.lineWidth=Math.max(1,s*zoom*.6);ctx.strokeStyle='#2514089c';ctx.beginPath();trace(foot);ctx.stroke();ctx.restore();
+  if(lit&&!base){
+    const center=project(0,0,shade.z+shade.h*.44);
+    glow(...center,width*zoom*.88,(shade.h*E+depth*T)*zoom*.82,'#ffbb5960');
+  }
+  function paintPart(a){
+    const paper=a.name==='shade',post=a.name==='post';
+    const map=(loop,z)=>loop.map(([x,y])=>project(x+a.x,y+a.y,z+a.z));
+    const outer=rectangle(a.w,a.d);
+    const inner=a.inner;
+    const oTop=map(outer,a.h),iTop=map(inner,a.h);
+    const tint=woods[wood][1];
+    function side(loop,inside){
+      const lo=map(loop,0),hi=map(loop,a.h);
+      for(let i=0;i<loop.length;i++){
+        const j=(i+1)%loop.length;
+        const dx=loop[j][0]-loop[i][0],dy=loop[j][1]-loop[i][1],length=Math.hypot(dx,dy);
+        const dot=(dy*S+dx*C)/length;
+        if((inside?-dot:dot)<.00001||E<.0001)continue;
+        const A=hi[i],B=hi[j],D=lo[i];
+        ctx.save();ctx.transform((B[0]-A[0])/length,(B[1]-A[1])/length,(D[0]-A[0])/a.h,(D[1]-A[1])/a.h,A[0],A[1]);
+        function fill(style){ctx.fillStyle=style;ctx.fillRect(0,0,length,a.h)}
+        if(paper){
+          fill(gradient(ctx.createLinearGradient(0,0,0,a.h),lit?
+          [[0,'#bb8860'],[.085,'#efd0a7'],[.4,'#ffedca'],[.75,'#fff4db'],[.98,'#ffdbac'],[1,'#c28f63']]:
+          [[0,'#99856e'],[.12,'#d0bd9f'],[.9,'#ddcaae'],[1,'#b49b80']]));
+          fill(gradient(ctx.createLinearGradient(0,0,length,0),[[0,'#73361555'],[.18,'#984f2208'],[.6,'#fff5da44'],[.92,'#9a501310'],[1,'#83452242']]));
+          ctx.globalAlpha=.86;ctx.drawImage(tex.linen,0,0,length,a.h);ctx.globalAlpha=1;
+          if(i%2)fill('#9a47121f');
+          if(inside)fill(lit?'#ffc36a4a':'#3e2f2444');
+          if(lit)fill('rgba(101,50,24,'+Math.max(0,(p.t-1)*.14)+')');
+        }else{
+          fill(tint);
+          if(inside)fill(lit?'#feac5a40':'#22181242');
+          else fill(i%2?'#210f0644':'#ffc07812');
+          if(post){
+            fill(gradient(ctx.createLinearGradient(0,0,0,a.h),[[0,'#1a080768'],[.61,'#0000'],[.82,lit?'#f99c4338':'#0000'],[1,'#1a080738']]));
+            ctx.drawImage(tex.wood,0,0,Math.min(length*7,512),512,0,0,length,a.h);
+          }else if(!a.bore||!inside){
+            ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
+            ctx.drawImage(tex.wood,0,0,Math.min(a.h*7,512),512,0,0,a.h,length);ctx.restore();
+          }
+          ctx.fillStyle='#ffdda630';ctx.fillRect(0,0,.42,a.h);ctx.fillRect(0,0,length,.35);
+          ctx.fillStyle='#1e0f0936';ctx.fillRect(length-.4,0,.4,a.h);ctx.fillRect(0,a.h-.35,length,.35);
+        }
+        ctx.restore();
+      }
+    }
+    if(inner.length)side(inner,true);
+    side(outer,false);
+    if(T>.00001){
+      ctx.save();ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.clip('evenodd');
+      ctx.fillStyle=paper?'#ffe5bc':tint;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle=lit&&a.name==='base'?'#ffc07855':'#ffd6a32d';ctx.fillRect(0,0,W,H);
+      ctx.globalAlpha=.64;ctx.fillStyle=ctx.createPattern(tex.wood,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
+      ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.lineWidth=.65;ctx.strokeStyle='#ffe5b954';ctx.stroke();
+    }
+  }
+  paintPart(bottom);
+  if(!base){
+    const rank=a=>a.x*S-a.y*C;
+    const sorted=posts.slice().sort((a,b)=>rank(a)-rank(b));
+    sorted.filter(a=>rank(a)<0).forEach(paintPart);
+    paintPart(shade);
+    sorted.filter(a=>rank(a)>=0).forEach(paintPart);
+    paintPart(top);
+  }
+  if(base||view==='front'){
+    ctx.font='12px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff7e4';
+    const X=cx-width*zoom/2,Y=cy-(h*E+depth*T)*zoom/2;
+    function dim(x,y,dist,value,rotate){
+      ctx.save();ctx.translate(x,y);if(rotate)ctx.rotate(-Math.PI/2);
+      const gap=ctx.measureText(value).width/2+6;
+      ctx.strokeStyle='#fff5dcab';ctx.lineWidth=1;ctx.beginPath();
+      if(gap<dist/2)for(const sign of [-1,1]){
+        const t=sign*dist/2;ctx.moveTo(sign*gap,0);ctx.lineTo(t,0);ctx.moveTo(t,-4);ctx.lineTo(t,4)
+      }
+      ctx.stroke();ctx.fillText(value,0,0);ctx.restore();
+    }
+    dim(cx,Y-14,width*zoom,p.w+' mm',false);
+    dim(X-16,cy,(cy-Y)*2,(base?p.d:p.h)+' mm',true);
+    if(base){
+      const label=bottom.bore?'Ø '+p.bore+' mm':'通底';
+      const size=ctx.measureText(label).width+16;
+      ctx.fillStyle='#2a1c14da';ctx.fillRect(cx-size/2,cy-11,size,22);ctx.fillStyle='#fff';ctx.fillText(label,cx,cy);
+    }
+  }
+}
+let frame=0;
+function draw(){
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()});
+}
+const controls={};
+const labels=['外闊','外深','總高','下方留空','框柱粗度','罩壁厚度','圓孔直徑'];
+const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',0,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1]];
+for(const [i,[key,min,max,step]] of fields.entries()){
+  const row=document.createElement('div');row.className='slider';
+  row.innerHTML='<label for="'+key+'">'+labels[i]+'</label><input type="range" aria-label="'+labels[i]+'滑桿"><input type="number" id="'+key+'" inputmode="decimal" aria-label="'+labels[i]+'毫米">';
+  $(key==='bore'?'#opening':'#sliders').append(row);
+  const [slider,num]=row.querySelectorAll('input');
+  controls[key]=[slider,num];
+  for(const input of [slider,num]){
+    input.min=min;input.max=max;input.step=step;
+    const change=final=>{
+      if(!final && (input.value===''||+input.value<min||+input.value>+input.max))return;
+      let v=input.value===''?p[key]:+input.value;
+      v=Math.min(+input.max,Math.max(min,v));
+      p[key]=Number((Math.round(v/step)*step).toFixed(1));
+      if(key==='bore'&&p.bore!==bores[p.mount])p.mount='custom';
+      update(final?null:input);
+    };
+    input.oninput=()=>change(false);
+    input.onchange=()=>change(true);
+    input.onblur=()=>change(true);
+    input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
+  }
+}
+function pressed(el,on){el.setAttribute('aria-pressed',String(on))}
+woods.forEach(([name,color],i)=>{
+  const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--tone',color);
+  b.onclick=()=>{wood=i;update()};$('#wood').append(b);
+});
+all('#presets button').forEach((b,i)=>b.onclick=()=>{
+  [p.w,p.d,p.h,p.gap,p.s,p.t]=presets[i];setView('orbit');update();
+});
+function update(editing){
+  const maxGap=p.h-2*p.s-24;
+  p.gap=Math.min(maxGap,p.gap);
+  for(const [key,[r,n]] of Object.entries(controls)){
+    if(key==='bore'&&p.mount==='none')continue;
+    if(key==='gap')r.max=n.max=maxGap;
+    r.value=p[key];if(n!==editing)n.value=p[key];
+    r.style.setProperty('--pos',(100*(p[key]-r.min)/(r.max-r.min))+'%');
+  }
+  all('#presets button').forEach((b,i)=>pressed(b,presets[i].every((v,j)=>v===p[fields[j][0]])));
+  all('#wood button').forEach((b,i)=>pressed(b,i===wood));
+  $('#material').textContent=woods[wood][0];$('#mount').value=p.mount;
+  $('#opening').hidden=p.mount==='none';
+  $('#info').textContent=p.mount==='none'?'中央通空，無底板、無固定環。可揀「底座俯視」檢查開口。':'底板厚 '+p.s+' mm，只留圓孔。預設孔徑未核實，請量實物並自行預留公差。';
+  $('#measure').textContent=[p.w,p.d,p.h].join(' × ')+' mm';
+  const error=validate(p);
+  $('#notice').textContent=error||(Math.max(p.w,p.d,p.h-2*p.s)>250?'有分件長過 250 mm，請核對打印範圍。':'');
+  $('#stl').disabled=$('#mf').disabled=!!error;
+  pressed($('#light'),lit);$('#light span').textContent=lit?'亮燈':'熄燈';
+  draw();
+}
+function markView(){
+  all('[data-view]').forEach(b=>pressed(b,b.dataset.view===view));
+  $('.hint').textContent=view==='base'?'只顯示底框':view==='parts'?'拆件示意 · 拖動旋轉':'拖動旋轉 · 方向鍵微調';
+}
+function setView(v){
+  view=v;yaw=v==='front'||v==='base'?0:.73;
+  pitch=v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
+  markView();draw();
+}
+all('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('#mount').onchange=e=>{p.mount=e.target.value;p.bore=bores[p.mount];setView('base');update()};
+$('#light').onclick=()=>{lit=!lit;update()};
+$('#reset').onclick=()=>{p=defaults();lit=true;wood=0;setView('orbit');update()};
+function orbit(dx,dy){
+  if(view==='base')return;
+  if(view==='front'){view='orbit';markView()}
+  yaw+=dx;pitch=Math.max(0,Math.min(1.42,pitch+dy));draw();
+}
+let dragging;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);dragging=[e.clientX,e.clientY]};
+canvas.onpointermove=e=>{
+  if(!dragging)return;
+  orbit((e.clientX-dragging[0])*.011,(e.clientY-dragging[1])*.008);
+  dragging=[e.clientX,e.clientY];
+};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{dragging=null};
+canvas.onkeydown=e=>{
+  const a={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowDown:[0,.08],ArrowUp:[0,-.08]}[e.key];
+  if(a){e.preventDefault();orbit(...a)}
+};
+function download(mf){
+  if(validate(p))return;
+  const file=mf?export3mf(p):exportParts(p),url=URL.createObjectURL(file);
+  const link=document.createElement('a');
+  link.href=url;link.download='andon-'+[p.w,p.d,p.h].join('x')+'-'+p.mount+(p.bore?'-'+p.bore:'')+(mf?'.3mf':'-stl.zip');
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('#stl').onclick=()=>download(false);$('#mf').onclick=()=>download(true);
+new ResizeObserver(draw).observe(canvas);update();
+</script>
+</html>

@@ -4,6 +4,14 @@
 
 [English](README.md)
 
+## 日式行燈
+
+**[開啟網頁即時 3D 設計器](https://ondondon.github.io/design-soul-lamps/)** · [試印指南同原始碼](web/README.md)
+
+用滑桿或者輸入數字調整闊、深、高同框柱比例。可選無接口通底或自訂圓孔，下載分件 STL 或組裝 3MF。孔徑未核實，模型未經試印。
+
+## OpenSCAD 燈罩系列
+
 ![風格預設](images/preview.png)
 
 *侘寂 · 日式直紋 · 奶油扭紋 · 多面切角 · 包浩斯錐形*

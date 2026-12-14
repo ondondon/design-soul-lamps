@@ -4,6 +4,14 @@
 
 [繁體中文](README.zh-HK.md)
 
+## Andon · Japanese lantern
+
+**[Open the live 3D designer](https://ondondon.github.io/design-soul-lamps/)** · [Print guide and source](web/README.md)
+
+Change width, depth, height and frame proportions. Choose an open base or a customisable circular opening. Download separate STL parts or an assembled 3MF. The mount holes are provisional and the design has not been test printed.
+
+## OpenSCAD collection
+
 ![Style presets](images/preview.png)
 
 *Wabi · Japanese Ribbed · Cream Twist · Faceted Crystal · Bauhaus Cone*
@@ -55,7 +63,7 @@ scad/
   shades/table_shade.json   # presets (same as presets/styles.json)
 presets/styles.json     # interior-style presets
 docs/                   # interfaces, print guide, roadmap
-web/                    # browser-based generator (planned)
+web/                    # Andon guide and tests (app in docs/index.html)
 exports/                # your local STL/3MF output (git-ignored)
 images/                 # README images
 ```
@@ -67,7 +75,7 @@ images/                 # README images
 - [ ] Matching bases (weighted table base, pendant canopy)
 - [ ] Pendant and wall-sconce shades
 - [ ] Light guide: room + mood → shape, wall and filament
-- [ ] Web generator: sliders in the browser, one-click 3MF download
+- [x] Andon web designer with sliders, STL parts and 3MF download
 - [ ] MakerWorld listings with print profiles
 
 See [docs/roadmap.md](docs/roadmap.md).
