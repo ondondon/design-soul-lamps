@@ -339,7 +339,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='6';
+const linkVersion='7';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -838,6 +838,207 @@ const latticeStyles=L({"none": "None", "corner": "Corners", "offset": "Offset", 
     {"none":"Aucune","corner":"Angles","offset":"Décalé","shoji":"Shoji","slats":"Lattes","bands":"Traverses","twin":"Duo","well":"Carrés"},
     {"none":"Ohne","corner":"Ecken","offset":"Versatz","shoji":"Shoji","slats":"Latten","bands":"Quer","twin":"Doppelt","well":"Raster"});
 latticeStyles.asanoha=L('Asanoha','麻之葉','麻叶纹','麻の葉','아사노하','麻之葉','Asanoha','Asanoha','Asanoha');
+latticeStyles.seigaiha=L('Seigaiha','青海波','青海波','青海波','청해파','青海波','Olas','Vagues','Wellen');
+latticeStyles.hanami=L('Sakura waves','櫻花青海波','樱花青海波','桜と波','벚꽃 물결','櫻花青海波','Flor y ola','Fleurs et vagues','Blütenwellen');
+latticeStyles.sakura=L('Sakura boughs','櫻花枝','樱花枝','桜の枝','벚꽃 가지','櫻花枝','Cerezos','Cerisiers','Kirschzweig');
+const curves=['seigaiha','hanami','sakura'];
+const ornate=o=>o.style==='asanoha'||curves.includes(o.style);
+const curveCache=new Map();
+// Sample a union of arcs, blossoms and stems in panel millimetres. Horizontal
+// runs keep overlaps solid. Only the contour is needed for the canvas and SVG.
+function curvedGrid(W,H,opt,bar){
+  const key=[W,H,opt.style,opt.spacing,bar].join('/');
+  if(curveCache.has(key))return curveCache.get(key);
+  const waves=opt.style!=='sakura',flowers=opt.style!=='seigaiha';
+  const line=Math.max(1,bar*.48),rim=Math.max(2.2,bar);
+  const R=Math.max([18,14,10.5][opt.spacing],line*7,Math.sqrt(W*H/420));
+  const step=Math.min(line/5,Math.max(.14,R/112,Math.sqrt(W*H/1700000)));
+  const nx=Math.ceil(W/step),ny=Math.ceil(H/step),dx=W/nx,dy=H/ny;
+  const rows=Array.from({length:ny},()=>new Uint8Array(nx));
+  // A wave belongs to the lowest circle covering the sample. Staggering
+  // the centres by half a repeat hides the feet of each concentric fan.
+  if(waves){
+    // Drift sideways through the height. Vary the crest line across the
+    // width so each fan leans into the next without breaking its arcs.
+    const rise=.62*R;
+    const bend=Float64Array.from({length:nx},(_,i)=>R*(.26+.25*Math.sin((i+.5)*dx*1.12/R)));
+    for(let j=0;j<ny;j++){
+      const y=(j+.5)*dy,drift=.39*R*Math.sin(.63*y/R);
+      for(let i=0;i<nx;i++){
+        const h=y+bend[i],level=Math.floor(h/rise),v=h-level*rise;
+        const x=Math.abs((i+.5)*dx-W/2+drift),u=Math.abs((x+(level%2?0:R))%(2*R)-R);
+        let d=Math.hypot(R-u,v+rise);
+        if(d>R)d=Math.hypot(u,v);
+        if(d>R)d=Math.hypot(R-u,rise-v);
+        if(d>R-line||(d>R/8&&Math.abs(d-Math.round(4*d/R)*R/4)<line/2))rows[j][i]=1;
+      }
+    }
+  }
+  if(flowers){
+    const cols=Math.max(1,Math.round(W/(R*(waves?4.8:2.65)))),pitch=W/cols;
+    const stem=(i,y)=>(i+.5)*pitch+pitch*(waves
+      ? .29*Math.sin(y*1.07/R+i*2) : .14*Math.sin(y*2.6/pitch+i*2));
+    function blossom(cx,cy,r,angle){
+      for(let j=Math.max(0,Math.floor((cy-r)/dy));j<ny&&j*dy<cy+r;j++){
+        const y=(j+.5)*dy-cy;
+        for(let i=Math.max(0,Math.floor((cx-r)/dx));i<nx&&i*dx<cx+r;i++){
+          const x=(i+.5)*dx-cx,d=Math.hypot(x,y);
+          const a=Math.abs(Math.sin(2.5*(Math.atan2(y,x)-angle)));
+          const edge=r*(.27+.73*Math.sqrt(1-a*a)-.16*Math.max(0,1-a*5));
+          if(d<edge)rows[j][i]=d<r*.115?0:1;
+        }
+      }
+    }
+    for(let i=0;i<cols;i++){
+      if(!waves)for(let j=0;j<ny;j++){
+        const x=stem(i,(j+.5)*dy);
+        rows[j].fill(1,Math.round((x-line*.72)/dx),Math.round((x+line*.72)/dx));
+      }
+      // A pair of alternating lanceolate leaves between the blossoms.
+      function leaf(y,sign,length){
+        const base=stem(i,y);
+        for(let j=Math.floor(y/dy);j<ny;j++){
+          const t=((j+.5)*dy-y)/length;
+          if(t>1)break;
+          if(t<0)continue;
+          const x=base+sign*t*length*1.3,v=length*.36*Math.sin(Math.PI*t)**.75;
+          const radius=Math.max(.55*line,v);
+          rows[j].fill(1,Math.max(0,Math.round((x-radius)/dx)),Math.min(nx,Math.round((x+radius)/dx)));
+        }
+      }
+      const count=Math.max(1,Math.round(H/(R*(waves?1.84:2.5))));
+      const height=k=>(k+.5+(count>1 ? .18*Math.sin(4*i+2*k):0))*H/count;
+      for(let k=0;k<count;k++){
+        const y=height(k);
+        if(!waves&&k+1<count){
+          const side=(k+i)%2?1:-1,gap=height(k+1)-y;
+          if(gap>R*1.9){
+            leaf(y+gap*.39,side,Math.min(.19*pitch,.18*gap));
+            leaf(y+gap*.47,-side,Math.min(.14*pitch,.14*gap));
+          }
+        }
+        const size=Math.min(pitch*.35,R*.86,H/count*(waves ? .46:.37));
+        blossom(stem(i,y),y,size*[1,.68,.86][(i+k)%3],i*2.3+k*1.7);
+      }
+    }
+  }
+  const rx=Math.ceil(rim/dx),ry=Math.ceil(rim/dy);
+  for(const [j,row] of rows.entries()){
+    if(j<ry||j>=ny-ry)row.fill(1);
+    else {row.fill(1,0,rx);row.fill(1,nx-rx)}
+  }
+  // A clipped petal or an isolated dot would be a loose part. Keep only
+  // material with an edge-connected route to the outer frame.
+  const queue=new Uint32Array(nx*ny);
+  let head=0,tail=0;
+  function visit(x,y){
+    if(rows[y][x]===1){rows[y][x]=2;queue[tail++]=y*nx+x}
+  }
+  visit(0,0);
+  while(head<tail){
+    const n=queue[head++],x=n%nx,y=Math.floor(n/nx);
+    if(x)visit(x-1,y);
+    if(x+1<nx)visit(x+1,y);
+    if(y)visit(x,y-1);
+    if(y+1<ny)visit(x,y+1);
+  }
+  for(const row of rows)for(let i=0;i<nx;i++)if(row[i]===1)row[i]=0;
+  const grid=contourRuns(rows,dx,dy,W,H);
+  if(curveCache.size>=6)curveCache.delete(curveCache.keys().next().value);
+  curveCache.set(key,grid);
+  return grid;
+}
+// Sweep from bottom to top. At a split or merge both sides of the seam
+// share every endpoint. Between seams simplify the two edges together.
+function contourRuns(rows,dx,dy,W,H){
+  const tracks=[],nx=rows[0].length;
+  let prev=[];
+  for(let j=0;j<=rows.length;j++){
+    const row=rows[j],next=[];
+    if(row){
+      // Close diagonal point contacts and single-sample slits.
+      for(let i=1;i<nx-1;i++)if(!row[i]&&((row[i-1]&&row[i+1])||
+        (j&&rows[j-1][i]&&((row[i-1]&&!rows[j-1][i-1])||(row[i+1]&&!rows[j-1][i+1])))))row[i]=1;
+      for(let i=0;i<nx;){
+        if(!row[i]){i++;continue}
+        const a=i;
+        while(i<nx&&row[i])i++;
+        next.push({a,b:i,links:[]});
+      }
+    }
+    let start=0;
+    for(const run of next){
+      while(start<prev.length&&prev[start].b<=run.a)start++;
+      for(let k=start;k<prev.length&&prev[k].a<run.b;k++){
+        run.links.push(prev[k]);prev[k].links.push(run);
+      }
+    }
+    const seam=r=>[r.a,...r.links.flatMap(q=>[q.a,q.b]).filter(x=>x>r.a&&x<r.b),r.b];
+    const match=r=>r.links.length===1&&r.links[0].links.length===1;
+    for(const r of prev)if(!match(r)){
+      r.track.end=seam(r);r.track.path.push([r.a,r.b,j]);
+    }
+    for(const r of next){
+      if(match(r))r.track=r.links[0].track;
+      else{
+        r.track={start:seam(r),path:[[r.a,r.b,j]]};
+        tracks.push(r.track);
+      }
+      r.track.path.push([r.a,r.b,j+.5]);
+    }
+    for(const r of next)r.links=[];
+    prev=next;
+  }
+  const vertices=[],faces=[],ids=new Map(),boundary=new Map();
+  function point(x,y){
+    const id=(nx+1)*2*y+x;
+    if(!ids.has(id))ids.set(id,vertices.push([x===nx?W:x*dx,y===rows.length?H:y*dy])-1);
+    return ids.get(id);
+  }
+  function tri(a,b,c){
+    faces.push([a,b,c]);
+    for(const [i,j] of [[a,b],[b,c],[c,a]]){
+      if(!boundary.delete(j+','+i))boundary.set(i+','+j,[i,j]);
+    }
+  }
+  for(const {start,end,path} of tracks){
+    function section(lo,hi){
+      const [a,b,y]=path[lo],[c,d,z]=path[hi];
+      let worst=.89,split=0;
+      for(let k=lo+1;k<hi;k++){
+        const [u,v,t]=path[k],f=(t-y)/(z-y);
+        const error=Math.max(Math.abs(u-a-(c-a)*f),Math.abs(v-b-(d-b)*f));
+        if(error>worst){split=k;worst=error}
+      }
+      if(split){section(lo,split);section(split,hi);return}
+      const bottom=(lo?[a,b]:start).map(x=>point(x,y));
+      const top=(hi===path.length-1?end:[c,d]).map(x=>point(x,z));
+      for(let i=1;i<bottom.length;i++)tri(bottom[i-1],bottom[i],top[0]);
+      for(let i=1;i<top.length;i++)tri(top[i],top[i-1],bottom.at(-1));
+    }
+    section(0,path.length-1);
+  }
+  const edges=new Map(boundary.values()),holes=[];
+  if(edges.size!==boundary.size)throw Error('Pinched lattice');
+  while(edges.size){
+    const start=edges.keys().next().value,loop=[];
+    let i=start;
+    do{
+      if(!edges.has(i))throw Error('Open lattice');
+      loop.push(vertices[i]);
+      const next=edges.get(i);edges.delete(i);i=next;
+    }while(i!==start);
+    if(!loop.some(([x])=>x===0))holes.push(loop);
+  }
+  return {vertices,faces,holes,border:[...boundary.values()]};
+}
+function curvedMesh(a,flat){
+  const g=a.kumiko,n=g.vertices.length,vertices=[],faces=[];
+  for(const t of [0,a.depth])for(const [x,y] of g.vertices)vertices.push(flat?[x,y,t]:panelPoint(a,x,y,t));
+  for(const [i,j,k] of g.faces)faces.push([i,k,j],[n+i,n+j,n+k]);
+  for(const [i,j] of g.border)faces.push([i,j,n+j],[i,n+j,n+i]);
+  return {vertices,faces};
+}
 // Each cell shares entire edges with its neighbours. A selected cell is split
 // into three triangles at its centroid. Insets form the printable apertures.
 function kumiko(W,H,opt,bar){
@@ -949,6 +1150,8 @@ function grilleLayout(W,H,opt,bar){
 function grillePart(p,i){
   const a=wallPart(p,i,0),opt=p[a.axis]??latticeOptions();
   if(opt.style==='none')return null;
+  if(curves.includes(opt.style))return {...a,tone:opt.tone<0?p.wood:opt.tone,rects:[],
+    kumiko:curvedGrid(a.w,a.h,opt,p.bar)};
   const leaf=opt.style==='asanoha';
   return {...a,tone:opt.tone<0?p.wood:opt.tone,rects:leaf?[]:grilleLayout(a.w,a.h,opt,p.bar),
     ...(leaf?{kumiko:kumiko(a.w,a.h,opt,p.bar)}:{})};
@@ -959,6 +1162,7 @@ function panelPoint(a,u,v,t){
 // Exact planar union on the sorted rectangle edges. Only expose boundary faces,
 // so every intersection prints solid without coincident internal shells.
 function grilleMesh(a,flat){
+  if(a.kumiko?.border)return curvedMesh(a,flat);
   if(a.kumiko)return kumikoMesh(a,flat);
   const axis=k=>[...new Set(a.rects.flatMap(r=>[r[k],r[k+2]]))].sort((x,y)=>x-y);
   const xs=axis(0),ys=axis(1),cells=new Set(),vertices=[],faces=[],ids=new Map();
@@ -1259,6 +1463,16 @@ const timberText={
   'stack':L("Shade levels · Repeat rails, pins, slotted posts and panels from bottom to top. Tray on first level only. Check stability before adding the next level.", "罩身層數・由下而上重複橫木、方榫、導槽柱及罩片。托板只放首層。確認穩定後才疊下一層。", "罩身层数・自下而上重复横木、方榫、导槽柱和罩片。托板只放首层。确认稳定后再叠下一层。", "段・下から桟、角ダボ、柱とパネルを繰り返します。トレイは最下段のみ。各段の安定を確認。", "단 · 아래부터 가로대, 핀, 기둥과 패널을 반복하세요. 트레이는 첫 단만. 매 단의 안정성을 확인하세요.", "層燈罩・由下向上逐層裝橫木、方榫、滑槽柱同罩片。淨係第一層放托板。每層企穩先好再疊。", "niveles · Repite listones, espigas, postes y paneles desde abajo. Soporte solo en el primero. Comprueba la estabilidad de cada nivel.", "étages · Répétez traverses, chevilles, montants et panneaux depuis le bas. Support au premier étage seulement. Vérifiez la stabilité à chaque étape.", "Ebenen · Von unten Leisten, Stifte, Pfosten und Platten wiederholen. Halter nur unten. Jede Ebene auf Stand prüfen."),
   'room':L("The preview bulb exceeds the bottom section. Increase section height.", "燈膽超出底層，請增加單層高度。", "灯泡超出底层，请增加单层高度。", "電球が下段を超えます。段を高くしてください。", "전구가 첫 단보다 높습니다. 단 높이를 늘리세요.", "燈膽高過底層，請加高每層。", "La bombilla supera el primer tramo. Aumenta su altura.", "Ampoule trop haute. Augmentez la hauteur du premier étage.", "Lampe zu hoch. Segmenthöhe erhöhen."),
   'woodSize':L("Core dimensions exclude the ends. Overall size", "輸入尺寸不含伸出部分。整體尺寸", "输入尺寸不含伸出部分。整体尺寸", "入力寸法は突き出しを除きます。外形寸法", "입력 치수는 돌출부 제외. 전체 크기", "填嘅尺寸未計出頭位。連埋兩頭", "Las medidas excluyen salientes. Total", "Mesures hors saillies. Total", "Eingabe ohne Überstände. Gesamt"),
+  'curveCopies':L(
+    "Print two copies of each grille file flat per level. Check the thin curves in the slicer preview.",
+    "每層每個格柵檔案平印兩件。請在切片預覽中檢查幼細曲線。",
+    "每层每个格栅文件平印两件。请在切片预览中检查细曲线。",
+    "各段で格子の各ファイルを2枚ずつ平置きで印刷します。細い曲線はスライサーで確認してください。",
+    "각 단에 격자 파일별로 두 장씩 눕혀 출력하세요. 슬라이서에서 가는 곡선을 확인하세요.",
+    "每層每個格柵檔平印兩塊。切片時放大睇吓啲幼線有冇斷開。",
+    "Imprime dos copias planas por archivo y nivel. Revisa las curvas finas en la vista previa del laminador.",
+    "Imprimez chaque grille deux fois à plat par étage. Vérifiez les courbes fines dans l’aperçu du trancheur.",
+    "Pro Ebene jede Gitterdatei zweimal flach drucken. Prüfe die feinen Kurven in der Slicer-Vorschau."),
   'copies':L("Print each grille file twice per level, flat. Leaves use 60% of the bar width.", "每層各款格柵平印兩件。麻葉線寬為條寬的 60%。", "每层每款格栅平印两件。麻叶线宽为条宽的 60%。", "格子は各段で各ファイルを2枚ずつ平らに印刷。麻の葉の線幅は桟幅の60%。", "각 단마다 격자 파일별로 두 개씩 평평하게 출력하세요. 잎 무늬 선은 살 폭의 60%입니다.", "每層每款間格平印兩塊。麻葉線闊係條闊嘅 60%。", "Imprime dos copias planas por archivo y nivel. Las hojas usan el 60 % del ancho.", "Imprimez chaque grille deux fois à plat par étage. Traits des feuilles à 60 % de la largeur.", "Je Ebene zwei Exemplare pro Gitterdatei flach drucken. Blattlinien haben 60 % der Stabbreite.")
 };
 function pCount(a,model){
@@ -1556,6 +1770,15 @@ function designCode(design){
     const body='M'+shareAlphabet[b]+shareAlphabet[z>>6]+shareAlphabet[z&63]+raw;
     return body+shareChecksum(body);
   }
+  // S wraps the frozen A/J/K codec. Two bits per pair, with zero
+  // preserving the original pattern (including an editable Asanoha).
+  const ids=[design.front,design.side].map(o=>1+curves.indexOf(o.style));
+  if(ids.some(Boolean)){
+    const base={...design};
+    for(const [i,key] of ['front','side'].entries())if(ids[i])base[key]={...design[key],style:'none'};
+    const body='S'+shareAlphabet[ids[0]+4*ids[1]]+designCode(base).slice(0,-2);
+    return body+shareChecksum(body);
+  }
   const e=design.reach??0;
   if(e&&(!Number.isInteger(e)||e<6||e>16||design.gap<design.s+14))throw Error('Invalid joinery dimensions');
   let flags=0,edits=[];
@@ -1585,9 +1808,23 @@ function validateEdits(design){
   }
 }
 function readDesign(code,nested=false){
-  if(code.length>230||!/^[AJKM][0-9a-zA-Z_~-]+$/.test(code)||shareChecksum(code.slice(0,-2))!==code.slice(-2))throw Error('Damaged link');
+  if(code.length>230||!/^[AJKMS][0-9a-zA-Z_~-]+$/.test(code)||shareChecksum(code.slice(0,-2))!==code.slice(-2))throw Error('Damaged link');
+  if(code[0]==='S'){
+    const flags=shareAlphabet.indexOf(code[1]),raw=code.slice(2,-2);
+    if(flags<1||flags>15||!/^[AJK]/.test(raw))throw Error('Invalid lattice');
+    const design=readDesign(raw+shareChecksum(raw),nested);
+    for(const [i,key] of ['front','side'].entries()){
+      const id=(flags>>(2*i))&3;
+      if(id){
+        if(design[key].style!=='none')throw Error('Conflicting lattice');
+        design[key].style=curves[id-1];
+      }
+    }
+    if(designCode(design)!==code)throw Error('Invalid lattice');
+    return design;
+  }
   if(code[0]==='M'){
-    if(!/^M[0-7][a-zA-Z0-9_-]{2}[JK]/.test(code))throw Error('Invalid stack');
+    if(!/^M[0-7][a-zA-Z0-9_-]{2}[JKS]/.test(code))throw Error('Invalid stack');
     const raw=code.slice(4,-2),design=readDesign(raw+shareChecksum(raw),true);
     design.bed=beds[+code[1]];
     design.h=95+64*shareAlphabet.indexOf(code[2])+shareAlphabet.indexOf(code[3]);
@@ -2610,7 +2847,8 @@ function frameUI(){
   size.textContent=timberText.woodSize+' '+[p.w+2*e,p.d+2*e,overallHeight(p)].join(' × ')+' mm';
   const info=$('#panelSummary + p');
   info.dataset.original??=info.textContent;
-  info.textContent=p.bed||[p.front,p.side].some(o=>o.style==='asanoha')?timberText.copies:info.dataset.original;
+  info.textContent=[p.front,p.side].some(o=>curves.includes(o.style))?timberText.curveCopies:
+    p.bed||[p.front,p.side].some(o=>o.style==='asanoha')?timberText.copies:info.dataset.original;
   $('#stackNote').textContent=count+' '+timberText.stack+' · '+(stride-p.s).toFixed(1)+' mm';
   for(const input of controls.h)input.max=p.bed?960:450;
   for(const input of controls.gap)input.min=e?p.s+14:4;
@@ -2707,6 +2945,10 @@ for(const [id,label] of Object.entries(latticeStyles)){
   b.innerHTML='<svg viewBox="0 0 88 120" aria-hidden="true"><rect width="88" height="120" fill="#f8e6bf"/>'+
     bars.map(([x,y,r,t])=>'<rect x="'+x+'" y="'+(120-t)+'" width="'+(r-x)+'" height="'+(t-y)+'" fill="#644130"/>').join('')+'</svg>'+label;
   if(id==='asanoha')b.innerHTML='<svg viewBox="0 0 88 120" aria-hidden="true"><rect width="88" height="120" fill="#644130"/>'+leafSvg(kumiko(88,120,{spacing:0},4))+'</svg>'+label;
+  if(curves.includes(id)){
+    const grid=curvedGrid(88,120,{style:id,spacing:0},2.6);
+    b.innerHTML='<svg viewBox="0 0 88 120" aria-hidden="true"><rect width="88" height="120" fill="#644130"/><g transform="translate(0 120) scale(1 -1)">'+leafSvg(grid)+'</g></svg>'+label;
+  }
   b.onclick=()=>gridEdit('style',id);$('#grillePicker').append(b);
 }
 for(const [i,[label,color]] of [[L('Match frame',"跟木框",'跟木框','枠と同じ','프레임과 같게',
@@ -3012,7 +3254,7 @@ async function download(mode,row){
       const {front,side,wood,pattern,density,w,d,h,mount,bore,bar}=design;
       const lattice=[front,side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?wood:o.tone)).join('-');
       const prefix=lattice==='none-none'?'':lattice+'-'+bar+'mm-';
-      const edits=[front,side].some(o=>o.style==='asanoha')?'k'+shareChecksum(designCode(design))+'-':'';
+      const edits=[front,side].some(ornate)?'k'+shareChecksum(designCode(design))+'-':'';
       const name='andon-'+variant+'-'+edits+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+(design.mount==='bambu'?clipTag:'-'+mount+(bore?'-'+bore:'')+key);
       if(mode==='cad'){
         saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText+(files['tray.stl']?'\ntray.stl → frame.pipe (Sculta)':'')}),name+'-sculta.zip');
@@ -3113,10 +3355,10 @@ function loadEntry(saved){
     p={...p,...saved.p};lit=saved.lit;scope=saved.scope;
     selectEditor(saved.page||'shape');setView(saved.view||'orbit');update();return;
   }
-  if(/^[AJKM]/.test(entry)){
+  if(/^[AJKMS]/.test(entry)){
     let invalid=false;
     try{p=readDesign(entry)}catch{invalid=true}
-    selectEditor([p.front,p.side].some(o=>o.style==='asanoha')?'lattice':'shape');setView('orbit');update();
+    selectEditor([p.front,p.side].some(ornate)?'lattice':'shape');setView('orbit');update();
     if(invalid)showShare(shareStrings[3]);
     return;
   }

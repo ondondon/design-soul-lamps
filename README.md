@@ -6,16 +6,19 @@
 
 Design a Japanese andon lantern in your browser, then download the parts for 3D printing.
 
-[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#JcJVRUsKUeAhaM1lA)
+[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcJVRUsKUeAhaM1lA)
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=6&amp;lang=en&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="Spiral shade with a lift-off top and an exploded four-panel build" width="49%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=6&amp;lang=en&amp;lid=1#build"><img src="images/andon-exploded.png" alt="Spiral shade with a lift-off top and an exploded four-panel build" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Ink black · Corners · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Light maple · Asanoha · 136 × 136 × 256 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="Cherry · Two levels · 201 × 201 × 616 mm" width="32%"></a>
 
-*Designer renders · Spiral shade with a lift-off top and an exploded four-panel build*
+**[Ink black · Corners](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[Light maple · Asanoha](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#K8759mz)** &nbsp; · &nbsp; **[Cherry · Two levels](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#M37VK87nTVvHoBK2tU)**
+
+*3D previews · Select a lamp to open its design*
 
 </div>
 
@@ -35,7 +38,7 @@ Try a quiet, seamless silhouette with the spiral shade. Or print four panels and
 
 One short post and a corner socket tell us something a render can’t. Does the joint slide in cleanly on your printer? Share the fit, your filament and a photo of the unpowered prototype. That’s how you can help shape the next version.
 
-**[Try the corner lattice](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#lattice)** · **[Explore the spiral shade](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en&mode=vase&lid=1)** · **[Share a test print](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+**[Try the corner lattice](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#lattice)** · **[Explore the spiral shade](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en&mode=vase&lid=1)** · **[Share a test print](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
 
 > [!WARNING]
 > **Prototype, not yet test printed.** The geometry passes automated checks, but no physical print, load, heat or electrical test has been done. There is no cable channel or electrical retention. Use the files for unpowered fit checks only.
@@ -44,19 +47,25 @@ One short post and a corner socket tell us something a render can’t. Does the 
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+## One lantern, five finishes
+
+Follow the horizontal bars across the shade. In light maple they almost disappear into the glow. In ink black they frame it. Each image opens the same **144 × 144 × 280 mm** lantern with a different finish.
+
+| [Light maple](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JctZRUsKUeAhaM1vX) | [White oak](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcRTRUsKUeAhaM1Fd) | [Cherry](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcBXRUsKUeAhaM1fX) | [Walnut](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcZRRUsKUeAhaM1Wm) | [Ink black](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcJVRUsKUeAhaM1lA) |
+| :---: | :---: | :---: | :---: | :---: |
+| [![Light maple](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JctZRUsKUeAhaM1vX) | [![White oak](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcRTRUsKUeAhaM1Fd) | [![Cherry](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcBXRUsKUeAhaM1fX) | [![Walnut](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcZRRUsKUeAhaM1Wm) | [![Ink black](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcJVRUsKUeAhaM1lA) |
+
+**Does the wood grain print?** The fine grain is a preview effect. All five finishes use the same 13 STL files. The 3MF stores colour references. Choose filament for the colour and surface you want. The lattice and raised shade patterns are physical features.
+
 ### Build it taller, one joint at a time
 
-**[Projecting rails](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#JcJVRUsKUeAhaM1lA)** · New designs and Reset use a plain four-panel shade, open top, ink-black corner lattice with wide spacing, and a Bambu LED tray. The 120 × 120 × 256 mm frame projects 12 mm at each end for an overall size of **144 × 144 × 280 mm**.
+**[Projecting rails](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcJVRUsKUeAhaM1lA)** · New designs and Reset use a plain four-panel shade, open top, ink-black corner lattice with wide spacing, and a Bambu LED tray. The 120 × 120 × 256 mm frame projects 12 mm at each end for an overall size of **144 × 144 × 280 mm**.
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=6&amp;lang=en#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink.jpg" alt="Andon · 144 × 144 × 280 mm" width="32%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="32%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="32%"></a>
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#K8759mz)** · Let the rails project 6–16 mm at each end. Cross the half-laps and slip a square pin through each joint. Tap triangles in Asanoha to draw a band of leaves or let the pattern fade across a corner. Each grille prints flat in one piece.
 
-**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#K87B1EQ)** · Let the rails project 6–16 mm at each end. Cross the half-laps and slip a square pin through each joint. Tap triangles in Asanoha to draw a band of leaves or let the pattern fade across a corner. Each grille prints flat in one piece.
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#M37VK87nTVvHoBK2tU)** · Tall build divides the height into equal sections, up to 960 mm before feet and caps. Select a usable print size. The full width and depth must fit. Each level repeats the pattern. Only the lowest shade holds a tray.
 
-**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#M37VK87LNVvHoBK2wp)** · Tall build divides the height into equal sections, up to 960 mm before feet and caps. Select a usable print size. The full width and depth must fit. Each level repeats the pattern. Only the lowest shade holds a tray.
-
-References · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+References · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood) · [Mythic Printer — Modular Shoji Lamp](https://makerworld.com/en/models/2301251-modular-shoji-lamp-interchangeable-custom-panels)
 
 ## Contents
 
@@ -80,7 +89,7 @@ References · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/
 | 🏮 **Live 3D preview** | Drag to orbit with a warm lit-shade effect, and switch between front, base and exploded views. |
 | 📐 **Fully parametric** | Set width, depth, height, lower gap, post size and wall thickness in millimetres. |
 | 🎋 **6 shade textures** | Bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain. |
-| 🪵 **8 lattice layouts** | Separate wood-tone panels for the front/back and left/right pairs. |
+| 🪵 **11 lattice layouts** | Separate wood-tone panels for the front/back and left/right pairs. |
 | 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
 | 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
@@ -91,15 +100,15 @@ References · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/
 
 The designer and copied links open in English unless the URL specifies a language. Changing the language keeps your design and updates the current URL. Link directly with `?lang=yue-HK`, `?lang=zh-HK`, `?lang=zh-CN`, `?lang=ja`, `?lang=ko`, `?lang=es`, `?lang=fr`, `?lang=de` or `?lang=en`.
 
-**Copy link** in the header captures the current design, including dimensions, shade, grilles, wood tones, clearances and light tray. Anyone with the link can open and edit their own copy without a password. Later edits leave the original link unchanged. [Try a spiral shade with a lid, corner lattice and Bambu LED tray](https://ondondon.github.io/design-soul-lamps/?v=6#AEk1uO).
+**Copy link** in the header captures the current design, including dimensions, shade, grilles, wood tones, clearances and light tray. Anyone with the link can open and edit their own copy without a password. Later edits leave the original link unchanged. [Try a spiral shade with a lid, corner lattice and Bambu LED tray](https://ondondon.github.io/design-soul-lamps/?v=7#AEk1uO).
 
-1. Open the **[designer](https://ondondon.github.io/design-soul-lamps/?v=6#JcJVRUsKUeAhaM1lA)** and pick the tall, square or wide preset.
+1. Open the **[designer](https://ondondon.github.io/design-soul-lamps/?v=7#JcJVRUsKUeAhaM1lA)** and pick the tall, square or wide preset.
 2. Adjust the dimensions, then choose a shade texture and wood tone.
 3. Adjust the corner panels under **Lattice** or change the Bambu LED tray under **Light tray**.
 4. Open **Build** and print the fit coupon first to check the joint tolerance.
 5. Download the **STL bundle** for slicing, or the **3MF assembly** to see how everything fits.
 
-Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=6#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=6#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=6#e14) · [Lattice sample](https://ondondon.github.io/design-soul-lamps/?v=6#lattice) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/?v=6#build)
+Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=7#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=7#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=7#e14) · [Lattice sample](https://ondondon.github.io/design-soul-lamps/?v=7#lattice) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/?v=7#build)
 
 ## Sizes and limits
 
@@ -124,7 +133,7 @@ The lower gap is the distance from the top of the base frame to the bottom edge 
 
 ## Shade printing and top
 
-[Open the vase example](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en&mode=vase&lid=1#bambu)
+[Open the vase example](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en&mode=vase&lid=1#bambu)
 
 - **Four panels** — Four panels is the default. Print flat, texture up, and slide into the inner post tracks. For a one-piece sleeve, use the matching single-track posts and grilles. Lower the sleeve between the posts. The slots take only grilles. The base, crown and tray are shared at the same dimensions.
 - **Spiral vase** — Print only the solid shade-vase STL upright on a separate plate. In Bambu Studio enable Spiral vase, one wall, no infill, no supports, and zero top and bottom layers. Match the outer line width to the designer (0.45 mm by default). Check the preview for a continuous tube open at both ends. Test the 10 mm ring first. Print all other parts normally. The 3MF shows a hollow reference only.
@@ -150,7 +159,19 @@ The lower gap is the distance from the top of the base frame to the bottom edge 
 
 ## Wood lattice panels
 
-**[Try the stepped corner sample](https://ondondon.github.io/design-soul-lamps/?v=6#lattice)**
+**[Try the stepped corner sample](https://ondondon.github.io/design-soul-lamps/?v=7#lattice)**
+
+<div align="center">
+
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#S5JclBQUsKUeAhaM16M"><img src="images/andon-seigaiha.png" alt="Seigaiha" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#SaJclBQUsKUeAhaM1Ad"><img src="images/andon-hanami.png" alt="Sakura waves" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#SfJclBQUsKUeAhaM1iP"><img src="images/andon-sakura.png" alt="Sakura boughs" width="26%"></a>
+
+**[Seigaiha](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#S5JclBQUsKUeAhaM16M)** &nbsp; · &nbsp; **[Sakura waves](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#SaJclBQUsKUeAhaM1Ad)** &nbsp; · &nbsp; **[Sakura boughs](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#SfJclBQUsKUeAhaM1iP)**
+
+</div>
+
+Print each lattice flat as a single piece. Try the waves on the sides and blossoms on the front and back. The branch pattern carries each flower on a continuous stem.
 
 ![Seven lattice layouts and a bare shade](images/andon-grilles.jpg)
 
@@ -175,7 +196,7 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | **Custom** | Round opening of your own size | 8 to 200 mm | Your own measurement |
 | **None** | Open base, no tray | n/a | n/a |
 
-**[Four-claw ring](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+**[Four-claw ring](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 The MH001 disc measures Ø59.6 × 8 mm in the manufacturer’s CAD. At 0.1 mm clearance per side the claws span 59.8 mm. Measure your disc and rim height first. Print the test ring flat, claws up, in normal mode. Try it without power, with the cable between two claws. Stop if it binds. Remove the test ring before fitting the four-arm tray.
 
@@ -186,7 +207,16 @@ The MH001 disc measures Ø59.6 × 8 mm in the manufacturer’s CAD. At 0.1 mm cl
 
 ## Parts and printing
 
-> [Projecting rails](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#JcJVRUsKUeAhaM1lA) · Use the Build list for the default frame. The parts and steps below apply to the flush frame. [Flush](https://ondondon.github.io/design-soul-lamps/?v=6&lang=en#AA1uN)
+<div align="center">
+
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#build"><img src="images/andon-ink-build.jpg" alt="Exploded view · 49 parts" width="45%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#bambu"><img src="images/andon-ink-inside.jpg" alt="Inside the shade · Bambu LED tray" width="45%"></a>
+
+**[Exploded view · 49 parts](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#build)** &nbsp; · &nbsp; **[Inside the shade · Bambu LED tray](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#bambu)**
+
+</div>
+
+> [Projecting rails](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#JcJVRUsKUeAhaM1lA) · Use the Build list for the default frame. The parts and steps below apply to the flush frame. [Flush](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#AA1uN)
 
 | Part | Copies | Print orientation |
 |---|---|---|
@@ -258,7 +288,7 @@ node web/test.mjs                # geometry and export checks, Node 20 or newer
 node web/test.mjs exports/andon  # also write sample archives for inspection
 ```
 
-The suite covers 24 dimension and mount cases, 128 shade cases and 384 lattice parts, and runs on every push and pull request. (Sculta × 26, MH001 × 54, Shade printing and top × 64)
+The suite covers 24 dimension and mount cases, 128 shade cases and 528 lattice parts, and runs on every push and pull request. (Sculta × 26, MH001 × 54, Shade printing and top × 64)
 
 ```
 docs/index.html   designer, geometry, exporters and the nine interface languages
