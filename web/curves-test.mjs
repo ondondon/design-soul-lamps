@@ -3,8 +3,8 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const src=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8').split('<script id="geometry">')[1].split('</script>')[0];
-const {defaults,grillePart,curves,designCode,readDesign,export3mf,exportParts,setTile,validate}=
-  Function(src+';return {defaults,grillePart,curves,designCode,readDesign,export3mf,exportParts,setTile,validate}')();
+const {defaults,grillePart,wavePlan,curves,designCode,readDesign,export3mf,exportParts,setTile,validate}=
+  Function(src+';return {defaults,grillePart,wavePlan,curves,designCode,readDesign,export3mf,exportParts,setTile,validate}')();
 function connected({vertices,faces,holes}){
   const parent=vertices.map((v,i)=>i);
   function root(i){
@@ -35,6 +35,34 @@ function mirrored({w,kumiko:{vertices,border}}){
   for(const [a,b] of border)
     assert.ok(edges.has(reflected[b]+'>'+reflected[a]),'Asymmetric wave at '+coords[a]);
 }
+// Measure the four strokes along their normals on a central fan. Avoid
+// the T-junctions where adjoining rows intentionally form one solid.
+function strokeWidth(p,panel){
+  const {w,h,kumiko:{vertices,border}}=panel;
+  const {radius,rise,offset}=wavePlan(w,h,p.front,p.bar);
+  const cy=2*Math.round(h/(4*rise))*rise-offset;
+  const expected=Math.max(1,p.bar*.48);
+  for(const degrees of [-30,-15,-3,0,3,15,30]){
+    const theta=degrees*Math.PI/180,c=Math.cos(theta),s=Math.sin(theta);
+    const local=vertices.map(([u,v])=>{
+      const x=u-w/2,y=v-cy;
+      return [x*c-y*s,x*s+y*c];
+    });
+    const hits=[];
+    for(const [i,j] of border){
+      const [a,b]=local[i],[d,e]=local[j];
+      if((a>0)!==(d>0))hits.push(b+(e-b)*a/(a-d));
+    }
+    for(let n=1;n<=4;n++){
+      if(n===4&&Math.abs(degrees)>3)continue;
+      const r=n*radius/4;
+      const ends=hits.filter(x=>Math.abs(x-r)<expected*.65);
+      assert.equal(ends.length,2,'Missing wave boundary');
+      const width=Math.abs(ends[1]-ends[0]);
+      assert.ok(Math.abs(width-expected)<.03,'Wave thickness '+width+' vs '+expected);
+    }
+  }
+}
 let count=0;
 for(const style of curves){
   const sample=defaults();
@@ -51,7 +79,10 @@ for(const style of curves){
       p.w=w;
       const panel=grillePart(p,0);
       connected(panel.kumiko);
-      if(style==='seigaiha')mirrored(panel);
+      if(style==='seigaiha'){
+        mirrored(panel);
+        strokeWidth(p,panel);
+      }
       count++;
     }
     for(const reach of [0,12])for(const other of ['none','asanoha',...curves]){

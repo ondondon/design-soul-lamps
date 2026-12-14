@@ -855,43 +855,130 @@ latticeStyles.sakura=L('Sakura boughs','櫻花枝','樱花枝','桜の枝','벚�
 const curves=['seigaiha','hanami','sakura'];
 const ornate=o=>o.style==='asanoha'||curves.includes(o.style);
 const curveCache=new Map();
-// Sample a union of arcs, blossoms and stems in panel millimetres. Horizontal
-// runs keep overlaps solid. Only the contour is needed for the canvas and SVG.
+// A fan has four concentric strokes. Measure thickness along the radius,
+// including the outside ring, and end each stroke inside the next fan.
+function wavePlan(W,H,opt,bar){
+  const line=Math.max(1,bar*.48),rim=Math.max(2.2,bar);
+  const pitch=Math.max([18,14,10.5][opt.spacing],line*7,Math.sqrt(W*H/420));
+  const span=W-2*rim;
+  const repeats=Math.max(1,Math.min(Math.round(span/pitch),Math.floor(span/(7*line))));
+  const radius=Math.max(7*line,span/repeats);
+  const rise=radius/2,offset=radius*.15;
+  return {radius,rise,offset,line,rim,pitch};
+}
+function waveGrid(W,H,opt,bar){
+  const {radius:R,rise,offset,line,rim,pitch}=wavePlan(W,H,opt,bar);
+  // Integer endpoint keys keep coincident seams welded. The endpoints
+  // come from circle intersections, with 0.0001 mm horizontal precision.
+  const nx=Math.round(W*10000),dx=W/nx;
+  const ny=Math.ceil(H/.024),dy=H/ny;
+  const pos=x=>Math.round(Math.max(0,Math.min(W,x))/dx);
+  const root=(r,h)=>Math.sqrt(Math.max(0,r*r-h*h));
+  const blooms=opt.style==='hanami'?waveBlossoms(W,H,pitch,ny,dy):null;
+  function runs(j){
+    const y=(j+.5)*dy;
+    if(y<rim||y>H-rim)return [{a:0,b:nx,links:[]}];
+    const spans=[[0,pos(rim)],[nx-pos(rim),nx]];
+    function add(a,b){
+      const lo=pos(a),hi=pos(b);
+      if(lo<hi)spans.push([lo,hi]);
+    }
+    const level=Math.floor((y+offset)/rise);
+    for(let k=level-2;k<=level;k++){
+      const v=y+offset-k*rise;
+      // Intersect this horizontal slice with the nearer row's outer arc.
+      const limit=R-root(R,v+rise);
+      for(let n=1;n<=4;n++){
+        const r=n*R/4;
+        if(v>=r+line/2)continue;
+        const a=root(r-line/2,v),b=Math.min(limit,root(r+line/2,v));
+        if(a>=b)continue;
+        for(let q=Math.abs(k%2);q*R-b<W/2;q+=2){
+          const x=W/2+q*R;
+          add(x+a,x+b);
+          if(q)add(x-b,x-a);
+        }
+      }
+    }
+    const end=spans.length;
+    for(let i=2;i<end;i++)spans.push([nx-spans[i][1],nx-spans[i][0]]);
+    if(blooms?.[j])for(const [a,b] of blooms[j])add(a,b);
+    spans.sort((a,b)=>a[0]-b[0]);
+    const merged=[];
+    for(const [a,b] of spans){
+      const last=merged.at(-1);
+      if(last&&a<=last.b+100)last.b=Math.max(last.b,b);
+      else merged.push({a,b,links:[]});
+    }
+    // Cut the flower centres through the wave strokes as well.
+    for(const [cx,cy,r] of blooms?.centres??[]){
+      if(Math.abs(cy-y)>=r)continue;
+      const half=root(r,cy-y),a=pos(cx-half),b=pos(cx+half);
+      const m=merged.findIndex(run=>run.a<a&&run.b>b);
+      if(m>=0&&b-a>100){
+        const run=merged[m];
+        merged.splice(m+1,0,{a:b,b:run.b,links:[]});
+        run.b=a;
+      }
+    }
+    return merged;
+  }
+  return contourRuns({length:ny,nx,runs},dx,dy,W,H);
+}
+// Trace the petal outlines in the same millimetre coordinates. Their cutouts
+// leave the rest of the wave edges untouched.
+function waveBlossoms(W,H,R,ny,dy){
+  const rows=new Array(ny);
+  rows.centres=[];
+  const cols=Math.max(1,Math.round(W/(R*4.8))),pitch=W/cols;
+  const count=Math.max(1,Math.round(H/(R*1.84)));
+  for(let i=0;i<cols;i++)for(let k=0;k<count;k++){
+    const cy=(k+.5+(count>1 ? .18*Math.sin(4*i+2*k):0))*H/count;
+    const cx=(i+.5)*pitch+pitch*.29*Math.sin(cy*1.07/R+i*2);
+    const size=Math.min(pitch*.35,R*.86,H/count*.46)*[1,.68,.86][(i+k)%3];
+    const cuts=new Map();
+    function outline(f){
+      let prev=f(0);
+      for(let n=1;n<=200;n++){
+        const next=f(n%200*Math.PI/100);
+        const [[x,y],[u,v]]=prev[1]<next[1]?[prev,next]:[next,prev];
+        for(let j=Math.max(0,Math.ceil(y/dy-.5));j<ny&&(j+.5)*dy<v;j++){
+          if(!cuts.has(j))cuts.set(j,[]);
+          cuts.get(j).push(x+(u-x)*((j+.5)*dy-y)/(v-y));
+        }
+        prev=next;
+      }
+    }
+    outline(t=>{
+      const a=Math.abs(Math.sin(2.5*t)),angle=t+i*2.3+k*1.7;
+      const r=size*(.27+.73*Math.sqrt(1-a*a)-.16*Math.max(0,1-a*5));
+      return [cx+r*Math.cos(angle),cy+r*Math.sin(angle)];
+    });
+    rows.centres.push([cx,cy,size*.115]);
+    for(const [j,xs] of cuts){
+      xs.sort((a,b)=>a-b);
+      for(let n=0;n+1<xs.length;n+=2)(rows[j]??=[]).push([xs[n],xs[n+1]]);
+    }
+  }
+  return rows;
+}
 function curvedGrid(W,H,opt,bar){
   const key=[W,H,opt.style,opt.spacing,bar].join('/');
   if(curveCache.has(key))return curveCache.get(key);
-  const waves=opt.style!=='sakura',flowers=opt.style!=='seigaiha';
+  const grid=opt.style==='sakura'?boughGrid(W,H,opt,bar):waveGrid(W,H,opt,bar);
+  if(curveCache.size>=6)curveCache.delete(curveCache.keys().next().value);
+  curveCache.set(key,grid);
+  return grid;
+}
+function boughGrid(W,H,opt,bar){
   const line=Math.max(1,bar*.48),rim=Math.max(2.2,bar);
   const R=Math.max([18,14,10.5][opt.spacing],line*7,Math.sqrt(W*H/420));
   const step=Math.min(line/5,Math.max(.14,R/112,Math.sqrt(W*H/1700000)));
   const nx=Math.ceil(W/step),ny=Math.ceil(H/step),dx=W/nx,dy=H/ny;
   const rows=Array.from({length:ny},()=>new Uint8Array(nx));
-  // A wave belongs to the lowest circle covering the sample. Staggering
-  // the centres by half a repeat hides the feet of each concentric fan.
-  if(waves){
-    // Fit whole half-repeats across the opening. Alternate a centred
-    // crest and a centred valley, with the same crop at the two rails.
-    const span=W-2*rim;
-    const repeats=Math.max(1,Math.min(Math.round(span/R),Math.floor(span/(7*line))));
-    const radius=Math.max(7*line,span/repeats);
-    const rise=.62*radius,offset=radius*.34;
-    for(let j=0;j<ny;j++){
-      const h=(j+.5)*dy+offset,level=Math.floor(h/rise),v=h-level*rise;
-      for(let i=0;i<Math.ceil(nx/2);i++){
-        const x=W/2-(i+.5)*dx;
-        const u=Math.abs((x+(level%2?0:radius))%(2*radius)-radius);
-        let d=Math.hypot(radius-u,v+rise);
-        if(d>radius)d=Math.hypot(u,v);
-        if(d>radius)d=Math.hypot(radius-u,rise-v);
-        if(d>radius-line||(d>radius/8&&Math.abs(d-Math.round(4*d/radius)*radius/4)<line/2))
-          rows[j][i]=rows[j][nx-1-i]=1;
-      }
-    }
-  }
-  if(flowers){
-    const cols=Math.max(1,Math.round(W/(R*(waves?4.8:2.65)))),pitch=W/cols;
-    const stem=(i,y)=>(i+.5)*pitch+pitch*(waves
-      ? .29*Math.sin(y*1.07/R+i*2) : .14*Math.sin(y*2.6/pitch+i*2));
+  {
+    const cols=Math.max(1,Math.round(W/(R*2.65))),pitch=W/cols;
+    const stem=(i,y)=>(i+.5)*pitch+pitch*.14*Math.sin(y*2.6/pitch+i*2);
     function blossom(cx,cy,r,angle){
       for(let j=Math.max(0,Math.floor((cy-r)/dy));j<ny&&j*dy<cy+r;j++){
         const y=(j+.5)*dy-cy;
@@ -904,7 +991,7 @@ function curvedGrid(W,H,opt,bar){
       }
     }
     for(let i=0;i<cols;i++){
-      if(!waves)for(let j=0;j<ny;j++){
+      for(let j=0;j<ny;j++){
         const x=stem(i,(j+.5)*dy);
         rows[j].fill(1,Math.round((x-line*.72)/dx),Math.round((x+line*.72)/dx));
       }
@@ -920,18 +1007,18 @@ function curvedGrid(W,H,opt,bar){
           rows[j].fill(1,Math.max(0,Math.round((x-radius)/dx)),Math.min(nx,Math.round((x+radius)/dx)));
         }
       }
-      const count=Math.max(1,Math.round(H/(R*(waves?1.84:2.5))));
+      const count=Math.max(1,Math.round(H/(R*2.5)));
       const height=k=>(k+.5+(count>1 ? .18*Math.sin(4*i+2*k):0))*H/count;
       for(let k=0;k<count;k++){
         const y=height(k);
-        if(!waves&&k+1<count){
+        if(k+1<count){
           const side=(k+i)%2?1:-1,gap=height(k+1)-y;
           if(gap>R*1.9){
             leaf(y+gap*.39,side,Math.min(.19*pitch,.18*gap));
             leaf(y+gap*.47,-side,Math.min(.14*pitch,.14*gap));
           }
         }
-        const size=Math.min(pitch*.35,R*.86,H/count*(waves ? .46:.37));
+        const size=Math.min(pitch*.35,R*.86,H/count*.37);
         blossom(stem(i,y),y,size*[1,.68,.86][(i+k)%3],i*2.3+k*1.7);
       }
     }
@@ -957,18 +1044,15 @@ function curvedGrid(W,H,opt,bar){
     if(y+1<ny)visit(x,y+1);
   }
   for(const row of rows)for(let i=0;i<nx;i++)if(row[i]===1)row[i]=0;
-  const grid=contourRuns(rows,dx,dy,W,H);
-  if(curveCache.size>=6)curveCache.delete(curveCache.keys().next().value);
-  curveCache.set(key,grid);
-  return grid;
+  return contourRuns(rows,dx,dy,W,H);
 }
 // Sweep from bottom to top. At a split or merge both sides of the seam
 // share every endpoint. Between seams simplify the two edges together.
 function contourRuns(rows,dx,dy,W,H){
-  const tracks=[],nx=rows[0].length;
+  const tracks=[],nx=rows.nx??rows[0].length;
   let prev=[];
   for(let j=0;j<=rows.length;j++){
-    const row=rows[j],next=[];
+    const row=rows[j],next=rows.runs&&j<rows.length?rows.runs(j):[];
     if(row){
       // Close diagonal point contacts and single-sample slits.
       for(let i=1;i<nx-1;i++)if(!row[i]&&((row[i-1]&&row[i+1])||
@@ -1018,7 +1102,7 @@ function contourRuns(rows,dx,dy,W,H){
   for(const {start,end,path} of tracks){
     function section(lo,hi){
       const [a,b,y]=path[lo],[c,d,z]=path[hi];
-      let worst=.89,split=0;
+      let worst=rows.runs ? .009/dx : .89,split=0;
       for(let k=lo+1;k<hi;k++){
         const [u,v,t]=path[k],f=(t-y)/(z-y);
         const error=Math.max(Math.abs(u-a-(c-a)*f),Math.abs(v-b-(d-b)*f));
