@@ -1,110 +1,151 @@
-# 行燈 Andon
+# Andon · Print and assembly guide
 
-[開啟即時設計器 · Launch designer](https://ondondon.github.io/design-soul-lamps/?v=7#JcJVRUsKUeAhaM1lA)
+**English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-## 出頭榫架與大燈分段
+[Open designer](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#build) · [README](../README.md)
 
-新設計同重設都用墨黑出頭榫架，四面疏排回角、素面四片罩、無頂，配 Bambu LED 托板。框身 120 × 120 × 256 mm，每頭伸出 12 mm，連埋兩頭係 **144 × 144 × 280 mm**。
+> [!WARNING]
+> Unpowered fit checks only. No prototypes have been printed or tested for stability, load, heat or electrical safety. There is no wiring channel, electrical retention or latch. Support the base whenever you move the lantern.
 
-[枱燈 136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=7&lang=yue-HK#K87B1EQ) · [兩層燈 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=7&lang=yue-HK#M37VK87LNVvHoBK2wp)
+Reset gives an open top, four plain panels, widely spaced ink-black corner grilles and a Bambu LED tray. The frame measures 120 × 120 × 256 mm. With 12 mm extensions at both ends the lantern measures **144 × 144 × 280 mm**.
 
-開「大燈分段」揀實際可用嘅打印尺寸，預留裙邊同夾位。框高可較到 960 mm。出頭位每頭另加 6–16 mm。程式會分短滑槽柱、格柵同燈罩，層與層之間共用橫木。橫木本身唔分段，連兩頭超闊就要收窄框架。以下講出頭榫架，平框做法見下文。
+<p align="center">
+<img src="../images/andon-ink-build.jpg" alt="Parts" width="45%">
+<img src="../images/andon-ink-inside.jpg" alt="Light tray" width="45%">
+</p>
 
-1. **試一隻角**。印兩條試插橫木、兩粒腳座及一支方榫。腳座窿向上，插方榫，X 槽向上、Y 槽向下，十字搭好，再冚另一粒腳座。預設每邊 0.1 mm。試到可以直插直拔先大量印。
-2. **砌底**。四角照做，第二粒腳座改做短柱。短柱上面插新方榫，再加一圈 X、Y 橫木。每圈兩條 X、兩條 Y、四支方榫。唔使扭。
-3. **裝一層**。滑槽柱嘅托角喺底向內。罩片插內槽，紋向外。花瓶款由中間放入。首層先放托板，之後插外槽格柵。揀「麻之葉」可以逐格改圖案，每面成片平印。轉格數會重設手繪位置，先複製連結留底。
-4. **向上接**。每層頂插四支新方榫，套一圈橫木再裝下一層。每層重複同款格柵。最後合上四粒柱頭，有頂款再放頂片。拆就由頂開始。零件無鎖扣，移動時托底。
+## 1 · Check the fit
 
-616 mm 試例用 250 mm 可用打印尺寸，四圈橫木底面離枱面 8、104.8、350.4、596 mm。每層滑槽柱長 233.6 mm。照 STL 檔名及清單件數印，試插件另外計。未經實物、穩定性或電氣測試，只供無電試拼。
+Choose the dimensions and the gap from the top of the bottom frame to the shade. Leave at least 24 mm for the shade. Download the fit kit first. Use the same clearance throughout, **0.1 mm per side** by default, adjustable from 0.05 to 0.4 mm. A 9 mm post fits a 9.2 mm socket at the default setting.
 
-## 罩壁打印同頂片
+### Projecting rails
 
-預設四片平印，紋向上，插內槽。揀一體罩筒要配套用單槽柱同格柵。罩筒由柱之間放入，柱槽只插格柵。尺寸相同嘅底框、頂框同托板可以共用。
+`cross-rail-print-2.stl` × 2 · `end-block-print-2.stl` × 2 · `square-key.stl` × 1
 
-只將實心外形嘅 shade-vase STL 獨立一盤直印。喺 Bambu Studio 開螺旋花瓶，單牆、無填充、無支撐，頂底層數都設 0。外牆線寬同設計器一致（預設 0.45 mm）。預覽應見上下通空嘅連續單壁。先印 10 mm 試圈。其他零件全部用普通模式。3MF 只示範中空組裝效果。
+Print two sample rails, two end blocks and one square pin. Insert the pin in a foot, cross X notch up with Y notch down and cap it with the second block. The parts should slide apart without twisting.
 
-預設無頂。揀有頂就用普通模式將頂片平滑面朝下印，組裝最後一步將定位邊放入頂框，總高增加 1.2 mm。三款標準燈座改用圓座同四支斜臂減少擋光。未經實物照明或散熱測試。
+### Flush
 
-## 試印指南
+`socket.stl` · `short-post.stl`
 
-小樣另附雙槽短柱、罩片同格柵試片，分別試內槽同外槽。罩片總厚度有變，就要重新印配套角柱。
+Print the socket facing up and the short post flat. Check the 4 mm deep socket. For the complete set, print the base and inverted crown sockets up and all four posts flat. Avoid mixing older glued parts.
 
-「拆裝打印」內預設每邊間隙 0.1 mm（9 mm 方柱配 9.2 mm 方槽），可調至 0.05–0.4 mm。框、柱、罩、格柵同托板請用同一組設定，舊版零件請先驗配合。網頁版用 Sculta 匯出框架、柱、托板同試插小樣。STEP + SVG 包只包含框、柱同所選托板。
+### Panels
 
-[燈盤透視](https://ondondon.github.io/design-soul-lamps/?v=7#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=7#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=7#e14) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/?v=7#build)
+`dual-track-post.stl` · `shade-strip.stl` · `grille-strip.stl`
 
-1. 先調整外闊、外深、總高同下方留空。底框中央保持通空。由底框頂面至罩壁下沿嘅距離就係「下方留空」。燈座托板喺罩底內側，跟罩壁升降。選擇「透視罩底」查看內部，虛線表示罩邊。「完整燈罩」顯示外觀。
-2. Bambu LED Lamp Kit 001 參考 [Bambu MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)，本體 Ø59.6 × 8 mm。四爪內距 59.8 mm，中孔 Ø51.6 mm。四爪朝上，用普通模式試印 bambu-4claw-test-only.stl，確認後換成 adapter-bambu.stl。E27 及 E14 採用四臂架高圓座，面板厚 3 mm，預設孔徑 40.5 及 29.5 mm。外形比例參考 Creative Cables [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) 同 [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) 雙環款。其他型號可能唔同。
-3. 燈膽露高由座口量至燈膽頂。示意預設 E27 為 60 mm、E14 為 44 mm，供試比例用。高度檢查預留 2 mm 幾何餘位，唔代表散熱或安全距離。燈盤、燈座同燈膽只供預覽。未有走線槽、電氣固定件或鎖扣，未經試印、負重、耐熱或電氣測試。只供無電試拼。
-4. 撳「拆裝打印」下載試插小樣，先印短柱同角槽。柱槽深 4 mm，每邊預留 0.1 mm。確認鬆緊先印整套。分件 STL 已擺好方向，底框同倒轉嘅頂框都係槽口朝上，角柱同格柵平放，四塊罩片逐片平印，平滑面貼打印板。燈盤凹位朝上，E27／E14 架高托座倒轉印。逐件核對打印範圍同切片。3MF 只供睇組裝，無打印設定。
-5. 底框槽口朝上，四支柱較短一端插入底框，承托角朝內，長滑槽向上。四片罩壁由上滑入新版雙槽柱內槽，紋理向外，再由罩內放入托板。格柵由上滑入外槽，最後將頂框槽口向下合上。靠自重定位，搬動要托底。反向拆卸。保持外框、柱粗、壁厚同罩壁紋不變，換燈座款式只需換托板。請勿混用舊版平接零件。
+Test the short dual-track post with the shade strip in the inner slot and the grille strip in the outer slot.
 
-### 木色間格
+## 2 · Parts · 49
 
-[青海波](https://ondondon.github.io/design-soul-lamps/?v=7&lang=yue-HK#S5JclBQUsKUeAhaM16M) · [櫻花青海波](https://ondondon.github.io/design-soul-lamps/?v=7&lang=yue-HK#SaJclBQUsKUeAhaM1Ad) · [櫻花枝](https://ondondon.github.io/design-soul-lamps/?v=7&lang=yue-HK#SfJclBQUsKUeAhaM1iP)
+The table covers the default build. Each count is the total for that file. Follow the new ZIP inventory if you change the design. Test pieces are extra.
 
-三款曲線格柵都係獨立平印，襯素面燈罩就睇得最清楚。條闊掣會按比例調整曲線，幼線最少約 1 mm，切片前請放大檢查花瓣、枝條同波紋嘅接位。木紋只供預覽。
+| Parts | File | Qty |
+|---|---|---:|
+| Front/back rail | `beam-x-print-6.stl` | 6 |
+| Side rail | `beam-y-print-6.stl` | 6 |
+| Foot / cap | `end-block-print-8.stl` | 8 |
+| Lower post | `short-post-print-4.stl` | 4 |
+| Slotted post | `guide-post-print-4.stl` | 4 |
+| Square pin | `square-key-print-12.stl` | 12 |
+| Front shade | `shade-front.stl` | 1 |
+| Right shade | `shade-right.stl` | 1 |
+| Back shade | `shade-back.stl` | 1 |
+| Left shade | `shade-left.stl` | 1 |
+| Front/back grille | `grille-front-print-2.stl` | 2 |
+| Side grille | `grille-side-print-2.stl` | 2 |
+| Four-claw ring | `adapter-bambu.stl` | 1 |
 
-[回角示範](https://ondondon.github.io/design-soul-lamps/?v=7#lattice)用素面配上下錯開嘅橫條。預設用素面罩壁配墨黑出頭榫架，四面都係疏排回角格柵。撳「木色間格」，先揀「四面」、「前後」或「左右」，再揀款式、疏密同木色。揀「跟木框」會跟住外框轉色，揀「無」會移除所選面向嘅格柵。改厚度同尺寸時會重算格柵，唔會改外框尺寸。
+Print rails flat, notches up. Check bridges over the post sockets. Tap a part for its STL.
 
-- 格柵厚 2 mm，條闊四面共用，可調 1.2 至 4.8 mm。短罩會按罩高限制條闊。疏密會改變規則間格嘅條數，回角、錯落、雙線同井字就改變線條位置。
-- 每一組係獨立嘅平放 STL。前後印兩件 `grille-front-print-2.stl`，左右印兩件 `grille-side-print-2.stl`。只會匯出有揀款式嘅組別。格柵本身連外圍幼框，一件印好。STL 無顏色，請按壓縮包說明揀線材。
-- 先裝燈罩，再將格柵由頂部滑入柱槽。格柵無卡扣。3MF 包括組裝位置同顏色資料，切片軟件對配色嘅支援有差異，請核對線材。未經實物試印。
+## 3 · Shade and lid
 
-### 罩壁紋點樣打印
+### Panels
 
-STL 同 3MF 都有實際浮雕。外框尺寸同安裝位置不變，內壁平滑，外壁由設定厚度到最多厚 0.4 mm。例如揀 1 mm，最厚位置係 1.4 mm。疏密會按每塊罩壁嘅尺寸調整，兩端預留平邊。木色、纖維同光效只供預覽。建議先切片檢查橫線同細坑，試印短身版再決定密度。
+Print the four shade panels separately, smooth side down. Use the matching dual-track posts.
 
-## English
+Bamboo blind · Shoji grid · Diamond · Flutes · Ribs · Plain
 
-Open [the single HTML file](../docs/index.html) locally or visit the designer above. The single file uses built-in offline geometry. The hosted edition uses Sculta for mechanical parts. Drag to orbit, choose a front, exploded or base view, then adjust width, depth, height, lower gap, frame section and wall thickness in millimetres. A height change limits the gap to keep at least 24 mm of diffuser. Colours, grain and lighting are illustrative.
+Print a short panel first. The inside stays flat. Three spacing choices fit whole repeats. A 1 mm wall reaches 1.4 mm at the highest relief. Reprint the matching posts when the total thickness changes.
 
-The default shade is plain. The bamboo blind combines vertical reeds and horizontal ties. Shoji grid, diamond folds, vertical flutes and horizontal ribs are also available. Each relief has three spacing options. Choose plain to return to a smooth shade. Whole repeats fit each panel. Both exports preserve the geometry. The wall setting is the minimum thickness, with up to 0.4 mm extra at the ridges. The inner surface is flat and the outer dimensions are unchanged. Check fine features in your slicer and test a short shade first.
+### [Spiral vase](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#vase)
 
-### Projecting rails and tall builds
+Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
-New designs and Reset use a plain four-panel shade, open top, ink-black corner lattice with wide spacing, and a Bambu LED tray. The 120 × 120 × 256 mm frame projects 12 mm at each end for an overall size of **144 × 144 × 280 mm**.
+Test the 10 mm ring on its own plate with the same spiral settings as the shade. Slice only the solid shade-vase STL upright on its own plate. Enable Spiral vase, 1 wall, 0 top and bottom layers, 0% infill and no supports. Match outer line width to 0.45 mm. Preview one continuous open tube. Print everything else normally.
 
-Select **Tall build** and choose a usable print size after allowing room for the brim, clips and any excluded area. The setting is a conservative limit on each axis. It divides the height into equal shade sections. Rails span the full width or depth, so each axis must fit including both ends. Frame heights reach 960 mm, plus 6–16 mm at each end. The following steps apply to projecting rails. The original flush frame is covered separately.
+Use the matching single-track posts. Lower the sleeve between the posts and reserve the tracks for grilles. With unchanged dimensions the frame and tray can be reused. Print the optional lid normally, smooth face down. Fit it last, rim down. It adds 1.2 mm.
 
-1. Test one corner with two sample rails, two matching end blocks and one square pin. Stand the pin in one foot. Fit X notch up and Y notch down. Cover with the other block. Slide apart without twisting. Start at 0.1 mm clearance per side.
-2. Use four feet and substitute short posts for the top blocks. Repeat the rail joint above the posts. Each level of rails needs two X rails, two Y rails and four pins.
-3. Seat slotted posts with their ledges down and inward. Slide flat panels into the inner tracks, or lower a vase sleeve through the middle. Fit the tray inside the first shade only. Slide grilles down the outside tracks. Asanoha leaf lines target 60% of the bar setting. Changing the cell count resets custom edits, so save the link first.
-4. Insert new pins and add the next rails. Each boundary supports both adjoining sections. Repeat from the bottom up, checking stability at each level. Finish with four caps and the optional top diffuser. Lift from the base. No latches are provided.
+## 4 · Light tray
 
-In the 616 mm example the four rail sets start at 8, 104.8, 350.4 and 596 mm above the table. Each slotted post is 233.6 mm long. Use the STL inventory for quantities. Coupon parts are extra. The STEP package contains the mechanical frame and tray. Use the 3MF for assembled positions and individual STLs for slicing. No physical, stability or electrical tests have been performed. Unpowered fit checks only.
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#e14)
 
-## Shade printing and top
+The bottom stays open. The tray moves with the lower edge of the shade. In the inside view the dashed line marks that edge. Test the separate ring first, then use the full tray.
 
-Four panels is the default. Print flat, texture up, and slide into the inner post tracks. For a one-piece sleeve, use the matching single-track posts and grilles. Lower the sleeve between the posts. The slots take only grilles. The base, crown and tray are shared at the same dimensions.
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
 
-Print only the solid shade-vase STL upright on a separate plate. In Bambu Studio enable Spiral vase, one wall, no infill, no supports, and zero top and bottom layers. Match the outer line width to the designer (0.45 mm by default). Check the preview for a continuous tube open at both ends. Test the 10 mm ring first. Print all other parts normally. The 3MF shows a hollow reference only.
+`bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
-The default is open. Print the optional lid smooth side down in normal mode. Fit its rim into the crown after assembly. It adds 1.2 mm above the frame. The three standard mounts use round seats and diagonal arms to reduce shading. No heat or lighting tests have been performed.
+Place the tray inside the shade so it rests on the four corner ledges. Four-claw ring · LED Ø59.6 × 8 mm · Inside span Ø59.80 mm · Opening Ø51.6 mm · Print flat, clips up. Measure the outer diameter and rim height from the underside. Try the ring without power. Position the cable between claws. Stop if it binds or pinches.
 
-### Removable shade-bottom tray
+### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
-The bottom frame stays open. Four post ledges carry the shade and insert at the same height. [Inspect the interior](https://ondondon.github.io/design-soul-lamps/?v=7#bambu) or switch to the opaque cover. The [four-claw ring](https://ondondon.github.io/design-soul-lamps/?v=7&lang=en#claws) uses the Ø59.6 × 8 mm disc in [Bambu’s MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539). Default inside span 59.8 mm, centre opening Ø51.6 mm. Test the standalone ring first, claws up in normal mode. Replace it with the tray for assembly. Leave the cable between claws. Check fit without power. The E27 and E14 trays are open four-arm stands with 40.5 and 29.5 mm provisional openings. See the linked product examples above. The preview uses illustrative bulb heights. Check actual hardware dimensions. The 2 mm top margin is a geometric check only. Hardware is excluded from both exports.
+The round seat has four diagonal arms. Rest all four tips on the post ledges. Unpowered fit test only.
 
-The kit includes a short dual-track post and two strips. Try the shade strip in the inner groove and the grille strip in the outer groove. Changing the total panel thickness changes the post grooves. Print the socket and post coupon first. Each 4 mm deep socket has 0.1 mm clearance per side. Print the frame pockets up, posts horizontally, four shade panels flat with the texture up, LED pocket up and raised holders upside down. Seat the posts short end down with ledges facing inward. Slide each shade panel down the inner tracks of the new dual-track posts, texture out and place the tray inside the shade. Slide the grilles into the outer guides and cap with the crown. Lift the crown to reverse the process. Support the base when moving this gravity-fit prototype. No locks, wiring path or electrical retention are provided. This untested design is for unpowered fit checks only. Earlier glued parts are incompatible.
+Print the raised four-arm supports upside down. The 3 mm plate has a provisional opening of 40.5 mm for E27 or 29.5 mm for E14. Measure from the socket lip to the bulb tip. The preview assumes 60 mm or 44 mm respectively. The 2 mm allowance checks geometry only. Verify your hardware, which is excluded from the files.
 
-### Wood lattice panels
+## 5 · Lattice
 
-[Seigaiha](https://ondondon.github.io/design-soul-lamps/?v=7#S5JclBQUsKUeAhaM16M) · [Sakura waves](https://ondondon.github.io/design-soul-lamps/?v=7#SaJclBQUsKUeAhaM1Ad) · [Sakura boughs](https://ondondon.github.io/design-soul-lamps/?v=7#SfJclBQUsKUeAhaM1iP)
+[Seigaiha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#S5JclBQUsKUeAhaM16M) · [Sakura waves](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#SaJclBQUsKUeAhaM1Ad) · [Sakura boughs](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#SfJclBQUsKUeAhaM1iP) · [Corners](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#K8759mz)
 
-Print each curved lattice flat and pair it with a plain shade for contrast. The bar slider scales the curves proportionally, with a nominal minimum stroke near 1 mm. Check the petal, stem and wave junctions in the slicer preview. Wood grain is a visual effect only.
+Choose all four faces or separate the front/back and left/right pairs. Match the frame colour, pick another or remove the grille. Each panel is 2 mm deep. Bar width is shared, 1.2–4.8 mm, limited on short panels. For Asanoha tap triangles to edit and save the link before changing the cell count.
 
-[Open the stepped corner sample](https://ondondon.github.io/design-soul-lamps/?v=7#lattice). The designer opens with widely spaced ink-black corner grilles on all four faces. In Lattice select all four faces, front/back or left/right. Select a design, spacing and a wood tone independently for each pair. Follow the frame colour or set a separate finish. Spacing changes the count of regular bars or the positions of decorative lines. Bar width is shared and ranges from 1.2 to 4.8 mm, limited on short shades.
+Print each grille file twice per level, flat. Leaves use 60% of the bar width.
 
-Each panel is 2 mm deep with a continuous border. Print **two** copies of each included grille STL flat, using the filament colour listed in the ZIP. Slide the panels down the post guides. No clips are included. The 3MF stores base colours. Verify filament assignments in the slicer.
+Check petals, branches and waves in the slicer. Curves use a minimum nominal stroke near 1 mm. Grain, fibres and light are preview effects. The relief and grille openings are in the model.
 
-Print one base, one crown and four separate shade panels plus four copies of the horizontal post from the STL bundle. Check bed limits and wall paths in your slicer. Include the selected tray if present. The generic 3MF represents the assembled parts without a printer profile or plate layout.
+## 6 · Assembly
 
-In Build, clearance defaults to 0.1 mm per side (9 mm post, 9.2 mm socket). Choose 0.05–0.4 mm and use the same setting throughout the set. Check older parts before mixing versions. The Sculta STEP + SVG download includes frames, posts and the selected tray.
+### Projecting rails
+
+Each rail course takes two X rails, two Y rails and four pins. Adjacent levels share a course. The grille design repeats.
+
+1. Insert pins into four feet. Fit X rails notch up, then Y rails notch down over the pins.
+2. Fit the short posts. Repeat the pins and rails at shade level. Add slotted posts with ledges down and facing inward.
+3. Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
+4. Place the tray inside the shade so it rests on the four corner ledges.
+5. Line each grille up with the post guides, then slide it down to the bottom.
+6. Repeat the cross joints on top and press on four caps. Disassemble from the top.
+7. **Optional lid** · `shade-lid.stl` · Lay the diffuser rim down between the caps.
+
+### Tall build
+
+[Examples · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#K8759mz)
+
+Allow for clips and a brim. Height up to 960 mm is divided into equal sections. Rails stay whole and must fit in both directions including the 6–16 mm extensions at each end.
+
+Shade levels · Repeat rails, pins, slotted posts and panels from bottom to top. Tray on first level only. Check stability before adding the next level.
+
+With 250 mm of usable print space, the 616 mm example has four rail courses starting at 8, 104.8, 350.4 and 596 mm above the table. Each slotted post is 233.6 mm long.
+
+### [Flush](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#AA1uN)
+
+1. Stand the base frame with its sockets facing up. The centre stays open and holds no light.
+2. Push the short end of each post into the base, ledges facing inward and long guide slots facing up.
+3. Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
+4. The round seat has four diagonal arms. Rest all four tips on the post ledges. Unpowered fit test only.
+5. Line each grille up with the post guides, then slide it down to the bottom.
+6. Fit the crown over the four posts with its sockets facing down. Reverse the steps to take it apart.
+
+## 7 · Files and checks
+
+Slice the oriented STL files individually. The 3MF shows the assembly and reference colours without printer settings. Check filament assignments. The hosted Sculta STEP + SVG package covers the frame, posts and selected tray. The local HTML uses built-in geometry.
+
+[HTML](../docs/index.html) · [Sculta](../docs/sculta/README.md) · [MIT](../LICENSE) · [CC BY 4.0](../LICENSE-DESIGNS.md)
 
 ## Development
 
-The view, STL and 3MF use the part definitions in the geometry script in [docs/index.html](../docs/index.html). The 3MF contains a single build item with seven to sixteen components. For geometry and export tests use Node 20 or newer.
+The preview, STL and 3MF share the geometry in [docs/index.html](../docs/index.html). The 3MF contains one build item. Its component count follows the design. Run the checks with Node 20 or newer.
 
 ```sh
 node web/test.mjs
@@ -112,4 +153,4 @@ node web/test.mjs
 node web/test.mjs exports/andon
 ```
 
-[Sculta and combined application](../docs/sculta/README.md) under GPL-3.0-or-later. Original Andon code under [MIT](../LICENSE). Designs and presets under [CC BY 4.0](../LICENSE-DESIGNS.md).
+The [combined application and Sculta](../docs/sculta/README.md) use GPL-3.0-or-later. The original Andon code uses the [MIT licence](../LICENSE). Designs and presets use [CC BY 4.0](../LICENSE-DESIGNS.md).

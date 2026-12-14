@@ -1,0 +1,144 @@
+# Andon · 印刷・組立ガイド
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#build) · [README](../README.ja.md)
+
+> [!WARNING]
+> 通電せずに仮組みするための試作モデルです。実機での印刷、安定性、耐荷重、耐熱性、電気安全の試験は行っていません。配線溝、電装品の固定具、ロックはありません。移動時は底を支えてください。
+
+リセットすると、天板なし、無地のパネル4枚、四面とも間隔の広い墨黒の角飾り、Bambu LED 用トレイに戻ります。枠は 120 × 120 × 256 mm。両端が各 12 mm 突き出すため、外形は **144 × 144 × 280 mm** です。
+
+<p align="center">
+<img src="../images/andon-ink-build.jpg" alt="部品一覧" width="45%">
+<img src="../images/andon-ink-inside.jpg" alt="光源用トレイ" width="45%">
+</p>
+
+## 1 · はめ合いの確認
+
+幅、奥行き、高さ、下枠上面からシェード下端までの隙間を決めます。シェードの高さは 24 mm 以上確保します。まず試験片をダウンロードします。クリアランスは全体で統一し、初期値は**片側 0.1 mm**、調整範囲は 0.05–0.4 mm です。例として 9 mm 角の柱には 9.2 mm 角の穴を使います。
+
+### 出組み枠
+
+`cross-rail-print-2.stl` × 2 · `end-block-print-2.stl` × 2 · `square-key.stl` × 1
+
+試験用の桟2本、端部ブロック2個、角ピン1本を印刷します。脚にピンを差し、X の切り欠きを上、Y を下にして交差させ、もう一方のブロックをかぶせます。ねじらずに抜き差しできるか確認します。
+
+### 通常
+
+`socket.stl` · `short-post.stl`
+
+受け穴を上向きに、短い柱を横向きに印刷し、深さ 4 mm の穴で試します。本番は下枠と逆さにした上枠の穴を上にし、柱4本は横に寝かせます。旧型の接着部品は混用できません。
+
+### パネル4枚
+
+`dual-track-post.stl` · `shade-strip.stl` · `grille-strip.stl`
+
+短い柱の内溝にシェードの試験片、外溝に格子の試験片を差し込みます。
+
+## 2 · 部品一覧 · 49
+
+表は初期設定で各ファイルを印刷する合計数です。設計を変えた場合は新しい ZIP の部品表を優先してください。試験片は別です。
+
+| 部品一覧 | ファイル | 個数 |
+|---|---|---:|
+| 前後の桟 | `beam-x-print-6.stl` | 6 |
+| 側面の桟 | `beam-y-print-6.stl` | 6 |
+| 脚・柱頭 | `end-block-print-8.stl` | 8 |
+| 下の短柱 | `short-post-print-4.stl` | 4 |
+| 溝付き柱 | `guide-post-print-4.stl` | 4 |
+| 角ダボ | `square-key-print-12.stl` | 12 |
+| 前面パネル | `shade-front.stl` | 1 |
+| 右パネル | `shade-right.stl` | 1 |
+| 背面パネル | `shade-back.stl` | 1 |
+| 左パネル | `shade-left.stl` | 1 |
+| 前後の格子 | `grille-front-print-2.stl` | 2 |
+| 左右の格子 | `grille-side-print-2.stl` | 2 |
+| 四つ爪リング | `adapter-bambu.stl` | 1 |
+
+桟は切り欠きを上に寝かせ、柱穴のブリッジを確認。部品を押して STL を取得。
+
+## 3 · シェードと天板
+
+### パネル4枚
+
+前後左右の4枚は平滑面を下にして別々に印刷し、新しい二重溝の柱と組み合わせます。
+
+竹すだれ · 障子格子 · 菱紋 · 縦溝 · 横リブ · 無地
+
+短いパネルで模様を試します。内面は平らで、模様は3段階の間隔で端まで収まります。壁厚 1 mm の場合、凸部は最大 1.4 mm です。総厚が変われば対応する柱も再印刷します。
+
+### [花瓶モード](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#vase)
+
+Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
+
+高さ 10 mm の試験リングはシェードと同じ花瓶設定で別プレートに印刷します。 ソリッド形状の shade-vase STL だけを別プレートに立て、スパイラル花瓶モードで印刷します。外周 1、上下層 0、充填 0%、サポートなし、外壁線幅 0.45 mm。両端が開いた一重の連続壁を確認し、他の部品は通常モードで印刷します。
+
+専用の一溝の柱を使い、筒を柱の間に下ろします。溝は格子専用です。寸法が同じなら枠とトレイは共用できます。天板は通常モードで滑らかな面を下にして印刷し、最後に位置決めの縁を下にしてはめます。高さが 1.2 mm 増します。
+
+## 4 · 光源用トレイ
+
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#e14)
+
+底は開いたままで、トレイはシェード下端に合わせて上下します。内部透視の破線はシェードの縁です。リング単体で確認してから、本体用トレイに交換します。
+
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+
+`bambu-4claw-test-only.stl` → `adapter-bambu.stl`
+
+シェードの内側からトレイを入れ、底の四隅の受けに載せます。四つ爪リング · LED Ø59.6 × 8 mm · 爪の内寸 Ø59.80 mm · 中央穴 Ø51.6 mm · 爪を上にして平置きで印刷。外径と底から縁までの高さを測り、通電せずに試してください。ケーブルは爪の間へ。きつい場合や挟む場合は中止してください。
+
+### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
+
+丸い台座の4本のアームを四隅の受けに載せます。通電しない仮組み専用です。
+
+4本の腕がある台座は逆さに印刷します。板厚は 3 mm、仮の穴径は E27 が 40.5 mm、E14 が 29.5 mm です。ソケットの口から電球の先までを測ります。表示例は順に 60 mm と 44 mm。上部の 2 mm は形状確認用の余裕です。器具は出力に含まれないため、実物を測ってください。
+
+## 5 · 木目調の格子
+
+[青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#S5JclBQUsKUeAhaM16M) · [桜と波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#SaJclBQUsKUeAhaM1Ad) · [桜の枝](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#SfJclBQUsKUeAhaM1iP) · [角飾り](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#lattice) · [麻の葉](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#K8759mz)
+
+四面一括または前後と左右の組ごとに選びます。枠と同色、別の色、格子なしを指定できます。格子は厚さ 2 mm。桟幅は四面共通で 1.2–4.8 mm、背が低い場合は上限が下がります。麻の葉は三角形を押して編集します。マス数を変える前にリンクを保存してください。
+
+格子は各段で各ファイルを2枚ずつ平らに印刷。麻の葉の線幅は桟幅の60%。
+
+花びら、枝、波のつなぎ目をスライサーで拡大します。曲線の設計上の最小幅は約 1 mm。木目、繊維、光はプレビュー効果で、凹凸と格子の抜きは実際の形状です。
+
+## 6 · 組み立て
+
+### 出組み枠
+
+各段の枠には X 桟2本、Y 桟2本と角ピン4本を使います。上下の段で境界の枠を共用し、同じ格子を繰り返します。
+
+1. 脚に角ダボを差し、X 桟の切り欠きを上、Y 桟を下にして重ねます。
+2. 短柱の上に同じ手順で桟を組み、溝付き柱の受けを下側・内向きにします。
+3. シェード4枚を模様が外側になるように内溝へ差し込みます。外溝は格子用です。
+4. シェードの内側からトレイを入れ、底の四隅の受けに載せます。
+5. 格子を柱の溝に合わせ、上から下まで滑り込ませます。
+6. 上段も同様に組み、柱頭を付けます。上から分解します。
+7. **天板ありの場合** · `shade-lid.stl` · 天板の段差を下にして載せます。
+
+### 分割印刷
+
+[作例 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#K8759mz)
+
+ブリムやクリップの分を差し引いた印刷可能寸法を指定します。枠の高さは最大 960 mm で等分されます。桟は分割されないため、幅と奥行きに両端各 6–16 mm の突き出しを含めてください。
+
+段・下から桟、角ダボ、柱とパネルを繰り返します。トレイは最下段のみ。各段の安定を確認。
+
+高さ 616 mm の作例では印刷可能寸法を 250 mm とし、各枠の下面は机から 8、104.8、350.4、596 mm の位置にあります。溝付き柱は各 233.6 mm です。
+
+### [通常](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#AA1uN)
+
+1. 下枠をほぞ穴を上にして置きます。中央は空けたままで、照明は置きません。
+2. 4 本の柱の短い端を下枠に差し込みます。受けは内向き、長い溝は上向きです。
+3. シェード4枚を模様が外側になるように内溝へ差し込みます。外溝は格子用です。
+4. 丸い台座の4本のアームを四隅の受けに載せます。通電しない仮組み専用です。
+5. 格子を柱の溝に合わせ、上から下まで滑り込ませます。
+6. 上枠をほぞ穴を下にして 4 本の柱にかぶせます。分解は逆の手順です。
+
+## 7 · 出力ファイルの確認
+
+STL は指定の向きで個別にスライスします。3MF は組立位置と参考色を示し、印刷設定は含みません。フィラメントの割り当てを確認します。ウェブ版の Sculta による STEP + SVG は枠、柱と選択したトレイが対象です。ローカル HTML は内蔵の形状計算を使います。
+
+[HTML](../docs/index.html) · [Sculta](../docs/sculta/README.md) · [MIT](../LICENSE) · [CC BY 4.0](../LICENSE-DESIGNS.md)

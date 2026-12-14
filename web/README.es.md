@@ -1,0 +1,144 @@
+# Andon · Guía de impresión y montaje
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#build) · [README](../README.es.md)
+
+> [!WARNING]
+> Solo para comprobar el ajuste sin corriente. No se han hecho impresiones físicas ni ensayos de estabilidad, carga, calor o seguridad eléctrica. Faltan el canal de cableado, la fijación eléctrica y los cierres. Sujeta la base al mover la lámpara.
+
+Al restablecer el diseño aparecen cuatro paneles lisos sin tapa, celosías de esquinas en negro tinta con separación amplia y un soporte Bambu LED. El marco mide 120 × 120 × 256 mm. Con 12 mm de saliente en cada extremo, el conjunto mide **144 × 144 × 280 mm**.
+
+<p align="center">
+<img src="../images/andon-ink-build.jpg" alt="Piezas" width="45%">
+<img src="../images/andon-ink-inside.jpg" alt="Soporte de luz" width="45%">
+</p>
+
+## 1 · Prueba de ajuste
+
+Ajusta las dimensiones y el espacio entre la cara superior de la base y el borde inferior de la pantalla. Reserva 24 mm como mínimo para la pantalla. Descarga primero las probetas. Mantén la misma holgura en todo el conjunto, **0,1 mm por lado** por defecto, ajustable de 0,05 a 0,4 mm. Un poste de 9 mm entra en un alojamiento de 9,2 mm.
+
+### Salientes
+
+`cross-rail-print-2.stl` × 2 · `end-block-print-2.stl` × 2 · `square-key.stl` × 1
+
+Imprime dos travesaños de prueba, dos bloques terminales y una espiga cuadrada. Inserta la espiga en un pie, cruza X con la muesca hacia arriba e Y con la muesca hacia abajo y coloca el segundo bloque. Debes poder separarlos sin girar.
+
+### Liso
+
+`socket.stl` · `short-post.stl`
+
+Imprime el alojamiento hacia arriba y el poste corto tumbado. Prueba el encaje a 4 mm de profundidad. Orienta hacia arriba los alojamientos de la base y del marco superior invertido. Imprime los cuatro postes tumbados. Evita las piezas antiguas encoladas.
+
+### Cuatro paneles
+
+`dual-track-post.stl` · `shade-strip.stl` · `grille-strip.stl`
+
+Prueba el poste corto con la tira de pantalla dentro y la de celosía fuera.
+
+## 2 · Piezas · 49
+
+La tabla indica el total por archivo para el diseño inicial. Si cambias el diseño, sigue el inventario del nuevo ZIP. Las probetas se cuentan aparte.
+
+| Piezas | Archivo | Cantidad |
+|---|---|---:|
+| Listón frontal y trasero | `beam-x-print-6.stl` | 6 |
+| Listón lateral | `beam-y-print-6.stl` | 6 |
+| Pie / remate | `end-block-print-8.stl` | 8 |
+| Poste corto | `short-post-print-4.stl` | 4 |
+| Poste ranurado | `guide-post-print-4.stl` | 4 |
+| Espiga cuadrada | `square-key-print-12.stl` | 12 |
+| Panel frontal | `shade-front.stl` | 1 |
+| Panel derecho | `shade-right.stl` | 1 |
+| Panel trasero | `shade-back.stl` | 1 |
+| Panel izquierdo | `shade-left.stl` | 1 |
+| Celosía frontal y trasera | `grille-front-print-2.stl` | 2 |
+| Celosía lateral | `grille-side-print-2.stl` | 2 |
+| Aro de 4 pinzas | `adapter-bambu.stl` | 1 |
+
+Imprime los listones planos con muescas arriba. Revisa los puentes. Pulsa para descargar el STL.
+
+## 3 · Pantalla y tapa
+
+### Cuatro paneles
+
+Imprime los cuatro paneles por separado, con la cara lisa hacia abajo. Usa los postes de doble ranura.
+
+Bambú · Shoji · Rombos · Estrías · Nervios · Lisa
+
+Prueba primero un panel corto. La cara interior queda lisa. Hay tres separaciones para repetir motivos enteros. Con una pared de 1 mm el relieve llega a 1,4 mm. Si cambia el grosor total, vuelve a imprimir los postes correspondientes.
+
+### [Jarrón en espiral](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#vase)
+
+Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
+
+Prueba el aro de 10 mm en una placa aparte con los mismos ajustes de espiral que la pantalla. Coloca solo el STL macizo shade-vase de pie en una placa. Activa el modo jarrón en espiral, 1 pared, 0 capas superiores e inferiores, 0 % de relleno y sin soportes. Ancho de línea exterior 0.45 mm. Comprueba que sea un tubo continuo abierto por ambos extremos. Imprime el resto en modo normal.
+
+Usa postes de una sola ranura. Baja el tubo entre los postes y reserva las ranuras para las celosías. Si las dimensiones coinciden puedes reutilizar el marco y el soporte. Imprime la tapa opcional en modo normal con la cara lisa hacia abajo. Colócala al final con el reborde hacia abajo. Añade 1,2 mm.
+
+## 4 · Soporte de luz
+
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#e14)
+
+La base queda abierta. El soporte se desplaza con el borde inferior de la pantalla, señalado con una línea discontinua en la vista interior. Prueba primero el aro suelto y sustitúyelo por el soporte completo.
+
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+
+`bambu-4claw-test-only.stl` → `adapter-bambu.stl`
+
+Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas. Aro de 4 pinzas · LED Ø59.6 × 8 mm · Luz interior Ø59.80 mm · Orificio Ø51.6 mm · Imprime en plano con las pinzas hacia arriba. Mide el diámetro exterior y la altura del borde desde la base. Prueba sin corriente con el cable entre dos pinzas. No fuerces el encaje ni aprietes el cable.
+
+### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
+
+Apoya los cuatro brazos diagonales del asiento redondo en los salientes de los postes. Prueba el ajuste sin corriente.
+
+Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tiene aberturas provisionales de 40,5 mm para E27 y 29,5 mm para E14. Mide desde el borde del portalámparas hasta la punta de la bombilla. La vista previa supone 60 y 44 mm respectivamente. El margen de 2 mm solo comprueba la geometría. Mide los componentes reales, excluidos de los archivos.
+
+## 5 · Celosías
+
+[Olas](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#S5JclBQUsKUeAhaM16M) · [Flor y ola](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#SaJclBQUsKUeAhaM1Ad) · [Cerezos](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#SfJclBQUsKUeAhaM1iP) · [Esquinas](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#K8759mz)
+
+Configura las cuatro caras juntas o por pares, frontal y trasera, izquierda y derecha. Puedes igualar el marco, elegir otro color o quitar la celosía. Cada celosía mide 2 mm de grosor. Los listones comparten un ancho de 1,2–4,8 mm, limitado en paneles bajos. En Asanoha, toca los triángulos para editar y guarda el enlace antes de cambiar el número de celdas.
+
+Imprime dos copias planas por archivo y nivel. Las hojas usan el 60 % del ancho.
+
+Amplía las uniones de pétalos, ramas y olas en el laminador. El trazo mínimo nominal ronda 1 mm. La veta, las fibras y la luz solo se ven en pantalla. El relieve y los huecos se imprimen.
+
+## 6 · Montaje
+
+### Salientes
+
+Cada marco lleva dos travesaños X, dos Y y cuatro espigas. Dos niveles contiguos comparten un marco. Se repite la misma celosía.
+
+1. Inserta las espigas en los pies. Encaja X con muescas arriba y luego Y con muescas abajo.
+2. Monta los postes cortos. Repite las espigas y listones. Coloca los postes ranurados con los apoyos abajo y hacia dentro.
+3. Desliza los cuatro paneles por las guías interiores, con el relieve hacia fuera. Reserva las exteriores para las celosías.
+4. Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas.
+5. Alinea cada celosía con las guías y deslízala hasta el fondo.
+6. Repite arriba y coloca los cuatro remates. Desmonta desde arriba.
+7. **Tapa opcional** · `shade-lid.stl` · Coloca la tapa con el borde hacia abajo.
+
+### Por tramos
+
+[Ejemplos · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#K8759mz)
+
+Descuenta el borde de adherencia y las pinzas. La altura del marco, hasta 960 mm, se divide en tramos iguales. Los travesaños se imprimen enteros y deben caber en ambos ejes incluidos los salientes de 6–16 mm por extremo.
+
+niveles · Repite listones, espigas, postes y paneles desde abajo. Soporte solo en el primero. Comprueba la estabilidad de cada nivel.
+
+El ejemplo de 616 mm usa 250 mm de espacio útil. Los cuatro marcos empiezan a 8, 104,8, 350,4 y 596 mm sobre la mesa. Cada poste ranurado mide 233,6 mm.
+
+### [Liso](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#AA1uN)
+
+1. Coloca la base con los alojamientos hacia arriba. El centro queda libre, sin luz.
+2. Encaja el extremo corto de cada poste en la base, con los apoyos hacia dentro y las ranuras largas hacia arriba.
+3. Desliza los cuatro paneles por las guías interiores, con el relieve hacia fuera. Reserva las exteriores para las celosías.
+4. Apoya los cuatro brazos diagonales del asiento redondo en los salientes de los postes. Prueba el ajuste sin corriente.
+5. Alinea cada celosía con las guías y deslízala hasta el fondo.
+6. Encaja el marco superior sobre los cuatro postes, huecos hacia abajo. Desmonta en orden inverso.
+
+## 7 · Archivos y laminado
+
+Lamina cada STL en la orientación suministrada. El 3MF muestra el montaje y los colores de referencia sin perfil de impresión. Comprueba los filamentos asignados. El paquete STEP + SVG de Sculta en la web contiene el marco, los postes y el soporte elegido. El HTML local calcula la geometría internamente.
+
+[HTML](../docs/index.html) · [Sculta](../docs/sculta/README.md) · [MIT](../LICENSE) · [CC BY 4.0](../LICENSE-DESIGNS.md)

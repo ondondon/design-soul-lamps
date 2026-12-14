@@ -10,7 +10,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[출력·조립 가이드(중국어·영어)](web/README.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
+[출력·조립 가이드](web/README.ko.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=ko#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="먹색 · 모서리 장식 · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=ko#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="라이트 메이플 · 아사노하 · 136 × 136 × 256 mm" width="32%"></a>
@@ -248,7 +248,7 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 5. 격자를 기둥 홈을 따라 위에서 밀어 넣습니다.
 6. 상부 프레임을 홈이 아래로 오게 씌웁니다.
 
-분해는 반대 순서로 합니다. 등은 자체 무게로만 고정되고 잠금 장치가 없으므로 옮길 때는 바닥을 받쳐 주세요. 이전의 접착식 부품과는 호환되지 않습니다. 자세한 내용은 [출력·조립 가이드(중국어·영어)](web/README.md)를 참고하세요.
+분해는 반대 순서로 합니다. 등은 자체 무게로만 고정되고 잠금 장치가 없으므로 옮길 때는 바닥을 받쳐 주세요. 이전의 접착식 부품과는 호환되지 않습니다. 자세한 내용은 [출력·조립 가이드](web/README.ko.md)를 참고하세요.
 
 ## 다운로드
 

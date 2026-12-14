@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const src=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
 const [geo,ui]=Array.from(src.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g),m=>m[1]);
 Function(ui);
-const get=Function('location','localStorage',geo+';return {LANGS,LANG,defaults,assembly,printList,assemblySteps,vaseNote,validate,exportParts,sampleZip}');
+const get=Function('location','localStorage',geo+';return {LANGS,LANG,defaults,assembly,printList,assemblySteps,vaseNote,validate,exportParts,sampleZip,printGuideURL,guideZip,readDesign,designCode}');
 const model=(lang,saved)=>get({search:lang?'?lang='+lang:''},{getItem:()=>saved});
 const {LANGS}=model();
 const options=src.split('<select id="lang"')[1].split('</select>')[0];
@@ -24,9 +24,38 @@ for(const [name,row] of Object.entries(labels)){
   assert.ok(row.every(s=>s.trim()),name);
 }
 const notes=new Set();
+const guideBase='https://github.com/ondondon/design-soul-lamps/blob/main/web/';
+const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+const guideName=lang=>lang==='en'?'README.md':'README.'+lang+'.md';
+assert.equal(model().printGuideURL,guideBase+'README.md');
+assert.equal(model('unknown').printGuideURL,model().printGuideURL);
+assert.equal(model('yue').printGuideURL,model('yue-HK').printGuideURL);
+assert.ok(ui.includes("$('#printGuide').href=printGuideURL"));
+
 for(const [i,lang] of LANGS.entries()){
   const m=model(lang,'de');
   assert.equal(m.LANG,i);
+  const file=guideName(lang),guide=read(file);
+  assert.equal(m.printGuideURL,guideBase+file);
+  assert.ok(read('../'+file).includes('](web/'+file+')'));
+  assert.ok(guide.includes('](../'+file+')'));
+  for(const alt of LANGS)if(alt!==lang)assert.ok(guide.includes(']('+guideName(alt)+')'));
+  assert.doesNotMatch(guide,/undefined|NaN|@\d/);
+  const links=[...guide.matchAll(/\]\((https:\/\/ondondon\.github\.io\/design-soul-lamps\/[^)]+)\)/g)];
+  assert.ok(links.length>=10);
+  for(const [,href] of links){
+    const url=new URL(href),code=url.hash.slice(1);
+    assert.equal(url.searchParams.get('lang'),lang);
+    if(/^[AJKMS]/.test(code))assert.equal(m.designCode(m.readDesign(code)),code);
+  }
+  for(const row of m.printList(m.assembly(m.defaults()))){
+    assert.ok(guide.includes('| '+row.label+' | `'+row.filename+'` | '+row.count+' |'),row.filename);
+  }
+  const checkGuide=zip=>{
+    assert.equal(zip.split(guideBase).length,2);
+    assert.ok(zip.includes(m.printGuideURL+'\n'));
+  };
+  checkGuide(await m.guideZip({'README.txt':'CAD'}).text());
   const p={...m.defaults(),mount:'e27',bore:40.5,lid:true,mode:'vase'};
   const note=m.vaseNote(p);
   assert.match(note,/0\.45 mm/);
@@ -43,6 +72,7 @@ for(const [i,lang] of LANGS.entries()){
     assert.ok(zip.includes(steps[0])&&zip.includes(steps.at(-1)));
     if(mode==='vase')assert.ok(zip.includes(note));
     const sample=await m.sampleZip(design).text();
+    checkGuide(zip);checkGuide(sample);
     if(reach)assert.ok(sample.includes('square-key.stl'));
     if(mode==='vase')assert.ok(sample.includes(note));
   }

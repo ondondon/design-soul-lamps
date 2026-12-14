@@ -10,6 +10,8 @@ Gestalte deine Laterne im Browser in 3D und lade die Teile für den Druck herunt
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
+[Druck- und Montageanleitung](web/README.de.md)
+
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=de#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Tintenschwarz · Ecken · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=de#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Ahorn hell · Asanoha · 136 × 136 × 256 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=de#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="Kirsche · Zwei Ebenen · 201 × 201 × 616 mm" width="32%"></a>
@@ -126,4 +128,4 @@ Slice die einzelnen STL-Dateien. Die 3MF zeigt den Aufbau. Sculta exportiert Rah
 
 Entwurf von [Design Soul Company Limited](https://designsoul.studio/) in Hongkong. [OpenAI Codex](https://openai.com/codex/) hat bei Code, Dokumentation und Tests geholfen. Die mechanischen Modelle nutzen [Sculta](https://github.com/wrong-nebula/sculta) von wrong-nebula und Mitwirkenden.
 
-[Code unter MIT](LICENSE) · [Entwürfe unter CC BY 4.0](LICENSE-DESIGNS.md) · [Anwendung mit Sculta unter GPL-3.0 oder neuer](docs/sculta/README.md) · [Druckanleitung auf Englisch und Chinesisch](web/README.md) · [Technische Details auf Englisch](README.md)
+[Code unter MIT](LICENSE) · [Entwürfe unter CC BY 4.0](LICENSE-DESIGNS.md) · [Anwendung mit Sculta unter GPL-3.0 oder neuer](docs/sculta/README.md) · [Druck- und Montageanleitung](web/README.de.md) · [Technische Details auf Englisch](README.md)

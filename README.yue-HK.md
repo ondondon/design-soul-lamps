@@ -10,7 +10,7 @@
 
 [English](README.md) · **香港粵語** · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
+[試印及組裝指南](web/README.yue-HK.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=yue-HK#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="墨黑・回角 · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=yue-HK#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="淺楓木・麻之葉 · 136 × 136 × 256 mm" width="32%"></a>
@@ -248,7 +248,7 @@
 5. 格柵沿柱槽由上滑入。
 6. 頂框槽口向下合上。
 
-拆卸時反向進行。燈身靠自重定位，無卡扣，搬動時要托住底部。請勿混用舊版平接零件。詳見[試印及組裝指南](web/README.md)。
+拆卸時反向進行。燈身靠自重定位，無卡扣，搬動時要托住底部。請勿混用舊版平接零件。詳見[試印及組裝指南](web/README.yue-HK.md)。
 
 ## 下載檔案
 
@@ -293,7 +293,7 @@ node web/test.mjs exports/andon  # 另外輸出樣本壓縮包
 ```
 docs/index.html   設計器、幾何及匯出程式
 docs/roadmap.md   發展路線
-web/README.md     試印及組裝指南
+web/README.yue-HK.md     試印及組裝指南
 web/test.mjs      幾何及匯出測試
 images/           README 預覽圖
 ```

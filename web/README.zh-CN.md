@@ -1,0 +1,144 @@
+# Andon · 试印及组装指南
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#build) · [README](../README.zh-CN.md)
+
+> [!WARNING]
+> 仅供断电试装。尚未实物试印，也未测试稳定性、承重、耐热或电气安全。没有走线槽、电气固定件或锁扣。移动时请托住底部。
+
+重置后为敞口顶、四块素面罩板、四面稀疏的墨黑回角格栅和 Bambu LED 托板。框体为 120 × 120 × 256 mm，每端伸出 12 mm，总尺寸为 **144 × 144 × 280 mm**。
+
+<p align="center">
+<img src="../images/andon-ink-build.jpg" alt="零件" width="45%">
+<img src="../images/andon-ink-inside.jpg" alt="灯座托板" width="45%">
+</p>
+
+## 1 · 试装与间隙
+
+先设置宽、深、高和底框顶面到灯罩下沿的间距。罩板至少保留 24 mm 高度。先下载试装件。整套使用相同间隙，默认**每侧 0.1 mm**，可调范围 0.05–0.4 mm。例如 9 mm 方柱搭配 9.2 mm 方槽。
+
+### 出头榫架
+
+`cross-rail-print-2.stl` × 2 · `end-block-print-2.stl` × 2 · `square-key.stl` × 1
+
+打印两根试装横梁、两个端块和一根方榫。方榫插入底脚，X 槽朝上、Y 槽朝下，十字搭接后盖上另一端块。应能直接拔出，无需扭转。
+
+### 平框
+
+`socket.stl` · `short-post.stl`
+
+角槽朝上、短柱平放打印，试插 4 mm 深的角槽。整套打印时底框和翻转的顶框都要槽口朝上，四根柱子平放。请勿混用旧版粘接件。
+
+### 四片平印
+
+`dual-track-post.stl` · `shade-strip.stl` · `grille-strip.stl`
+
+试印双槽短柱，将罩片小样插入内槽，格栅小样插入外槽。
+
+## 2 · 零件 · 49
+
+下表是默认款每个文件的打印总数。更改设计后，请按新 ZIP 内的清单打印。试装件另计。
+
+| 零件 | 文件 | 打印数量 |
+|---|---|---:|
+| 前后横木 | `beam-x-print-6.stl` | 6 |
+| 侧横木 | `beam-y-print-6.stl` | 6 |
+| 脚座／柱头 | `end-block-print-8.stl` | 8 |
+| 下短柱 | `short-post-print-4.stl` | 4 |
+| 导槽柱 | `guide-post-print-4.stl` | 4 |
+| 方榫 | `square-key-print-12.stl` | 12 |
+| 前罩片 | `shade-front.stl` | 1 |
+| 右罩片 | `shade-right.stl` | 1 |
+| 后罩片 | `shade-back.stl` | 1 |
+| 左罩片 | `shade-left.stl` | 1 |
+| 前后格栅 | `grille-front-print-2.stl` | 2 |
+| 左右格栅 | `grille-side-print-2.stl` | 2 |
+| 四爪托环 | `adapter-bambu.stl` | 1 |
+
+横木平印，缺口向上。检查柱榫孔桥接。点击零件下载 STL。
+
+## 3 · 灯罩与顶片
+
+### 四片平印
+
+前后左右四块罩片分开打印，平滑面贴打印板。请配套使用新版双槽角柱。
+
+竹帘 · 障子格 · 菱纹 · 直坑 · 横坑 · 素面
+
+建议先试印一块短罩板。内壁平滑，三档疏密均按完整图案排列。壁厚设为 1 mm 时，浮雕最高处可达 1.4 mm。总厚度变化后应重新打印配套角柱。
+
+### [螺旋花瓶](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#vase)
+
+Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
+
+10 mm 高试圈需单独一盘，用与罩筒相同的花瓶设置试印。 实心外形的 shade-vase STL 需单独一盘竖直打印。启用「螺旋花瓶」，单墙，顶底层数设为 0、填充 0%、关闭支撑，外墙线宽 0.45 mm。切片预览应为上下通空的连续单壁。其余零件用普通模式。
+
+使用配套单槽柱。罩筒从立柱之间放入，槽位只安装格栅。尺寸不变可沿用框架和托板。选配顶片用普通模式打印，光滑面朝下，最后将定位边朝下放入顶框。总高增加 1.2 mm。
+
+## 4 · 灯座托板
+
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#e14)
+
+底部保持通空，托板随灯罩下沿升降。透视图中的虚线表示罩边。先试印独立托环，组装时改用完整托板。
+
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+
+`bambu-4claw-test-only.stl` → `adapter-bambu.stl`
+
+由罩内放入托板，坐在罩底四个托角上。四爪托环 · LED Ø59.6 × 8 mm · 爪内距 Ø59.80 mm · 中心孔 Ø51.6 mm · 平放打印，四爪朝上。测量外径和底面至外缘顶部的高度。断电试装，电线放在两爪之间。过紧或夹线时请停止。
+
+### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
+
+圆座有四根斜臂，四个末端需放稳在角柱托位。仅供断电试装。
+
+四臂架高圆座倒置打印。面板厚 3 mm，E27 和 E14 暂定开孔分别为 40.5 和 29.5 mm。从座口量到灯泡顶端，预览分别假设露出 60 和 44 mm。预留的 2 mm 仅用于几何检查。请测量实物，打印文件不包含灯具五金。
+
+## 5 · 木色格栅
+
+[青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#S5JclBQUsKUeAhaM16M) · [樱花青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#SaJclBQUsKUeAhaM1Ad) · [樱花枝](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#SfJclBQUsKUeAhaM1iP) · [回角](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#lattice) · [麻叶纹](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#K8759mz)
+
+可选四面同款或分开设置前后、左右两组。可跟随框架颜色、另选木色或移除格栅。格栅厚 2 mm，四面共用条宽，范围 1.2–4.8 mm，短罩另有限制。麻叶纹可点选三角格编辑，改变格数前请先复制链接。
+
+每层每款格栅平印两件。麻叶线宽为条宽的 60%。
+
+切片时放大检查花瓣、枝条和波纹接点。曲线最小设计线宽约 1 mm。木纹、纤维和灯光仅供预览，浮雕和格栅镂空会保留在模型中。
+
+## 6 · 组装
+
+### 出头榫架
+
+每圈横梁需要两根 X、两根 Y 和四根方榫。相邻两层共用一圈横梁，各层重复同款格栅。
+
+1. 四个脚座插入方榫，先套上 X 横木（槽向上），再套上 Y 横木（槽向下）。
+2. 装短柱，在罩底重复方榫和横木组合，再插入导槽柱，托角朝下向内。
+3. 四块罩片从上方插入内槽，纹理朝外。外槽留给格栅。
+4. 由罩内放入托板，坐在罩底四个托角上。
+5. 先对准格栅两边的柱槽，再由上滑到底。
+6. 顶部重复十字搭接，装上四个柱头。从顶部拆卸。
+7. **可选顶片** · `shade-lid.stl` · 顶片定位边朝下放在柱头之间。
+
+### 大型分段
+
+[示例 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#K8759mz)
+
+预留裙边和夹具空间后再选可用打印尺寸。框高最高 960 mm，分成等高段。横梁不分段，宽度与深度均要容纳每端 6–16 mm 的伸出部分。
+
+罩身层数・自下而上重复横木、方榫、导槽柱和罩片。托板只放首层。确认稳定后再叠下一层。
+
+616 mm 示例采用 250 mm 可用打印尺寸，四圈横梁底面距桌面 8、104.8、350.4、596 mm。每根滑槽柱长 233.6 mm。
+
+### [平框](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#AA1uN)
+
+1. 底框槽口向上。底框中央留空，不放灯座。
+2. 四支柱短端插入底框，承托角朝内，长滑槽朝上。
+3. 四块罩片从上方插入内槽，纹理朝外。外槽留给格栅。
+4. 圆座有四根斜臂，四个末端需放稳在角柱托位。仅供断电试装。
+5. 先对准格栅两边的柱槽，再由上滑到底。
+6. 顶框槽口向下，对准四支柱合上。拆卸时反向操作。
+
+## 7 · 文件与切片
+
+按 STL 预设方向逐件切片。3MF 展示组装位置与参考配色，未附打印设置，请核对耗材。网页版 Sculta 的 STEP + SVG 包含框架、立柱及所选托板。本地 HTML 使用内置几何计算。
+
+[HTML](../docs/index.html) · [Sculta](../docs/sculta/README.md) · [MIT](../LICENSE) · [CC BY 4.0](../LICENSE-DESIGNS.md)

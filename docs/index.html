@@ -327,7 +327,7 @@ header{position:relative;z-index:4}
 </div>
 </section>
 </div>
-<footer><span>© Design Soul &nbsp; · &nbsp; Hong Kong</span><span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/docs/sculta/README.md">Sculta · GPL-3.0+</a> &nbsp; / &nbsp; Design CC BY 4.0</span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/web/README.md" target="_blank" rel="noopener">Print guide ↗</a></footer>
+<footer><span>© Design Soul &nbsp; · &nbsp; Hong Kong</span><span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/docs/sculta/README.md">Sculta · GPL-3.0+</a> &nbsp; / &nbsp; Design CC BY 4.0</span><a id="printGuide" href="https://github.com/ondondon/design-soul-lamps/blob/main/web/README.md" target="_blank" rel="noopener">Print guide ↗</a></footer>
 </main>
 <script id="geometry">
 // Millimetres. CCW outlines, Z up. The same outlines drive the 3D view and both exporters.
@@ -338,6 +338,7 @@ const LANG=(()=>{
   return Math.max(0,LANGS.indexOf(code==='yue'?'yue-HK':code));
 })();
 const L=(...s)=>s[LANG]??s[0];
+const printGuideURL='https://github.com/ondondon/design-soul-lamps/blob/main/web/README'+(LANG?'.'+LANGS[LANG]:'')+'.md';
 const presets=[[120,120,256,26,7,.8],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 // Bambu Lab MH001 CAD, 2025-01-13. The disc is separate from the inline switch.
 const mh001={diameter:59.6,height:8};
@@ -1627,13 +1628,17 @@ const guideNote=L('Test the short dual-track post with the shade strip in the in
     "Prueba el poste corto con la tira de pantalla dentro y la de celosía fuera.",
     "Testez le montant court avec la bande d’abat-jour dans la rainure intérieure et celle de grille dans la rainure extérieure.",
     "Kurzen Pfosten mit dem Schirmstreifen in der inneren und dem Gitterstreifen in der äußeren Nut testen.");
+// Share one localized destination across the footer, fit kit, STL and CAD bundles.
+function guideZip(files){
+  return zip({...files,'README.txt':files['README.txt']+'\n\n'+printGuideURL+'\n'});
+}
 function cornerKit(p,extras){
   const frame=joineryFrame(p),first=name=>frame.find(a=>a.name===name);
   const beam=first('beam-x'),length=p.reach+p.s+2*joint.setback+10;
   const piece={...beam,boxes:beam.boxes.slice(0,3).map(b=>[...b.slice(0,3),Math.min(b[3],length),...b.slice(4)])};
   const samples={'cross-rail-print-2.stl':stl(piece),'square-key.stl':stl(first('square-key')),
     'end-block-print-2.stl':stl(first('end-block'))};
-  return zip({...extras,...samples,'README.txt':[credit,'1 × X + 1 × Y + 1 × square-key + 2 × end-block',
+  return guideZip({...extras,...samples,'README.txt':[credit,'1 × X + 1 × Y + 1 × square-key + 2 × end-block',
     timberText.print,timberText.start,timberText.end,fit(p)+' mm '+timberText.fit,
     isVase(p)?vaseTest+' '+vaseNote(p):guideNote].join('\n')});
 }
@@ -1650,7 +1655,7 @@ function sampleZip(p,files){
   if(p.reach)return cornerKit(p,{...samples,'grille-strip.stl':encodeStl(strip)});
   const block=boxesMesh([[0,0,0,b,b,s],[c,c,s-joint.seat,b-c,b-c,s,true]],(x,y,z)=>[x,y,z]);
   const stub=boxesMesh([[0,0,0,22,s,s]],(x,y,z)=>[x,y,z]);
-  return zip({...samples,'grille-strip.stl':encodeStl(strip),
+  return guideZip({...samples,'grille-strip.stl':encodeStl(strip),
     'socket.stl':files?.socket??encodeStl(block),'short-post.stl':files?.stub??encodeStl(stub),
     'README.txt':(isVase(p)?vaseTest+' '+vaseNote(p):guideNote)+'\n'+L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.',"柱寬 "+(s)+" mm，槽深 4 mm，每邊間隙 "+(fit(p))+" mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。",'柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.',
     "柱粗 "+(s)+" mm，槽深 4 mm，每邊鬆位 "+(fit(p))+" mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。",
@@ -1671,7 +1676,7 @@ function exportParts(p,writePart=stl){
       guide.push(row.filename+' × '+row.count+' · '+row.label+(row.a.rects?' · '+latticeStyles[p[row.a.axis].style]+' · '+woods[row.a.tone][0]:''));
     }
     guide.push(fit(p)+' mm '+timberText.fit,designURL(designCode(p)).href);
-    return zip({...screens,'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')});
+    return guideZip({...screens,'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')});
   }
   for(const a of parts.slice(6)){
     if(!a.rects){screens[a.name+'.stl']=writePart(a);continue}
@@ -1685,12 +1690,12 @@ function exportParts(p,writePart=stl){
     "Front = delante y detrás, Side = laterales. Imprime dos copias planas de cada celosía. Deslízalas en las guías desde arriba.",
     "Front = avant et arrière, Side = côtés. Imprimez chaque grille deux fois à plat et insérez-la par le haut.",
     "Front = vorn und hinten, Side = Seiten. Jedes Gitter zweimal flach drucken und von oben einschieben."));
-  return zip({...screens,'base.stl':writePart(parts[0]),'crown.stl':writePart(parts[1]),'post-print-4.stl':writePart(parts[2]),
+  return guideZip({...screens,'base.stl':writePart(parts[0]),'crown.stl':writePart(parts[1]),'post-print-4.stl':writePart(parts[2]),
     'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')+'\n'+L('Print 4 posts, 2 of each grille and 1 of each remaining part. Print as oriented. Fit the posts with ledges facing inward. Lower the shade, then place its tray inside the shade on the corner ledges. Slide in the grilles and fit the crown with its sockets facing down. Lift the crown off to take it apart. Gravity fit only, so support the base when moving it. No electrical hardware is provided. For unpowered fit checks only. Not yet test printed.',"柱印四支，格柵每款檔印兩件，其餘各一件，按原方向印。先插柱（承托向內、靠近底部），放燈罩、由罩內放入托板、滑入格柵，最後頂框槽口向下合上。無鎖扣，移動時托底。只供無電試拼，未經實物測試。",'柱打印四支，每款格栅文件打印两件，其余各一件，按原方向打印。先插柱（承托向内、靠近底部），放灯罩、由罩内放入托板、滑入格栅，最后顶框槽口向下合上。无锁扣，移动时托底。仅供无电试拼，未经实物测试。','柱は 4 本、格子は各 2 枚、その他は各 1 点をそのままの向きで印刷します。柱を受けが内向きになるよう差し込み、シェードを載せ、内側にトレイを入れ、格子を差し込み、最後に上枠をほぞ穴を下にしてかぶせます。ロックはないので移動時は底を支えてください。通電しない仮組み専用で、実物での試し刷りは未実施です。','기둥은 4개, 격자는 종류별로 2장, 나머지는 1개씩 방향 그대로 출력합니다. 받침턱이 안쪽을 향하게 기둥을 끼우고, 갓을 올린 뒤 갓 안쪽 받침턱에 트레이를 놓습니다. 격자를 밀어 넣고 상부 프레임을 홈이 아래로 오게 씌웁니다. 분해할 때는 상부 프레임을 들어 올립니다. 자체 무게로만 고정되므로 옮길 때는 바닥을 받쳐 주세요. 전기 부품은 포함되지 않습니다. 전원을 연결하지 않는 가조립 전용이며, 실물 시험 출력은 아직 하지 않았습니다.',
     "柱印四支，格柵每款檔印兩件，其餘各一件，按原方向印。先插柱（承托向內、近底），放燈罩、由罩內放入托板、滑入格柵，最後頂框槽口向下合上。無鎖扣，移動時托底。只供無電試拼，未經實物測試。",
     "Imprime 4 postes, 2 copias de cada celosía y 1 de cada pieza restante, sin cambiar la orientación. Monta los postes con los apoyos hacia dentro. Baja la pantalla y coloca el soporte dentro sobre las cuatro esquinas. Desliza las celosías y encaja el marco superior con los huecos hacia abajo. Levántalo para desmontar. Sujeta la base al moverlo, ya que se mantiene por gravedad. Sin componentes eléctricos. Solo para pruebas sin corriente. Sin impresión de prueba.",
     "Imprimez 4 montants, chaque grille en double et les autres pièces une fois, dans l’orientation fournie. Placez les montants, appuis vers l’intérieur. Insérez l’abat-jour et posez le support à l’intérieur sur les appuis d’angle. Glissez les grilles puis emboîtez le cadre haut, logements vers le bas. Soulevez-le pour démonter. L’ensemble tient par gravité. Soutenez le socle lors du transport. Aucun composant électrique fourni. Essai à blanc hors tension uniquement. Impression non testée.",
-    "4 Pfosten, jedes Gitter zweimal und alle übrigen Teile einmal wie ausgerichtet drucken. Pfosten mit den Auflagen nach innen einsetzen. Schirm einsetzen und den Halter innen auf die Eckauflagen legen. Gitter einschieben und Deckrahmen mit den Aufnahmen nach unten aufsetzen. Zum Zerlegen abheben. Beim Tragen den Boden stützen, da die Teile nur durch ihr Gewicht halten. Ohne elektrische Bauteile. Nur stromlos anprobieren. Kein Probedruck erfolgt.")+'\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
+    "4 Pfosten, jedes Gitter zweimal und alle übrigen Teile einmal wie ausgerichtet drucken. Pfosten mit den Auflagen nach innen einsetzen. Schirm einsetzen und den Halter innen auf die Eckauflagen legen. Gitter einschieben und Deckrahmen mit den Aufnahmen nach unten aufsetzen. Zum Zerlegen abheben. Beim Tragen den Boden stützen, da die Teile nur durch ihr Gewicht halten. Ohne elektrische Bauteile. Nur stromlos anprobieren. Kein Probedruck erfolgt.")});
 }
 function export3mf(p,geometry=mesh){
   const parts=assembly(p);
@@ -1926,6 +1931,7 @@ const I18N={
   "Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗","點樣試印 ↗","Guía de impresión ↗","Guide d’impression ↗","Druckanleitung ↗"]
 };
 document.documentElement.lang=LANGS[LANG];
+$('#printGuide').href=printGuideURL;
 if(LANG){
   const tr=t=>I18N[t.replace(/\s+/g,' ').trim()]?.[LANG-1];
   document.title=tr(document.title)||document.title;
@@ -3273,7 +3279,7 @@ async function download(mode,row){
       const edits=[front,side].some(ornate)?'k'+shareChecksum(designCode(design))+'-':'';
       const name='andon-'+variant+'-'+edits+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+(design.mount==='bambu'?clipTag:'-'+mount+(bore?'-'+bore:'')+key);
       if(mode==='cad'){
-        saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText+(files['tray.stl']?'\ntray.stl → frame.pipe (Sculta)':'')}),name+'-sculta.zip');
+        saveFile(guideZip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText+(files['tray.stl']?'\ntray.stl → frame.pipe (Sculta)':'')}),name+'-sculta.zip');
       }else if(mode==='3mf'){
         saveFile(export3mf(design,a=>cadMesh(files,a)),name+'.3mf');
       }else saveFile(exportParts(design,flat),name+'-stl.zip');
