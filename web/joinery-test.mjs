@@ -7,13 +7,16 @@ const {assembly,defaults,joint,mesh,cadMesh,designCode,readDesign,validate,print
   Function('location',code+';return {assembly,defaults,joint,mesh,cadMesh,designCode,readDesign,validate,printList,exportParts,export3mf,encodeStl,sampleZip,levelsFor,setTile,zip}')({search:'?lang=yue-HK'});
 const output=process.argv[2]?.endsWith('/rails')?process.argv[2]:null;
 const initial=defaults();
-assert.equal(initial.reach,8);
+assert.deepEqual(initial,readDesign('JcJVRUsKUeAhaM1lA'));
+assert.equal(initial.reach,12);
+assert.equal(initial.h+2*initial.reach,280);
+assert.notEqual(initial.front,initial.side);
+assert.equal(assembly(initial).at(-1).name,'adapter-bambu');
 assert.equal(initial.fit,.1);
-assert.equal(assembly(initial).length,44);
-assert.equal(assembly(initial)[0].sizes[0],136);
+assert.equal(assembly(initial).length,49);
+assert.equal(assembly(initial)[0].sizes[0],144);
 assert.ok((await sampleZip(initial).text()).includes('cross-rail-print-2.stl'));
-const example={...defaults(),mount:'bambu',bore:59.6,pattern:'plain',
-  front:{...defaults().front,style:'asanoha',motif:1},side:{...defaults().side,style:'asanoha'}};
+const example=readDesign('K87B1EQ');
 const tall={...example,bed:250,h:600,w:185,d:185,s:12,gap:100,lid:true};
 const edited=structuredClone(tall);
 setTile(edited.front,4,true);setTile(edited.side,35,true);
@@ -40,7 +43,7 @@ for(const [n,p] of Object.entries({example,tall,edited,
     }
   }
   console.log(n,link,parts.length,'parts',count,'level(s)');
-  if(!['example','tall','offset','low'].includes(n))continue;
+  if(!['example','tall','offset','low','plain'].includes(n))continue;
   const args={parts,j:joint,mode:'stl',asset:p.bore?encodeStl(mesh(parts.at(-1))):null};
   const files=await generate(args,read('sculta/wasm/sculta.wasm'));
   for(const a of parts.filter(a=>a.jointPart)){

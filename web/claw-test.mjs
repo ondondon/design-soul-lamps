@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8').split('<script id="geometry">')[1].split('</script>')[0];
 const {assembly,defaults,bores,testRing,mesh,sampleZip,exportParts,validate,printList,clipName,sourceTop}=Function(src+';return {assembly,defaults,bores,testRing,mesh,sampleZip,exportParts,validate,printList,clipName,sourceTop}')();
-const model={...defaults(),mount:'bambu',bore:bores.bambu};
+const model=defaults();
+assert.equal(model.mount,'bambu');
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' vs '+b);
 near(model.bore,59.6);
 near(sourceTop(model),11);
-assert.ok(validate({...model,ledH:20,h:108,gap:66}));
-assert.ok(validate({...model,w:90,d:90}));
+assert.ok(validate({...model,s:9,ledH:20,h:108,gap:66}));
+assert.ok(validate({...model,s:9,w:90,d:90}));
 assert.ok(validate({...model,bore:62}));
 assert.ok(validate({...model,ledH:6.9}));
 function inspect(a){
@@ -47,7 +48,7 @@ for(const bore of [57,59.6,61])for(const ledH of [7,8,11.9,12,18,20])for(const f
 }
 const kit=await sampleZip(model).text();
 assert.ok(kit.includes('bambu-4claw-test-only.stl')&&kit.includes('59.80 mm'));
-assert.ok(!(await sampleZip(defaults()).text()).includes('bambu-4claw'));
+assert.ok(!(await sampleZip({...defaults(),mount:'none',bore:0}).text()).includes('bambu-4claw'));
 assert.ok((await exportParts(model).text()).includes('adapter-bambu.stl'));
 console.log(count+' matched LED ring and four-claw tray cases passed');
 

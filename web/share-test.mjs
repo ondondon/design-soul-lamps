@@ -5,16 +5,18 @@ import assert from 'node:assert/strict';
 const engine=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8').split('<script id="geometry">')[1].split('</script>')[0];
 const {defaults,bores,readDesign,designCode,designURL,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}=
   Function(engine+';return {defaults,bores,readDesign,designCode,designURL,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}')();
-const legacy={...defaults(),pattern:'bamboo',reach:0};
-const sample={...legacy,mode:'vase',lid:true,mount:'bambu',bore:bores.bambu,front:{...defaults().front,style:'corner'},side:{...defaults().side,style:'corner'}};
-assert.equal(defaults().reach,8);
+const legacy={...defaults(),pattern:'bamboo',reach:0,h:240,gap:66,s:9,t:1,wood:0,mount:'none',bore:0,
+  front:{style:'none',tone:-1,spacing:1},side:{style:'none',tone:-1,spacing:1}};
+const sample={...legacy,mode:'vase',lid:true,mount:'bambu',bore:bores.bambu,front:{...legacy.front,style:'corner'},side:{...legacy.side,style:'corner'}};
+assert.equal(defaults().reach,12);
 assert.equal(defaults().pattern,'plain');
-assert.equal(designCode(defaults()),'J8A1EI');
+assert.equal(designCode(defaults()),'JcJVRUsKUeAhaM1lA');
+assert.deepEqual(readDesign('J8A1EI'),{...legacy,pattern:'plain',reach:8});
 assert.deepEqual(readDesign('J8YJ'),{...legacy,reach:8});
 assert.deepEqual(readDesign('AKc'),legacy);
 assert.equal(designCode(legacy),'AKc');
 const current=designURL(designCode(defaults()));
-const edited=designURL('J8A1EI','https://ondondon.github.io/design-soul-lamps/?lang=yue-HK&mode=vase&lid=1&v=old#AKc');
+const edited=designURL(designCode(defaults()),'https://ondondon.github.io/design-soul-lamps/?lang=yue-HK&mode=vase&lid=1&v=old#AKc');
 assert.ok(current.searchParams.has('v'));
 assert.equal(edited.searchParams.get('v'),current.searchParams.get('v'));
 assert.equal(edited.searchParams.get('lang'),'yue-HK');

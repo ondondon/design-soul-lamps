@@ -6,14 +6,14 @@
 
 ブラウザで和風の行灯をデザインし、3D プリント用の部品データをダウンロードできます。
 
-[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#J8A1EI)
+[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 [印刷・組立ガイド（中国語・英語）](web/README.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=4&amp;lang=ja&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="天板付きの一体型とパネル 4 枚の分解図" width="49%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=4&amp;lang=ja&amp;lid=1#build"><img src="images/andon-exploded.png" alt="天板付きの一体型とパネル 4 枚の分解図" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=5&amp;lang=ja&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="天板付きの一体型とパネル 4 枚の分解図" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=5&amp;lang=ja&amp;lid=1#build"><img src="images/andon-exploded.png" alt="天板付きの一体型とパネル 4 枚の分解図" width="49%"></a>
 
 *設計画面のイメージ · 天板付きの一体型とパネル 4 枚の分解図*
 
@@ -23,7 +23,7 @@
 
 読みかけの本を、ページを開いたままベッド脇のテーブルに置く。水の入ったグラスと充電ケーブルの隣に、小さな余白が残りました。そこにぴったり収まる灯りを、自分でデザインしてみませんか。
 
-香港の Design Soul が手本にしたのは、日本の**行灯**です。細い枠に囲まれた柔らかな光。シェードの下の余白が、光をふわりと浮かせて見せます。最初のモデルは一辺 12 cm。まずは本の隣の余白を測ってみてください。
+香港の Design Soul が手本にしたのは、日本の**行灯**です。細い枠に囲まれた柔らかな光。シェードの下の余白が、光をふわりと浮かせて見せます。最初のモデルは一辺 14.4 cm。まずは本の隣の余白を測ってみてください。
 
 ### 組み上がると見えなくなる工夫
 
@@ -35,7 +35,7 @@
 
 短い柱がすっと溝に入るかどうかは、画面ではわかりません。角をひとつ試し刷りして、フィラメントの種類、はめ心地、通電せずに仮組みした写真をお寄せください。次の設計に生かします。
 
-**[角飾りを試す](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#lattice)** · **[花瓶モードを見る](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja&mode=vase&lid=1)** · **[試し刷りを報告](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+**[角飾りを試す](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#lattice)** · **[花瓶モードを見る](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja&mode=vase&lid=1)** · **[試し刷りを報告](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
 
 > [!WARNING]
 > **試作段階で、実物での試し刷りはまだ行っていません。** 形状は自動チェックに合格していますが、実物の印刷、荷重、耐熱、電気の試験は未実施です。配線溝や電気部品の固定機構もありません。データは通電しない仮組み専用としてお使いください。
@@ -46,14 +46,15 @@
 
 ### ほぞを組んで、背の高い行燈に
 
-**[出組み枠](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#J8A1EI)** · 初期設定とリセット時は無地のシェードと各端が 8 mm 突き出す枠です。本体 120 × 120 × 240 mm の外形は 136 × 136 × 256 mm です。
+**[出組み枠](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#JcJVRUsKUeAhaM1lA)** · 初期設定とリセット時は、墨黒の枠と間隔の広い角飾りの格子、無地のパネル4枚、天板なし、Bambu LED トレイの組み合わせです。枠は 120 × 120 × 256 mm。各端が 12 mm 突き出し、外形は **144 × 144 × 280 mm** です。
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=5&amp;lang=ja#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink.jpg" alt="Andon · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="32%"></a>
 
-**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#K87B1EQ)** · 桟の端を 6〜16 mm 出し、相欠きに重ねて角ダボで留めます。「麻の葉」の三角を押し、隅から模様を広げてみてください。格子は面ごとに一体で平らに印刷します。
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#K87B1EQ)** · 桟の端を 6〜16 mm 出し、相欠きに重ねて角ダボで留めます。「麻の葉」の三角を押し、隅から模様を広げてみてください。格子は面ごとに一体で平らに印刷します。
 
-**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#M37VK87LNVvHoBK2wp)** · 「分割印刷」では高さを均等に分けます。脚と柱頭を除く高さは最大 960 mm。幅と奥行きは印刷可能サイズ内に収めます。各段は同じ模様で、トレイは最下段のみです。
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#M37VK87LNVvHoBK2wp)** · 「分割印刷」では高さを均等に分けます。脚と柱頭を除く高さは最大 960 mm。幅と奥行きは印刷可能サイズ内に収めます。各段は同じ模様で、トレイは最下段のみです。
 
 参考 · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
 
@@ -90,21 +91,21 @@
 
 初期表示は英語です。上部のメニューで言語を切り替えても設計は維持され、選んだ言語が保存されます。
 
-画面上部の**「リンクをコピー」**で、寸法、シェード、格子、木の色、すき間、トレイの設定を共有できます。リンクを知っている人はパスワードなしで開けます。各自が編集しても元のリンクは変わりません。[天板と角飾り、Bambu LED トレイ付きの花瓶モードを試す](https://ondondon.github.io/design-soul-lamps/?v=4#AEk1uO)。
+画面上部の**「リンクをコピー」**で、寸法、シェード、格子、木の色、すき間、トレイの設定を共有できます。リンクを知っている人はパスワードなしで開けます。各自が編集しても元のリンクは変わりません。[天板と角飾り、Bambu LED トレイ付きの花瓶モードを試す](https://ondondon.github.io/design-soul-lamps/?v=5#AEk1uO)。
 
-1. **[デザイナー](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#J8A1EI)** を開き、縦長・正方形・横長のプリセットを選びます。
+1. **[デザイナー](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#JcJVRUsKUeAhaM1lA)** を開き、縦長・正方形・横長のプリセットを選びます。
 2. 寸法を調整し、シェードの模様と枠の仕上げを選びます。
 3. 必要に応じて「木格子」で格子を追加し、「照明トレイ」でトレイを選びます。
 4. 「組立」を開き、先にはめ合い試験片を印刷して差し込みのきつさを確認します。
 5. スライス用に **STL 部品一式**、組立確認用に **3MF 組立** をダウンロードします。
 
-直接リンク：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#e14) · [格子のサンプル](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#lattice) · [組立と印刷](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#build)
+直接リンク：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#e14) · [格子のサンプル](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#lattice) · [組立と印刷](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#build)
 
 ## サイズと範囲
 
 | プリセット | 幅 × 奥行 × 高さ | 下の空き | 柱 | 壁厚 |
 |---|---|---|---|---|
-| 縦長（既定） | 120 × 120 × 240 mm | 66 mm | 9 mm | 1.0 mm |
+| 縦長（既定） | 120 × 120 × 256 mm | 26 mm | 7 mm | 0.8 mm |
 | 正方形 | 150 × 150 × 166 mm | 32 mm | 10 mm | 1.0 mm |
 | 横長 | 210 × 108 × 145 mm | 25 mm | 9 mm | 1.0 mm |
 
@@ -123,7 +124,7 @@
 
 ## シェードの印刷と天板
 
-[花瓶モードの例](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja&mode=vase&lid=1#bambu)
+[花瓶モードの例](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja&mode=vase&lid=1#bambu)
 
 - **4枚平置き** — 初期設定は4枚の平置きです。模様を上に印刷して内溝に差し込みます。一体型の筒には専用の一重溝の柱と格子を使い、柱の内側に筒を載せます。溝は格子専用です。寸法が同じ上下の枠とトレイは共用できます。
 - **花瓶モード** — ソリッド形状の shade-vase STL だけを別プレートに立て、Bambu Studio のスパイラル花瓶モードを使います。外周1、充填なし、サポートなし、上下層0、外壁線幅は設計値（初期値 0.45 mm）に合わせます。上下の開いた一重の壁を確認し、まず高さ 10 mm のリングを試します。他の部品は通常モードです。3MF は中空の組立参考用です。
@@ -149,7 +150,7 @@
 
 ## 木格子
 
-**[角飾りのサンプルを試す](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#lattice)**
+**[角飾りのサンプルを試す](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#lattice)**
 
 ![木格子 7 種と格子なし](images/andon-grilles.jpg)
 
@@ -174,7 +175,7 @@
 | **カスタム丸穴** | 任意の直径の丸穴 | 8〜200 mm | ご自身で採寸 |
 | **なし** | 底なし、トレイなし | 該当なし | 該当なし |
 
-**[四つ爪リング](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+**[四つ爪リング](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 メーカーの CAD 上の円盤は Ø59.6 × 8 mm。片側 0.1 mm のすき間で、爪の内寸は 59.8 mm です。外径と底面から縁までの高さを実測し、通常モードで爪を上にしてリングを試し刷りしてください。通電せず、コードは爪の間に通します。きつければ中止してください。試作リングとトレイは重ねません。
 
@@ -185,7 +186,7 @@
 
 ## 部品と印刷
 
-> [出組み枠](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#J8A1EI) · 初期設定の枠は組立画面の一覧をご覧ください。以下は通常枠用です。 [通常](https://ondondon.github.io/design-soul-lamps/?v=4&lang=ja#AA1uN)
+> [出組み枠](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#JcJVRUsKUeAhaM1lA) · 初期設定の枠は組立画面の一覧をご覧ください。以下は通常枠用です。 [通常](https://ondondon.github.io/design-soul-lamps/?v=5&lang=ja#AA1uN)
 
 | 部品 | 個数 | 印刷向き |
 |---|---|---|
@@ -257,7 +258,7 @@ node web/test.mjs                # 形状と書き出しのチェック（Node 2
 node web/test.mjs exports/andon  # 確認用のサンプルアーカイブも出力
 ```
 
-テストは寸法とトレイ 24 件、シェード 128 件、格子部品 384 件を対象とし、push と pull request のたびに自動実行されます。 (Sculta × 25, MH001 × 54, シェードの印刷と天板 × 64)
+テストは寸法とトレイ 24 件、シェード 128 件、格子部品 384 件を対象とし、push と pull request のたびに自動実行されます。 (Sculta × 26, MH001 × 54, シェードの印刷と天板 × 64)
 
 いま最も役立つ貢献は、試し刷りの結果と器具の実測値です。[コントリビュートガイド](CONTRIBUTING.md)と試し刷り報告用の Issue テンプレートをご覧ください。
 

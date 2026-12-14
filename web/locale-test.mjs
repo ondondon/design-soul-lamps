@@ -26,7 +26,7 @@ for(const [i,lang] of LANGS.entries()){
   const note=m.vaseNote(p);
   assert.match(note,/0\.45 mm/);
   notes.add(note);
-  assert.ok(m.validate({...p,bulb:140}).includes('mm'));
+  assert.ok(m.validate({...p,h:180,bulb:140}).includes('mm'));
   for(const reach of [0,p.reach])for(const mode of ['vase','panels']){
     const design={...p,mode,reach};
     const parts=m.printList(m.assembly(design));

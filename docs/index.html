@@ -333,14 +333,14 @@ const LANG=(()=>{
   return Math.max(0,LANGS.indexOf(code==='yue'?'yue-HK':code));
 })();
 const L=(...s)=>s[LANG]??s[0];
-const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
+const presets=[[120,120,256,26,7,.8],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 // Bambu Lab MH001 CAD, 2025-01-13. The disc is separate from the inline switch.
 const mh001={diameter:59.6,height:8};
 const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
-const defaultReach=8;
+const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='4';
+const linkVersion='5';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -349,7 +349,14 @@ function designURL(code,base=designerBase){
   url.hash=code;
   return url;
 }
-const defaults=()=>({reach:defaultReach,w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,ledD:mh001.diameter,ledH:mh001.height,mount:'none',bore:0,pattern:'plain',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+// Keep the initial design and Reset in sync with the tall size preset.
+function defaults(){
+  const [w,d,h,gap,s,t]=presets[0];
+  const corners=()=>({style:'corner',tone:-1,spacing:0});
+  return {w,d,h,gap,s,t,reach:defaultReach,mode:'panels',lid:false,line:.45,vaseStyle:'plain',
+    fit:joint.slack,ledD:mh001.diameter,ledH:mh001.height,mount:'bambu',bore:bores.bambu,
+    pattern:'plain',density:'normal',front:corners(),side:corners(),wood:2,bar:2.4};
+}
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
 const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
@@ -2589,7 +2596,7 @@ $('#flush').onclick=()=>{delete p.bed;changeShade('reach',0)};
 $('#projecting').onclick=()=>{delete p.bed;changeShade('reach',p.reach||defaultReach)};
 $('#tall').onclick=()=>{
   if(p.bed)return;
-  p.reach||=defaultReach;p.bed=250;if(p.h<=250)p.h=600;
+  p.reach||=defaultReach;p.bed=250;if(levelsFor(p).count===1)p.h=600;
   setView('orbit');update();
 };
 function frameUI(){
@@ -2683,7 +2690,7 @@ function gridEdit(key,value){
   update();
 }
 function latticeDemo(){
-  p={...defaults(),mode:p.mode,lid:p.lid,pattern:'plain',gap:18,h:230};
+  p={...readDesign('J8A1EI'),mode:p.mode,lid:p.lid,gap:23,h:230};
   p.front.style=p.side.style='corner';scope='both';lit=true;
   selectEditor('lattice');setView('orbit');update();
 }
@@ -2918,7 +2925,7 @@ $('#reset').onclick=()=>{
   const url=new URL(location.href);
   url.searchParams.delete('mode');url.searchParams.delete('lid');url.hash='';
   history.replaceState(null,'',url);
-  p=defaults();lit=true;scope='both';setView('orbit');update()};
+  p=defaults();lit=true;scope='both';$('#showHolder').checked=true;setView('orbit');update()};
 function orbit(dx,dy){
   if(view==='base'||view==='layout')return;
   if(view==='front'){view='orbit';markView()}

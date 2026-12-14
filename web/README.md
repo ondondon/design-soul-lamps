@@ -1,10 +1,12 @@
 # 行燈 Andon
 
-[開啟即時設計器 · Launch designer](https://ondondon.github.io/design-soul-lamps/?v=4#J8A1EI)
+[開啟即時設計器 · Launch designer](https://ondondon.github.io/design-soul-lamps/?v=5#JcJVRUsKUeAhaM1lA)
 
 ## 出頭榫架與大燈分段
 
-[枱燈 136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=4&lang=yue-HK#K87B1EQ) · [兩層燈 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=4&lang=yue-HK#M37VK87LNVvHoBK2wp)
+新設計同重設都用墨黑出頭榫架，四面疏排回角、素面四片罩、無頂，配 Bambu LED 托板。框身 120 × 120 × 256 mm，每頭伸出 12 mm，連埋兩頭係 **144 × 144 × 280 mm**。
+
+[枱燈 136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=5&lang=yue-HK#K87B1EQ) · [兩層燈 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=5&lang=yue-HK#M37VK87LNVvHoBK2wp)
 
 開「大燈分段」揀實際可用嘅打印尺寸，預留裙邊同夾位。框高可較到 960 mm。出頭位每頭另加 6–16 mm。程式會分短滑槽柱、格柵同燈罩，層與層之間共用橫木。橫木本身唔分段，連兩頭超闊就要收窄框架。以下講出頭榫架，平框做法見下文。
 
@@ -29,7 +31,7 @@
 
 「拆裝打印」內預設每邊間隙 0.1 mm（9 mm 方柱配 9.2 mm 方槽），可調至 0.05–0.4 mm。框、柱、罩、格柵同托板請用同一組設定，舊版零件請先驗配合。網頁版用 Sculta 匯出框架、柱、托板同試插小樣。STEP + SVG 包只包含框、柱同所選托板。
 
-[燈盤透視](https://ondondon.github.io/design-soul-lamps/?v=4#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=4#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=4#e14) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/?v=4#build)
+[燈盤透視](https://ondondon.github.io/design-soul-lamps/?v=5#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=5#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=5#e14) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/?v=5#build)
 
 1. 先調整外闊、外深、總高同下方留空。底框中央保持通空。由底框頂面至罩壁下沿嘅距離就係「下方留空」。燈座托板喺罩底內側，跟罩壁升降。選擇「透視罩底」查看內部，虛線表示罩邊。「完整燈罩」顯示外觀。
 2. Bambu LED Lamp Kit 001 參考 [Bambu MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)，本體 Ø59.6 × 8 mm。四爪內距 59.8 mm，中孔 Ø51.6 mm。四爪朝上，用普通模式試印 bambu-4claw-test-only.stl，確認後換成 adapter-bambu.stl。E27 及 E14 採用四臂架高圓座，面板厚 3 mm，預設孔徑 40.5 及 29.5 mm。外形比例參考 Creative Cables [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) 同 [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) 雙環款。其他型號可能唔同。
@@ -39,7 +41,7 @@
 
 ### 木色間格
 
-[回角示範](https://ondondon.github.io/design-soul-lamps/?v=4#lattice)用素面配上下錯開嘅橫條。預設係素面罩壁配出頭榫架，無格柵。撳「木色間格」，先揀「四面」、「前後」或「左右」，再揀款式、疏密同木色。揀「跟木框」會跟住外框轉色，揀「無」會移除所選面向嘅格柵。改厚度同尺寸時會重算格柵，唔會改外框尺寸。
+[回角示範](https://ondondon.github.io/design-soul-lamps/?v=5#lattice)用素面配上下錯開嘅橫條。預設用素面罩壁配墨黑出頭榫架，四面都係疏排回角格柵。撳「木色間格」，先揀「四面」、「前後」或「左右」，再揀款式、疏密同木色。揀「跟木框」會跟住外框轉色，揀「無」會移除所選面向嘅格柵。改厚度同尺寸時會重算格柵，唔會改外框尺寸。
 
 - 格柵厚 2 mm，條闊四面共用，可調 1.2 至 4.8 mm。短罩會按罩高限制條闊。疏密會改變規則間格嘅條數，回角、錯落、雙線同井字就改變線條位置。
 - 每一組係獨立嘅平放 STL。前後印兩件 `grille-front-print-2.stl`，左右印兩件 `grille-side-print-2.stl`。只會匯出有揀款式嘅組別。格柵本身連外圍幼框，一件印好。STL 無顏色，請按壓縮包說明揀線材。
@@ -56,6 +58,8 @@ Open [the single HTML file](../docs/index.html) locally or visit the designer ab
 The default shade is plain. The bamboo blind combines vertical reeds and horizontal ties. Shoji grid, diamond folds, vertical flutes and horizontal ribs are also available. Each relief has three spacing options. Choose plain to return to a smooth shade. Whole repeats fit each panel. Both exports preserve the geometry. The wall setting is the minimum thickness, with up to 0.4 mm extra at the ridges. The inner surface is flat and the outer dimensions are unchanged. Check fine features in your slicer and test a short shade first.
 
 ### Projecting rails and tall builds
+
+New designs and Reset use a plain four-panel shade, open top, ink-black corner lattice with wide spacing, and a Bambu LED tray. The 120 × 120 × 256 mm frame projects 12 mm at each end for an overall size of **144 × 144 × 280 mm**.
 
 Select **Tall build** and choose a usable print size after allowing room for the brim, clips and any excluded area. The setting is a conservative limit on each axis. It divides the height into equal shade sections. Rails span the full width or depth, so each axis must fit including both ends. Frame heights reach 960 mm, plus 6–16 mm at each end. The following steps apply to projecting rails. The original flush frame is covered separately.
 
@@ -76,13 +80,13 @@ The default is open. Print the optional lid smooth side down in normal mode. Fit
 
 ### Removable shade-bottom tray
 
-The bottom frame stays open. Four post ledges carry the shade and insert at the same height. [Inspect the interior](https://ondondon.github.io/design-soul-lamps/?v=4#bambu) or switch to the opaque cover. The [four-claw ring](https://ondondon.github.io/design-soul-lamps/?v=4&lang=en#claws) uses the Ø59.6 × 8 mm disc in [Bambu’s MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539). Default inside span 59.8 mm, centre opening Ø51.6 mm. Test the standalone ring first, claws up in normal mode. Replace it with the tray for assembly. Leave the cable between claws. Check fit without power. The E27 and E14 trays are open four-arm stands with 40.5 and 29.5 mm provisional openings. See the linked product examples above. The preview uses illustrative bulb heights. Check actual hardware dimensions. The 2 mm top margin is a geometric check only. Hardware is excluded from both exports.
+The bottom frame stays open. Four post ledges carry the shade and insert at the same height. [Inspect the interior](https://ondondon.github.io/design-soul-lamps/?v=5#bambu) or switch to the opaque cover. The [four-claw ring](https://ondondon.github.io/design-soul-lamps/?v=5&lang=en#claws) uses the Ø59.6 × 8 mm disc in [Bambu’s MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539). Default inside span 59.8 mm, centre opening Ø51.6 mm. Test the standalone ring first, claws up in normal mode. Replace it with the tray for assembly. Leave the cable between claws. Check fit without power. The E27 and E14 trays are open four-arm stands with 40.5 and 29.5 mm provisional openings. See the linked product examples above. The preview uses illustrative bulb heights. Check actual hardware dimensions. The 2 mm top margin is a geometric check only. Hardware is excluded from both exports.
 
 The kit includes a short dual-track post and two strips. Try the shade strip in the inner groove and the grille strip in the outer groove. Changing the total panel thickness changes the post grooves. Print the socket and post coupon first. Each 4 mm deep socket has 0.1 mm clearance per side. Print the frame pockets up, posts horizontally, four shade panels flat with the texture up, LED pocket up and raised holders upside down. Seat the posts short end down with ledges facing inward. Slide each shade panel down the inner tracks of the new dual-track posts, texture out and place the tray inside the shade. Slide the grilles into the outer guides and cap with the crown. Lift the crown to reverse the process. Support the base when moving this gravity-fit prototype. No locks, wiring path or electrical retention are provided. This untested design is for unpowered fit checks only. Earlier glued parts are incompatible.
 
 ### Wood lattice panels
 
-[Open the stepped corner sample](https://ondondon.github.io/design-soul-lamps/?v=4#lattice). The regular entry starts with no lattice. In Lattice select all four faces, front/back or left/right. Select a design, spacing and a wood tone independently for each pair. Follow the frame colour or set a separate finish. Spacing changes the count of regular bars or the positions of decorative lines. Bar width is shared and ranges from 1.2 to 4.8 mm, limited on short shades.
+[Open the stepped corner sample](https://ondondon.github.io/design-soul-lamps/?v=5#lattice). The designer opens with widely spaced ink-black corner grilles on all four faces. In Lattice select all four faces, front/back or left/right. Select a design, spacing and a wood tone independently for each pair. Follow the frame colour or set a separate finish. Spacing changes the count of regular bars or the positions of decorative lines. Bar width is shared and ranges from 1.2 to 4.8 mm, limited on short shades.
 
 Each panel is 2 mm deep with a continuous border. Print **two** copies of each included grille STL flat, using the filament colour listed in the ZIP. Slide the panels down the post guides. No clips are included. The 3MF stores base colours. Verify filament assignments in the slicer.
 
