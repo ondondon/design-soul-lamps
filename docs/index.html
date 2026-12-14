@@ -184,7 +184,7 @@ header{position:relative;z-index:4}
 #tileMap [data-tile]:is(:hover,:focus) path{fill:#ee9856}
 #motifs button{min-width:0;white-space:normal;font-size:12px;padding-inline:4px}
 #reachRow select,#bedRow select{padding:4px 9px;background:#f5ede3;border-radius:5px;color:inherit}
-#stackNote,#leafHelp{font-size:12px;line-height:1.45}
+#stackNote,#woodSize,#leafHelp{font-size:12px;line-height:1.45}
 #frameChoice button{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 </style>
@@ -229,7 +229,7 @@ header{position:relative;z-index:4}
 <button id="flush" data-wood-label="plain"></button><button id="projecting" data-wood-label="join"></button><button id="tall" data-wood-label="large"></button></div></div>
 <div class="row" id="reachRow" hidden><label for="reach" data-wood-label="reach"></label><select id="reach"></select></div>
 <div class="row" id="bedRow" hidden><label for="bed" data-wood-label="bed"></label><select id="bed"></select></div>
-<p id="stackNote" hidden></p>
+<p id="woodSize" hidden></p><p id="stackNote" hidden></p>
 <div class="row"><span data-mode-label="0"></span><div class="segment" id="modeChoice" role="group">
 <button value="panels" data-mode-label="1"></button><button value="vase" data-mode-label="2"></button></div></div>
 <div class="row"><span data-mode-label="3"></span><div class="segment" id="lidChoice" role="group">
@@ -1239,7 +1239,9 @@ const timberText={
   'large':L("Tall build", "大型分段", "大型分段", "分割印刷", "분할 출력", "大燈分段", "Por tramos", "Par étages", "Segmente"),
   'limit':L("Reduce width or depth. Both rails including ends must fit the selected bed.", "請縮小闊度或深度，橫木連兩端必須放入打印床。", "请减小宽度或深度，横木含两端必须放入打印床。", "幅・奥行きを小さくし、桟をベッド内に収めてください。", "끝을 포함한 가로대가 베드에 맞도록 폭 또는 깊이를 줄이세요.", "橫木連兩頭要放得落打印床，請較細闊度或者深度。", "Reduce el ancho o fondo para que quepan los listones completos.", "Réduisez la largeur ou la profondeur pour loger les traverses entières.", "Breite oder Tiefe verringern. Ganze Leisten müssen aufs Bett passen."),
   'stack':L("Shade levels · Repeat rails, pins, slotted posts and panels from bottom to top. Tray on first level only. Check stability before adding the next level.", "罩身層數・由下而上重複橫木、方榫、導槽柱及罩片。托板只放首層。確認穩定後才疊下一層。", "罩身层数・自下而上重复横木、方榫、导槽柱和罩片。托板只放首层。确认稳定后再叠下一层。", "段・下から桟、角ダボ、柱とパネルを繰り返します。トレイは最下段のみ。各段の安定を確認。", "단 · 아래부터 가로대, 핀, 기둥과 패널을 반복하세요. 트레이는 첫 단만. 매 단의 안정성을 확인하세요.", "層燈罩・由下向上逐層裝橫木、方榫、滑槽柱同罩片。淨係第一層放托板。每層企穩先好再疊。", "niveles · Repite listones, espigas, postes y paneles desde abajo. Soporte solo en el primero. Comprueba la estabilidad de cada nivel.", "étages · Répétez traverses, chevilles, montants et panneaux depuis le bas. Support au premier étage seulement. Vérifiez la stabilité à chaque étape.", "Ebenen · Von unten Leisten, Stifte, Pfosten und Platten wiederholen. Halter nur unten. Jede Ebene auf Stand prüfen."),
-  'room':L("The preview bulb exceeds the bottom section. Increase section height.", "燈膽超出底層，請增加單層高度。", "灯泡超出底层，请增加单层高度。", "電球が下段を超えます。段を高くしてください。", "전구가 첫 단보다 높습니다. 단 높이를 늘리세요.", "燈膽高過底層，請加高每層。", "La bombilla supera el primer tramo. Aumenta su altura.", "Ampoule trop haute. Augmentez la hauteur du premier étage.", "Lampe zu hoch. Segmenthöhe erhöhen.")
+  'room':L("The preview bulb exceeds the bottom section. Increase section height.", "燈膽超出底層，請增加單層高度。", "灯泡超出底层，请增加单层高度。", "電球が下段を超えます。段を高くしてください。", "전구가 첫 단보다 높습니다. 단 높이를 늘리세요.", "燈膽高過底層，請加高每層。", "La bombilla supera el primer tramo. Aumenta su altura.", "Ampoule trop haute. Augmentez la hauteur du premier étage.", "Lampe zu hoch. Segmenthöhe erhöhen."),
+  'woodSize':L("Core dimensions exclude the ends. Overall size", "輸入尺寸不含伸出部分。整體尺寸", "输入尺寸不含伸出部分。整体尺寸", "入力寸法は突き出しを除きます。外形寸法", "입력 치수는 돌출부 제외. 전체 크기", "填嘅尺寸未計出頭位。連埋兩頭", "Las medidas excluyen salientes. Total", "Mesures hors saillies. Total", "Eingabe ohne Überstände. Gesamt"),
+  'copies':L("Print each grille file twice per level, flat. Leaves use 60% of the bar width.", "每層各款格柵平印兩件。麻葉線寬為條寬的 60%。", "每层每款格栅平印两件。麻叶线宽为条宽的 60%。", "格子は各段で各ファイルを2枚ずつ平らに印刷。麻の葉の線幅は桟幅の60%。", "각 단마다 격자 파일별로 두 개씩 평평하게 출력하세요. 잎 무늬 선은 살 폭의 60%입니다.", "每層每款間格平印兩塊。麻葉線闊係條闊嘅 60%。", "Imprime dos copias planas por archivo y nivel. Las hojas usan el 60 % del ancho.", "Imprimez chaque grille deux fois à plat par étage. Traits des feuilles à 60 % de la largeur.", "Je Ebene zwei Exemplare pro Gitterdatei flach drucken. Blattlinien haben 60 % der Stabbreite.")
 };
 function pCount(a,model){
   return model.filter(q=>a.rects?q.rects&&q.axis===a.axis:q.name===a.name).length;
@@ -2334,8 +2336,10 @@ function render(){
     walls.slice().sort((a,b)=>rank(a)-rank(b)).forEach(paintWall);
     if(!fixture)grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
     sorted.filter(a=>rank(a)>=0).forEach(pillar);
-    if(p.reach)beams.filter(a=>!behind(a)).forEach(paintPart);else paintPart(top);
+    const caps=a=>lid&&!split&&a.z>=p.h+p.reach-.001&&rank(a)>0;
+    if(p.reach)beams.filter(a=>!behind(a)&&!caps(a)).forEach(paintPart);else paintPart(top);
     if(lid)paintLid(lid);
+    if(p.reach)beams.filter(caps).forEach(paintPart);
   }
   if(base||view==='front'){
     ctx.font='12px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff7e4';
@@ -2581,6 +2585,12 @@ function frameUI(){
   $('#bedRow').hidden=$('#stackNote').hidden=!p.bed;
   $('#bed').value=p.bed||250;
   const {count,stride}=levelsFor(p);
+  const size=$('#woodSize');
+  size.hidden=!e;
+  size.textContent=timberText.woodSize+' '+[p.w+2*e,p.d+2*e,overallHeight(p)].join(' × ')+' mm';
+  const info=$('#panelSummary + p');
+  info.dataset.original??=info.textContent;
+  info.textContent=p.bed||[p.front,p.side].some(o=>o.style==='asanoha')?timberText.copies:info.dataset.original;
   $('#stackNote').textContent=count+' '+timberText.stack+' · '+(stride-p.s).toFixed(1)+' mm';
   for(const input of controls.h)input.max=p.bed?960:450;
   for(const input of controls.gap)input.min=e?p.s+14:4;
@@ -2977,12 +2987,13 @@ async function download(mode,row){
     if(mode==='coupon'){
       saveFile(sampleZip(design,files),'andon-'+variant+'-post-'+design.s+'mm'+clipTag+'.zip');
     }else if(row){
-      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),variant+'-'+row.filename.replace('.stl',clipTag+'.stl'));
+      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),variant+'-'+(row.a.kumiko?'k'+shareChecksum(designCode(design))+'-':'')+row.filename.replace('.stl',clipTag+'.stl'));
     }else{
       const {front,side,wood,pattern,density,w,d,h,mount,bore,bar}=design;
       const lattice=[front,side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?wood:o.tone)).join('-');
       const prefix=lattice==='none-none'?'':lattice+'-'+bar+'mm-';
-      const name='andon-'+variant+'-'+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+(design.mount==='bambu'?clipTag:'-'+mount+(bore?'-'+bore:'')+key);
+      const edits=[front,side].some(o=>o.style==='asanoha')?'k'+shareChecksum(designCode(design))+'-':'';
+      const name='andon-'+variant+'-'+edits+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+(design.mount==='bambu'?clipTag:'-'+mount+(bore?'-'+bore:'')+key);
       if(mode==='cad'){
         saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText+(files['tray.stl']?'\ntray.stl → frame.pipe (Sculta)':'')}),name+'-sculta.zip');
       }else if(mode==='3mf'){
