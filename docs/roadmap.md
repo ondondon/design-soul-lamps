@@ -9,6 +9,7 @@
 - [x] Seven wood lattice layouts with separate tones per face pair
 - [x] Removable Bambu LED, E27 and E14 trays inside the shade
 - [x] Glue-free drop-in joints, fit coupon and oriented STL downloads
+- [x] Designer and README in English, Traditional Chinese, Simplified Chinese and Japanese
 - [ ] Verify dimensions and assembly with test prints
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention

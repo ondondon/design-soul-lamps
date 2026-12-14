@@ -10,7 +10,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[繁體中文](README.zh-HK.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+[繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 ![Three cutaway views, complete lantern, exploded view and print orientations](images/andon-mounts.jpg)
 
@@ -45,19 +45,20 @@
 | 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
 | 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
+| 🈯 **Four languages** | English, 繁體中文, 简体中文 and 日本語, switchable in the header. |
 | 🌐 **No install** | One HTML file. No account, build step or server. Works offline. |
 
 ## Quick start
 
 1. Open the **[designer](https://ondondon.github.io/design-soul-lamps/)** and pick the tall, square or wide preset.
 2. Adjust the dimensions, then choose a shade texture and wood tone.
-3. Optional: add lattice panels under **木色間格** and choose a light tray under **燈座接口**.
-4. Open **拆裝打印** and print the fit coupon first to check the joint tolerance.
+3. Optional: add lattice panels under **Lattice** and choose a light tray under **Light tray**.
+4. Open **Build** and print the fit coupon first to check the joint tolerance.
 5. Download the **STL bundle** for slicing, or the **3MF assembly** to see how everything fits.
 
 Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [Lattice sample](https://ondondon.github.io/design-soul-lamps/#lattice) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/#build)
 
-The designer interface is currently in Traditional Chinese.
+The designer opens in English. Use the **EN / 繁 / 简 / 日** switch in the header for Traditional Chinese, Simplified Chinese or Japanese. Your choice is remembered, and `?lang=zh-HK`, `?lang=zh-CN` or `?lang=ja` links straight to a language.
 
 ## Sizes and limits
 
@@ -115,7 +116,7 @@ Wood grain, fabric fibres and lighting are preview effects. The printed colour c
 
 ## Light trays
 
-The tray sits inside the bottom of the shade, so the shade covers the light source and the space below stays open. Use **透視罩底** to look inside and **完整燈罩** to see the finished lantern.
+The tray sits inside the bottom of the shade, so the shade covers the light source and the space below stays open. Use **Inside** to look inside and **Full shade** to see the finished lantern.
 
 | Tray | Design | Default opening | Reference hardware |
 |---|---|---|---|
@@ -164,10 +165,10 @@ Reverse the steps to take it apart. The lantern is held by its own weight and ha
 |---|---|
 | **STL bundle** (`…-stl.zip`) | Separate, pre-oriented parts for slicing, plus a filament list |
 | **3MF assembly** (`.3mf`) | Assembled reference with base colours. No printer profile or plate layout. |
-| **Single STL parts** | Download part by part from 拆裝打印 |
+| **Single STL parts** | Download part by part from Build |
 | **Fit coupon** | Short post and corner socket for a tolerance test |
 
-File names record the texture, spacing, size and tray, for example `andon-bamboo-normal-120x120x240-bambu-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
+File names record the texture, spacing, size and tray, for example `andon-bamboo-normal-120x120x240-bambu-60-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
 
 ## FAQ
 
@@ -198,7 +199,7 @@ node web/test.mjs exports/andon  # also write sample archives for inspection
 The suite covers 26 dimension and mount cases, 32 shade cases and 336 lattice parts, and runs on every push and pull request.
 
 ```
-docs/index.html   designer, geometry and exporters
+docs/index.html   designer, geometry, exporters and the four interface languages
 docs/roadmap.md   roadmap
 web/README.md     print and assembly guide
 web/test.mjs      geometry and export tests

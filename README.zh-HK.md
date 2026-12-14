@@ -4,13 +4,13 @@
 
 **喺瀏覽器設計日式行燈，再下載分件模型做 3D 打印。**
 
-[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/)
+[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK)
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[English](README.md) · [試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
 
 ![三款罩底透視、完整燈罩、拆件圖同打印方向](images/andon-mounts.jpg)
 
@@ -45,17 +45,18 @@
 | 💡 **3 款燈座托板** | Bambu LED、E27、E14，換款唔使改外框。 |
 | 🧩 **免膠組裝** | 角柱插槽、可揭頂框、滑入式格柵。 |
 | 🖨️ **即印檔案** | 已擺好方向嘅 STL 分件、附配色嘅 3MF 組裝檔同試插小樣。 |
+| 🈯 **四種語言** | English、繁體中文、简体中文、日本語，喺頁頂切換。 |
 | 🌐 **免安裝** | 單一 HTML 檔，唔使登入、唔使伺服器，可以離線用。 |
 
 ## 快速開始
 
-1. 開啟 **[設計器](https://ondondon.github.io/design-soul-lamps/)**，揀直身、方形或橫長預設。
+1. 開啟 **[設計器](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK)**，揀直身、方形或橫長預設。
 2. 調整尺寸，再揀罩壁紋同木框效果。
 3. 有需要可以喺「木色間格」加格柵，喺「燈座接口」揀托板。
 4. 撳「拆裝打印」，先印試插小樣，確認插槽鬆緊。
 5. 下載 **STL 分件包**去切片，或者用 **3MF 組裝檔**睇裝配效果。
 
-直接連結：[Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [回角間格示範](https://ondondon.github.io/design-soul-lamps/#lattice) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/#build)
+直接連結：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#e14) · [回角間格示範](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#lattice) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#build)
 
 ## 尺寸及範圍
 
@@ -98,7 +99,7 @@
 
 ## 木色間格
 
-**[試用回角款示範](https://ondondon.github.io/design-soul-lamps/#lattice)**
+**[試用回角款示範](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#lattice)**
 
 ![七款木格柵及無間格預覽](images/andon-grilles.jpg)
 
@@ -165,7 +166,7 @@
 | **逐件 STL** | 喺「拆裝打印」逐件下載 |
 | **試插小樣** | 短柱同角槽，用嚟試鬆緊 |
 
-檔名會標明罩壁紋、疏密、尺寸同燈座，例如 `andon-bamboo-normal-120x120x240-bambu-stl.zip`。唔同切片軟件對 3MF 配色嘅支援有差異，請核對線材。
+檔名會標明罩壁紋、疏密、尺寸同燈座，例如 `andon-bamboo-normal-120x120x240-bambu-60-stl.zip`。唔同切片軟件對 3MF 配色嘅支援有差異，請核對線材。
 
 ## 常見問題
 

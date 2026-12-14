@@ -38,7 +38,7 @@ Print the socket and post coupon first. Each 4 mm deep socket has 0.25 mm cleara
 
 ### Wood lattice panels
 
-[Open the stepped corner sample](https://ondondon.github.io/design-soul-lamps/#lattice). The regular entry starts with no lattice. In 木色間格 select all four faces, front/back or left/right. Select a design, spacing and a wood tone independently for each pair. Follow the frame colour or set a separate finish. Spacing changes the count of regular bars or the positions of decorative lines. Bar width is shared and ranges from 1.2 to 4.8 mm, limited on short shades.
+[Open the stepped corner sample](https://ondondon.github.io/design-soul-lamps/#lattice). The regular entry starts with no lattice. In Lattice select all four faces, front/back or left/right. Select a design, spacing and a wood tone independently for each pair. Follow the frame colour or set a separate finish. Spacing changes the count of regular bars or the positions of decorative lines. Bar width is shared and ranges from 1.2 to 4.8 mm, limited on short shades.
 
 Each panel is 2 mm deep with a continuous border. Print **two** copies of each included grille STL flat, using the filament colour listed in the ZIP. Slide the panels down the post guides. No clips are included. The 3MF stores base colours. Verify filament assignments in the slicer.
 
