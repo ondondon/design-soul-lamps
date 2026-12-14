@@ -4,6 +4,10 @@
 
 Design a Japanese lantern in your browser and download the parts for 3D printing. Start with a tall, square or wide frame, then adjust the dimensions in millimetres.
 
+![Six Andon shade patterns in the live preview](images/andon-shades.jpg)
+
+From top left, the designs are **bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain**. Choose open, medium or fine spacing on any raised pattern. The STL and 3MF files include the relief. The wall setting is the minimum thickness, with up to 0.4 mm added at the ridges.
+
 1. Set the width, depth, height, lower gap, post size and shade thickness.
 2. Choose an open base or a circular opening. Use the base view to check the hole and the exploded view to see how the seven parts fit together.
 3. Download the **STL bundle** for slicing or the **3MF assembly** for reference. Print the post four times and each other part once.

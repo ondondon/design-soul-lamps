@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23994a31' rx='6'/%3E%3Cpath d='M7 6L16 3L25 6V26L16 29L7 26ZM7 6L16 9L25 6M16 9V29M7 20L16 23L25 20' fill='none' stroke='%23fff5e1' stroke-width='1.5'/%3E%3C/svg%3E">
 <title>行燈 Andon · Design Soul Lamps</title>
 <style>
 *{box-sizing:border-box}
@@ -77,6 +78,26 @@ header{height:48px;padding:0 16px}.brand{font-size:13px}.logo{width:25px;height:
 input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}.caption{top:12px}#light{top:14px}
 }
 @media(max-height:550px){.stage{position:relative}}
+#textures{margin-top:13px;padding:12px 0 0;border-top:1px solid var(--line)}
+#density{display:flex;border-radius:6px;background:#ede9e1;padding:2px;gap:1px}
+#density button{padding:3px 11px;font-size:12px;border:0;border-radius:4px}
+#density button[aria-pressed=true]{background:#fffdf9;box-shadow:0 1px 3px #58361224;color:var(--red)}
+#patterns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:9px 0 6px}
+#patterns button{padding:4px 2px 3px;flex-direction:column;gap:3px;font-size:12px;white-space:nowrap}
+#patterns button[aria-pressed=true]{background:#f4e6d8;border-color:var(--red);color:var(--red);box-shadow:inset 0 0 0 .5px var(--red)}
+#patterns i{display:block;border-radius:3px;width:90%;height:23px;background-color:#f5dfbd}
+#patterns [data-pattern=bamboo] i{background:repeating-linear-gradient(#754021 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,#ab6c39,#ffe2a4 2px,#dca465 4px)}
+#patterns [data-pattern=shoji] i{background-image:linear-gradient(#a47546 1px,transparent 1px),linear-gradient(90deg,#a47546 1px,transparent 1px);background-size:9px 11px;background-position:center}
+#patterns [data-pattern=diamond] i{background-image:linear-gradient(45deg,transparent 46%,#aa7e51 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,#aa7e51 47% 53%,transparent 54%);background-size:12px 12px;background-position:center}
+#patterns [data-pattern=flute] i{background:repeating-linear-gradient(90deg,#b07d4b,#ffefce 4px,#d1a771 7px)}
+#patterns [data-pattern=ripple] i{background:repeating-linear-gradient(#b07d4b,#ffefce 4px,#d1a771 7px)}
+#patterns [data-pattern=plain] i{background:linear-gradient(125deg,#dfc9ae,#fff1cf,#f3ddbf)}
+#relief-note{font-size:12px;color:var(--muted);margin:0}
+@media(min-width:761px){
+  .panel{padding-block:17px}.slider{min-height:34px}.split{margin-top:11px;padding-top:11px}
+  .stage{position:sticky;top:0;max-height:100svh}
+  .choices{margin:9px 0 12px}
+}
 </style>
 <main>
 <header>
@@ -99,6 +120,12 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <button><i class="lineicon"></i>直身</button><button><i class="lineicon" style="width:14px;height:14px"></i>方形</button><button><i class="lineicon" style="width:19px;height:12px"></i>橫長</button>
 </div>
 <div id="sliders"></div>
+<div id="textures">
+<div class="row"><span>罩壁紋</span>
+<div id="density" role="group" aria-label="紋理密度"><button data-density="open">疏</button><button data-density="normal">中</button><button data-density="fine">密</button></div></div>
+<div id="patterns" role="group" aria-label="罩壁紋"></div>
+<p id="relief-note" aria-live="polite"></p>
+</div>
 <div class="row split"><span>木框效果</span><div class="material"><span id="material" class="muted"></span><div id="wood"></div></div></div>
 <div class="row split"><label for="mount">燈座接口</label>
 <select id="mount"><option value="none">無接口 · 通底</option><option value="bambu">Bambu LED Kit</option><option value="e27">E27</option><option value="e14">E14</option><option value="custom">自訂圓孔</option></select></div>
@@ -108,7 +135,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row"><strong class="mono" id="measure"></strong><span class="muted">7 件組裝</span></div>
 <p id="notice" role="status"></p>
 <div class="actions"><button class="primary" id="stl">↓ &nbsp; STL 分件包</button><button id="mf">↓ &nbsp; 3MF 組裝</button></div>
-<p>STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木紋、布紋同光效只供預覽。</p>
+<p>STL 包含上框、底框、燈罩同柱件（印 4 支）。以黏合方式組裝，未經實物試印。木色、纖維同光效只供預覽。</p>
 </div>
 </section>
 </div>
@@ -118,7 +145,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 // Millimetres. CCW outlines, Z up. The same outlines drive the 3D view and both exporters.
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
-const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0});
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0,pattern:'bamboo',density:'normal'});
 function validate(p){
   if(p.gap>p.h-2*p.s-24)return '請縮短下方留空，燈罩最少要高 24 mm。';
   if(p.mount!=='none' && p.bore>Math.min(p.w,p.d)-2*p.s)
@@ -141,16 +168,116 @@ function part(name,x,y,z,w,d,h,inset=0,bore=0){
   }
   return {name,x,y,z,w,d,h,outer,inner,bore};
 }
+// Nominal pitches (mm). Fit whole repeats to each panel, with a shared Z grid.
+const patterns={
+  bamboo:{label:'竹簾',x:3.2,z:10.5}, shoji:{label:'障子格',x:16,z:19},
+  diamond:{label:'菱紋',x:16,z:22}, flute:{label:'直坑',x:5,z:0},
+  ripple:{label:'橫坑',x:0,z:6}, plain:{label:'素面',x:0,z:0}
+};
+const densities={open:1.45,normal:1,fine:.75};
+const relief=.4;
+function repeatPlan(length,pitch,density){
+  const span=length-2, count=pitch?Math.max(1,Math.round(span/(pitch*densities[density]))):0;
+  return {span,count,step:count?span/count:span};
+}
+// Each pair is a distance and a unit ridge height. Endpoints are flat mating rims.
+function profile(plan,kind){
+  const {count,step,span}=plan;
+  const knots=[[0,1]];
+  for(let i=0;i<count;i++){
+    const u=1+i*step;
+    if(kind==='bar'){
+      const half=.48, ramp=.52;
+      if(i)knots.push([u-half-ramp,0],[u-half,1]);
+      knots.push([u+half,1],[u+half+ramp,0]);
+    }else if(kind==='cord'){
+      if(i)knots.push([u-.8,0]);
+      knots.push([u,1],[u+.8,0]);
+    }else{
+      knots.push([u,1]);
+      if(kind==='round')knots.push([u+.25*step,.74]);
+      knots.push([u+.5*step,0]);
+      if(kind==='round')knots.push([u+.75*step,.74]);
+    }
+  }
+  if(count&&kind==='bar')knots.push([1+span-1,0],[1+span-.48,1]);
+  if(count&&kind==='cord')knots.push([1+span-.8,0]);
+  if(kind==='bar'||!count)knots.splice(1,0,[1,count?1:0]);
+  knots.push([1+span,count?1:0],[span+2,1]);
+  return knots;
+}
+function panelPlan(a,length){
+  const spec=patterns[a.pattern];
+  const x=repeatPlan(length,spec.x,a.density),z=repeatPlan(a.h,spec.z,a.density);
+  const kind=a.pattern==='shoji'?'bar':a.pattern==='diamond'?'fold':'round';
+  return {x,z,us:profile(x,a.pattern==='bamboo'?'fold':kind),
+    vs:profile(z,a.pattern==='bamboo'?'cord':kind)};
+}
+// The inner wall is smooth. The outer relief stays inside the original envelope.
+// Adjacent panels share their corner vertices. Match cap subdivisions to avoid T-junctions.
+function reliefMesh(a,flat){
+  const vertices=[],faces=[],seams=[[],[],[],[]],bottom=[],top=[];
+  function point(x,y,z){
+    return vertices.push(flat?[x+a.w/2,y+a.d/2,z]:[x+a.x,y+a.y,z+a.z])-1;
+  }
+  function quad(i,j,k,l,flip=false){
+    if(flip)faces.push([i,j,l],[j,k,l]);else faces.push([i,j,k],[k,l,i]);
+  }
+  for(let side=0;side<4;side++){
+    const next=(side+1)%4,[x0,y0]=a.outer[side],[x1,y1]=a.outer[next];
+    const L=side%2?a.d:a.w,dx=(x1-x0)/L,dy=(y1-y0)/L;
+    const {us,vs}=panelPlan(a,L);
+    let last;
+    for(let r=0;r<vs.length;r++){
+      const [z,rz]=vs[r],end=r===0||r===vs.length-1;
+      const row=us.map(([u,ru],c)=>{
+        if(!c||c===us.length-1){
+          const index=c?next:side;
+          return seams[index][r]??=point(...a.outer[index],z);
+        }
+        let raised=Math.max(ru,rz);
+        if(a.pattern==='bamboo')raised=.55*ru+.45*rz;
+        if(a.pattern==='diamond')raised=ru===rz?0:1;
+        const inset=end?0:relief*(1-raised);
+        return point(x0+dx*u-dy*inset,y0+dy*u+dx*inset,z);
+      });
+      if(last)for(let c=1;c<row.length;c++){
+        // Alternating diagonals connect the crests of the diamond folds.
+        const flip=a.pattern==='diamond' && (c+r)%2===0;
+        quad(last[c-1],last[c],row[c],row[c-1],flip);
+      }
+      if(end)(r===0?bottom:top).push(...row.slice(0,-1));
+      last=row;
+    }
+  }
+  // Use the rim vertices in perimeter order for the two caps.
+  const sx=(a.w-2*a.inset)/a.w,sy=(a.d-2*a.inset)/a.d;
+  const inside=bottom.map(i=>{
+    const x=(vertices[i][0]-(flat?a.w/2:a.x))*sx,y=(vertices[i][1]-(flat?a.d/2:a.y))*sy;
+    return [point(x,y,0),point(x,y,a.h)];
+  });
+  for(let i=0;i<bottom.length;i++){
+    const j=(i+1)%bottom.length,[lo,hi]=inside[i],[lo2,hi2]=inside[j];
+    quad(bottom[j],bottom[i],lo,lo2);
+    quad(top[i],top[j],hi2,hi);
+    quad(lo2,lo,hi,hi2);
+  }
+  return {vertices,faces};
+}
 function assembly(p){
   const {w,d,h,s,t,gap}=p;
+  const pattern=p.pattern??'plain',density=p.density??'normal';
+  const inset=t+(pattern==='plain'?0:relief);
   const parts=[part('base',0,0,0,w,d,s,s,p.mount==='none'?0:p.bore),
     part('crown',0,0,h-s,w,d,s,s+3),
-    part('shade',0,0,s+gap,w-2*s-.6,d-2*s-.6,h-2*s-gap,t)];
+    part('shade',0,0,s+gap,w-2*s-.6,d-2*s-.6,h-2*s-gap,inset)];
+  Object.assign(parts[2],{pattern,density,inset});
   for(const a of [-1,1])for(const b of [-1,1])
     parts.push(part('post',a*(w-s)/2,b*(d-s)/2,s,s,s,h-2*s));
   return parts;
 }
 function mesh(p,flat=false){
+  if(p.name==='shade'&&p.pattern!=='plain')return reliefMesh(p,flat);
   const n=p.outer.length, vertices=[],faces=[];
   for(const loop of [p.outer,p.inner])for(const z of [0,p.h])for(const [x,y] of loop)
     vertices.push(flat?(p.name==='post'?[z,x+p.w/2,y+p.d/2]:[x+p.w/2,y+p.d/2,z]):[x+p.x,y+p.y,z+p.z]);
@@ -210,14 +337,14 @@ function export3mf(p){
   const parts=assembly(p);
   const objects=parts.map((part,i)=>{
     const m=mesh(part);
-    const points=m.vertices.map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
+    const points=m.vertices.map(v=>v.map(n=>+n.toFixed(5))).map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
     const tris=m.faces.map(f=>'<triangle v1="'+f[0]+'" v2="'+f[1]+'" v3="'+f[2]+'"/>').join('');
     return '<object id="'+(i+1)+'" name="'+part.name+'" type="model"><mesh><vertices>'+points+'</vertices><triangles>'+tris+'</triangles></mesh></object>';
   }).join('');
   const refs=parts.map((_,i)=>'<component objectid="'+(i+1)+'"/>').join('');
   return zip({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
   '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rId1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
-  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+objects+'<object id="8" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="8"/></build></model>'});
+  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(p.pattern??'plain')+' '+(p.density??'normal')+'</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+objects+'<object id="8" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="8"/></build></model>'});
 }
 </script>
 <script>
@@ -270,6 +397,65 @@ function glow(x,y,w,h,color){
 }
 function trace(loop){
   ctx.moveTo(...loop[0]);for(const point of loop.slice(1))ctx.lineTo(...point);ctx.closePath();
+}
+// Stylised transmitted light. Repeat counts and edge margins come from the mesh plan.
+function paintPattern(a,length){
+  const {x,z}=panelPlan(a,length);
+  const id=a.pattern;
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,0,length,a.h);ctx.clip();
+  if(id==='bamboo'){
+    ctx.fillStyle=lit?gradient(ctx.createLinearGradient(0,0,0,a.h),
+      [[0,'#98532eae'],[.48,'#e38b3999'],[.85,'#ffbb4185'],[1,'#fea04d96']]):'#ba803f66';
+    ctx.fillRect(0,0,length,a.h);
+  }
+  ctx.globalAlpha=id==='plain'?.86:.24;
+  ctx.drawImage(tex.linen,0,0,length,a.h);ctx.globalAlpha=1;
+  ctx.translate(1,1);
+  function bands(axis,span,across,kind){
+    if(!axis.count)return;
+    ctx.save();
+    if(across)ctx.transform(0,1,1,0,0,0);
+    for(let i=0;i<=axis.count;i++){
+      const u=i*axis.step;
+      if(kind==='bar'||kind==='cord'){
+        const bar=kind==='bar',b=bar?1:.66;
+        ctx.fillStyle=gradient(ctx.createLinearGradient(u-b,0,u+b,0),
+          [[0,'#723b1900'],[.28,bar?'#79421bc9':'#7f471a9c'],[.56,bar?'#673819c4':'#82472387'],[.85,'#ffedb8ce'],[1,'#fff7d400']]);
+        ctx.fillRect(u-b,0,2*b,span);
+      }else if(i<axis.count){
+        const bamboo=kind==='cane';
+        const ramp=bamboo?
+          [[0,'#8b492878'],[.15,'#a5592036'],[.4,'#fff4bd6c'],[.75,'#f2a34313'],[1,'#8b49285c']]:
+          [[0,'#733d207f'],[.2,'#bc783f66'],[.54,'#fff9dccc'],[.85,'#e7ae6c55'],[1,'#733d207f']];
+        ctx.fillStyle=gradient(ctx.createLinearGradient(u,0,u+axis.step,0),ramp);
+        ctx.fillRect(u,0,axis.step+.02,span);
+        if(bamboo){
+          ctx.fillStyle='rgba(108,51,8,'+(.05+.046*Math.sin(i*27))+')';
+          ctx.fillRect(u,0,axis.step,span);
+          ctx.fillStyle='#ffa53850';ctx.fillRect(u+axis.step*.72,0,.22,span);
+        }
+      }
+    }
+    ctx.restore();
+  }
+  if(id==='diamond'){
+    // Each cell has four folds meeting the midpoints of its edges.
+    const w=x.step,h=z.step;
+    for(let i=0;i<x.count;i++)for(let j=0;j<z.count;j++){
+      ctx.save();ctx.translate(i*w,j*h);
+      ctx.beginPath();trace([[0,0],[w/2,0],[0,h/2]]);trace([[w,h],[w/2,h],[w,h/2]]);
+      ctx.fillStyle='#a9561828';ctx.fill();
+      ctx.beginPath();trace([[w/2,0],[w,h/2],[w/2,h],[0,h/2]]);
+      ctx.fillStyle=gradient(ctx.createLinearGradient(0,0,w,h),[[0,'#b25f2738'],[.54,'#fff7e470'],[1,'#984b192d']]);
+      ctx.fill();ctx.lineWidth=.95;ctx.strokeStyle='#80411b85';ctx.stroke();
+      ctx.restore();
+    }
+  }else{
+    bands(x,z.span,false,id==='shoji'?'bar':id==='bamboo'?'cane':'round');
+    bands(z,x.span,true,id==='shoji'?'bar':id==='bamboo'?'cord':'round');
+  }
+  ctx.restore();
 }
 function render(){
   const W=canvas.clientWidth,H=canvas.clientHeight;
@@ -333,7 +519,8 @@ function render(){
           [[0,'#bb8860'],[.085,'#efd0a7'],[.4,'#ffedca'],[.75,'#fff4db'],[.98,'#ffdbac'],[1,'#c28f63']]:
           [[0,'#99856e'],[.12,'#d0bd9f'],[.9,'#ddcaae'],[1,'#b49b80']]));
           fill(gradient(ctx.createLinearGradient(0,0,length,0),[[0,'#73361555'],[.18,'#984f2208'],[.6,'#fff5da44'],[.92,'#9a501310'],[1,'#83452242']]));
-          ctx.globalAlpha=.86;ctx.drawImage(tex.linen,0,0,length,a.h);ctx.globalAlpha=1;
+          if(!inside)paintPattern(a,length);
+          else if(a.pattern==='bamboo')fill('#eda14566');
           if(i%2)fill('#9a47121f');
           if(inside)fill(lit?'#ffc36a4a':'#3e2f2444');
           if(lit)fill('rgba(101,50,24,'+Math.max(0,(p.t-1)*.14)+')');
@@ -424,6 +611,19 @@ for(const [i,[key,min,max,step]] of fields.entries()){
   }
 }
 function pressed(el,on){el.setAttribute('aria-pressed',String(on))}
+function changeShade(key,value){
+  p[key]=value;
+  if(view==='base')setView('orbit');
+  update();
+}
+for(const [id,pattern] of Object.entries(patterns)){
+  const button=document.createElement('button');
+  button.dataset.pattern=id;
+  button.innerHTML='<i aria-hidden="true"></i>'+pattern.label;
+  button.onclick=()=>changeShade('pattern',id);
+  $('#patterns').append(button);
+}
+all('#density button').forEach(b=>b.onclick=()=>changeShade('density',b.dataset.density));
 woods.forEach(([name,color],i)=>{
   const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--tone',color);
   b.onclick=()=>{wood=i;update()};$('#wood').append(b);
@@ -441,6 +641,13 @@ function update(editing){
     r.style.setProperty('--pos',(100*(p[key]-r.min)/(r.max-r.min))+'%');
   }
   all('#presets button').forEach((b,i)=>pressed(b,presets[i].every((v,j)=>v===p[fields[j][0]])));
+  all('#patterns button').forEach(b=>pressed(b,b.dataset.pattern===p.pattern));
+  all('#density button').forEach(b=>{
+    pressed(b,b.dataset.density===p.density);
+    b.disabled=p.pattern==='plain';
+  });
+  $('#relief-note').textContent=p.pattern==='plain'?'素面平滑，布紋只供預覽。':
+    patterns[p.pattern].label+'浮雕會印出，壁厚 '+p.t.toFixed(1)+'–'+(p.t+relief).toFixed(1)+' mm。';
   all('#wood button').forEach((b,i)=>pressed(b,i===wood));
   $('#material').textContent=woods[wood][0];$('#mount').value=p.mount;
   $('#opening').hidden=p.mount==='none';
@@ -486,7 +693,7 @@ function download(mf){
   if(validate(p))return;
   const file=mf?export3mf(p):exportParts(p),url=URL.createObjectURL(file);
   const link=document.createElement('a');
-  link.href=url;link.download='andon-'+[p.w,p.d,p.h].join('x')+'-'+p.mount+(p.bore?'-'+p.bore:'')+(mf?'.3mf':'-stl.zip');
+  link.href=url;link.download='andon-'+p.pattern+'-'+(p.pattern==='plain'?'':p.density+'-')+[p.w,p.d,p.h].join('x')+'-'+p.mount+(p.bore?'-'+p.bore:'')+(mf?'.3mf':'-stl.zip');
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 $('#stl').onclick=()=>download(false);$('#mf').onclick=()=>download(true);

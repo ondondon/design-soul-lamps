@@ -6,13 +6,19 @@
 
 1. 揀直身、方形或橫長，用滑桿或數字欄改外闊、外深、總高、下方留空、框柱粗度同罩壁厚度。尺寸單位係 mm。下方留空由底框頂面量到燈罩底，改總高時會保留最少 24 mm 罩高。
 2. 「無接口」只保留四邊底框。其他選項會產生同框柱一樣厚、有中央圓孔嘅底板。Bambu LED Kit、E27、E14 只係孔徑起點，分別係 60、40.5、29.5 mm。請實量配件，連所需公差輸入最終孔徑。呢個版本無螺紋、卡扣、走線槽或固定件，亦未試裝。孔太大時無法下載，畫面暫時顯示通底。
-3. 拖動模型或用方向鍵旋轉，按「正面」睇尺寸、「拆件」睇組裝關係、「底座俯視」睇開孔。木紋、亞麻布紋同亮度只係示意，輸出係平滑幾何件。
+3. 拖動模型或用方向鍵旋轉，按「正面」睇尺寸、「拆件」睇組裝關係、「底座俯視」睇開孔。「罩壁紋」預設為竹簾，有幼直紋同橫向綁線。障子格、菱紋、直坑、橫坑同竹簾都有疏、中、密可揀。揀素面就會輸出平滑燈罩。
 4. 下載 STL 分件包，解壓後匯入 Bambu Studio。底框、頂框、燈罩各印一件，平放嘅柱件印四支。檢查每件嘅尺寸、切片路徑同打印範圍。燈罩係上下通透嘅薄壁套筒，試印前先檢查每層有完整四邊。3MF 係組裝參考，無打印機設定，唔好直接當成排版檔打印。
 5. 先試拼。將燈罩置中黏喺頂框下方，四支柱對齊四角，最後黏合底框。未經試印、負重、耐熱或電氣測試。請先當作無電源外殼原型。
+
+### 罩壁紋點樣打印
+
+STL 同 3MF 都有實際浮雕。外框尺寸同安裝位置不變，內壁平滑，外壁由設定厚度到最多厚 0.4 mm。例如揀 1 mm，最厚位置係 1.4 mm。疏密會按每塊罩壁嘅尺寸調整，兩端預留平邊。木色、纖維同光效只供預覽。建議先切片檢查橫線同細坑，試印短身版再決定密度。
 
 ## English
 
 Open [the single HTML file](../docs/index.html) locally or visit the designer above. There are no build steps or runtime dependencies. Drag to orbit, choose a front, exploded or base view, then adjust width, depth, height, lower gap, frame section and wall thickness in millimetres. A height change limits the gap to keep at least 24 mm of diffuser. Colours, grain and lighting are illustrative.
+
+The default bamboo blind combines vertical reeds and horizontal ties. Shoji grid, diamond folds, vertical flutes and horizontal ribs are also available. Each relief has three spacing options. Choose plain to return to a smooth shade. Whole repeats fit each panel. Both exports preserve the geometry. The wall setting is the minimum thickness, with up to 0.4 mm extra at the ridges. The inner surface is flat and the outer dimensions are unchanged. Check fine features in your slicer and test a short shade first.
 
 The default is an open bottom frame. Other settings produce a flat plate with a circular through-hole. Nominal diameters are **unverified starting values** from the original project. Enter the final measured diameter including clearance. There is no thread, retainer, cable routing or snap fit. The design is an untested, unpowered enclosure prototype.
 
