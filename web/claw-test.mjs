@@ -50,3 +50,11 @@ assert.ok(kit.includes('bambu-4claw-test-only.stl')&&kit.includes('59.80 mm'));
 assert.ok(!(await sampleZip(defaults()).text()).includes('bambu-4claw'));
 assert.ok((await exportParts(model).text()).includes('adapter-bambu.stl'));
 console.log(count+' matched LED ring and four-claw tray cases passed');
+
+// The thumbnail is drawn before any controls are activated. Exercise its
+// gradient and profile code even on Node runners without a browser canvas.
+const ui=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8').split('<script>')[1];
+const drawHolder=Function(ui.slice(ui.indexOf('function drawHolder('),ui.indexOf('function saveFile('))+';return drawHolder')();
+const gradient={addColorStop(t){assert.ok(Number.isFinite(t)&&t>=0&&t<=1)}};
+const ctx=new Proxy({}, {get:()=>()=>gradient});
+for(const height of [7,8,20])drawHolder(ctx,'bambu',0,0,2,.52,.4,true,{diameter:59.6,height,ring:0});
