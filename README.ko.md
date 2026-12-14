@@ -44,6 +44,17 @@
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### 한 층씩 쌓아 올리는 등
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=ko#K87B1EQ)** · 가로대 끝을 6~16 mm 돌출시키고 반턱맞춤으로 겹친 뒤 사각 핀을 꽂으세요. 아사노하의 삼각형을 눌러 모서리부터 잎 무늬를 채워 보세요. 격자는 한 면씩 통째로 눕혀 출력합니다.
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=ko#M37VK87LNVvHoBK2wp)** · 분할 출력은 높이를 균등하게 나눕니다. 발과 마개를 제외한 높이는 최대 960 mm입니다. 전체 폭과 깊이가 출력 범위 안에 들어가야 합니다. 각 단은 같은 무늬이며 트레이는 첫 단에만 놓습니다.
+
+참고 · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## 목차
 
 - [주요 기능](#주요-기능)
@@ -66,7 +77,7 @@
 | 🏮 **실시간 3D 미리보기** | 드래그로 회전할 수 있고 따뜻한 점등 효과가 있습니다. 정면, 트레이 위, 분해 보기로 전환할 수 있습니다. |
 | 📐 **완전 파라메트릭** | 너비, 깊이, 전체 높이, 아래 여백, 기둥 굵기, 갓 두께를 mm 단위로 설정합니다. |
 | 🎋 **갓 무늬 6종** | 대나무 발, 쇼지 격자, 마름모, 세로 홈, 가로 골, 민무늬. |
-| 🪵 **나무 격자 7종** | 앞뒤와 좌우의 디자인과 나무 색을 따로 고를 수 있습니다. |
+| 🪵 **나무 격자 8종** | 앞뒤와 좌우의 디자인과 나무 색을 따로 고를 수 있습니다. |
 | 💡 **조명 트레이 3종** | Bambu LED, E27, E14. 프레임은 그대로 두고 트레이만 바꿉니다. |
 | 🧩 **접착제 없는 조립** | 끼움식 기둥, 들어 올리는 상부 프레임, 밀어 넣는 격자. |
 | 🖨️ **바로 출력하는 파일** | 방향이 맞춰진 STL 부품, 색 정보가 담긴 조립 3MF, 끼움 시험편. |
@@ -242,7 +253,7 @@ node web/test.mjs                # 형상 및 내보내기 검사 (Node 20 이�
 node web/test.mjs exports/andon  # 확인용 샘플 압축 파일도 출력
 ```
 
-테스트는 치수·트레이 24건, 갓 128건, 격자 부품 336건을 다루며 push와 pull request마다 자동으로 실행됩니다. (Sculta × 25, MH001 × 54, 갓 출력과 윗덮개 × 64)
+테스트는 치수·트레이 24건, 갓 128건, 격자 부품 384건을 다루며 push와 pull request마다 자동으로 실행됩니다. (Sculta × 25, MH001 × 54, 갓 출력과 윗덮개 × 64)
 
 지금 가장 도움이 되는 기여는 시험 출력 결과와 부품 실측값입니다. [기여 가이드](CONTRIBUTING.md)와 시험 출력 이슈 템플릿을 참고하세요.
 

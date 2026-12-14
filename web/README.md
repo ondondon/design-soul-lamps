@@ -2,6 +2,19 @@
 
 [開啟即時設計器 · Launch designer](https://ondondon.github.io/design-soul-lamps/)
 
+## 出頭榫架與大燈分段
+
+[枱燈 136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?lang=yue-HK#K87B1EQ) · [兩層燈 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?lang=yue-HK#M37VK87LNVvHoBK2wp)
+
+開「大燈分段」揀實際可用嘅打印尺寸，預留裙邊同夾位。框高可較到 960 mm。出頭位每頭另加 6–16 mm。程式會分短滑槽柱、格柵同燈罩，層與層之間共用橫木。橫木本身唔分段，連兩頭超闊就要收窄框架。以下講出頭榫架，平框做法見下文。
+
+1. **試一隻角**。印兩條試插橫木、兩粒腳座及一支方榫。腳座窿向上，插方榫，X 槽向上、Y 槽向下，十字搭好，再冚另一粒腳座。預設每邊 0.1 mm。試到可以直插直拔先大量印。
+2. **砌底**。四角照做，第二粒腳座改做短柱。短柱上面插新方榫，再加一圈 X、Y 橫木。每圈兩條 X、兩條 Y、四支方榫。唔使扭。
+3. **裝一層**。滑槽柱嘅托角喺底向內。罩片插內槽，紋向外。花瓶款由中間放入。首層先放托板，之後插外槽格柵。揀「麻之葉」可以逐格改圖案，每面成片平印。轉格數會重設手繪位置，先複製連結留底。
+4. **向上接**。每層頂插四支新方榫，套一圈橫木再裝下一層。每層重複同款格柵。最後合上四粒柱頭，有頂款再放頂片。拆就由頂開始。零件無鎖扣，移動時托底。
+
+616 mm 試例用 250 mm 可用打印尺寸，四圈橫木底面離枱面 8、104.8、350.4、596 mm。每層滑槽柱長 233.6 mm。照 STL 檔名及清單件數印，試插件另外計。未經實物、穩定性或電氣測試，只供無電試拼。
+
 ## 罩壁打印同頂片
 
 預設四片平印，紋向上，插內槽。揀一體罩筒要配套用單槽柱同格柵。罩筒由柱之間放入，柱槽只插格柵。尺寸相同嘅底框、頂框同托板可以共用。
@@ -41,6 +54,17 @@ STL 同 3MF 都有實際浮雕。外框尺寸同安裝位置不變，內壁平�
 Open [the single HTML file](../docs/index.html) locally or visit the designer above. The single file uses built-in offline geometry. The hosted edition uses Sculta for mechanical parts. Drag to orbit, choose a front, exploded or base view, then adjust width, depth, height, lower gap, frame section and wall thickness in millimetres. A height change limits the gap to keep at least 24 mm of diffuser. Colours, grain and lighting are illustrative.
 
 The default bamboo blind combines vertical reeds and horizontal ties. Shoji grid, diamond folds, vertical flutes and horizontal ribs are also available. Each relief has three spacing options. Choose plain to return to a smooth shade. Whole repeats fit each panel. Both exports preserve the geometry. The wall setting is the minimum thickness, with up to 0.4 mm extra at the ridges. The inner surface is flat and the outer dimensions are unchanged. Check fine features in your slicer and test a short shade first.
+
+### Projecting rails and tall builds
+
+Select **Tall build** and choose a usable print size after allowing room for the brim, clips and any excluded area. The setting is a conservative limit on each axis. It divides the height into equal shade sections. Rails span the full width or depth, so each axis must fit including both ends. Frame heights reach 960 mm, plus 6–16 mm at each end. The following steps apply to projecting rails. The original flush frame is covered separately.
+
+1. Test one corner with two sample rails, two matching end blocks and one square pin. Stand the pin in one foot. Fit X notch up and Y notch down. Cover with the other block. Slide apart without twisting. Start at 0.1 mm clearance per side.
+2. Use four feet and substitute short posts for the top blocks. Repeat the rail joint above the posts. Each level of rails needs two X rails, two Y rails and four pins.
+3. Seat slotted posts with their ledges down and inward. Slide flat panels into the inner tracks, or lower a vase sleeve through the middle. Fit the tray inside the first shade only. Slide grilles down the outside tracks. Asanoha leaf lines target 60% of the bar setting. Changing the cell count resets custom edits, so save the link first.
+4. Insert new pins and add the next rails. Each boundary supports both adjoining sections. Repeat from the bottom up, checking stability at each level. Finish with four caps and the optional top diffuser. Lift from the base. No latches are provided.
+
+In the 616 mm example the four rail sets start at 8, 104.8, 350.4 and 596 mm above the table. Each slotted post is 233.6 mm long. Use the STL inventory for quantities. Coupon parts are extra. The STEP package contains the mechanical frame and tray. Use the 3MF for assembled positions and individual STLs for slicing. No physical, stability or electrical tests have been performed. Unpowered fit checks only.
 
 ## Shade printing and top
 

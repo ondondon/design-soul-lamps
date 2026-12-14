@@ -6,7 +6,7 @@
 - [x] Open base and customisable circular openings
 - [x] STL parts and assembled 3MF export
 - [x] Six shade textures with three spacing options
-- [x] Seven wood lattice layouts with separate tones per face pair
+- [x] Eight wood lattice layouts with separate tones per face pair
 - [x] Removable Bambu LED, E27 and E14 trays inside the shade
 - [x] Glue-free drop-in joints, fit coupon and oriented STL downloads
 - [x] Designer and README in English, Hong Kong Cantonese, Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French and German
@@ -14,6 +14,9 @@
 - [x] Four individual flat-printed shade panels and dual-track posts
 - [x] Switchable spiral-vase sleeve, optional removable top and four-arm round seats
 - [x] Short share links with all design settings, including both lattice pairs and the LED rim dimensions
+- [x] Projecting half-lap rails, corner test kit and adjustable square pins
+- [x] Editable Asanoha triangles and compact share links for custom layouts
+- [x] Height-based segmentation with shared rails, repeated shade sections and selectable print size
 - [ ] Verify dimensions and assembly with test prints
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention

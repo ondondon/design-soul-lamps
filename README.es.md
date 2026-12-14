@@ -42,6 +42,17 @@ Una imagen no puede decirnos si el poste entra con suavidad. Prueba una esquina 
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### Una lámpara más alta, tramo a tramo
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=es#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=es#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=es#K87B1EQ)** · Deja sobresalir los listones de 6 a 16 mm por extremo. Cruza las medias maderas e inserta las espigas cuadradas. Toca los triángulos de Asanoha para dibujar hojas. Imprime cada celosía de una pieza en plano.
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=es#M37VK87LNVvHoBK2wp)** · El modo por tramos divide la altura en partes iguales, hasta 960 mm sin pies ni remates. El ancho y el fondo completos deben caber en el área útil. El dibujo se repite en cada tramo. El soporte va solo en el inferior.
+
+Referencias · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## Diseña tu versión
 
 Elige **Alto** (120 × 120 × 240 mm), **Cuadrado** (150 × 150 × 166 mm) o **Ancho** (210 × 108 × 145 mm). Ajusta el ancho y el fondo entre 90 y 300 mm y la altura entre 95 y 450 mm. Comprueba las dimensiones de cada pieza en tu laminador.
@@ -52,7 +63,7 @@ Pulsa **Copiar enlace** para compartir medidas, pantalla, celosías, tonos, holg
 
 ![Seis relieves para los paneles](images/andon-shades.jpg)
 
-Los cuatro paneles admiten bambú, shoji, rombos, estrías, nervios o acabado liso. Prueba siete diseños de celosía y cinco tonos de madera, con ajustes independientes para frente y dorso y para los laterales. El filamento determina el color final.
+Los cuatro paneles admiten bambú, shoji, rombos, estrías, nervios o acabado liso. Prueba ocho diseños de celosía y cinco tonos de madera, con ajustes independientes para frente y dorso y para los laterales. El filamento determina el color final.
 
 ![Siete celosías y una versión sin celosía](images/andon-grilles.jpg)
 

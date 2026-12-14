@@ -44,6 +44,17 @@
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### ほぞを組んで、背の高い行燈に
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ja#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ja#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=ja#K87B1EQ)** · 桟の端を 6〜16 mm 出し、相欠きに重ねて角ダボで留めます。「麻の葉」の三角を押し、隅から模様を広げてみてください。格子は面ごとに一体で平らに印刷します。
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=ja#M37VK87LNVvHoBK2wp)** · 「分割印刷」では高さを均等に分けます。脚と柱頭を除く高さは最大 960 mm。幅と奥行きは印刷可能サイズ内に収めます。各段は同じ模様で、トレイは最下段のみです。
+
+参考 · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## 目次
 
 - [できること](#できること)
@@ -66,7 +77,7 @@
 | 🏮 **リアルタイム 3D プレビュー** | ドラッグで回転でき、暖かい点灯表現付き。正面、トレイ上面、分解の各ビューに切り替えられます。 |
 | 📐 **完全パラメトリック** | 幅、奥行、全高、下の空き、柱の太さ、シェード厚をミリ単位で設定できます。 |
 | 🎋 **シェードの模様 6 種** | 竹すだれ、障子格子、菱紋、縦溝、横リブ、無地。 |
-| 🪵 **木格子 7 種** | 前後と左右で、デザインと木の色を別々に選べます。 |
+| 🪵 **木格子 8 種** | 前後と左右で、デザインと木の色を別々に選べます。 |
 | 💡 **照明トレイ 3 種** | Bambu LED、E27、E14。フレームはそのままで交換できます。 |
 | 🧩 **接着剤不要** | 差し込み式の柱、取り外せる上枠、スライド式の格子。 |
 | 🖨️ **すぐ印刷できるデータ** | 向きを調整済みの STL、色情報付きの組立 3MF、はめ合い試験片。 |
@@ -242,7 +253,7 @@ node web/test.mjs                # 形状と書き出しのチェック（Node 2
 node web/test.mjs exports/andon  # 確認用のサンプルアーカイブも出力
 ```
 
-テストは寸法とトレイ 24 件、シェード 128 件、格子部品 336 件を対象とし、push と pull request のたびに自動実行されます。 (Sculta × 25, MH001 × 54, シェードの印刷と天板 × 64)
+テストは寸法とトレイ 24 件、シェード 128 件、格子部品 384 件を対象とし、push と pull request のたびに自動実行されます。 (Sculta × 25, MH001 × 54, シェードの印刷と天板 × 64)
 
 いま最も役立つ貢献は、試し刷りの結果と器具の実測値です。[コントリビュートガイド](CONTRIBUTING.md)と試し刷り報告用の Issue テンプレートをご覧ください。
 

@@ -42,6 +42,17 @@ Ob der Pfosten leicht in die Aufnahme gleitet, zeigt kein Bildschirm. Drucke ein
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### Stück für Stück zur hohen Leuchte
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=de#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=de#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=de#K87B1EQ)** · Lass die Leisten an jedem Ende 6 bis 16 mm überstehen. Verbinde die Überblattungen mit Vierkantstiften. Tippe auf die Asanoha-Dreiecke und gestalte das Blattmuster. Drucke jedes Gitter flach in einem Stück.
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=de#M37VK87LNVvHoBK2wp)** · Der Segmentmodus teilt die Höhe gleichmäßig auf, bis 960 mm ohne Füße und Kappen. Breite und Tiefe müssen vollständig aufs Druckbett passen. Jedes Segment trägt das gleiche Muster. Der Halter sitzt nur im untersten Segment.
+
+Vorbilder · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## Gestalte deine Variante
 
 Wähle **Hoch** (120 × 120 × 240 mm), **Quadrat** (150 × 150 × 166 mm) oder **Breit** (210 × 108 × 145 mm). Breite und Tiefe lassen sich von 90 bis 300 mm einstellen, die Höhe von 95 bis 450 mm. Prüfe im Slicer, ob jedes Teil in deinen Bauraum passt.
@@ -52,7 +63,7 @@ Mit **Link kopieren** teilst du Maße, Schirm, Gitter, Holztöne, Spiel und Halt
 
 ![Sechs Muster für die Schirmplatten](images/andon-shades.jpg)
 
-Für die vier Platten stehen Bambus, Shoji, Rauten, Rillen, Rippen und eine glatte Fläche zur Wahl. Kombiniere sieben Gittermuster mit fünf Holztönen. Vorder- und Rückseite lassen sich getrennt von den Seiten gestalten. Die tatsächliche Farbe bestimmt das Filament.
+Für die vier Platten stehen Bambus, Shoji, Rauten, Rillen, Rippen und eine glatte Fläche zur Wahl. Kombiniere acht Gittermuster mit fünf Holztönen. Vorder- und Rückseite lassen sich getrennt von den Seiten gestalten. Die tatsächliche Farbe bestimmt das Filament.
 
 ![Sieben Gitter und eine Variante ohne Gitter](images/andon-grilles.jpg)
 

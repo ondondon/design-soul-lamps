@@ -44,6 +44,17 @@
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### 从一个榫头开始，逐层搭起高灯
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#K87B1EQ)** · 横木每端可伸出 6–16 mm，十字半搭接，用方榫定位。选「麻叶纹」，点击三角格，让叶纹从一角慢慢展开。每面格栅整片平印。
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#M37VK87LNVvHoBK2wp)** · 「大型分段」按高度均分，框高最高 960 mm，另加脚座和柱头。选择可用打印尺寸，整体宽度和深度须放得下。每层重复图案，托板只放在最下层灯罩。
+
+设计参考 · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## 目录
 
 - [功能一览](#功能一览)
@@ -66,7 +77,7 @@
 | 🏮 **实时 3D 预览** | 拖动旋转，带暖色亮灯效果，可切换正面、托板俯视和拆件视角。 |
 | 📐 **全参数化** | 外宽、外深、总高、下方留空、柱粗和罩壁厚度，全部以毫米设定。 |
 | 🎋 **6 款罩壁纹** | 竹帘、障子格、菱纹、直坑、横坑、素面。 |
-| 🪵 **7 款木色间格** | 前后、左右两组可以分开选款式和木色。 |
+| 🪵 **8 款木色间格** | 前后、左右两组可以分开选款式和木色。 |
 | 💡 **3 款灯座托板** | Bambu LED、E27、E14，换款不用改外框。 |
 | 🧩 **免胶组装** | 角柱插槽、可揭顶框、滑入式格栅。 |
 | 🖨️ **即印文件** | 已摆好方向的 STL 分件、带配色的 3MF 组装文件和试插小样。 |
@@ -242,7 +253,7 @@ node web/test.mjs                # 几何及导出检查，需 Node 20 或以上
 node web/test.mjs exports/andon  # 另外输出样本压缩包
 ```
 
-测试涵盖 24 组尺寸及灯座、128 组罩壁和 336 件格栅，每次 push 和 pull request 都会自动运行。 (Sculta × 25, MH001 × 54, 罩壁打印和顶片 × 64)
+测试涵盖 24 组尺寸及灯座、128 组罩壁和 384 件格栅，每次 push 和 pull request 都会自动运行。 (Sculta × 25, MH001 × 54, 罩壁打印和顶片 × 64)
 
 目前最需要的贡献是试印结果和配件实测尺寸，详见[贡献指南](CONTRIBUTING.md)和试印反馈模板。
 

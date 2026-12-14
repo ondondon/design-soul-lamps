@@ -44,6 +44,17 @@ One short post and a corner socket tell us something a render can’t. Does the 
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### Build it taller, one joint at a time
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=en#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=en#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=en#K87B1EQ)** · Let the rails project 6–16 mm at each end. Cross the half-laps and slip a square pin through each joint. Tap triangles in Asanoha to draw a band of leaves or let the pattern fade across a corner. Each grille prints flat in one piece.
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=en#M37VK87LNVvHoBK2wp)** · Tall build divides the height into equal sections, up to 960 mm before feet and caps. Select a usable print size. The full width and depth must fit. Each level repeats the pattern. Only the lowest shade holds a tray.
+
+References · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## Contents
 
 - [What you can do](#what-you-can-do)
@@ -66,7 +77,7 @@ One short post and a corner socket tell us something a render can’t. Does the 
 | 🏮 **Live 3D preview** | Drag to orbit with a warm lit-shade effect, and switch between front, base and exploded views. |
 | 📐 **Fully parametric** | Set width, depth, height, lower gap, post size and wall thickness in millimetres. |
 | 🎋 **6 shade textures** | Bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain. |
-| 🪵 **7 lattice layouts** | Separate wood-tone panels for the front/back and left/right pairs. |
+| 🪵 **8 lattice layouts** | Separate wood-tone panels for the front/back and left/right pairs. |
 | 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
 | 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
@@ -242,7 +253,7 @@ node web/test.mjs                # geometry and export checks, Node 20 or newer
 node web/test.mjs exports/andon  # also write sample archives for inspection
 ```
 
-The suite covers 24 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request. (Sculta × 25, MH001 × 54, Shade printing and top × 64)
+The suite covers 24 dimension and mount cases, 128 shade cases and 384 lattice parts, and runs on every push and pull request. (Sculta × 25, MH001 × 54, Shade printing and top × 64)
 
 ```
 docs/index.html   designer, geometry, exporters and the nine interface languages

@@ -42,6 +42,17 @@ Une image ne dit rien du geste qui permet d’emboîter un montant. Imprimez un 
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
+### Montez la lampe étage par étage
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=fr#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=fr#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
+
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=fr#K87B1EQ)** · Laissez dépasser les traverses de 6 à 16 mm de chaque côté. Croisez les mi-bois et insérez les chevilles carrées. Touchez les triangles du motif Asanoha pour dessiner les feuilles. Chaque grille s’imprime à plat en une pièce.
+
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?lang=fr#M37VK87LNVvHoBK2wp)** · Le mode par étages divise la hauteur en sections égales, jusqu’à 960 mm hors pieds et embouts. La largeur et la profondeur totales doivent tenir sur le plateau. Chaque étage reprend le même motif. Seul le premier reçoit le support.
+
+Références · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood)
+
 ## Dessinez votre modèle
 
 Choisissez **Haut** (120 × 120 × 240 mm), **Carré** (150 × 150 × 166 mm) ou **Large** (210 × 108 × 145 mm). Réglez la largeur et la profondeur entre 90 et 300 mm et la hauteur entre 95 et 450 mm. Vérifiez les dimensions de chaque pièce dans le logiciel de tranchage.
@@ -52,7 +63,7 @@ Cliquez sur **Copier le lien** pour partager les dimensions, l’abat-jour, les 
 
 ![Six motifs pour les panneaux](images/andon-shades.jpg)
 
-Les quatre panneaux se déclinent en bambou, shoji, losanges, cannelures, stries et finition unie. Essayez les sept grilles et les cinq teintes de bois. Vous pouvez distinguer les faces avant et arrière des côtés. Le filament détermine la couleur réelle.
+Les quatre panneaux se déclinent en bambou, shoji, losanges, cannelures, stries et finition unie. Essayez les huit grilles et les cinq teintes de bois. Vous pouvez distinguer les faces avant et arrière des côtés. Le filament détermine la couleur réelle.
 
 ![Sept grilles et une variante sans grille](images/andon-grilles.jpg)
 
