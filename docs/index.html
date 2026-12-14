@@ -149,6 +149,14 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 @media(max-width:380px){#editors button{font-size:11px}.views button{padding-inline:6px}}
 .tools{display:flex;align-items:center;gap:16px}#lang button{padding:3px 9px;font-size:12px}
 @media(max-width:480px){header a{display:none}}
+#printOptions{border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 14px}
+#printOptions .row,#vaseTools .row{font-size:13px;gap:6px;margin-top:7px}
+#printOptions .segment,#vaseTools .segment{width:61%;flex-shrink:0}
+#printOptions button,#vaseTools button{min-width:0;padding:6px 3px;white-space:normal;line-height:1.25;font-size:12px}
+#vaseHelp,#sliceAlert{padding:8px 11px;background:#f1e9dc;color:#794027;border-radius:7px}
+#inventory button span:first-child{flex:1;text-align:left}
+#inventory .sizes{font-size:11px;white-space:nowrap}
+@media(max-width:380px){#printOptions button{font-size:11px}#printOptions .segment{width:64%}}
 </style>
 <main>
 <header>
@@ -169,6 +177,13 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <section class="panel">
 <div id="editors" role="group" aria-label="Editor sections">
 <button data-page="shape">Shape</button><button data-page="lattice">Lattice</button><button data-page="holder">Light</button><button data-page="build">Build</button>
+</div>
+<div id="printOptions">
+<div class="row"><span data-mode-label="0"></span><div class="segment" id="modeChoice" role="group">
+<button value="panels" data-mode-label="1"></button><button value="vase" data-mode-label="2"></button></div></div>
+<div class="row"><span data-mode-label="3"></span><div class="segment" id="lidChoice" role="group">
+<button value="no" data-mode-label="4"></button><button value="yes" data-mode-label="5"></button></div></div>
+<p id="lidHelp" hidden></p>
 </div>
 <div id="holderPage" hidden>
 <div class="row"><h2>Light source preview</h2><button class="plain" id="noHolder">Remove tray</button></div>
@@ -220,6 +235,12 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <button><i class="lineicon"></i>Tall</button><button><i class="lineicon" style="width:14px;height:14px"></i>Square</button><button><i class="lineicon" style="width:19px;height:12px"></i>Wide</button>
 </div>
 <div id="sliders"></div>
+<div id="vaseTools" class="split" hidden>
+<div class="row"><label for="lineWidth" data-mode-label="6"></label><select id="lineWidth"></select></div>
+<div class="row"><span data-mode-label="7"></span><div class="segment" id="vaseStyleChoice" role="group">
+<button value="plain" data-mode-label="8"></button><button value="flute" data-mode-label="9"></button></div></div>
+<p id="vaseHelp"></p>
+</div>
 <div id="textures">
 <div class="row"><span>Shade texture</span>
 <div id="density" role="group" aria-label="Texture spacing"><button data-density="open">Open</button><button data-density="normal">Medium</button><button data-density="fine">Fine</button></div></div>
@@ -235,6 +256,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="split">
 <div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">10 parts</span></div>
 <p id="notice" role="status"></p>
+<p id="sliceAlert" hidden></p>
 <div class="actions"><button class="primary" id="stl">↓ STL parts</button><button id="mf">↓ 3MF assembly</button></div>
 <div id="cadStatus" role="status"></div>
 <p id="partNote">The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.</p>
@@ -251,7 +273,7 @@ const LANG=(()=>{try{return Math.max(0,LANGS.indexOf(new URLSearchParams(locatio
 const L=(...s)=>s[LANG]??s[0];
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
-const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,fit:joint.slack,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
 const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
@@ -331,49 +353,66 @@ function adapter(p){
   const b=trayMargin(p), t=joint.plate;
   const a=part('adapter-'+p.mount,0,0,p.s+p.gap,p.w-2*b,p.d-2*b,t,0,p.bore);
   a.recess=p.mount==='bambu';
-  if(raised(p)){a.raised=true;a.h+=30;a.outer=standLoop(a.w,a.d,1.5)}
+  if(raised(p)){a.raised=true;a.h+=30}
+  if(a.raised||a.recess)spokeOutline(a);
   return a;
 }
-// Blind pocket. The solid floor also screens the LED from below.
-// Raised holders share the same footprint and have cropped corners to clear
-// the shade ledges. Print the continuous face down, open underside up.
-function standLoop(w,d,trim){
-  const corners=rectangle(w,d),loop=[];
-  for(let i=0;i<4;i++){
-    const [x,y]=corners[i],[u,v]=corners[(i+1)%4],L=Math.hypot(u-x,v-y);
-    loop.push([x-Math.sign(x)*trim/2,y-Math.sign(y)*trim/2]);
-    for(let j=0;j<=30;j++){
-      const f=(trim+(L-2*trim)*j/30)/L;
-      loop.push([x+f*(u-x),y+f*(v-y)]);
-    }
+// A round seat with four narrow arms terminating on the corner ledges.
+// For raised sockets the last triangular 6 mm of each arm becomes a leg.
+function spokeOutline(a){
+  a.inner=a.inner.slice(48).concat(a.inner.slice(0,48)); // Start at +X.
+  const X=a.w/2,Y=a.d/2;
+  const radius=a.recess?a.bore/2+1.8:Math.max(a.bore/2+2,a.name==='adapter-e27'?29.5:23.5);
+  const k=Math.max(4,Math.min(28,Math.round(Math.atan2(Y-3,X-3)*64/Math.PI)));
+  const corners=[k,64-k,64+k,128-k];
+  const outer=a.inner.map(([x,y])=>[x*radius*2/a.bore,y*radius*2/a.bore]);
+  for(const [i,[x,y]] of [[X,Y],[-X,Y],[-X,-Y],[X,-Y]].entries()){
+    const A=[x,y-6*Math.sign(y)],B=[x-6*Math.sign(x),y];
+    outer.splice(corners[i]-1,3,...(i%2?[B,[x,y],A]:[A,[x,y],B]));
   }
-  return loop;
+  a.outer=outer;a.corners=corners;
 }
-function standMesh(a,flat){
-  const inner=standLoop(a.w-4,a.d-4,1.5);
-  const rings=[[a.outer,0],[a.outer,a.h],[a.inner,a.h],[a.inner,30],[inner,30],[inner,0]];
-  const vertices=[],faces=[],n=a.outer.length;
-  for(const [loop,z] of rings)for(const [x,y] of loop)
-    vertices.push(flat?[x+a.w/2,a.d/2-y,a.h-z]:[x,y,z+a.z]);
-  for(let i=0;i<rings.length;i++)for(let j=0;j<n;j++){
-    const k=(i+1)%rings.length,l=(j+1)%n;
-    faces.push([i*n+j,i*n+l,k*n+l],[k*n+l,k*n+j,i*n+j]);
+// Each arm shares a short chord of the centre ring. Split the chord into
+// four edges matching the circular bore. This also works for long, narrow frames.
+function spokeMesh(a,flat){
+  const vertices=[],faces=[],n=a.inner.length;
+  const point=([x,y],z)=>vertices.push(flat?[x+a.w/2,a.d/2+(a.raised?-y:y),a.raised?a.h-z:z]:[x,y,z+a.z])-1;
+  const quad=(i,j,k,l)=>faces.push([i,j,k],[k,l,i]);
+  const ring=a.outer.slice(),omit=new Set(),base=a.raised?30:0;
+  for(const i of a.corners){
+    for(let k=-2;k<2;k++)omit.add(i+k);
+    for(let k=1;k<4;k++)ring[i-2+k]=ring[i-2].map((x,j)=>x+(ring[i+2][j]-x)*k/4);
   }
-  return {vertices,faces};
-}
-function puckMesh(a,flat){
-  const vertices=[],faces=[],n=a.outer.length;
-  const rings=[[a.outer,0],[a.outer,a.h],[a.inner,a.h],[a.inner,1.6]];
-  for(const [loop,z] of rings)for(const [x,y] of loop)
-    vertices.push(flat?[x+a.w/2,y+a.d/2,z]:[x,y,z+a.z]);
-  const low=vertices.push(flat?[a.w/2,a.d/2,0]:[0,0,a.z])-1;
-  const high=vertices.push(flat?[a.w/2,a.d/2,1.6]:[0,0,a.z+1.6])-1;
-  for(let j=0;j<n;j++){
-    const l=(j+1)%n;
-    for(let i=0;i<3;i++){
-      const k=i+1;faces.push([i*n+j,i*n+l,k*n+l],[k*n+l,k*n+j,i*n+j]);
+  const low=ring.map(p=>point(p,base)),top=ring.map(p=>point(p,a.h));
+  const lower=a.inner.map(p=>point(p,a.recess?1.6:base)),upper=a.inner.map(p=>point(p,a.h));
+  const floor=a.recess?point([0,0],0):null,seat=a.recess?point([0,0],1.6):null;
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    if(!omit.has(i))quad(low[i],low[j],top[j],top[i]);
+    quad(top[i],top[j],upper[j],upper[i]);
+    quad(lower[j],lower[i],upper[i],upper[j]);
+    if(a.recess)faces.push([floor,low[j],low[i]],[seat,lower[i],lower[j]]);
+    else quad(low[j],low[i],lower[i],lower[j]);
+  }
+  for(const i of a.corners){
+    const [A,T,B]=a.outer.slice(i-1,i+2);
+    const l=point(A,base),r=point(B,base),L=point(A,a.h),R=point(B,a.h);
+    const tip=point(T,a.h),foot=point(T,0);
+    for(let j=i-2;j<i+2;j++){
+      faces.push([top[j],j<i?L:R,top[j+1]],[low[j+1],j<i?l:r,low[j]]);
     }
-    faces.push([low,l,j],[high,3*n+j,3*n+l]);
+    faces.push([top[i],L,R],[low[i],r,l],[L,tip,R]);
+    quad(low[i-2],l,L,top[i-2]);
+    quad(r,low[i+2],top[i+2],R);
+    const left=a.raised?point(A,0):l,right=a.raised?point(B,0):r;
+    faces.push([left,right,foot]);
+    if(a.raised){
+      quad(right,left,l,r);
+      quad(left,foot,tip,l);faces.push([l,tip,L]);
+      quad(foot,right,r,tip);faces.push([tip,r,R]);
+    }else{
+      quad(l,foot,tip,L);quad(foot,r,R,tip);
+    }
   }
   return {vertices,faces};
 }
@@ -440,7 +479,92 @@ function panelPlan(a,length){
 }
 // Symmetric vertical channels on the two inward faces of each post.
 // The inner track captures the shade even with no decorative grille.
+// The sleeve surrounds the existing tray. The 0.45 mm allowance clears its
+// square corners inside the rounded bends, even at the smallest line width.
+const vaseLine=p=>p.line??.45;
+const isVase=p=>p.mode==='vase';
+const lidRise=1.2,lipDepth=1.6;
+const overallHeight=p=>p.h+(p.lid?lidRise:0);
+function vasePart(p){
+  const line=vaseLine(p),margin=joint.setback+channels(p).width+fit(p);
+  const rib=p.vaseStyle==='flute'?.5:0;
+  const w=p.w-2*margin,d=p.d-2*margin;
+  return {name:'shade-vase-spiral-only',vase:true,line,rib,w:w+2*rib,d:d+2*rib,
+    bodyW:w,bodyD:d,z:p.s+p.gap,h:p.h-2*p.s-p.gap-fit(p),x:0,y:0};
+}
+// CCW profile. Each point has a matching nominal inner wall for the assembly
+// and a convex support loop used only to triangulate the solid slicer input.
+function vaseLoops(a){
+  const outer=[],inner=[],support=[];
+  const r=1.4,cornerSteps=8;
+  for(let k=0;k<4;k++){
+    const X=(k%2?a.bodyD:a.bodyW)/2,Y=(k%2?a.bodyW:a.bodyD)/2;
+    const xy=(x,y)=>[[x,y],[-y,x],[-x,-y],[y,-x]][k];
+    function edge(x,offset=0,slope=0){
+      const q=a.line/Math.hypot(1,slope);
+      outer.push(xy(x,-Y-offset));inner.push(xy(x+q*slope,-Y-offset+q));
+      support.push(xy(x,-Y+1));
+    }
+    edge(-X+r);
+    if(a.rib){
+      const len=2*X-10,cycles=Math.max(2,Math.round(len/10)),steps=cycles*16;
+      for(let i=0;i<=steps;i++){
+        const angle=2*Math.PI*i/16;
+        edge(-len/2+len*i/steps,a.rib*(1-Math.cos(angle))/2,a.rib*Math.PI*cycles/len*Math.sin(angle));
+      }
+    }
+    for(let i=0;i<cornerSteps;i++){
+      const angle=(i/cornerSteps-1)*Math.PI/2;
+      const arc=radius=>xy(X-r+radius*Math.cos(angle),-Y+r+radius*Math.sin(angle));
+      outer.push(arc(r));inner.push(arc(r-a.line));support.push(arc(r-1));
+    }
+  }
+  return {outer,inner,support};
+}
+function vaseMesh(a,flat){
+  const {outer,inner,support}=vaseLoops(a),n=outer.length;
+  const vertices=[],faces=[];
+  const point=(x,y,z)=>vertices.push(flat?[x+a.w/2,y+a.d/2,z]:[x,y,z+a.z])-1;
+  for(const loop of [outer,flat?support:inner])for(const z of [0,a.h])
+    for(const [x,y] of loop)point(x,y,z);
+  function quad(i,j,k,l){faces.push([i,j,k],[k,l,i])}
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    quad(i,j,n+j,n+i);
+    quad(j,i,2*n+i,2*n+j);
+    quad(n+i,n+j,3*n+j,3*n+i);
+    if(!flat)quad(2*n+j,2*n+i,3*n+i,3*n+j);
+  }
+  if(flat){
+    // A single closed solid makes one contour at every intermediate height.
+    const lo=point(0,0,0),hi=point(0,0,a.h);
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;
+      faces.push([lo,2*n+j,2*n+i],[hi,3*n+i,3*n+j]);
+    }
+  }
+  return {vertices,faces};
+}
+function lidPart(p){
+  const rail=p.s+joint.skirt+1.5;
+  return {name:'shade-lid',lid:true,w:p.w-2*rail+5,d:p.d-2*rail+5,h:lidRise+lipDepth,
+    z:p.h-lipDepth,fit:fit(p),x:0,y:0};
+}
+function lidMesh(a,flat){
+  const X=a.w/2,Y=a.d/2,u=X-2.5-a.fit,v=Y-2.5-a.fit;
+  // The exterior prints face down. The 1.6 mm locating rim drops into the crown.
+  return boxesMesh([[-X,-Y,0,X,Y,lidRise],[-u,-v,lidRise,u,v,a.h],
+    [-u+1.6,-v+1.6,lidRise,u-1.6,v-1.6,a.h,true]],
+    (x,y,z)=>flat?[x+X,y+Y,z]:[x,-y,a.z+a.h-z]);
+}
+
 function channels(p){
+  if(isVase(p)){
+    const depth=vaseLine(p),f=fit(p);
+    const width=p.s+joint.extension-depth-f-.45,stop=width-joint.groove;
+    const hi=stop-1.35;
+    return {width,stop,depth,tracks:[[hi-2-2*f,hi]]};
+  }
   const f=fit(p),width=p.s+joint.extension,stop=width-joint.groove;
   const depth=p.t+((p.pattern??'plain')==='plain'?0:relief);
   const inner=stop-1.15,outer=inner-depth-2*f,rail=outer-1.1;
@@ -577,7 +701,9 @@ function assembly(p){
     const post=part('post',a*((w-s)/2-joint.setback),b*((d-s)/2-joint.setback),s,s,s,h-2*s);
     parts.push({...post,gap,turn,channels:channels(p)});
   }
-  for(let i=0;i<4;i++)parts.push(wallPart(p,i,1));
+  if(isVase(p))parts.push(vasePart(p));
+  else for(let i=0;i<4;i++)parts.push(wallPart(p,i,1));
+  if(p.lid)parts.push(lidPart(p));
   for(let i=0;i<4;i++){
     const panel=grillePart(p,i);
     if(panel)parts.push(panel);
@@ -587,10 +713,12 @@ function assembly(p){
   return parts;
 }
 function mesh(p,flat=false){
+  if(p.vase)return vaseMesh(p,flat);
+  if(p.lid)return lidMesh(p,flat);
   if(p.name==='base'||p.name==='crown')return frameMesh(p,flat);
   if(p.name==='post')return postMesh(p,flat);
-  if(p.raised)return standMesh(p,flat);
-  if(p.recess)return puckMesh(p,flat);
+  if(p.raised)return spokeMesh(p,flat);
+  if(p.recess)return spokeMesh(p,flat);
   if(p.rects)return grilleMesh(p,flat);
   if(p.wall)return wallMesh(p,flat);
   const n=p.outer.length, vertices=[],faces=[];
@@ -631,7 +759,7 @@ function readSolid(bytes){
 }
 function cadMesh(files,a,flat=false){
   const key=a.name==='post'?'post'+a.turn:a.bore?'tray':a.name;
-  if(!files||a.rects||a.wall)return mesh(a,flat);
+  if(!files||a.rects||a.wall||a.vase||a.lid)return mesh(a,flat);
   const m=readSolid(files[key]);
   if(flat)m.vertices=m.vertices.map(([x,y,z])=>{
     if(a.name==='post'){
@@ -685,7 +813,7 @@ function printList(model){
     const post=a.name==='post',plate=a.name.startsWith('adapter-');
     const id=a.rects?'grille-'+a.axis:a.name;
     if(list.some(row=>row.id===id))continue;
-    const label=a.wall?L(['Front shade','Right shade','Back shade','Left shade'],['前罩片','右罩片','後罩片','左罩片'],['前罩片','右罩片','后罩片','左罩片'],['前面パネル','右パネル','背面パネル','左パネル'],['앞면 갓','오른쪽 갓','뒷면 갓','왼쪽 갓'])[['shade-front','shade-right','shade-back','shade-left'].indexOf(id)]:plate?(a.raised?L('Raised tray','架高托座','架高托座','かさ上げトレイ','높임 트레이'):L('Light tray','燈座托板','灯座托板','照明トレイ','조명 트레이')):L({"base": "Base frame", "post": "Post", "shade": "Shade", "crown": "Crown", "grille-front": "Front/back grille", "grille-side": "Side grille"},{"base": "底框", "post": "角柱", "shade": "燈罩", "crown": "頂框", "grille-front": "前後格柵", "grille-side": "左右格柵"},{"base": "底框", "post": "角柱", "shade": "灯罩", "crown": "顶框", "grille-front": "前后格栅", "grille-side": "左右格栅"},{"base": "下枠", "post": "柱", "shade": "シェード", "crown": "上枠", "grille-front": "前後の格子", "grille-side": "左右の格子"},{"base": "하부 프레임", "post": "기둥", "shade": "갓", "crown": "상부 프레임", "grille-front": "앞뒤 격자", "grille-side": "좌우 격자"})[id];
+    const label=a.lid?L('Top diffuser','透光頂片','透光顶片','天板','윗덮개'):a.vase?L('Vase shade','花瓶罩筒','花瓶罩筒','花瓶モード筒','화병 갓'):a.wall?L(['Front shade','Right shade','Back shade','Left shade'],['前罩片','右罩片','後罩片','左罩片'],['前罩片','右罩片','后罩片','左罩片'],['前面パネル','右パネル','背面パネル','左パネル'],['앞면 갓','오른쪽 갓','뒷면 갓','왼쪽 갓'])[['shade-front','shade-right','shade-back','shade-left'].indexOf(id)]:plate?(a.raised?L('Raised tray','架高托座','架高托座','かさ上げトレイ','높임 트레이'):L('Light tray','燈座托板','灯座托板','照明トレイ','조명 트레이')):L({"base": "Base frame", "post": "Post", "shade": "Shade", "crown": "Crown", "grille-front": "Front/back grille", "grille-side": "Side grille"},{"base": "底框", "post": "角柱", "shade": "燈罩", "crown": "頂框", "grille-front": "前後格柵", "grille-side": "左右格柵"},{"base": "底框", "post": "角柱", "shade": "灯罩", "crown": "顶框", "grille-front": "前后格栅", "grille-side": "左右格栅"},{"base": "下枠", "post": "柱", "shade": "シェード", "crown": "上枠", "grille-front": "前後の格子", "grille-side": "左右の格子"},{"base": "하부 프레임", "post": "기둥", "shade": "갓", "crown": "상부 프레임", "grille-front": "앞뒤 격자", "grille-side": "좌우 격자"})[id];
     const count=post?4:a.rects?2:1;
     const sizes=post?[a.h+joint.seat*2,a.w+7,a.w+7]:(a.rects||a.wall)?[a.w,a.h,a.depth]:[a.w,a.d,a.h];
     const dims=sizes.map(v=>Math.round(v*100)/100).join(' × ');
@@ -693,14 +821,40 @@ function printList(model){
   }
   return list;
 }
+const lidNote=L('Print the removable top flat in normal mode, smooth face down. Its rim fits inside the crown. Adds 1.2 mm to the frame height.',
+  '透光頂片用普通模式，平滑面朝下平印，定位邊朝下放入頂框。裝好後高多 1.2 mm。',
+  '透光顶片用普通模式，平滑面朝下平印，定位边朝下放入顶框。装好后增加 1.2 mm 高度。',
+  '天板は通常モードで滑らかな面を下にして印刷し、段差を下にして上枠にはめます。全高が 1.2 mm 増えます。',
+  '윗덮개는 일반 모드에서 매끈한 면을 아래로 출력하고 테두리가 아래로 가도록 상부 프레임에 올리세요. 전체 높이가 1.2 mm 늘어납니다.');
+const vaseStep=L('Lower the one-piece shade inside the posts onto all four ledges. The slots are for the grilles only.',
+  '將一體罩筒由四支柱之間放落四角承托位。柱槽只用嚟插格柵。',
+  '将一体罩筒从四根柱子之间放到四角承托位。柱槽仅供插入格栅。',
+  '一体型シェードを柱の内側から四隅の受けに載せます。溝は格子専用です。',
+  '통형 갓을 네 기둥 안쪽 받침에 내려놓으세요. 홈은 격자 전용입니다.');
+const vaseTest=L('Test the 10 mm ring on its own plate with the same spiral settings as the shade.',
+  '10 mm 高試圈要獨立一盤，用同罩筒一樣嘅花瓶設定試印。','10 mm 高试圈需单独一盘，用与罩筒相同的花瓶设置试印。',
+  '高さ 10 mm の試験リングはシェードと同じ花瓶設定で別プレートに印刷します。','높이 10 mm 시험 링은 갓과 같은 화병 설정으로 별도 플레이트에 출력하세요.');
+function vaseNote(p){
+  const w=vaseLine(p)+' mm';
+  return L('Slice only the solid shade-vase STL upright on its own plate. Enable Spiral vase, 1 wall, 0 top and bottom layers, 0% infill and no supports. Match outer line width to '+w+'. Preview one continuous open tube. Print everything else normally.',
+    '實心外形嘅 shade-vase STL 要獨立一盤直印。開「螺旋花瓶」，單牆，頂底層數設 0、填充 0%、關支撐，外牆線寬 '+w+'。切片預覽應見上下通空嘅連續單壁。其餘零件用普通模式。',
+    '实心外形的 shade-vase STL 需单独一盘竖直打印。启用「螺旋花瓶」，单墙，顶底层数设为 0、填充 0%、关闭支撑，外墙线宽 '+w+'。切片预览应为上下通空的连续单壁。其余零件用普通模式。',
+    'ソリッド形状の shade-vase STL だけを別プレートに立て、スパイラル花瓶モードで印刷します。外周 1、上下層 0、充填 0%、サポートなし、外壁線幅 '+w+'。両端が開いた一重の連続壁を確認し、他の部品は通常モードで印刷します。',
+    '솔리드 형태의 shade-vase STL만 별도 플레이트에 세우고 나선형 화병 모드를 켜세요. 벽 1개, 상하단 0층, 채우기 0%, 지지대 없음, 외벽 선폭 '+w+'. 미리보기에서 위아래가 열린 연속 벽을 확인하세요. 나머지는 일반 모드로 출력하세요.');
+}
+const seatNote=L('The round seat has four diagonal arms. Rest all four tips on the post ledges. Unpowered fit test only.',
+  '圓座有四支斜臂，四個末端要坐穩喺角柱托位。只供無電試拼。','圆座有四根斜臂，四个末端需放稳在角柱托位。仅供断电试装。',
+  '丸い台座の4本のアームを四隅の受けに載せます。通電しない仮組み専用です。','원형 받침의 대각선 지지대 네 개를 기둥 턱에 올리세요. 전원을 연결하지 않는 가조립 전용입니다.');
 const wallNote=L("Print the four shade panels separately, smooth side down. Use the matching dual-track posts.","前後左右四塊罩片分開印，平滑面貼打印板。配套使用新版雙槽角柱。","前后左右四块罩片分开打印，平滑面贴打印板。请配套使用新版双槽角柱。","前後左右の4枚は平滑面を下にして別々に印刷し、新しい二重溝の柱と組み合わせます。","앞뒤와 좌우 갓 네 장은 매끄러운 면이 아래로 가도록 따로 출력하고 새 이중 홈 기둥과 함께 사용하세요.");
 function assemblySteps(p){
   const list=[L('Stand the base frame with its sockets facing up. The centre stays open and holds no light.','底框槽口向上。底框中央留空，唔放燈座。','底框槽口向上。底框中央留空，不放灯座。','下枠をほぞ穴を上にして置きます。中央は空けたままで、照明は置きません。','하부 프레임을 홈이 위로 오게 놓습니다. 가운데는 비워 두며 조명을 놓지 않습니다.'),
     L('Push the short end of each post into the base, ledges facing inward and long guide slots facing up.','四支柱短端插入底框，承托角朝內，長滑槽朝上。','四支柱短端插入底框，承托角朝内，长滑槽朝上。','4 本の柱の短い端を下枠に差し込みます。受けは内向き、長い溝は上向きです。','기둥 네 개의 짧은 쪽을 하부 프레임에 끼웁니다. 받침턱은 안쪽, 긴 홈은 위쪽을 향하게 합니다.'),
     L("Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.","四塊罩片由上插入內槽，紋理向外。外槽留畀格柵。","四块罩片从上方插入内槽，纹理朝外。外槽留给格栅。","シェード4枚を模様が外側になるように内溝へ差し込みます。外溝は格子用です。","갓 네 장을 무늬가 바깥쪽을 향하도록 안쪽 홈에 끼우세요. 바깥쪽 홈은 격자용입니다.")];
+  if(isVase(p))list[2]=vaseStep;
   if(p.mount!=='none')list.push(L('Place the tray inside the shade so it rests on the four corner ledges. ','由罩內放入托板，坐喺罩底四個托角上。','由罩内放入托板，坐在罩底四个托角上。','シェードの内側からトレイを入れ、底の四隅の受けに載せます。','갓 안쪽으로 트레이를 넣어 네 모서리 받침턱에 올립니다. ')+(p.mount==='bambu'?L('Pocket facing up.','圓凹位朝上。','圆凹位朝上。','くぼみを上に向けます。','홈이 위를 향하게 합니다.'):raised(p)?L('Hollow side facing down.','中空面朝下。','中空面朝下。','中空側を下に向けます。','빈 쪽이 아래를 향하게 합니다.'):''));
   if([p.front,p.side].some(o=>o&&o.style!=='none'))list.push(L('Line each grille up with the post guides, then slide it down to the bottom.','先對準格柵兩邊嘅柱槽，再由上滑到底。','先对准格栅两边的柱槽，再由上滑到底。','格子を柱の溝に合わせ、上から下まで滑り込ませます。','격자를 기둥의 홈에 맞춘 뒤 위에서 끝까지 밀어 넣습니다.'));
   list.push(L('Fit the crown over the four posts with its sockets facing down. Reverse the steps to take it apart.','頂框槽口向下，對準四支柱合上。拆卸時反向操作。','顶框槽口向下，对准四支柱合上。拆卸时反向操作。','上枠をほぞ穴を下にして 4 本の柱にかぶせます。分解は逆の手順です。','상부 프레임을 홈이 아래로 오게 하여 네 기둥에 씌웁니다. 분해는 반대 순서로 합니다.'));
+  if(p.lid)list.push(lidNote);
   return list;
 }
 const guideNote=L('Test the short dual-track post with the shade strip in the inner slot and the grille strip in the outer slot.',
@@ -711,15 +865,17 @@ function sampleZip(p,files){
   const block=boxesMesh([[0,0,0,b,b,s],[c,c,s-joint.seat,b-c,b-c,s,true]],(x,y,z)=>[x,y,z]);
   const stub=boxesMesh([[0,0,0,22,s,s]],(x,y,z)=>[x,y,z]);
   const guide=postMesh({w:s,h:24,gap:4,channels:channels(p)},true);
-  const panel=wallMesh({...wallPart(p,0,1),w:24,h:20},true);
+  const samples=isVase(p)?{'grille-post.stl':encodeStl(guide),'shade-vase-test-10mm-spiral-only.stl':stl({...vasePart(p),h:10})}:
+    {'dual-track-post.stl':encodeStl(guide),'shade-strip.stl':encodeStl(wallMesh({...wallPart(p,0,1),w:24,h:20},true))};
   const strip=boxesMesh([[0,0,0,24,20,2]],(x,y,z)=>[x,y,z]);
-  return zip({'dual-track-post.stl':encodeStl(guide),'shade-strip.stl':encodeStl(panel),'grille-strip.stl':encodeStl(strip),
+  return zip({...samples,'grille-strip.stl':encodeStl(strip),
     'socket.stl':files?.socket??encodeStl(block),'short-post.stl':files?.stub??encodeStl(stub),
-    'README.txt':guideNote+'\n'+L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.','柱粗 '+(s)+' mm，槽深 4 mm，每邊鬆位 '+fit(p)+' mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。','柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.')});
+    'README.txt':(isVase(p)?vaseTest+' '+vaseNote(p):guideNote)+'\n'+L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.','柱粗 '+(s)+' mm，槽深 4 mm，每邊鬆位 '+fit(p)+' mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。','柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.')});
 }
 function exportParts(p,writePart=stl){
   const parts=assembly(p);
-  const screens={},guide=[wallNote,...assemblySteps(p)];
+  const screens={},guide=[isVase(p)?vaseNote(p):wallNote,...assemblySteps(p)];
+  if(parts.some(a=>a.corners))guide.push(seatNote);
   for(const a of parts.slice(6)){
     if(!a.rects){screens[a.name+'.stl']=writePart(a);continue}
     const path='grille-'+a.axis+'-print-2.stl';
@@ -737,7 +893,7 @@ function export3mf(p,geometry=mesh){
   const colors=[...woods,['Shade','#ffe2b0']];
   const materials='<basematerials id="20">'+colors.map(([name,color])=>'<base name="'+name+'" displaycolor="'+color.toUpperCase()+'"/>').join('')+'</basematerials>';
   const objects=parts.map((part,i)=>{
-    const color=part.wall?woods.length:(part.tone??p.wood??0);
+    const color=(part.wall||part.vase||part.lid)?woods.length:(part.tone??p.wood??0);
     const m=geometry(part);
     const points=m.vertices.map(v=>v.map(n=>+n.toFixed(5))).map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
     const tris=m.faces.map(f=>'<triangle v1="'+f[0]+'" v2="'+f[1]+'" v3="'+f[2]+'"/>').join('');
@@ -746,7 +902,7 @@ function export3mf(p,geometry=mesh){
   const refs=parts.map((_,i)=>'<component objectid="'+(i+1)+'"/>').join('');
   return zip({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
   '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rId1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
-  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(p.pattern??'plain')+' '+(p.density??'normal')+'</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+materials+objects+'<object id="'+group+'" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="'+group+'"/></build></model>'});
+  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(isVase(p)?'spiral-vase '+p.vaseStyle:(p.pattern??'plain')+' '+(p.density??'normal'))+(p.lid?' lid':' open')+'</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+materials+objects+'<object id="'+group+'" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="'+group+'"/></build></model>'});
 }
 </script>
 <script>
@@ -986,8 +1142,9 @@ function buildInfo(){
   const error=validate(p);
   const rows=error?[]:printList(assembly(p));
   $('#pieceCount').textContent=error?L('Adjust the size','請調整尺寸','请调整尺寸','サイズを調整してください','크기를 조정하세요'):rows.reduce((n,r)=>n+r.count,0)+L(' parts',' 件組裝',' 件组装',' 点','개 부품');
-  $('#wallNote').textContent=wallNote+' '+guideNote;
+  $('#wallNote').textContent=isVase(p)?vaseNote(p)+' '+vaseTest:wallNote+' '+guideNote;
   $('#partNote').textContent=L('Open Build for part counts and orientations. The 3MF is an assembly reference, so slice the separate STL parts. Preview hardware is not exported.','按「拆裝打印」睇件數同方向。3MF 係組裝參考，切片請用分件 STL。燈座示意唔會匯出。','点「拆装打印」查看件数和方向。3MF 是组装参考，切片请用分件 STL。灯座示意不会导出。','「組立」で点数と向きを確認できます。3MF は組立の参考用なので、スライスには個別の STL を使ってください。器具のプレビューは書き出されません。','「조립」에서 부품 수와 방향을 확인하세요. 3MF는 조립 참고용이므로 슬라이스에는 개별 STL을 사용하세요. 미리보기 부품은 내보내지 않습니다.');
+  if(['e27','e14','bambu'].includes(p.mount))$('#partNote').textContent+=' '+seatNote;
   const container=$('#inventory');container.innerHTML='';
   for(const row of rows){
     const b=document.createElement('button');
@@ -1012,7 +1169,15 @@ function layoutPreview(model,W,H){
     ctx.save();ctx.translate(x+cw/2-w*scale/2,y+(ch-(narrow?14:23)+d*scale)/2);
     ctx.scale(scale,-scale);
     ctx.fillStyle=row.a.wall?'#ffe1a6':'#d0a475';
-    if(row.a.wall){
+    if(row.a.vase){
+      const {outer}=vaseLoops(row.a);
+      ctx.beginPath();trace(outer.map(([u,v])=>[u+w/2,v+d/2]));
+      ctx.strokeStyle='#ffe1a6';ctx.lineWidth=Math.max(row.a.line,1.8/scale);ctx.stroke();
+    }else if(row.a.lid){
+      ctx.fillStyle='#ffe1a6';ctx.fillRect(0,0,w,d);
+      const edge=2.5+fit(row.a);
+      ctx.lineWidth=1.6;ctx.strokeStyle='#bb9160';ctx.strokeRect(edge,edge,w-2*edge,d-2*edge);
+    }else if(row.a.wall){
       ctx.fillRect(0,0,w,d);ctx.fillStyle='#574337';
       if(row.a.pattern!=='plain')paintPattern(row.a,w);
     }else{
@@ -1046,11 +1211,11 @@ function render(){
   const model=assembly(validate(p)?{...p,gap:Math.min(p.gap,p.h-2*s-24),mount:'none'}:p);
   if(view==='layout'){layoutPreview(validate(p)?[]:model,W,H);return}
   const [bottom,top]=model,posts=model.slice(2,6),grilles=model.filter(a=>a.rects);
-  const walls=model.filter(a=>a.wall),shade=walls[0];
+  const walls=model.filter(a=>a.wall),vase=model.find(a=>a.vase),shade=vase||walls[0],lid=model.find(a=>a.lid);
   const insert=model.find(a=>a.name.startsWith('adapter-'));
   const fixture=view==='fixture',spec=holders[p.mount];
   if(insert&&base)insert.z=0;
-  const panelOffset=split?Math.max(p.w,p.d)*.43:0;
+  const panelOffset=split?Math.max(p.w,p.d)*(vase&&!grilles.length?.22:.43):0;
   if(split)for(const a of walls){
     a.x+=a.uy*panelOffset*.48;a.y-=a.ux*panelOffset*.48;
     a.z+=panelOffset*.85;
@@ -1062,10 +1227,12 @@ function render(){
   if(split){
     if(insert)insert.z+=spread*.7;
     top.z+=spread*2.4;
+    if(vase)vase.z+=spread*1.65;
+    if(lid)lid.z+=spread*3.35;
     for(const a of posts){a.x+=Math.sign(a.x)*spread;a.y+=Math.sign(a.y)*spread;a.z+=spread*.6}
   }
   const C=Math.cos(yaw),S=Math.sin(yaw),E=Math.cos(pitch),T=Math.sin(pitch);
-  const w=p.w+2*panelOffset,d=p.d+2*panelOffset,h=base?(insert?.h||s):p.h+spread*2.4;
+  const w=p.w+2*panelOffset,d=p.d+2*panelOffset,h=base?(insert?.h||s):overallHeight(p)+spread*(lid?3.35:2.4);
   const width=Math.abs(C)*w+Math.abs(S)*d,depth=Math.abs(S)*w+Math.abs(C)*d;
   const zoom=Math.min(W*.79/width,H*(small?.66:.695)/(h*E+depth*T),Math.min(H,W)*.0065+3.5);
   const cx=W/2,cy=H*(small?.515:.49),floor=cy+zoom*h*E/2;
@@ -1091,7 +1258,7 @@ function render(){
   function paintPart(a){
     const post=a.name==='post';
     const map=(loop,z)=>loop.map(([x,y])=>project(x+a.x,y+a.y,z+a.z));
-    const outer=a.raised?a.outer.filter((_,i)=>i%32===1||i%32===31):rectangle(a.w,a.d);
+    const outer=a.corners?a.outer:rectangle(a.w,a.d);
     const inner=a.inner;
     const oTop=map(outer,a.h),iTop=map(inner,a.h);
     const tint=woods[p.wood][1];
@@ -1173,12 +1340,12 @@ function render(){
   function tray(){
     if(!insert)return;
     if(insert.recess){
-      const shoulder=part('seat',0,0,insert.z,insert.w,insert.d,1.6);
+      const shoulder={...insert,inner:[],h:1.6};
       paintPart(shoulder);
       paintPart({...insert,z:insert.z+1.6,h:1.4});
     }else if(insert.raised){
       // Only the top 3 mm forms the circular bore.
-      paintPart({...insert,inner:standLoop(insert.w-4,insert.d-4,1.5),h:30});
+      for(const i of insert.corners)paintPart({...insert,outer:insert.outer.slice(i-1,i+2),inner:[],h:30});
       ctx.beginPath();trace(insert.inner.map(([x,y])=>project(x,y,insert.z+30)));ctx.fillStyle='#382518';ctx.fill();
       paintPart({...insert,z:insert.z+30,h:3});
     }else paintPart(insert);
@@ -1187,8 +1354,8 @@ function render(){
     if(!insert||!spec||(!fixture&&!$('#showHolder').checked))return;
     const z=insert.z+insert.h-(insert.recess?1.4:28.55);
     ctx.save();
-    if(insert.raised){
-      // The opaque face hides the lower part of a socket in the assembly view.
+    if(insert.raised&&!fixture){
+      // Clip to the seat when the stand is viewed from above.
       const y=project(0,0,insert.z+insert.h)[1];
       ctx.beginPath();ctx.rect(0,0,W,y);
       ctx.ellipse(cx,y,zoom*spec.ring/2,Math.max(.05,T*zoom*spec.ring/2),0,0,2*Math.PI);
@@ -1217,8 +1384,53 @@ function render(){
     const i=-Math.sign(a.x),j=-Math.sign(a.y);
     paintPart(a);
     paintPart(part('ledge',a.x+i*3.5,a.y+j*3.5,a.z+a.gap-joint.ledge,s+7,s+7,joint.ledge));
-    const extra=joint.extension;
+    const extra=a.channels.width-s;
     paintPart(part('guide',a.x+i*extra/2,a.y+j*extra/2,a.z+a.gap,s+extra,s+extra,a.h-a.gap));
+  }
+  function paintVase(a){
+    const {outer,inner}=vaseLoops(a),n=outer.length;
+    const layer=(loop,z)=>loop.map(([x,y])=>project(x,y,z));
+    const shell=layer(outer,a.z),rim=layer(outer,a.z+a.h),inside=layer(inner,a.z+a.h);
+    ctx.save();
+    if(fixture)ctx.globalAlpha=.13;
+    function band(back){
+      for(let i=0;i<n;i++){
+        const j=(i+1)%n,dx=outer[j][0]-outer[i][0],dy=outer[j][1]-outer[i][1];
+        const dot=(dx*C+dy*S)/Math.hypot(dx,dy);
+        if((back?dot:-dot)>=0)continue;
+        const tone=Math.abs(dot),x=rim[i][0],y=rim[i][1];
+        const g=gradient(ctx.createLinearGradient(x,y,x,y+Math.max(1,a.h*E*zoom)),lit?
+          [[0,'#bd8a59'],[.15,'#f6d8a2'],[.58,'#fff4d1'],[.92,'#ffdda3'],[1,'#d19555']]:
+          [[0,'#a08970'],[.55,'#eddec9'],[1,'#bda283']]);
+        ctx.beginPath();trace([shell[i],shell[j],rim[j],rim[i]]);
+        ctx.fillStyle=ctx.strokeStyle=g;ctx.lineWidth=.85;ctx.fill();ctx.stroke();
+        ctx.fillStyle='rgba(100,46,10,'+Math.min(.64,(back?.18:0)+.36*(1-tone)+.17*(a.line-.4))+')';
+        ctx.fill();
+      }
+    }
+    band(true);band(false);
+    if(fixture){ctx.globalAlpha=.9;ctx.setLineDash([5,4]);ctx.strokeStyle='#fff1ce';ctx.lineWidth=1.1;ctx.beginPath();trace(shell);ctx.stroke()}
+    ctx.beginPath();trace(rim);trace(inside);ctx.fillStyle='#ffebbd';ctx.fill('evenodd');
+    ctx.strokeStyle='#ffebbd';ctx.lineWidth=.7;ctx.stroke();
+    ctx.restore();
+  }
+  function paintLid(a){
+    const face=(z,inset=0)=>rectangle(a.w-2*inset,a.d-2*inset).map(([x,y])=>project(x,y,z));
+    ctx.save();
+    if(fixture)ctx.globalAlpha=.18;
+    const bottom=face(a.z+lipDepth),upper=face(a.z+a.h);
+    function edge(low,high,tint){
+      ctx.fillStyle=tint;
+      for(let i=0;i<4;i++){
+        const j=(i+1)%4;
+        ctx.beginPath();trace([low[i],low[j],high[j],high[i]]);ctx.fill();
+      }
+    }
+    if(split)edge(face(a.z,2.5+a.fit),face(a.z+lipDepth,2.5+a.fit),'#b69976');
+    edge(bottom,upper,'#cfac7d');
+    ctx.beginPath();trace(upper);
+    ctx.fillStyle=lit?'#fff1cd':'#e1d5c3';ctx.fill();
+    ctx.strokeStyle='#d1ab79';ctx.lineWidth=.7;ctx.stroke();ctx.restore();
   }
   function paintWall(a){
     const facing=a.uy*S+a.ux*C;
@@ -1252,10 +1464,12 @@ function render(){
     tray();
     if(fixture||split)hardware();
     if(split)grilles.filter(a=>a.uy*S+a.ux*C<0).forEach(paintGrille);
+    if(vase)paintVase(vase);
     walls.slice().sort((a,b)=>rank(a)-rank(b)).forEach(paintWall);
     if(!fixture)grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
     sorted.filter(a=>rank(a)>=0).forEach(pillar);
     paintPart(top);
+    if(lid)paintLid(lid);
   }
   if(base||view==='front'){
     ctx.font='12px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff7e4';
@@ -1270,7 +1484,7 @@ function render(){
       ctx.stroke();ctx.fillText(value,0,0);ctx.restore();
     }
     dim(cx,Y-14,(base&&insert?insert.w:p.w)*zoom,(base&&insert?+insert.w.toFixed(1):p.w)+' mm',false);
-    dim(X-16,cy,(base&&insert?insert.d*zoom:(cy-Y)*2),(base?(insert?+insert.d.toFixed(1):p.d):p.h)+' mm',true);
+    dim(X-16,cy,(base&&insert?insert.d*zoom:(cy-Y)*2),(base?(insert?+insert.d.toFixed(1):p.d):overallHeight(p))+' mm',true);
     if(base){
       const label=insert?(insert.recess?L('Pocket Ø ','凹位 Ø ','凹位 Ø ','くぼみ Ø ','홈 Ø ')+p.bore:'Ø '+p.bore+' mm'):L('Open base','通底','通底','底なし','바닥 없음');
       const size=ctx.measureText(label).width+16;
@@ -1379,12 +1593,12 @@ function gridEdit(key,value){
   update();
 }
 function latticeDemo(){
-  p={...defaults(),pattern:'plain',gap:18,h:230};
+  p={...defaults(),mode:p.mode,lid:p.lid,pattern:'plain',gap:18,h:230};
   p.front.style=p.side.style='corner';scope='both';lit=true;
   selectEditor('lattice');setView('orbit');update();
 }
 $('#example').onclick=()=>{
-  p.pattern='plain';scope='both';
+  if(!isVase(p))p.pattern='plain';scope='both';
   p.front={...latticeOptions(),style:'corner'};p.side={...p.front};
   setView('orbit');update();
 };
@@ -1427,7 +1641,49 @@ woods.forEach(([name,color],i)=>{
 all('#presets button').forEach((b,i)=>b.onclick=()=>{
   [p.w,p.d,p.h,p.gap,p.s,p.t]=presets[i];setView('orbit');update();
 });
+const modeNames=L(['Shade printing','Four panels','Spiral vase','Top','Open','Covered','Outer line width','Profile','Smooth','Fluted','Frame height'],
+  ['罩壁打印','四片平印','花瓶模式','頂部','無頂','有頂','外牆線寬','罩筒造型','素面','直坑','框架高度'],
+  ['罩壁打印','四片平印','花瓶模式','顶部','无顶','有顶','外墙线宽','罩筒造型','素面','直槽','框架高度'],
+  ['シェード印刷','4枚平置き','花瓶モード','天板','なし','あり','外壁線幅','筒の形状','無地','縦溝','枠の高さ'],
+  ['갓 출력','패널 4장','화병 모드','윗덮개','없음','있음','외벽 선폭','갓 모양','민무늬','세로 홈','프레임 높이']);
+all('[data-mode-label]').forEach(el=>el.textContent=modeNames[+el.dataset.modeLabel]);
+for(const value of [.4,.42,.45,.48,.5,.55,.6,.65,.7,.75,.8])$('#lineWidth').add(new Option(value+' mm',value));
+$('#lineWidth').onchange=()=>changeShade('line',Number($('#lineWidth').value));
+for(const key of ['mode','lid','vaseStyle']){
+  const group=$('#'+key+'Choice');
+  group.setAttribute('aria-label',group.previousElementSibling.textContent);
+  for(const b of group.querySelectorAll('button'))b.onclick=()=>{
+    changeShade(key,key==='lid'?b.value==='yes':b.value);
+    if(key==='mode'||key==='lid'){
+      const url=new URL(location.href);
+      if(isVase(p))url.searchParams.set('mode','vase');else url.searchParams.delete('mode');
+      if(p.lid)url.searchParams.set('lid','1');else url.searchParams.delete('lid');
+      if(url.hash==='#vase')url.hash='';
+      history.replaceState(null,'',url);
+    }
+  };
+}
+function updatePrintMode(){
+  const vase=isVase(p);
+  for(const key of ['mode','lid','vaseStyle']){
+    const value=key==='lid'?(p.lid?'yes':'no'):p[key];
+    for(const b of all('#'+key+'Choice button'))pressed(b,b.value===value);
+  }
+  $('#lineWidth').value=vaseLine(p);
+  $('#vaseTools').hidden=!vase;
+  $('#textures').hidden=vase;
+  controls.t[0].parentElement.hidden=vase;
+  $('label[for="h"]').textContent=p.lid?modeNames[10]:labels[2];
+  $('#vaseHelp').textContent=vase?vaseNote(p):'';
+  $('#lidHelp').hidden=!p.lid;
+  $('#lidHelp').textContent=lidNote;
+  $('#sliceAlert').hidden=!vase;
+  $('#sliceAlert').textContent=vase?L('Spiral vase only for the shade STL. Slice all other pieces normally.',
+    '只限罩筒 STL 用花瓶模式，其餘零件用普通模式。','仅罩筒 STL 用花瓶模式，其余零件用普通模式。',
+    '花瓶モードは筒の STL のみ。他の部品は通常モードです。','갓 STL에만 화병 모드를 사용하고 나머지는 일반 모드로 출력하세요.'):'';
+}
 function update(editing){
+  updatePrintMode();
   const maxGap=p.h-2*p.s-24;
   p.gap=Math.min(maxGap,p.gap);
   const barLimit=Math.min(4.8,Math.floor((p.h-2*p.s-p.gap)*5/9)/5);
@@ -1454,7 +1710,7 @@ function update(editing){
   holderUI();
   const large=buildInfo();
   $('#opening label').textContent=p.mount==='bambu'?L('Pocket Ø','凹位直徑','凹位直径','くぼみの直径','홈 지름'):L('Opening Ø','圓孔直徑','圆孔直径','丸穴の直径','구멍 지름');
-  $('#measure').textContent=[p.w,p.d,p.h].join(' × ')+' mm';
+  $('#measure').textContent=[p.w,p.d,overallHeight(p)].join(' × ')+' mm';
   const error=validate(p);
   $('#notice').textContent=error||(large?L('A part is longer than 250 mm. Check your print area.','有分件長過 250 mm，請核對打印範圍。','有分件长于 250 mm，请核对打印范围。','250 mm を超える部品があります。印刷範囲を確認してください。','250 mm를 넘는 부품이 있습니다. 출력 범위를 확인하세요.'):'');
   exportButtons();
@@ -1475,7 +1731,11 @@ function setView(v){
 all('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $('#mount').onchange=e=>chooseHolder(e.target.value);
 $('#light').onclick=()=>{lit=!lit;update()};
-$('#reset').onclick=()=>{p=defaults();lit=true;scope='both';setView('orbit');update()};
+$('#reset').onclick=()=>{
+  const url=new URL(location.href);
+  url.searchParams.delete('mode');url.searchParams.delete('lid');url.hash='';
+  history.replaceState(null,'',url);
+  p=defaults();lit=true;scope='both';setView('orbit');update()};
 function orbit(dx,dy){
   if(view==='base'||view==='layout')return;
   if(view==='front'){view='orbit';markView()}
@@ -1497,11 +1757,11 @@ const offline=location.protocol==='file:';
 const statusLine=$('#cadStatus');
 const localMode=L('Offline mode · STL and 3MF only','離線版 · 只提供 STL 同 3MF','离线版 · 仅提供 STL 和 3MF','オフライン版 · STL と 3MF のみ','오프라인 · STL 및 3MF만 지원');
 const ready=L('Sculta · Frame and tray','Sculta · 框架同托板','Sculta · 框架和托板','Sculta · フレームとトレイ','Sculta · 프레임 및 트레이');
-$('#cadNote').textContent=L('Frame, posts and optional tray. Includes a socket clearance check. Shade and grilles are in STL and 3MF only.',
-  '包括上下框、角柱、所選托板同柱槽間隙檢查。燈罩同格柵只收錄喺 STL 同 3MF。',
-  '包含上下框、角柱、所选托板和柱槽间隙检查。灯罩和格栅仅包含在 STL 和 3MF 中。',
-  '上下の枠、柱、選択したトレイとほぞ穴のすき間の検査結果を収録。シェードと格子は STL と 3MF のみです。',
-  '위아래 프레임, 기둥, 선택한 트레이와 홈 간격 검사 결과를 포함합니다. 갓과 격자는 STL 및 3MF에만 포함됩니다.');
+$('#cadNote').textContent=L('Frame, posts and optional tray. Includes a socket clearance check. Shade, lid and grilles are in STL and 3MF only.',
+  '包括上下框、角柱、所選托板同柱槽間隙檢查。燈罩、頂片同格柵只收錄喺 STL 同 3MF。',
+  '包含上下框、角柱、所选托板和柱槽间隙检查。灯罩、顶片和格栅仅包含在 STL 和 3MF 中。',
+  '上下の枠、柱、選択したトレイとほぞ穴のすき間の検査結果を収録。シェード、天板と格子は STL と 3MF のみです。',
+  '위아래 프레임, 기둥, 선택한 트레이와 홈 간격 검사 결과를 포함합니다. 갓, 윗덮개와 격자는 STL 및 3MF에만 포함됩니다.');
 $('#cadPanel').hidden=offline;
 let exporting=false;
 function exportButtons(){
@@ -1511,12 +1771,14 @@ function exportButtons(){
 }
 function cadJob(parts,mode){
   return new Promise((resolve,reject)=>{
-    const w=new Worker('./andon-cad.mjs?v=panels1',{type:'module'});
+    const w=new Worker('./andon-cad.mjs?v=spokes1',{type:'module'});
     const stop=()=>{clearTimeout(timer);w.terminate()};
     const timer=setTimeout(()=>{stop();reject(Error('CAD timeout'))},45000);
     w.onmessage=({data})=>{stop();data.error?reject(Error(data.error)):resolve(data.files)};
     w.onerror=e=>{stop();reject(Error(e.message||'Sculta unavailable'))};
-    w.postMessage({parts,j:joint,mode});
+    const tray=parts.find(a=>a.corners);
+    const asset=tray?encodeStl(spokeMesh(tray,false)):null;
+    w.postMessage({parts,j:joint,mode,asset});
   });
 }
 async function download(mode,row){
@@ -1524,7 +1786,8 @@ async function download(mode,row){
   // Freeze settings so the filename and model always refer to the same revision.
   const design=JSON.parse(JSON.stringify(p)),gap=fit(design),fitText=$('#fitNote').textContent;
   const key='-fit-'+gap+'mm';
-  const shadeOnly=row&&(row.a.rects||row.a.wall);
+  const variant=(isVase(design)?'vase-'+design.vaseStyle+'-'+vaseLine(design):'4panel-'+channels(design).depth.toFixed(1))+'mm-'+(design.lid?'lid':'open');
+  const shadeOnly=row&&(row.a.rects||row.a.wall||row.a.vase||row.a.lid);
   const useCad=!offline&&!shadeOnly;
   exporting=true;exportButtons();
   statusLine.textContent=useCad?'Sculta · '+L('Building…','建模中…','建模中…','生成中…','생성 중…'):'…';
@@ -1536,16 +1799,16 @@ async function download(mode,row){
     }
     const flat=a=>encodeStl(cadMesh(files,a,true));
     if(mode==='coupon'){
-      saveFile(sampleZip(design,files),'andon-4panel-post-'+design.s+'mm-wall-'+channels(design).depth.toFixed(1)+'mm'+key+'.zip');
+      saveFile(sampleZip(design,files),'andon-'+variant+'-post-'+design.s+'mm'+key+'.zip');
     }else if(row){
-      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),'4panel-'+channels(design).depth.toFixed(1)+'mm-'+row.filename.replace('.stl',key+'.stl'));
+      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),variant+'-'+row.filename.replace('.stl',key+'.stl'));
     }else{
       const {front,side,wood,pattern,density,w,d,h,mount,bore,bar}=design;
       const lattice=[front,side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?wood:o.tone)).join('-');
       const prefix=lattice==='none-none'?'':lattice+'-'+bar+'mm-';
-      const name='andon-4panel-'+channels(design).depth.toFixed(1)+'mm-'+prefix+pattern+'-'+(pattern==='plain'?'':density+'-')+[w,d,h].join('x')+'-'+mount+(bore?'-'+bore:'')+key;
+      const name='andon-'+variant+'-'+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+'-'+mount+(bore?'-'+bore:'')+key;
       if(mode==='cad'){
-        saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText}),name+'-sculta.zip');
+        saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText+(files['tray.stl']?'\ntray.stl → frame.pipe (Sculta)':'')}),name+'-sculta.zip');
       }else if(mode==='3mf'){
         saveFile(export3mf(design,a=>cadMesh(files,a)),name+'.3mf');
       }else saveFile(exportParts(design,flat),name+'-stl.zip');
@@ -1576,7 +1839,11 @@ all('#lang button').forEach(b=>{
 });
 const saved=(()=>{try{const s=sessionStorage.getItem('andon-state');sessionStorage.removeItem('andon-state');return s&&JSON.parse(s)}catch{}})();
 const entry=globalThis.location?.hash?.slice(1);
-if(saved?.p){p=saved.p;lit=saved.lit;scope=saved.scope;selectEditor(saved.page||'shape');setView(saved.view||'orbit');update()}
+const query=new URLSearchParams(location.search);
+if(query.get('mode')==='vase')p.mode='vase';
+if(query.get('lid')==='1')p.lid=true;
+if(saved?.p){p={...defaults(),...saved.p};lit=saved.lit;scope=saved.scope;selectEditor(saved.page||'shape');setView(saved.view||'orbit');update()}
+else if(entry==='vase'){p.mode='vase';selectEditor('shape');update()}
 else if(Object.hasOwn(holders,entry))chooseHolder(entry);
 else if(entry==='build'){selectEditor('build');update()}
 else if(entry==='lattice')latticeDemo();

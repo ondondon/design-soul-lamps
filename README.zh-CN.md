@@ -81,6 +81,14 @@
 
 「下方留空」是底框顶面到罩壁下沿的距离。切片时请逐件核对打印机的打印范围。
 
+## 罩壁打印和顶片
+
+[打开花瓶模式示例](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN&mode=vase&lid=1#bambu)
+
+- **四片平印** — 默认四片平印，纹理向上，插入内槽。一体罩筒需配套使用单槽柱和格栅。将罩筒放入四柱之间，柱槽仅供插入格栅。相同尺寸的底框、顶框和托板可共用。
+- **花瓶模式** — 仅将实心外形的 shade-vase STL 单独一盘竖直打印。在 Bambu Studio 启用螺旋花瓶，单墙、无填充、无支撑，顶底层数均设为 0。外墙线宽与设计器一致（默认 0.45 mm）。预览应为上下通空的连续单壁。先打印 10 mm 试圈。其他零件使用普通模式。3MF 仅展示中空组装效果。
+- **透光顶片** — 默认无顶。可选顶片使用普通模式，平滑面朝下打印。组装最后将定位边放入顶框，总高增加 1.2 mm。三款标准灯座采用圆座和四根斜臂减少遮光。未经实物照明或散热测试。
+
 ## 罩壁纹
 
 ![六款行灯罩壁纹预览](images/andon-shades.jpg)
@@ -121,8 +129,8 @@
 | 托板 | 设计 | 默认开孔 | 参考配件 |
 |---|---|---|---|
 | **Bambu LED** | 平托板，凹位深 1.4 mm，保留 1.6 mm 封底 | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001)，官方标注 Ø59 × 18 mm |
-| **E27** | 中空架高托座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 双环灯座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
-| **E14** | 中空架高托座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 双环灯座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E27** | 架高四臂圆座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 双环灯座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** | 架高四臂圆座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 双环灯座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **自定义圆孔** | 自行输入孔径 | 8 至 200 mm | 自行测量 |
 | **无接口** | 通底，无托板 | 不适用 | 不适用 |
 
@@ -139,6 +147,8 @@
 | 顶框 | 1 | 倒置，槽口朝上 |
 | 角柱 | 4 | 平放 |
 | 前、右、后、左罩片 | 4 | 每个文件各印一次，平放，纹理朝上 |
+| 花瓶模式 | 1 | 单独一盘竖直打印 |
+| 透光顶片 | 1 | 平滑面朝下，普通模式 |
 | 前后格栅 | 2 | 平放 |
 | 左右格栅 | 2 | 平放 |
 | Bambu LED 托板 | 1 | 凹位朝上 |
@@ -146,7 +156,7 @@
 
 格栅和托板只有在选用时才会导出。STL 没有颜色，请按压缩包里的说明选择线材。
 
-前后左右四块罩片分开打印，平滑面贴打印板。请配套使用新版双槽角柱。
+**仅适用于四片平印** — 前后左右四块罩片分开打印，平滑面贴打印板。请配套使用新版双槽角柱。
 
 **请先打印试插小样。** 小样包括短柱和角槽，柱槽深 4 mm，每边预留 0.1 mm。确认松紧后再打印整盏灯。 小样另附双槽短柱、罩片和格栅试片，分别测试内槽和外槽。罩片总厚度改变时需重新打印配套角柱。
 
@@ -156,7 +166,7 @@
 
 1. 底框槽口朝上放好。
 2. 四支柱较短的一端插入底框，承托角朝内，长滑槽向上。
-3. 四块罩片从上方插入内槽，纹理朝外。外槽留给格栅。
+3. **仅适用于四片平印** — 四块罩片从上方插入内槽，纹理朝外。外槽留给格栅。
 4. 从上方把托板放入罩内。
 5. 格栅沿柱槽从上滑入。
 6. 顶框槽口向下盖上。
@@ -173,7 +183,7 @@
 | **逐件 STL** | 在「拆装打印」逐件下载 |
 | **试插小样** | 短柱和角槽，用来测试松紧 |
 
-文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-4panel-1.4mm-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
+文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
 
 ## 常见问题
 
@@ -201,7 +211,7 @@ node web/test.mjs                # 几何及导出检查，需 Node 20 或以上
 node web/test.mjs exports/andon  # 另外输出样本压缩包
 ```
 
-测试涵盖 25 组尺寸及灯座、128 组罩壁和 336 件格栅，每次 push 和 pull request 都会自动运行。
+测试涵盖 25 组尺寸及灯座、128 组罩壁和 336 件格栅，每次 push 和 pull request 都会自动运行。 (Sculta × 26, 罩壁打印和顶片 × 64)
 
 目前最需要的贡献是试印结果和配件实测尺寸，详见[贡献指南](CONTRIBUTING.md)和试印反馈模板。
 

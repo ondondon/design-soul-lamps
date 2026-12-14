@@ -1,6 +1,6 @@
 # Sculta for Andon
 
-The online designer uses [Sculta 0.4.6 by wrong-nebula and contributors](https://github.com/wrong-nebula/sculta/tree/c2d1aa94b5be42c4445678d0114efd30eaaed51a) to construct the mechanical parts in a browser worker. No model data leaves the browser. The decorative meshes and colour-aware 3MF packaging stay in [index.html](../index.html).
+The online designer uses [Sculta 0.4.6 by wrong-nebula and contributors](https://github.com/wrong-nebula/sculta/tree/c2d1aa94b5be42c4445678d0114efd30eaaed51a) to construct the mechanical parts in a browser worker. No model data leaves the browser. The three round seats are generated as meshes in Andon, imported into Sculta for strict checks, and included as tray.stl alongside the CAD script. The separate lid and decorative meshes and colour-aware 3MF packaging stay in [index.html](../index.html).
 
 ## Licence and source
 

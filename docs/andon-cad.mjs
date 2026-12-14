@@ -35,12 +35,11 @@ function post(a,j){
     add(rail)+move(-s/2,-s/2,0)+
     ' | rot(0,0,'+n(a.turn*90)+')'+move(a.x,a.y,a.z-j.seat);
 }
-function tray(a,j){
+function tray(a){
   const {w,d,h}=a;
-  const floor=a.recess?1.6:a.raised?h-j.plate-1:-1;
-  const bevel=' | bevel(vertical,1.5)';
-  const shell=a.raised?bevel+cut(box(w-4,d-4,h-j.plate+1,0,0,-1)+bevel):'';
-  return box(w,d,h)+shell+cut('cyl('+n(a.bore/2)+','+n(h-floor+1)+',segs=128,z0='+n(floor)+')')+move(0,0,a.z);
+  const floor=-1;
+  if(a.corners)return 'load("tray.stl")';
+  return box(w,d,h)+cut('cyl('+n(a.bore/2)+','+n(h-floor+1)+',segs=128,z0='+n(floor)+')')+move(0,0,a.z);
 }
 export function program(parts,j,coupon){
   if(coupon){
@@ -51,14 +50,15 @@ export function program(parts,j,coupon){
   const solids={base:frame(parts[0],j),crown:frame(parts[1],j)};
   for(const a of parts.slice(2,6))solids['post'+a.turn]=post(a,j);
   const last=parts.at(-1);
-  if(last.bore)solids.tray=tray(last,j);
+  if(last.bore)solids.tray=tray(last);
   return solids;
 }
-export async function generate({parts,j,mode},wasm){
+export async function generate({parts,j,mode,asset},wasm){
   const engine=await loadSculta(wasm), session=engine.createSession();
   try{
     const solids=program(parts,j,mode==='coupon');
     const source='units("mm")\n'+Object.entries(solids).map(([name,expr])=>name+' = '+expr).join('\n')+'\n';
+    if(asset)session.insertAsset("tray.stl",asset);
     const obs=session.eval(source,{strict:true});
     if(!obs.ok)throw Error(obs.text);
     const files={};
@@ -72,6 +72,7 @@ export async function generate({parts,j,mode},wasm){
       files['frame.step']=session.exportSceneBytes('step');
       files['frame.svg']=session.exportSceneSvg();
       files['frame.pipe']=source;
+      if(asset)files['tray.stl']=asset;
       // A short post end floats 1 mm above the socket floor. This isolates
       // lateral clearance from the intentional seated contact in the assembly.
       const {w:s,x,y,z,fit}=parts[2];

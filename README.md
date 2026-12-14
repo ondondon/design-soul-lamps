@@ -81,6 +81,14 @@ The designer opens in English. Use the **EN / 繁 / 简 / 日 / 한** switch in 
 
 The lower gap is the distance from the top of the base frame to the bottom edge of the shade. Check every part against your printer's bed size in the slicer.
 
+## Shade printing and top
+
+[Open the vase example](https://ondondon.github.io/design-soul-lamps/?lang=en&mode=vase&lid=1#bambu)
+
+- **Four panels** — Four panels is the default. Print flat, texture up, and slide into the inner post tracks. For a one-piece sleeve, use the matching single-track posts and grilles. Lower the sleeve between the posts. The slots take only grilles. The base, crown and tray are shared at the same dimensions.
+- **Spiral vase** — Print only the solid shade-vase STL upright on a separate plate. In Bambu Studio enable Spiral vase, one wall, no infill, no supports, and zero top and bottom layers. Match the outer line width to the designer (0.45 mm by default). Check the preview for a continuous tube open at both ends. Test the 10 mm ring first. Print all other parts normally. The 3MF shows a hollow reference only.
+- **Top diffuser** — The default is open. Print the optional lid smooth side down in normal mode. Fit its rim into the crown after assembly. It adds 1.2 mm above the frame. The three standard mounts use round seats and diagonal arms to reduce shading. No heat or lighting tests have been performed.
+
 ## Shade textures
 
 ![Six Andon shade patterns in the live preview](images/andon-shades.jpg)
@@ -121,8 +129,8 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | Tray | Design | Default opening | Reference hardware |
 |---|---|---|---|
 | **Bambu LED** | Flat tray with a blind pocket, 1.4 mm deep over a 1.6 mm floor | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001), listed as Ø59 × 18 mm |
-| **E27** | Raised hollow stand, 3 mm top plate | Ø40.5 mm | [Creative Cables E27 double-ring kit](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
-| **E14** | Raised hollow stand, 3 mm top plate | Ø29.5 mm | [Creative Cables E14 double-ring kit](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E27** | Raised four-arm seat, 3 mm plate | Ø40.5 mm | [Creative Cables E27 double-ring kit](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** | Raised four-arm seat, 3 mm plate | Ø29.5 mm | [Creative Cables E14 double-ring kit](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **Custom** | Round opening of your own size | 8 to 200 mm | Your own measurement |
 | **None** | Open base, no tray | n/a | n/a |
 
@@ -139,6 +147,8 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | Crown (top frame) | 1 | Upside down, sockets facing up |
 | Post | 4 | Lying flat |
 | Shade panels (front, right, back, left) | 4 | Print each file once, flat, texture up |
+| Spiral vase | 1 | Upright, separate plate |
+| Top diffuser | 1 | Smooth side down, normal mode |
 | Lattice panel, front/back | 2 | Flat |
 | Lattice panel, left/right | 2 | Flat |
 | Bambu LED tray | 1 | Pocket facing up |
@@ -146,7 +156,7 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 
 Lattice panels and the tray are only included when selected. STL files carry no colour, so follow the filament list inside the ZIP.
 
-Print the four shade panels separately, smooth side down. Use the matching dual-track posts.
+**For four panels only** — Print the four shade panels separately, smooth side down. Use the matching dual-track posts.
 
 **Print the fit coupon first.** It is a short post with a matching corner socket. Each socket is 4 mm deep with 0.1 mm of clearance per side. Confirm the fit before printing a whole lantern. The kit includes a short dual-track post and two strips. Try the shade strip in the inner groove and the grille strip in the outer groove. Changing the total panel thickness changes the post grooves.
 
@@ -156,7 +166,7 @@ In **Build**, set clearance per side from 0.05 to 0.4 mm. The default 9 mm post 
 
 1. Stand the base frame with its sockets facing up.
 2. Push the short end of each post into the base. The support ledges face inward and the long guide slots face up.
-3. Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
+3. **For four panels only** — Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
 4. Place the tray inside the shade from above.
 5. Slide the lattice panels down the post guides.
 6. Cap the lantern with the crown, sockets facing down.
@@ -173,7 +183,7 @@ Reverse the steps to take it apart. The lantern is held by its own weight and ha
 | **Single STL parts** | Download part by part from Build |
 | **Fit coupon** | Short post and corner socket for a tolerance test |
 
-File names record the texture, spacing, size and tray, for example `andon-4panel-1.4mm-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
+File names record the texture, spacing, size and tray, for example `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
 
 ## FAQ
 
@@ -201,7 +211,7 @@ node web/test.mjs                # geometry and export checks, Node 20 or newer
 node web/test.mjs exports/andon  # also write sample archives for inspection
 ```
 
-The suite covers 25 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request.
+The suite covers 25 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request. (Sculta × 26, Shade printing and top × 64)
 
 ```
 docs/index.html   designer, geometry, exporters and the five interface languages

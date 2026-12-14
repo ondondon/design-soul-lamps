@@ -33,7 +33,7 @@ for(const dims of [{},{w:210,d:108,h:145,gap:25},{w:90,d:105,h:95,s:16,gap:4,t:2
   for(const [mount,bore] of Object.entries(bores)){
     const p={...defaults(),...dims,mount,bore,front:{style:'corner',spacing:1,tone:0}};
     if(validate(p))continue;
-    const parts=assembly(p),job={parts,j:joint};
+    const parts=assembly(p),job={parts,j:joint,asset:parts.at(-1).corners?encodeStl(mesh(parts.at(-1))):null};
     const files=await generate({...job,mode:'mesh'},wasm);
     const [base,crown,post]=parts,shade=parts[6];
     near(crown.z-shade.z-shade.h,p.fit);

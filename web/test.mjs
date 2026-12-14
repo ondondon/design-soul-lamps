@@ -185,3 +185,4 @@ for(const mount of ['bambu','e27','e14']){
 assert.ok(validate({...defaults(),mount:'e27',bore:40.5,bulb:100,gap:90}));
 
 await import('./sculta-test.mjs');
+await import('./vase-test.mjs');
