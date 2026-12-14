@@ -46,6 +46,8 @@ One short post and a corner socket tell us something a render can’t. Does the 
 
 ### Build it taller, one joint at a time
 
+**[Projecting rails](https://ondondon.github.io/design-soul-lamps/?lang=en#J8YJ)** · New designs and Reset use projecting rails with 8 mm at each end. The 120 × 120 × 240 mm core measures 136 × 136 × 256 mm overall.
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=en#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=en#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -110,7 +112,7 @@ Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) �
 |---|---|
 | Width, depth | 90 to 300 mm |
 | Height | 95 to 450 mm |
-| Lower gap | From 4 mm. The designer keeps at least 24 mm of shade. |
+| Lower gap | Projecting rails ≥ post width + 14 mm · Flush ≥ 4 mm |
 | Post size | 7 to 16 mm |
 | Shade wall | 0.8 to 2.0 mm |
 | Lattice bar width | 1.2 to 4.8 mm, limited on short shades |
@@ -183,6 +185,8 @@ The MH001 disc measures Ø59.6 × 8 mm in the manufacturer’s CAD. At 0.1 mm cl
 
 ## Parts and printing
 
+> [Projecting rails](https://ondondon.github.io/design-soul-lamps/?lang=en#J8YJ) · Use the Build list for the default frame. The parts and steps below apply to the flush frame. [Flush](https://ondondon.github.io/design-soul-lamps/?lang=en#AKc)
+
 | Part | Copies | Print orientation |
 |---|---|---|
 | Base frame | 1 | Sockets facing up |
@@ -223,7 +227,7 @@ Reverse the steps to take it apart. The lantern is held by its own weight and ha
 | **3MF assembly** (`.3mf`) | Assembled reference with base colours. No printer profile or plate layout. |
 | **Sculta · STEP + SVG** | Frame, posts and optional tray, editable Pipe file and a socket gap check. Shade and grilles are included only in STL and 3MF. |
 | **Single STL parts** | Download part by part from Build |
-| **Fit coupon** | Short post and corner socket for a tolerance test |
+| **Fit coupon** | Projecting rails · 1 × X + 1 × Y + 1 × square-key + 2 × end-block · Flush · Short post and corner socket for a tolerance test |
 
 File names record the texture, spacing, size and tray, for example `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
 

@@ -44,6 +44,8 @@ Une image ne dit rien du geste qui permet d’emboîter un montant. Imprimez un 
 
 ### Montez la lampe étage par étage
 
+**[Traverses saillantes](https://ondondon.github.io/design-soul-lamps/?lang=fr#J8YJ)** · Au démarrage et après réinitialisation, les traverses dépassent de 8 mm à chaque extrémité. Le cadre de 120 × 120 × 240 mm mesure 136 × 136 × 256 mm hors tout.
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=fr#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=fr#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -80,6 +82,8 @@ Imprimez toutes les autres pièces en mode normal. Choisissez un support rond po
 Le disque du modèle CAO mesure Ø59,6 × 8 mm. Avec 0,1 mm par côté, les griffes sont espacées de 59,8 mm et le trou central mesure Ø51,6 mm. Mesurez le diamètre et la hauteur du bord. Testez la bague séparément en mode normal, griffes en haut, hors tension et avec le câble entre deux griffes. Ne forcez pas.
 
 ## Essai et montage
+
+> [Traverses saillantes](https://ondondon.github.io/design-soul-lamps/?lang=fr#J8YJ) · Pour les traverses saillantes, suivez la liste de montage du concepteur. Les étapes suivantes concernent le cadre simple. [Simple](https://ondondon.github.io/design-soul-lamps/?lang=fr#AKc)
 
 1. Dans [Montage](https://ondondon.github.io/design-soul-lamps/?lang=fr#build), essayez le montant de 9 mm dans le logement de 9,2 mm. Le jeu par côté est de 0,1 mm par défaut, réglable de 0,05 à 0,4 mm.
 2. Imprimez le socle, quatre montants, le cadre haut retourné et votre abat-jour. Imprimez chaque grille choisie en double. Orientez les griffes LED vers le haut et retournez les supports surélevés.

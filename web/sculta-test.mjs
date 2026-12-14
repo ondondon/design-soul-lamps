@@ -31,7 +31,7 @@ for(const dims of [{},{w:210,d:108,h:145,gap:25},{w:90,d:105,h:95,s:16,gap:4,t:2
   {w:300,d:300,h:450,s:7,gap:4,fit:.05},{w:101,d:292,h:310,gap:70,s:10,fit:.4},
   {w:150,d:150,h:166,gap:32,s:10,fit:.25},{w:300,d:90,h:450,s:7,gap:412,fit:.15}]){
   for(const [mount,bore] of Object.entries(bores)){
-    const p={...defaults(),...dims,mount,bore,front:{style:'corner',spacing:1,tone:0}};
+    const p={...defaults(),reach:0,...dims,mount,bore,front:{style:'corner',spacing:1,tone:0}};
     if(validate(p))continue;
     const parts=assembly(p),job={parts,j:joint,asset:parts.at(-1).corners?encodeStl(mesh(parts.at(-1))):null};
     const files=await generate({...job,mode:'mesh'},wasm);

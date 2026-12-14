@@ -44,6 +44,8 @@ Ob der Pfosten leicht in die Aufnahme gleitet, zeigt kein Bildschirm. Drucke ein
 
 ### Stück für Stück zur hohen Leuchte
 
+**[Überstand](https://ondondon.github.io/design-soul-lamps/?lang=de#J8YJ)** · Beim Start und nach dem Zurücksetzen stehen die Leisten an jedem Ende 8 mm über. Der Rahmen mit 120 × 120 × 240 mm misst außen 136 × 136 × 256 mm.
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=de#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=de#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -80,6 +82,8 @@ Drucke alle übrigen Teile im Normalmodus. Runde Halter gibt es für [Bambu LED]
 Die Scheibe im CAD misst Ø59,6 × 8 mm. Bei 0,1 mm Spiel je Seite beträgt das Innenmaß 59,8 mm, die mittlere Öffnung Ø51,6 mm. Durchmesser und Randhöhe nachmessen. Testring separat im Normalmodus mit Krallen nach oben drucken. Stromlos mit dem Kabel zwischen zwei Krallen testen. Bei Widerstand stoppen.
 
 ## Passprobe und Aufbau
+
+> [Überstand](https://ondondon.github.io/design-soul-lamps/?lang=de#J8YJ) · Für den Rahmen mit Überstand gilt die Teileliste im Designer. Die folgenden Schritte gelten für den bündigen Rahmen. [Bündig](https://ondondon.github.io/design-soul-lamps/?lang=de#AKc)
 
 1. Teste unter [Aufbau](https://ondondon.github.io/design-soul-lamps/?lang=de#build) den 9-mm-Pfosten in der 9,2-mm-Aufnahme. Das Spiel beträgt standardmäßig 0,1 mm je Seite und ist von 0,05 bis 0,4 mm einstellbar.
 2. Drucke Bodenrahmen, vier Pfosten, den umgedrehten Deckrahmen und den Schirm. Drucke jedes gewählte Gitter zweimal. Die LED-Krallen zeigen nach oben. Erhöhte Halter umgedreht drucken.

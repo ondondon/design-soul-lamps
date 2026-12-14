@@ -6,7 +6,13 @@ const code=read('index.html').toString().split('<script id="geometry">')[1].spli
 const {assembly,defaults,joint,mesh,cadMesh,designCode,readDesign,validate,printList,exportParts,export3mf,encodeStl,sampleZip,levelsFor,setTile,zip}=
   Function('location',code+';return {assembly,defaults,joint,mesh,cadMesh,designCode,readDesign,validate,printList,exportParts,export3mf,encodeStl,sampleZip,levelsFor,setTile,zip}')({search:'?lang=yue-HK'});
 const output=process.argv[2]?.endsWith('/rails')?process.argv[2]:null;
-const example={...defaults(),reach:8,mount:'bambu',bore:59.6,pattern:'plain',
+const initial=defaults();
+assert.equal(initial.reach,8);
+assert.equal(initial.fit,.1);
+assert.equal(assembly(initial).length,44);
+assert.equal(assembly(initial)[0].sizes[0],136);
+assert.ok((await sampleZip(initial).text()).includes('cross-rail-print-2.stl'));
+const example={...defaults(),mount:'bambu',bore:59.6,pattern:'plain',
   front:{...defaults().front,style:'asanoha',motif:1},side:{...defaults().side,style:'asanoha'}};
 const tall={...example,bed:250,h:600,w:185,d:185,s:12,gap:100,lid:true};
 const edited=structuredClone(tall);
@@ -17,7 +23,7 @@ for(const [n,p] of Object.entries({example,tall,edited,
   offset:{...edited,reach:16,w:140,d:111,h:710,bed:180,s:10,fit:.35,mode:'vase'},
   high:{...example,h:960,w:128,d:125,bed:160,s:7,fit:.4,reach:16,mode:'vase'},
   low:{...example,mount:'none',bore:0,h:95,w:90,d:90,gap:30,s:16,reach:6},
-  plain:{...defaults(),reach:8},leaf:{...example,reach:0}})){
+  plain:defaults(),leaf:{...example,reach:0}})){
   const link=designCode(p),parts=assembly(p),rows=printList(parts),{count}=levelsFor(p);
   assert.equal(validate(p),'');
   assert.deepEqual(readDesign(link),p);

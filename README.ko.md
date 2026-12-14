@@ -46,6 +46,8 @@
 
 ### 한 층씩 쌓아 올리는 등
 
+**[돌출 가로대](https://ondondon.github.io/design-soul-lamps/?lang=ko#J8YJ)** · 새 디자인과 초기화 시 각 끝이 8 mm 돌출됩니다. 본체 120 × 120 × 240 mm의 전체 크기는 136 × 136 × 256 mm입니다.
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=ko#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=ko#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -110,7 +112,7 @@
 |---|---|
 | 너비, 깊이 | 90~300 mm |
 | 전체 높이 | 95~450 mm |
-| 아래 여백 | 4 mm 이상. 갓 높이는 항상 24 mm 이상 확보됩니다. |
+| 아래 여백 | 돌출 가로대 ≥ 기둥 너비 + 14 mm · 기본 ≥ 4 mm |
 | 기둥 굵기 | 7~16 mm |
 | 갓 두께 | 0.8~2.0 mm |
 | 격자 살 폭 | 1.2~4.8 mm. 낮은 갓에서는 상한이 더 작아집니다. |
@@ -183,6 +185,8 @@
 
 ## 부품과 출력
 
+> [돌출 가로대](https://ondondon.github.io/design-soul-lamps/?lang=ko#J8YJ) · 돌출형은 조립 화면의 부품 목록을 따르세요. 아래는 평평한 프레임용입니다. [기본](https://ondondon.github.io/design-soul-lamps/?lang=ko#AKc)
+
 | 부품 | 개수 | 출력 방향 |
 |---|---|---|
 | 하부 프레임 | 1 | 홈이 위로 |
@@ -223,7 +227,7 @@
 | **3MF 조립** (`.3mf`) | 기본 색이 들어간 조립 참고 파일. 프린터 설정이나 플레이트 배치는 없습니다. |
 | **Sculta · STEP + SVG** | 위아래 프레임, 기둥, 선택한 트레이, 편집용 Pipe 파일 및 홈 간격 검사 결과. 갓과 격자는 STL 및 3MF에만 포함됩니다. |
 | **개별 STL** | 「조립」에서 부품별로 내려받기 |
-| **끼움 시험편** | 짧은 기둥과 모서리 홈. 공차 확인용 |
+| **끼움 시험편** | 돌출 가로대 · 1 × X + 1 × Y + 1 × square-key + 2 × end-block · 기본 · 짧은 기둥과 모서리 홈. 공차 확인용 |
 
 파일 이름에는 무늬, 밀도, 크기, 트레이가 들어갑니다. 예: `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`. 3MF 색 처리 방식은 슬라이서마다 다르므로 필라멘트 지정을 확인하세요.
 

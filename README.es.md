@@ -44,6 +44,8 @@ Una imagen no puede decirnos si el poste entra con suavidad. Prueba una esquina 
 
 ### Una lámpara más alta, tramo a tramo
 
+**[Salientes](https://ondondon.github.io/design-soul-lamps/?lang=es#J8YJ)** · Al iniciar o restablecer, los listones sobresalen 8 mm por extremo. El cuerpo de 120 × 120 × 240 mm mide 136 × 136 × 256 mm en total.
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=es#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=es#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -80,6 +82,8 @@ El resto de piezas se imprime en modo normal. Elige un soporte redondo para [Bam
 El disco del CAD mide Ø59,6 × 8 mm. Con 0,1 mm por lado quedan 59,8 mm entre pinzas y un hueco central de Ø51,6 mm. Mide el diámetro y la altura del borde. Prueba el aro por separado en modo normal, pinzas arriba, sin corriente y con el cable entre dos pinzas. No fuerces el ajuste.
 
 ## Prueba y montaje
+
+> [Salientes](https://ondondon.github.io/design-soul-lamps/?lang=es#J8YJ) · Usa la lista de Montaje para el marco con salientes. Las instrucciones siguientes son para el marco liso. [Liso](https://ondondon.github.io/design-soul-lamps/?lang=es#AKc)
 
 1. En [Montaje](https://ondondon.github.io/design-soul-lamps/?lang=es#build), prueba el poste de 9 mm en la esquina de 9,2 mm. La holgura inicial es de 0,1 mm por lado, ajustable entre 0,05 y 0,4 mm.
 2. Imprime la base, cuatro postes, el marco superior invertido y la pantalla elegida. Imprime cada celosía seleccionada dos veces. Las pinzas del soporte LED van hacia arriba y los soportes elevados van invertidos.

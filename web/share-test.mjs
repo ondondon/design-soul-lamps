@@ -5,10 +5,13 @@ import assert from 'node:assert/strict';
 const engine=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8').split('<script id="geometry">')[1].split('</script>')[0];
 const {defaults,bores,readDesign,designCode,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}=
   Function(engine+';return {defaults,bores,readDesign,designCode,shareChecksum,assembly,validate,shareLines,shareLattice,patterns}')();
-const sample={...defaults(),mode:'vase',lid:true,mount:'bambu',bore:bores.bambu,front:{...defaults().front,style:'corner'},side:{...defaults().side,style:'corner'}};
-assert.equal(designCode(defaults()),"AKc");
+const sample={...defaults(),reach:0,mode:'vase',lid:true,mount:'bambu',bore:bores.bambu,front:{...defaults().front,style:'corner'},side:{...defaults().side,style:'corner'}};
+assert.equal(defaults().reach,8);
+assert.equal(designCode(defaults()),'J8YJ');
+assert.deepEqual(readDesign('AKc'),{...defaults(),reach:0});
+assert.equal(designCode({...defaults(),reach:0}),'AKc');
 assert.deepEqual(readDesign("AEk1uO"),sample);
-for(const p of [defaults(),sample,{...defaults(),mount:'e14',bore:29.5,bulb:44},
+for(const p of [defaults(),sample,{...defaults(),reach:0,mount:'e14',bore:29.5,bulb:44},
   {...sample,mode:'panels',h:235,gap:45,wood:2,t:1.3,bar:3.2,pattern:'diamond',fit:.25,side:{style:'twin',spacing:2,tone:3}}]){
   const code=designCode(p),copy=readDesign(code);
   assert.deepEqual(copy,p);
@@ -25,7 +28,7 @@ for(let i=0;i<5000;i++){
   const ledD=(570+roll(41))/10,ledH=(70+roll(131))/10;
   const bore=mount==='bambu'?ledD:mount==='none'?0:(80+roll(1921))/10;
   const maxBar=Math.min(4.8,Math.floor((h-2*s-gap)*5/9)/5);
-  const p={...defaults(),s,h,gap,mount,ledD,ledH,bore,w:90+roll(211),d:90+roll(211),
+  const p={...defaults(),reach:0,s,h,gap,mount,ledD,ledH,bore,w:90+roll(211),d:90+roll(211),
     t:(8+roll(13))/10,fit:(1+roll(8))/20,bar:(12+roll(Math.round(maxBar*10)-11))/10,
     wood:roll(5),lid:!!roll(2),mode:pick(['panels','vase']),line:pick(shareLines),
     vaseStyle:pick(['plain','flute']),front:grille(),side:grille(),

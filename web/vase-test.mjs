@@ -30,7 +30,7 @@ for(const mode of ['panels','vase'])for(const lid of [false,true])
 for(const dims of [{},{w:300,d:92,s:7,h:450,line:.8,fit:.4,vaseStyle:'flute'},
     {w:90,d:300,s:16,line:.4,fit:.05,vaseStyle:'flute'},{w:150,d:175,s:11,line:.6,fit:.15}])
 for(const [mount,bore] of Object.entries(bores)){
-  const p={...defaults(),mode,lid,mount,bore,...dims};
+  const p={...defaults(),reach:0,mode,lid,mount,bore,...dims};
   p.front.style=p.side.style='corner';
   if(validate(p))continue;
   const parts=assembly(p),vase=parts.find(a=>a.vase),top=parts.find(a=>a.lid);

@@ -46,6 +46,8 @@
 
 ### 从一个榫头开始，逐层搭起高灯
 
+**[出头榫架](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#J8YJ)** · 新设计和重置均采用出头榫架，每端伸出 8 mm。框身 120 × 120 × 240 mm，整体尺寸为 136 × 136 × 256 mm。
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -110,7 +112,7 @@
 |---|---|
 | 外宽、外深 | 90 至 300 mm |
 | 总高 | 95 至 450 mm |
-| 下方留空 | 最少 4 mm，设计器会保留最少 24 mm 罩高 |
+| 下方留空 | 出头榫架 ≥ 柱宽 + 14 mm · 平框 ≥ 4 mm |
 | 柱粗 | 7 至 16 mm |
 | 罩壁厚度 | 0.8 至 2.0 mm |
 | 格栅条宽 | 1.2 至 4.8 mm，短罩的上限会更小 |
@@ -183,6 +185,8 @@
 
 ## 零件及打印
 
+> [出头榫架](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#J8YJ) · 默认榫架请参照「拆装与打印」清单。以下零件和步骤适用于平框。 [平框](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#AKc)
+
 | 零件 | 件数 | 打印方向 |
 |---|---|---|
 | 底框 | 1 | 槽口朝上 |
@@ -223,7 +227,7 @@
 | **3MF 组装文件**（`.3mf`） | 组装参考，带基本配色，没有打印机设置和排盘 |
 | **Sculta · STEP + SVG** | 上下框、角柱、所选托板、可编辑 Pipe 文件和柱槽间隙检查。灯罩和格栅仅包含在 STL 和 3MF 中。 |
 | **逐件 STL** | 在「拆装打印」逐件下载 |
-| **试插小样** | 短柱和角槽，用来测试松紧 |
+| **试插小样** | 出头榫架 · 1 × X + 1 × Y + 1 × square-key + 2 × end-block · 平框 · 短柱和角槽，用来测试松紧 |
 
 文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
 

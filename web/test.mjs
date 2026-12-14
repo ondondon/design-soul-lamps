@@ -8,8 +8,8 @@ const {defaults,presets,bores,joint,plateLimit,headroom,patterns,densities,assem
   Function(engine+';return {defaults,presets,bores,joint,plateLimit,headroom,patterns,densities,assembly,validate,mesh,exportParts,export3mf}')();
 const out=process.argv[2];
 if(out)mkdirSync(out,{recursive:true});
-assert.ok(validate({...defaults(),mount:'custom',bore:110}));
-assert.ok(validate({...defaults(),gap:230}));
+assert.ok(validate({...defaults(),reach:0,mount:'custom',bore:110}));
+assert.ok(validate({...defaults(),reach:0,gap:230}));
 let count=0;
 const dimensions=[...presets,[90,90,95,4,16,2],[300,90,450,412,7,.8],[90,300,200,70,9,1.1],[300,300,450,4,7,1.2]];
 for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
@@ -71,7 +71,7 @@ for(const pattern of Object.keys(patterns)){
   for(const density of Object.keys(densities)){
     if(pattern==='plain'&&density!=='normal')continue;
     for(const [i,dims] of [[0,{}],[1,{w:90,d:138,h:95,s:16,gap:39,t:.8}]]){
-      const p={...defaults(),...dims,pattern,density};
+      const p={...defaults(),reach:0,...dims,pattern,density};
       const walls=assembly(p).filter(a=>a.wall);
       assert.deepEqual(walls.map(a=>a.name),['shade-front','shade-right','shade-back','shade-left']);
       for(const a of walls){
@@ -129,7 +129,7 @@ for(const style of Object.keys(latticeStyles)){
     ['long',{w:300,d:90,h:450,gap:4,s:7,bar:4.8}],
     ['thin',{w:91,d:135,h:120,gap:10,s:8,bar:1.2}]
   ]){
-    const settings={...defaults(),...dims,pattern:'plain',
+    const settings={...defaults(),reach:0,...dims,pattern:'plain',
       front:{style,spacing,tone:2},side:{style,spacing,tone:1}};
     const parts=assembly(settings);
     assert.equal(parts.length,14);
@@ -162,7 +162,7 @@ for(const style of Object.keys(latticeStyles)){
     }
   }
 }
-const mixed={...defaults(),front:{style:'corner',tone:-1,spacing:1},wood:3};
+const mixed={...defaults(),reach:0,front:{style:'corner',tone:-1,spacing:1},wood:3};
 assert.equal(assembly(mixed).length,12);
 assert.equal(assembly(mixed)[10].tone,3);
 if(out)for(const [ext,fn] of [['3mf',export3mf],['zip',exportParts]]){
@@ -172,7 +172,7 @@ console.log(panels+' grille parts passed');
 
 for(const mount of ['bambu','e27','e14']){
   for(const gap of [4,28,66,93]){
-    const p={...defaults(),h:260,mount,bore:bores[mount],gap};
+    const p={...defaults(),reach:0,h:260,mount,bore:bores[mount],gap};
     assert.equal(validate(p),'');
     const parts=assembly(p),tray=parts.at(-1);
     assert.equal(tray.z,parts[6].z);
@@ -182,7 +182,7 @@ for(const mount of ['bambu','e27','e14']){
     function printableCount(parts){return parts.filter(a=>!a.name.includes('bulb')&&!a.name.includes('socket')).length}
   }
 }
-assert.ok(validate({...defaults(),mount:'e27',bore:40.5,bulb:100,gap:90}));
+assert.ok(validate({...defaults(),reach:0,mount:'e27',bore:40.5,bulb:100,gap:90}));
 
 await import('./sculta-test.mjs');
 await import('./vase-test.mjs');

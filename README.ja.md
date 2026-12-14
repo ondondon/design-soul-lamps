@@ -46,6 +46,8 @@
 
 ### ほぞを組んで、背の高い行燈に
 
+**[出組み枠](https://ondondon.github.io/design-soul-lamps/?lang=ja#J8YJ)** · 初期設定とリセット時は各端が 8 mm 突き出す枠です。本体 120 × 120 × 240 mm の外形は 136 × 136 × 256 mm です。
+
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=ja#K87B1EQ"><img src="images/andon-asanoha.jpg" alt="Asanoha · 136 × 136 × 256 mm" width="44%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?lang=ja#M37VK87LNVvHoBK2wp"><img src="images/andon-tall.jpg" alt="Asanoha · 201 × 201 × 616 mm" width="44%"></a>
 
@@ -110,7 +112,7 @@
 |---|---|
 | 幅、奥行 | 90〜300 mm |
 | 全高 | 95〜450 mm |
-| 下の空き | 4 mm 以上。シェードの高さは常に 24 mm 以上確保されます。 |
+| 下の空き | 出組み枠 ≥ 柱幅 + 14 mm · 通常 ≥ 4 mm |
 | 柱の太さ | 7〜16 mm |
 | シェード厚 | 0.8〜2.0 mm |
 | 格子の桟の幅 | 1.2〜4.8 mm。低いシェードでは上限が小さくなります。 |
@@ -183,6 +185,8 @@
 
 ## 部品と印刷
 
+> [出組み枠](https://ondondon.github.io/design-soul-lamps/?lang=ja#J8YJ) · 初期設定の枠は組立画面の一覧をご覧ください。以下は通常枠用です。 [通常](https://ondondon.github.io/design-soul-lamps/?lang=ja#AKc)
+
 | 部品 | 個数 | 印刷向き |
 |---|---|---|
 | 下枠 | 1 | ほぞ穴を上 |
@@ -223,7 +227,7 @@
 | **3MF 組立**（`.3mf`） | 基本色付きの組立参考データ。プリンター設定やプレート配置は含みません。 |
 | **Sculta · STEP + SVG** | 上下の枠、柱、選択したトレイ、編集用 Pipe ファイル、ほぞ穴のすき間の検査結果。シェードと格子は STL と 3MF のみです。 |
 | **個別 STL** | 「組立」から部品ごとにダウンロード |
-| **はめ合い試験片** | 短い柱と角のほぞ穴。公差の確認用 |
+| **はめ合い試験片** | 出組み枠 · 1 × X + 1 × Y + 1 × square-key + 2 × end-block · 通常 · 短い柱と角のほぞ穴。公差の確認用 |
 
 ファイル名には模様、密度、サイズ、トレイが入ります。例：`andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`。3MF の色の扱いはスライサーによって異なるため、フィラメントの割り当てを確認してください。
 

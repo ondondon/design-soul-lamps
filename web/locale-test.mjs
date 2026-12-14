@@ -27,8 +27,8 @@ for(const [i,lang] of LANGS.entries()){
   assert.match(note,/0\.45 mm/);
   notes.add(note);
   assert.ok(m.validate({...p,bulb:140}).includes('mm'));
-  for(const mode of ['vase','panels']){
-    const design={...p,mode};
+  for(const reach of [0,p.reach])for(const mode of ['vase','panels']){
+    const design={...p,mode,reach};
     const parts=m.printList(m.assembly(design));
     assert.ok(parts.every(a=>a.label));
     const steps=m.assemblySteps(design);
@@ -36,7 +36,10 @@ for(const [i,lang] of LANGS.entries()){
     assert.doesNotMatch(text,/undefined|NaN|@\d/);
     const zip=await m.exportParts(design,()=>new Uint8Array(0)).text();
     assert.ok(zip.includes(steps[0])&&zip.includes(steps.at(-1)));
-    if(mode==='vase')assert.ok(zip.includes(note)&&(await m.sampleZip(design).text()).includes(note));
+    if(mode==='vase')assert.ok(zip.includes(note));
+    const sample=await m.sampleZip(design).text();
+    if(reach)assert.ok(sample.includes('square-key.stl'));
+    if(mode==='vase')assert.ok(sample.includes(note));
   }
 }
 assert.equal(notes.size,LANGS.length);
