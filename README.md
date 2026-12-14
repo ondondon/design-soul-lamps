@@ -138,7 +138,7 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | Base frame | 1 | Sockets facing up |
 | Crown (top frame) | 1 | Upside down, sockets facing up |
 | Post | 4 | Lying flat |
-| Shade | 1 | Upright |
+| Shade panels (front, right, back, left) | 4 | Print each file once, flat, texture up |
 | Lattice panel, front/back | 2 | Flat |
 | Lattice panel, left/right | 2 | Flat |
 | Bambu LED tray | 1 | Pocket facing up |
@@ -146,7 +146,9 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 
 Lattice panels and the tray are only included when selected. STL files carry no colour, so follow the filament list inside the ZIP.
 
-**Print the fit coupon first.** It is a short post with a matching corner socket. Each socket is 4 mm deep with 0.1 mm of clearance per side. Confirm the fit before printing a whole lantern.
+Print the four shade panels separately, smooth side down. Use the matching dual-track posts.
+
+**Print the fit coupon first.** It is a short post with a matching corner socket. Each socket is 4 mm deep with 0.1 mm of clearance per side. Confirm the fit before printing a whole lantern. The kit includes a short dual-track post and two strips. Try the shade strip in the inner groove and the grille strip in the outer groove. Changing the total panel thickness changes the post grooves.
 
 In **Build**, set clearance per side from 0.05 to 0.4 mm. The default 9 mm post fits a 9.2 mm square socket. The same setting adjusts the shade, grille guides and tray perimeter. It leaves the hardware bore unchanged. Print matching parts with the same setting.
 
@@ -154,7 +156,7 @@ In **Build**, set clearance per side from 0.05 to 0.4 mm. The default 9 mm post 
 
 1. Stand the base frame with its sockets facing up.
 2. Push the short end of each post into the base. The support ledges face inward and the long guide slots face up.
-3. Lower the shade onto the four ledges.
+3. Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
 4. Place the tray inside the shade from above.
 5. Slide the lattice panels down the post guides.
 6. Cap the lantern with the crown, sockets facing down.
@@ -171,7 +173,7 @@ Reverse the steps to take it apart. The lantern is held by its own weight and ha
 | **Single STL parts** | Download part by part from Build |
 | **Fit coupon** | Short post and corner socket for a tolerance test |
 
-File names record the texture, spacing, size and tray, for example `andon-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
+File names record the texture, spacing, size and tray, for example `andon-4panel-1.4mm-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
 
 ## FAQ
 
@@ -199,7 +201,7 @@ node web/test.mjs                # geometry and export checks, Node 20 or newer
 node web/test.mjs exports/andon  # also write sample archives for inspection
 ```
 
-The suite covers 26 dimension and mount cases, 32 shade cases and 336 lattice parts, and runs on every push and pull request.
+The suite covers 25 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request.
 
 ```
 docs/index.html   designer, geometry, exporters and the five interface languages
@@ -216,6 +218,10 @@ Test prints and hardware measurements are the most useful contributions right no
 Code under [MIT](LICENSE). Designs and presets under [CC BY 4.0](LICENSE-DESIGNS.md). Please credit "Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/".
 
 The combined application with [Sculta](docs/sculta/README.md) is distributed under GPL-3.0-or-later.
+
+## Credits
+
+Design and project direction by Design Soul Company Limited. [OpenAI Codex](https://openai.com/codex/) assisted with coding, documentation and tests. The mechanical models use [Sculta](https://github.com/wrong-nebula/sculta) by wrong-nebula and contributors.
 
 Bambu Lab and Creative Cables are named for hardware reference only. This project is not affiliated with or endorsed by them.
 

@@ -11,6 +11,7 @@
 - [x] Glue-free drop-in joints, fit coupon and oriented STL downloads
 - [x] Designer and README in English, Traditional Chinese, Simplified Chinese, Japanese and Korean
 - [x] Sculta mechanical exports, socket gap check and adjustable clearance (0.1 mm per side by default)
+- [x] Four individual flat-printed shade panels and dual-track posts
 - [ ] Verify dimensions and assembly with test prints
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention

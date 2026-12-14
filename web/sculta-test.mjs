@@ -35,12 +35,20 @@ for(const dims of [{},{w:210,d:108,h:145,gap:25},{w:90,d:105,h:95,s:16,gap:4,t:2
     if(validate(p))continue;
     const parts=assembly(p),job={parts,j:joint};
     const files=await generate({...job,mode:'mesh'},wasm);
-    const [base,crown,shade,post]=parts;
+    const [base,crown,post]=parts,shade=parts[6];
     near(crown.z-shade.z-shade.h,p.fit);
-    near(post.x+p.s/2+shade.w/2,-p.fit);
-    near(-parts[7].y-shade.d/2,p.fit);
-    if(bore)near((shade.w-parts.at(-1).w)/2-shade.inset,p.fit);
-    for(const a of parts.filter(x=>!x.rects&&x!==shade)){
+    const c=post.channels;
+    near(post.x-p.s/2+c.stop+shade.w/2,-p.fit);
+    for(const a of parts.filter(a=>a.wall||a.rects)){
+      const [lo,hi]=c.tracks[a.wall?1:0];
+      const side=a.axis==='front'?p.d:p.w;
+      const inner=side/2-joint.setback-Math.hypot(a.x,a.y);
+      near(hi-inner,p.fit);
+      near(inner-a.depth-lo,p.fit);
+      near(((a.axis==='front'?p.w:p.d)-a.w)/2-joint.setback-c.stop,p.fit);
+    }
+    if(bore)near((p.w-parts.at(-1).w)/2-joint.setback-c.width,p.fit);
+    for(const a of parts.filter(x=>!x.rects&&!x.wall)){
       for(const flat of [false,true]){
         const m=cadMesh(files,a,flat);
         const result=measure(readSolid(encodeStl(m))),ref=measure(mesh(a,flat));
@@ -58,7 +66,8 @@ for(const dims of [{},{w:210,d:108,h:145,gap:25},{w:90,d:105,h:95,s:16,gap:4,t:2
       const pocket=block.vertices.filter(v=>v[0]>.001&&v[0]<p.s+3.999).map(v=>v[0]);
       near(Math.max(...pocket)-Math.min(...pocket),p.s+2*p.fit);
       near(measure(readSolid(coupon.stub)).bounds[3],p.s);
-      assert.ok(sampleZip(p,coupon).size>2000);
+      const kit=new TextDecoder('latin1').decode(await sampleZip(p,coupon).arrayBuffer());
+      for(const file of ['socket','short-post','dual-track-post','shade-strip','grille-strip'])assert.ok(kit.includes(file+'.stl'));
     }
     if(!Object.keys(dims).length){
       assert.ok(exportParts(p,a=>encodeStl(cadMesh(files,a,true))).size>1000);

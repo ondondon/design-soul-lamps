@@ -4,6 +4,8 @@
 
 ## 試印指南
 
+小樣另附雙槽短柱、罩片同格柵試片，分別試內槽同外槽。罩片總厚度有變，就要重新印配套角柱。
+
 「拆裝打印」內預設每邊間隙 0.1 mm（9 mm 方柱配 9.2 mm 方槽），可調至 0.05–0.4 mm。框、柱、罩、格柵同托板請用同一組設定，舊版零件請先驗配合。網頁版用 Sculta 匯出框架、柱、托板同試插小樣。STEP + SVG 包只包含框、柱同所選托板。
 
 [燈盤透視](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/#build)
@@ -11,8 +13,8 @@
 1. 先調整外闊、外深、總高同下方留空。底框中央保持通空。由底框頂面至罩壁下沿嘅距離就係「下方留空」。燈座托板喺罩底內側，跟罩壁升降。選擇「透視罩底」查看內部，虛線表示罩邊。「完整燈罩」顯示外觀。
 2. Bambu LED Lamp Kit 001 示意燈盤參考 [Bambu Lab 列出嘅 Ø59 × 18 mm](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001)。托板預設凹位 Ø60 mm，深 1.4 mm，保留 1.6 mm 密底。E27 及 E14 採用中空架高托座，面板厚 3 mm，預設孔徑 40.5 及 29.5 mm。外形比例參考 Creative Cables [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) 同 [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) 雙環款。其他型號可能唔同。
 3. 燈膽露高由座口量至燈膽頂。示意預設 E27 為 60 mm、E14 為 44 mm，供試比例用。高度檢查預留 2 mm 幾何餘位，唔代表散熱或安全距離。燈盤、燈座同燈膽只供預覽。未有走線槽、電氣固定件或鎖扣，未經試印、負重、耐熱或電氣測試。只供無電試拼。
-4. 撳「拆裝打印」下載試插小樣，先印短柱同角槽。柱槽深 4 mm，每邊預留 0.1 mm。確認鬆緊先印整套。分件 STL 已擺好方向，底框同倒轉嘅頂框都係槽口朝上，角柱同格柵平放，燈罩直立。燈盤凹位朝上，E27／E14 架高托座倒轉印。逐件核對打印範圍同切片。3MF 只供睇組裝，無打印設定。
-5. 底框槽口朝上，四支柱較短一端插入底框，承托角朝內，長滑槽向上。先將燈罩落到四角，再由罩內放入托板。格柵由上滑入柱槽，最後將頂框槽口向下合上。靠自重定位，搬動要托底。反向拆卸。保持外框、柱粗、壁厚同罩壁紋不變，換燈座款式只需換托板。請勿混用舊版平接零件。
+4. 撳「拆裝打印」下載試插小樣，先印短柱同角槽。柱槽深 4 mm，每邊預留 0.1 mm。確認鬆緊先印整套。分件 STL 已擺好方向，底框同倒轉嘅頂框都係槽口朝上，角柱同格柵平放，四塊罩片逐片平印，平滑面貼打印板。燈盤凹位朝上，E27／E14 架高托座倒轉印。逐件核對打印範圍同切片。3MF 只供睇組裝，無打印設定。
+5. 底框槽口朝上，四支柱較短一端插入底框，承托角朝內，長滑槽向上。四片罩壁由上滑入新版雙槽柱內槽，紋理向外，再由罩內放入托板。格柵由上滑入外槽，最後將頂框槽口向下合上。靠自重定位，搬動要托底。反向拆卸。保持外框、柱粗、壁厚同罩壁紋不變，換燈座款式只需換托板。請勿混用舊版平接零件。
 
 ### 木色間格
 
@@ -36,7 +38,7 @@ The default bamboo blind combines vertical reeds and horizontal ties. Shoji grid
 
 The bottom frame stays open. Four post ledges carry the shade and insert at the same height. [Inspect the interior](https://ondondon.github.io/design-soul-lamps/#bambu) or switch to the opaque cover. The Bambu tray has a blind 60 mm pocket, 1.4 mm deep. The E27 and E14 trays are hollow stands with 40.5 and 29.5 mm provisional openings. See the linked product examples above. The preview uses illustrative bulb heights. Check actual hardware dimensions. The 2 mm top margin is a geometric check only. Hardware is excluded from both exports.
 
-Print the socket and post coupon first. Each 4 mm deep socket has 0.1 mm clearance per side. Print the frame pockets up, posts horizontally, shade upright, LED pocket up and raised holders upside down. Seat the posts short end down with ledges facing inward. Lower the shade onto them and place the tray inside the shade. Slide the panels into the guides and cap with the crown. Lift the crown to reverse the process. Support the base when moving this gravity-fit prototype. No locks, wiring path or electrical retention are provided. This untested design is for unpowered fit checks only. Earlier glued parts are incompatible.
+The kit includes a short dual-track post and two strips. Try the shade strip in the inner groove and the grille strip in the outer groove. Changing the total panel thickness changes the post grooves. Print the socket and post coupon first. Each 4 mm deep socket has 0.1 mm clearance per side. Print the frame pockets up, posts horizontally, four shade panels flat with the texture up, LED pocket up and raised holders upside down. Seat the posts short end down with ledges facing inward. Slide each shade panel down the inner tracks of the new dual-track posts, texture out and place the tray inside the shade. Slide the grilles into the outer guides and cap with the crown. Lift the crown to reverse the process. Support the base when moving this gravity-fit prototype. No locks, wiring path or electrical retention are provided. This untested design is for unpowered fit checks only. Earlier glued parts are incompatible.
 
 ### Wood lattice panels
 
@@ -44,13 +46,13 @@ Print the socket and post coupon first. Each 4 mm deep socket has 0.1 mm clearan
 
 Each panel is 2 mm deep with a continuous border. Print **two** copies of each included grille STL flat, using the filament colour listed in the ZIP. Slide the panels down the post guides. No clips are included. The 3MF stores base colours. Verify filament assignments in the slicer.
 
-Print one base, crown and shade plus four copies of the horizontal post from the STL bundle. Check bed limits and wall paths in your slicer. Include the selected tray if present. The generic 3MF represents the assembled parts without a printer profile or plate layout.
+Print one base, one crown and four separate shade panels plus four copies of the horizontal post from the STL bundle. Check bed limits and wall paths in your slicer. Include the selected tray if present. The generic 3MF represents the assembled parts without a printer profile or plate layout.
 
 In Build, clearance defaults to 0.1 mm per side (9 mm post, 9.2 mm socket). Choose 0.05–0.4 mm and use the same setting throughout the set. Check older parts before mixing versions. The Sculta STEP + SVG download includes frames, posts and the selected tray.
 
 ## Development
 
-The view, STL and 3MF use the part definitions in the geometry script in [docs/index.html](../docs/index.html). The 3MF contains a single build item with seven to twelve components. For geometry and export tests use Node 20 or newer.
+The view, STL and 3MF use the part definitions in the geometry script in [docs/index.html](../docs/index.html). The 3MF contains a single build item with ten to fifteen components. For geometry and export tests use Node 20 or newer.
 
 ```sh
 node web/test.mjs

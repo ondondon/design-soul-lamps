@@ -24,11 +24,15 @@ function frame(a,j){
 }
 function post(a,j){
   const s=a.w, k=j.seat+a.gap, end=a.h+j.seat;
-  // Extend guides into the ledge by 1 mm to avoid a coplanar Boolean seam.
-  const block=(x,y,z,h)=>box(x,y,h,x/2,y/2,z);
-  const rail=(x,y)=>add(block(x,y,k-1,end-k+1));
-  return block(s,s,0,end+j.seat)+add(block(s+7,s+7,k-j.ledge,j.ledge))+
-    rail(s+j.lip,s-2-a.fit)+rail(s-2-a.fit,s+j.lip)+move(-s/2,-s/2,0)+
+  const {width,stop,tracks}=a.channels;
+  const profile=[[0,0],[width,0]];
+  for(const [lo,hi] of tracks)profile.push([width,lo],[stop,lo],[stop,hi],[width,hi]);
+  profile.push([width,width]);
+  for(const [lo,hi] of tracks.slice().reverse())profile.push([hi,width],[hi,stop],[lo,stop],[lo,width]);
+  profile.push([0,width]);
+  const rail='extrude2d(['+profile.map(v=>tuple(...v)).join(',')+'],'+n(k-1)+','+n(end)+')';
+  return box(s,s,end+j.seat,s/2,s/2)+add(box(s+7,s+7,j.ledge,(s+7)/2,(s+7)/2,k-j.ledge))+
+    add(rail)+move(-s/2,-s/2,0)+
     ' | rot(0,0,'+n(a.turn*90)+')'+move(a.x,a.y,a.z-j.seat);
 }
 function tray(a,j){
@@ -45,7 +49,7 @@ export function program(parts,j,coupon){
       stub:box(22,s,s,11,s/2)};
   }
   const solids={base:frame(parts[0],j),crown:frame(parts[1],j)};
-  for(const a of parts.slice(3,7))solids['post'+a.turn]=post(a,j);
+  for(const a of parts.slice(2,6))solids['post'+a.turn]=post(a,j);
   const last=parts.at(-1);
   if(last.bore)solids.tray=tray(last,j);
   return solids;
@@ -70,7 +74,7 @@ export async function generate({parts,j,mode},wasm){
       files['frame.pipe']=source;
       // A short post end floats 1 mm above the socket floor. This isolates
       // lateral clearance from the intentional seated contact in the assembly.
-      const {w:s,x,y,z,fit}=parts[3];
+      const {w:s,x,y,z,fit}=parts[2];
       const query='gauge = '+box(s,s,j.seat-1,x,y,z-j.seat+1)+'\nclearance(base,gauge)';
       const result=session.eval(query,{strict:true});
       const distance=result.text.match(/min_dist=([0-9.]+)/);

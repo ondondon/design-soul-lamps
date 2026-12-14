@@ -18,19 +18,19 @@ for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
     const p={w,d,h,gap,s,t,mount,bore};
     if(validate(p)){assert.ok(headroom(p)<2||bore>plateLimit(p)||(mount==='e27'&&plateLimit(p)<57)||(mount==='e14'&&plateLimit(p)<45));continue}
     const parts=assembly(p);
-    assert.equal(parts.length,mount==='none'?7:8);
+    assert.equal(parts.length,mount==='none'?10:11);
     if(mount!=='none'){
       assert.equal(parts.at(-1).name,'adapter-'+mount);
       assert.equal(parts.at(-1).recess,mount==='bambu');
-      const tray=parts.at(-1),shade=parts[2];
+      const tray=parts.at(-1),shade=parts[6];
       assert.equal(tray.z,shade.z);
-      assert.ok(tray.w<shade.w-2*shade.inset&&tray.d<shade.d-2*shade.inset);
+      assert.ok(tray.w<shade.w&&tray.d<parts[7].w);
       assert.ok(tray.w>w-2*(s+joint.setback+7));
       assert.ok(headroom(p)>=2);
     }
-    assert.ok(parts[2].z+parts[2].h<h-s);
+    assert.ok(parts[6].z+parts[6].h<h-s);
     {
-      const [first,...others]=parts.slice(3,7).map(post=>mesh(post,true));
+      const [first,...others]=parts.slice(2,6).map(post=>mesh(post,true));
       for(const next of others)assert.deepEqual(next,first);
     }
     for(const a of parts){
@@ -48,10 +48,10 @@ for(const [i,[w,d,h,gap,s,t]] of dimensions.entries()){
       }
       for(const edge of edges)assert.ok(edges.has(edge.split('-').reverse().join('-')));
       const voidArea=a.bore?16*a.bore*a.bore*Math.sin(Math.PI/64):
-        a.inner.length?4*a.inner[0][0]*a.inner[0][1]:0;
-      const volume=(a.w*a.d-voidArea)*a.h;
+        a.inner?.length?4*a.inner[0][0]*a.inner[0][1]:0;
+      const volume=a.wall?a.w*a.depth*a.h:(a.w*a.d-voidArea)*a.h;
       assert.ok(sixVolume>0);
-      if(a.name==='shade'||(a.bore&&!a.recess&&!a.raised))assert.ok(volume>0 && Math.abs(sixVolume/6-volume)<1e-5);
+      if(a.wall||(a.bore&&!a.recess&&!a.raised))assert.ok(volume>0 && Math.abs(sixVolume/6-volume)<1e-5);
       const flat=mesh(a,true);
       for(const axis of [0,1,2])assert.ok(Math.abs(Math.min(...flat.vertices.map(v=>v[axis])))<1e-5);
       if(a.name==='post')assert.equal(Math.max(...flat.vertices.map(v=>v[0])),h-2*s+2*joint.seat);
@@ -72,21 +72,21 @@ for(const pattern of Object.keys(patterns)){
     if(pattern==='plain'&&density!=='normal')continue;
     for(const [i,dims] of [[0,{}],[1,{w:90,d:138,h:95,s:16,gap:39,t:.8}]]){
       const p={...defaults(),...dims,pattern,density};
-      const a=assembly(p)[2], {vertices,faces}=mesh(a,true), assembled=mesh(a);
+      const walls=assembly(p).filter(a=>a.wall);
+      assert.deepEqual(walls.map(a=>a.name),['shade-front','shade-right','shade-back','shade-left']);
+      for(const a of walls){
+      const {vertices,faces}=mesh(a,true), assembled=mesh(a);
       assert.deepEqual(faces,assembled.faces);
       const edges=new Set(),points=new Set();
       let min=Infinity,max=0;
-      for(const [j,[x,y,z]] of vertices.entries()){
-        assert.ok(Math.abs(assembled.vertices[j][0]-x+a.w/2)<1e-6);
-        assert.ok(Math.abs(assembled.vertices[j][1]-y+a.d/2)<1e-6);
-        assert.ok(Math.abs(assembled.vertices[j][2]-z-a.z)<1e-6);
-        const depth=Math.min(x,y,a.w-x,a.d-y);
-        assert.ok(depth>=-1e-6&&depth<=a.inset+1e-6&&z>=0&&z<=a.h);
-        if(depth<a.inset-1e-6){
-          min=Math.min(min,a.inset-depth);
-          max=Math.max(max,a.inset-depth);
-        }
-        points.add([x,y,z].map(Math.fround).join(','));
+      for(const [j,[u,v,t]] of vertices.entries()){
+        const [x,y,z]=assembled.vertices[j];
+        assert.ok(Math.abs(x-a.x-a.ux*(u-a.w/2)-a.uy*t)<1e-6);
+        assert.ok(Math.abs(y-a.y-a.uy*(u-a.w/2)+a.ux*t)<1e-6);
+        assert.ok(Math.abs(z-a.z-v)<1e-6);
+        assert.ok(u>=0&&u<=a.w+.00001&&v>=0&&v<=a.h+.00001);
+        if(t>0){min=Math.min(min,t);max=Math.max(max,t)}
+        points.add([u,v,t].map(Math.fround).join(','));
       }
       assert.equal(points.size,vertices.length);
       assert.ok(Math.abs(min-p.t)<1e-5);
@@ -99,15 +99,19 @@ for(const pattern of Object.keys(patterns)){
         }
       }
       assert.equal(edges.size,0);
-      if(!i){
+      if(!i&&a===walls[0]){
         seen.add(vertices.length);
         for(const [ext,blob] of [['3mf',export3mf(p)],['zip',exportParts(p)]]){
           const bytes=new Uint8Array(await blob.arrayBuffer());
           assert.ok(bytes.length>faces.length*40);
+          const data=new TextDecoder('latin1').decode(bytes);
+          for(const wall of walls)assert.ok(data.includes(ext==='zip'?wall.name+'.stl':'name="'+wall.name+'"'));
+          assert.ok(!data.includes('shade.stl'));
           if(out)writeFileSync(join(out,pattern+'-'+density+'.'+ext),bytes);
         }
       }
       textures++;
+      }
     }
   }
   if(pattern!=='plain')assert.equal(seen.size,3);
@@ -128,8 +132,8 @@ for(const style of Object.keys(latticeStyles)){
     const settings={...defaults(),...dims,pattern:'plain',
       front:{style,spacing,tone:2},side:{style,spacing,tone:1}};
     const parts=assembly(settings);
-    assert.equal(parts.length,11);
-    for(const a of parts.slice(7)){
+    assert.equal(parts.length,14);
+    for(const a of parts.slice(10)){
       const m=mesh(a,true),placed=mesh(a);
       assert.deepEqual(m.faces,placed.faces);
       assert.equal(a.tone,a.axis==='front'?2:1);
@@ -140,8 +144,8 @@ for(const style of Object.keys(latticeStyles)){
         const [x,y,z]=placed.vertices[i];
         assert.ok(Math.abs(x)<=settings.w/2&&Math.abs(y)<=settings.d/2);
         assert.equal(z,a.z+v);
-        const distance=a.axis==='front'?Math.abs(y)-parts[2].d/2:Math.abs(x)-parts[2].w/2;
-        assert.ok(Math.abs(distance-t-joint.slack)<1e-5);
+        const distance=a.axis==='front'?Math.abs(y-a.y):Math.abs(x-a.x);
+        assert.ok(Math.abs(distance-t)<1e-5);
       }
       assert.equal(points.size,m.vertices.length);
       for(const tri of m.faces)for(let j=0;j<3;j++){
@@ -159,8 +163,8 @@ for(const style of Object.keys(latticeStyles)){
   }
 }
 const mixed={...defaults(),front:{style:'corner',tone:-1,spacing:1},wood:3};
-assert.equal(assembly(mixed).length,9);
-assert.equal(assembly(mixed)[7].tone,3);
+assert.equal(assembly(mixed).length,12);
+assert.equal(assembly(mixed)[10].tone,3);
 if(out)for(const [ext,fn] of [['3mf',export3mf],['zip',exportParts]]){
   writeFileSync(join(out,'grille-mixed.'+ext),new Uint8Array(await fn(mixed).arrayBuffer()));
 }
@@ -171,10 +175,10 @@ for(const mount of ['bambu','e27','e14']){
     const p={...defaults(),h:260,mount,bore:bores[mount],gap};
     assert.equal(validate(p),'');
     const parts=assembly(p),tray=parts.at(-1);
-    assert.equal(tray.z,parts[2].z);
+    assert.equal(tray.z,parts[6].z);
     assert.equal(tray.z,p.s+gap);
     assert.ok(headroom(p)>=2);
-    assert.equal(printableCount(parts),8);
+    assert.equal(printableCount(parts),11);
     function printableCount(parts){return parts.filter(a=>!a.name.includes('bulb')&&!a.name.includes('socket')).length}
   }
 }

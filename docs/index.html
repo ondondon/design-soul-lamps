@@ -194,6 +194,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row"><strong>Sculta <small>0.4.6</small></strong><button id="cad">↓ STEP + SVG</button></div>
 <p id="cadNote"></p>
 </div>
+<p id="wallNote"></p>
 <div id="inventory"></div>
 <ol id="steps"></ol>
 <p id="fitNote"></p>
@@ -232,7 +233,7 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div id="opening" hidden></div>
 <p id="info"></p>
 <div class="split">
-<div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">7 parts</span></div>
+<div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">10 parts</span></div>
 <p id="notice" role="status"></p>
 <div class="actions"><button class="primary" id="stl">↓ STL parts</button><button id="mf">↓ 3MF assembly</button></div>
 <div id="cadStatus" role="status"></div>
@@ -252,10 +253,10 @@ const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
 const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,fit:joint.slack,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
-const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,lip:2.2,plate:3,skirt:4};
+const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
 function fit(p){return p.fit??joint.slack}
-function trayMargin(p){return p.s+joint.setback+2*fit(p)+p.t+((p.pattern??'plain')==='plain'?0:relief)}
+function trayMargin(p){return joint.setback+p.s+joint.extension+fit(p)}
 function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
 function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
 function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?19.6:0}
@@ -316,8 +317,9 @@ function frameMesh(a,flat){
 }
 function postMesh(a,flat){
   const s=a.w,k=joint.seat+a.gap,end=a.h+joint.seat;
-  const boxes=[[0,0,0,s,s,end+joint.seat],[0,0,k-joint.ledge,s+7,s+7,k],
-    [0,0,k,s+joint.lip,s-2-fit(a),end],[0,0,k,s-2-fit(a),s+joint.lip,end]];
+  const {width,stop,tracks}=a.channels;
+  const boxes=[[0,0,0,s,s,end+joint.seat],[0,0,k-joint.ledge,s+7,s+7,k],[0,0,k,width,width,end]];
+  for(const [lo,hi] of tracks)boxes.push([stop,lo,k,width,hi,end,true],[lo,stop,k,hi,width,end,true]);
   return boxesMesh(boxes,(u,v,z)=>{
     if(flat)return [z,u,v];
     let x=u-s/2,y=v-s/2;
@@ -436,54 +438,55 @@ function panelPlan(a,length){
   return {x,z,us:profile(x,a.pattern==='bamboo'?'fold':kind),
     vs:profile(z,a.pattern==='bamboo'?'cord':kind)};
 }
-// The inner wall is smooth. The outer relief stays inside the original envelope.
-// Adjacent panels share their corner vertices. Match cap subdivisions to avoid T-junctions.
-function reliefMesh(a,flat){
-  const vertices=[],faces=[],seams=[[],[],[],[]],bottom=[],top=[];
-  function point(x,y,z){
-    return vertices.push(flat?[x+a.w/2,y+a.d/2,z]:[x+a.x,y+a.y,z+a.z])-1;
+// Symmetric vertical channels on the two inward faces of each post.
+// The inner track captures the shade even with no decorative grille.
+function channels(p){
+  const f=fit(p),width=p.s+joint.extension,stop=width-joint.groove;
+  const depth=p.t+((p.pattern??'plain')==='plain'?0:relief);
+  const inner=stop-1.15,outer=inner-depth-2*f,rail=outer-1.1;
+  return {width,stop,depth,tracks:[[rail-2-2*f,rail],[outer,inner]]};
+}
+function wallPart(p,i,track){
+  const c=channels(p),f=fit(p),side=i%2;
+  const [ux,uy]=[[1,0],[0,1],[-1,0],[0,-1]][i];
+  const width=(side?p.d:p.w)-2*(joint.setback+c.stop+f);
+  const dist=(side?p.w:p.d)/2-joint.setback-c.tracks[track][1]+f;
+  return {name:(track?'shade-':'grille-')+['front','right','back','left'][i],axis:side?'side':'front',
+    ux,uy,w:width,h:p.h-2*p.s-p.gap-f,depth:track?c.depth:2,x:uy*dist,y:-ux*dist,z:p.s+p.gap,
+    fit:f,wall:!!track,pattern:p.pattern??'plain',density:p.density??'normal'};
+}
+// Flat back on the print bed. U runs left to right as seen from outside,
+// V runs up the lantern, and positive local Z points out of the lantern.
+function wallMesh(a,flat){
+  const vertices=[],faces=[];
+  const point=(u,v,t)=>vertices.push(flat?[u,v,t]:panelPoint(a,u,v,t))-1;
+  const quad=(a,b,c,d,flip=false)=>flip?faces.push([a,b,d],[b,c,d]):faces.push([a,b,c],[c,d,a]);
+  const {us,vs}=a.pattern==='plain'?{us:[[0,1],[a.w,1]],vs:[[0,1],[a.h,1]]}:panelPlan(a,a.w);
+  const rim=[];
+  let prev;
+  for(let r=0;r<vs.length;r++){
+    const [v,rz]=vs[r];
+    const row=us.map(([u,ru],i)=>{
+      const edge=!i||!r||i===us.length-1||r===vs.length-1;
+      let h=Math.max(ru,rz);
+      if(a.pattern==='bamboo')h=.55*ru+.45*rz;
+      if(a.pattern==='diamond')h=ru===rz?0:1;
+      return point(u,v,a.depth-(edge?0:relief*(1-h)));
+    });
+    if(prev)for(let i=1;i<row.length;i++)
+      quad(prev[i-1],prev[i],row[i],row[i-1],a.pattern==='diamond'&&(i+r)%2===0);
+    if(!r)rim.push(...row);
+    else rim.push(row.at(-1));
+    if(r===vs.length-1)rim.push(...row.slice(0,-1).reverse());
+    prev=row;
   }
-  function quad(i,j,k,l,flip=false){
-    if(flip)faces.push([i,j,l],[j,k,l]);else faces.push([i,j,k],[k,l,i]);
-  }
-  for(let side=0;side<4;side++){
-    const next=(side+1)%4,[x0,y0]=a.outer[side],[x1,y1]=a.outer[next];
-    const L=side%2?a.d:a.w,dx=(x1-x0)/L,dy=(y1-y0)/L;
-    const {us,vs}=panelPlan(a,L);
-    let last;
-    for(let r=0;r<vs.length;r++){
-      const [z,rz]=vs[r],end=r===0||r===vs.length-1;
-      const row=us.map(([u,ru],c)=>{
-        if(!c||c===us.length-1){
-          const index=c?next:side;
-          return seams[index][r]??=point(...a.outer[index],z);
-        }
-        let raised=Math.max(ru,rz);
-        if(a.pattern==='bamboo')raised=.55*ru+.45*rz;
-        if(a.pattern==='diamond')raised=ru===rz?0:1;
-        const inset=end?0:relief*(1-raised);
-        return point(x0+dx*u-dy*inset,y0+dy*u+dx*inset,z);
-      });
-      if(last)for(let c=1;c<row.length;c++){
-        // Alternating diagonals connect the crests of the diamond folds.
-        const flip=a.pattern==='diamond' && (c+r)%2===0;
-        quad(last[c-1],last[c],row[c],row[c-1],flip);
-      }
-      if(end)(r===0?bottom:top).push(...row.slice(0,-1));
-      last=row;
-    }
-  }
-  // Use the rim vertices in perimeter order for the two caps.
-  const sx=(a.w-2*a.inset)/a.w,sy=(a.d-2*a.inset)/a.d;
-  const inside=bottom.map(i=>{
-    const x=(vertices[i][0]-(flat?a.w/2:a.x))*sx,y=(vertices[i][1]-(flat?a.d/2:a.y))*sy;
-    return [point(x,y,0),point(x,y,a.h)];
-  });
-  for(let i=0;i<bottom.length;i++){
-    const j=(i+1)%bottom.length,[lo,hi]=inside[i],[lo2,hi2]=inside[j];
-    quad(bottom[j],bottom[i],lo,lo2);
-    quad(top[i],top[j],hi2,hi);
-    quad(lo2,lo,hi,hi2);
+  for(let r=vs.length-2;r>0;r--)rim.push(r*us.length);
+  const back=rim.map(i=>point(us[i%us.length][0],vs[Math.floor(i/us.length)][0],0));
+  const center=point(a.w/2,a.h/2,0);
+  for(let i=0;i<rim.length;i++){
+    const j=(i+1)%rim.length;
+    quad(rim[j],rim[i],back[i],back[j]);
+    faces.push([center,back[j],back[i]]);
   }
   return {vertices,faces};
 }
@@ -526,14 +529,10 @@ function grilleLayout(W,H,opt,bar){
   }
   return rects.map(r=>r.map(n=>+n.toFixed(5)));
 }
-function grillePart(p,shade,i){
-  const axis=i%2?'side':'front',opt=p[axis]??latticeOptions();
+function grillePart(p,i){
+  const a=wallPart(p,i,0),opt=p[a.axis]??latticeOptions();
   if(opt.style==='none')return null;
-  const w=(i%2?shade.d:shade.w),h=shade.h,depth=2;
-  const [ux,uy]=[[1,0],[0,1],[-1,0],[0,-1]][i],distance=(i%2?shade.w:shade.d)/2+fit(p);
-  return {name:'grille-'+['front','right','back','left'][i],axis,ux,uy,w,h,depth,
-    x:uy*distance,y:-ux*distance,z:shade.z,tone:opt.tone<0?p.wood:opt.tone,
-    rects:grilleLayout(w,h,opt,p.bar)};
+  return {...a,tone:opt.tone<0?p.wood:opt.tone,rects:grilleLayout(a.w,a.h,opt,p.bar)};
 }
 function panelPoint(a,u,v,t){
   return [a.x+a.ux*(u-a.w/2)+a.uy*t,a.y+a.uy*(u-a.w/2)-a.ux*t,a.z+v];
@@ -572,20 +571,15 @@ function grilleMesh(a,flat){
   return {vertices,faces};
 }
 function assembly(p){
-  const {w,d,h,s,t,gap}=p;
-  const pattern=p.pattern??'plain',density=p.density??'normal';
-  const inset=t+(pattern==='plain'?0:relief);
-  const edge=s+joint.setback;
-  const parts=[part('base',0,0,0,w,d,s,s+joint.skirt),
-    part('crown',0,0,h-s,w,d,s,s+joint.skirt+1.5),
-    part('shade',0,0,s+gap,w-2*(edge+fit(p)),d-2*(edge+fit(p)),h-2*s-gap-fit(p),inset)];
-  Object.assign(parts[2],{pattern,density,inset});
+  const {w,d,h,s,gap}=p;
+  const parts=[part('base',0,0,0,w,d,s,s+joint.skirt),part('crown',0,0,h-s,w,d,s,s+joint.skirt+1.5)];
   for(const [turn,[a,b]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
     const post=part('post',a*((w-s)/2-joint.setback),b*((d-s)/2-joint.setback),s,s,s,h-2*s);
-    parts.push({...post,gap,turn});
+    parts.push({...post,gap,turn,channels:channels(p)});
   }
+  for(let i=0;i<4;i++)parts.push(wallPart(p,i,1));
   for(let i=0;i<4;i++){
-    const panel=grillePart(p,parts[2],i);
+    const panel=grillePart(p,i);
     if(panel)parts.push(panel);
   }
   if(p.mount!=='none')parts.push(adapter(p));
@@ -598,7 +592,7 @@ function mesh(p,flat=false){
   if(p.raised)return standMesh(p,flat);
   if(p.recess)return puckMesh(p,flat);
   if(p.rects)return grilleMesh(p,flat);
-  if(p.name==='shade'&&p.pattern!=='plain')return reliefMesh(p,flat);
+  if(p.wall)return wallMesh(p,flat);
   const n=p.outer.length, vertices=[],faces=[];
   for(const loop of [p.outer,p.inner])for(const z of [0,p.h])for(const [x,y] of loop)
     vertices.push(flat?(p.name==='post'?[z,x+p.w/2,y+p.d/2]:[x+p.w/2,y+p.d/2,z]):[x+p.x,y+p.y,z+p.z]);
@@ -637,7 +631,7 @@ function readSolid(bytes){
 }
 function cadMesh(files,a,flat=false){
   const key=a.name==='post'?'post'+a.turn:a.bore?'tray':a.name;
-  if(!files||a.rects||a.name==='shade')return mesh(a,flat);
+  if(!files||a.rects||a.wall)return mesh(a,flat);
   const m=readSolid(files[key]);
   if(flat)m.vertices=m.vertices.map(([x,y,z])=>{
     if(a.name==='post'){
@@ -691,34 +685,42 @@ function printList(model){
     const post=a.name==='post',plate=a.name.startsWith('adapter-');
     const id=a.rects?'grille-'+a.axis:a.name;
     if(list.some(row=>row.id===id))continue;
-    const label=plate?(a.raised?L('Raised tray','架高托座','架高托座','かさ上げトレイ','높임 트레이'):L('Light tray','燈座托板','灯座托板','照明トレイ','조명 트레이')):L({"base": "Base frame", "post": "Post", "shade": "Shade", "crown": "Crown", "grille-front": "Front/back grille", "grille-side": "Side grille"},{"base": "底框", "post": "角柱", "shade": "燈罩", "crown": "頂框", "grille-front": "前後格柵", "grille-side": "左右格柵"},{"base": "底框", "post": "角柱", "shade": "灯罩", "crown": "顶框", "grille-front": "前后格栅", "grille-side": "左右格栅"},{"base": "下枠", "post": "柱", "shade": "シェード", "crown": "上枠", "grille-front": "前後の格子", "grille-side": "左右の格子"},{"base": "하부 프레임", "post": "기둥", "shade": "갓", "crown": "상부 프레임", "grille-front": "앞뒤 격자", "grille-side": "좌우 격자"})[id];
+    const label=a.wall?L(['Front shade','Right shade','Back shade','Left shade'],['前罩片','右罩片','後罩片','左罩片'],['前罩片','右罩片','后罩片','左罩片'],['前面パネル','右パネル','背面パネル','左パネル'],['앞면 갓','오른쪽 갓','뒷면 갓','왼쪽 갓'])[['shade-front','shade-right','shade-back','shade-left'].indexOf(id)]:plate?(a.raised?L('Raised tray','架高托座','架高托座','かさ上げトレイ','높임 트레이'):L('Light tray','燈座托板','灯座托板','照明トレイ','조명 트레이')):L({"base": "Base frame", "post": "Post", "shade": "Shade", "crown": "Crown", "grille-front": "Front/back grille", "grille-side": "Side grille"},{"base": "底框", "post": "角柱", "shade": "燈罩", "crown": "頂框", "grille-front": "前後格柵", "grille-side": "左右格柵"},{"base": "底框", "post": "角柱", "shade": "灯罩", "crown": "顶框", "grille-front": "前后格栅", "grille-side": "左右格栅"},{"base": "下枠", "post": "柱", "shade": "シェード", "crown": "上枠", "grille-front": "前後の格子", "grille-side": "左右の格子"},{"base": "하부 프레임", "post": "기둥", "shade": "갓", "crown": "상부 프레임", "grille-front": "앞뒤 격자", "grille-side": "좌우 격자"})[id];
     const count=post?4:a.rects?2:1;
-    const sizes=post?[a.h+joint.seat*2,a.w+7,a.w+7]:a.rects?[a.w,a.h,a.depth]:[a.w,a.d,a.h];
-    const dims=sizes.map(v=>Math.round(v*10)/10).join(' × ');
+    const sizes=post?[a.h+joint.seat*2,a.w+7,a.w+7]:(a.rects||a.wall)?[a.w,a.h,a.depth]:[a.w,a.d,a.h];
+    const dims=sizes.map(v=>Math.round(v*100)/100).join(' × ');
     list.push({a,id,label,count,dims,sizes,filename:id+(count>1?'-print-'+count:'')+'.stl'});
   }
   return list;
 }
+const wallNote=L("Print the four shade panels separately, smooth side down. Use the matching dual-track posts.","前後左右四塊罩片分開印，平滑面貼打印板。配套使用新版雙槽角柱。","前后左右四块罩片分开打印，平滑面贴打印板。请配套使用新版双槽角柱。","前後左右の4枚は平滑面を下にして別々に印刷し、新しい二重溝の柱と組み合わせます。","앞뒤와 좌우 갓 네 장은 매끄러운 면이 아래로 가도록 따로 출력하고 새 이중 홈 기둥과 함께 사용하세요.");
 function assemblySteps(p){
   const list=[L('Stand the base frame with its sockets facing up. The centre stays open and holds no light.','底框槽口向上。底框中央留空，唔放燈座。','底框槽口向上。底框中央留空，不放灯座。','下枠をほぞ穴を上にして置きます。中央は空けたままで、照明は置きません。','하부 프레임을 홈이 위로 오게 놓습니다. 가운데는 비워 두며 조명을 놓지 않습니다.'),
     L('Push the short end of each post into the base, ledges facing inward and long guide slots facing up.','四支柱短端插入底框，承托角朝內，長滑槽朝上。','四支柱短端插入底框，承托角朝内，长滑槽朝上。','4 本の柱の短い端を下枠に差し込みます。受けは内向き、長い溝は上向きです。','기둥 네 개의 짧은 쪽을 하부 프레임에 끼웁니다. 받침턱은 안쪽, 긴 홈은 위쪽을 향하게 합니다.'),
-    L('Lower the shade from above onto the four corner ledges.','由上放入燈罩，落到四角承托位。','由上放入灯罩，落到四角承托位。','シェードを上から入れ、四隅の受けに載せます。','갓을 위에서 넣어 네 모서리 받침턱에 올립니다.')];
+    L("Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.","四塊罩片由上插入內槽，紋理向外。外槽留畀格柵。","四块罩片从上方插入内槽，纹理朝外。外槽留给格栅。","シェード4枚を模様が外側になるように内溝へ差し込みます。外溝は格子用です。","갓 네 장을 무늬가 바깥쪽을 향하도록 안쪽 홈에 끼우세요. 바깥쪽 홈은 격자용입니다.")];
   if(p.mount!=='none')list.push(L('Place the tray inside the shade so it rests on the four corner ledges. ','由罩內放入托板，坐喺罩底四個托角上。','由罩内放入托板，坐在罩底四个托角上。','シェードの内側からトレイを入れ、底の四隅の受けに載せます。','갓 안쪽으로 트레이를 넣어 네 모서리 받침턱에 올립니다. ')+(p.mount==='bambu'?L('Pocket facing up.','圓凹位朝上。','圆凹位朝上。','くぼみを上に向けます。','홈이 위를 향하게 합니다.'):raised(p)?L('Hollow side facing down.','中空面朝下。','中空面朝下。','中空側を下に向けます。','빈 쪽이 아래를 향하게 합니다.'):''));
   if([p.front,p.side].some(o=>o&&o.style!=='none'))list.push(L('Line each grille up with the post guides, then slide it down to the bottom.','先對準格柵兩邊嘅柱槽，再由上滑到底。','先对准格栅两边的柱槽，再由上滑到底。','格子を柱の溝に合わせ、上から下まで滑り込ませます。','격자를 기둥의 홈에 맞춘 뒤 위에서 끝까지 밀어 넣습니다.'));
   list.push(L('Fit the crown over the four posts with its sockets facing down. Reverse the steps to take it apart.','頂框槽口向下，對準四支柱合上。拆卸時反向操作。','顶框槽口向下，对准四支柱合上。拆卸时反向操作。','上枠をほぞ穴を下にして 4 本の柱にかぶせます。分解は逆の手順です。','상부 프레임을 홈이 아래로 오게 하여 네 기둥에 씌웁니다. 분해는 반대 순서로 합니다.'));
   return list;
 }
+const guideNote=L('Test the short dual-track post with the shade strip in the inner slot and the grille strip in the outer slot.',
+  '試印雙槽短柱，將罩片小樣插入內槽，格柵小樣插入外槽。','试印双槽短柱，将罩片小样插入内槽，格栅小样插入外槽。',
+  '短い柱の内溝にシェードの試験片、外溝に格子の試験片を差し込みます。','짧은 기둥의 안쪽 홈에 갓 시험편을, 바깥쪽 홈에 격자 시험편을 끼우세요.');
 function sampleZip(p,files){
   const s=p.s,b=s+4,c=2-fit(p);
   const block=boxesMesh([[0,0,0,b,b,s],[c,c,s-joint.seat,b-c,b-c,s,true]],(x,y,z)=>[x,y,z]);
   const stub=boxesMesh([[0,0,0,22,s,s]],(x,y,z)=>[x,y,z]);
-  return zip({'socket.stl':files?.socket??encodeStl(block),'short-post.stl':files?.stub??encodeStl(stub),
-    'README.txt':L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.','柱粗 '+(s)+' mm，槽深 4 mm，每邊鬆位 '+fit(p)+' mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。','柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.')});
+  const guide=postMesh({w:s,h:24,gap:4,channels:channels(p)},true);
+  const panel=wallMesh({...wallPart(p,0,1),w:24,h:20},true);
+  const strip=boxesMesh([[0,0,0,24,20,2]],(x,y,z)=>[x,y,z]);
+  return zip({'dual-track-post.stl':encodeStl(guide),'shade-strip.stl':encodeStl(panel),'grille-strip.stl':encodeStl(strip),
+    'socket.stl':files?.socket??encodeStl(block),'short-post.stl':files?.stub??encodeStl(stub),
+    'README.txt':guideNote+'\n'+L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.','柱粗 '+(s)+' mm，槽深 4 mm，每邊鬆位 '+fit(p)+' mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。','柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.')});
 }
 function exportParts(p,writePart=stl){
   const parts=assembly(p);
-  const screens={},guide=assemblySteps(p);
-  for(const a of parts.slice(7)){
+  const screens={},guide=[wallNote,...assemblySteps(p)];
+  for(const a of parts.slice(6)){
     if(!a.rects){screens[a.name+'.stl']=writePart(a);continue}
     const path='grille-'+a.axis+'-print-2.stl';
     if(screens[path])continue;
@@ -726,7 +728,7 @@ function exportParts(p,writePart=stl){
     guide.push(path+' × 2 / '+woods[a.tone][0]+' '+woods[a.tone][1]+' / '+latticeStyles[p[a.axis].style]);
   }
   if(parts.some(a=>a.rects))guide.push(L('Front = front and back, Side = left and right. Print each listed panel twice, flat. Slide into the post guides from above.','Front = 前後，Side = 左右。每款格柵平放印兩件，由上滑入柱槽。','Front = 前后，Side = 左右。每款格栅平放打印两件，由上滑入柱槽。','Front = 前後、Side = 左右。各格子を平置きで 2 枚印刷し、上から柱の溝に差し込みます。','Front = 앞뒤, Side = 좌우. 각 격자를 눕혀서 2장씩 출력하고 위에서 기둥 홈에 밀어 넣습니다.'));
-  return zip({...screens,'base.stl':writePart(parts[0]),'crown.stl':writePart(parts[1]),'shade.stl':writePart(parts[2]),'post-print-4.stl':writePart(parts[3]),
+  return zip({...screens,'base.stl':writePart(parts[0]),'crown.stl':writePart(parts[1]),'post-print-4.stl':writePart(parts[2]),
     'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')+'\n'+L('Print 4 posts, 2 of each grille and 1 of each remaining part. Print as oriented. Fit the posts with ledges facing inward. Lower the shade, then place its tray inside the shade on the corner ledges. Slide in the grilles and fit the crown with its sockets facing down. Lift the crown off to take it apart. Gravity fit only, so support the base when moving it. No electrical hardware is provided. For unpowered fit checks only. Not yet test printed.','柱印四支，格柵每款檔印兩件，其餘各一件，按原方向印。先插柱（承托向內、近底），放燈罩、由罩內放入托板、滑入格柵，最後頂框槽口向下合上。無鎖扣，移動時托底。只供無電試拼，未經實物測試。','柱打印四支，每款格栅文件打印两件，其余各一件，按原方向打印。先插柱（承托向内、靠近底部），放灯罩、由罩内放入托板、滑入格栅，最后顶框槽口向下合上。无锁扣，移动时托底。仅供无电试拼，未经实物测试。','柱は 4 本、格子は各 2 枚、その他は各 1 点をそのままの向きで印刷します。柱を受けが内向きになるよう差し込み、シェードを載せ、内側にトレイを入れ、格子を差し込み、最後に上枠をほぞ穴を下にしてかぶせます。ロックはないので移動時は底を支えてください。通電しない仮組み専用で、実物での試し刷りは未実施です。','기둥은 4개, 격자는 종류별로 2장, 나머지는 1개씩 방향 그대로 출력합니다. 받침턱이 안쪽을 향하게 기둥을 끼우고, 갓을 올린 뒤 갓 안쪽 받침턱에 트레이를 놓습니다. 격자를 밀어 넣고 상부 프레임을 홈이 아래로 오게 씌웁니다. 분해할 때는 상부 프레임을 들어 올립니다. 자체 무게로만 고정되므로 옮길 때는 바닥을 받쳐 주세요. 전기 부품은 포함되지 않습니다. 전원을 연결하지 않는 가조립 전용이며, 실물 시험 출력은 아직 하지 않았습니다.')+'\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
 }
 function export3mf(p,geometry=mesh){
@@ -735,7 +737,7 @@ function export3mf(p,geometry=mesh){
   const colors=[...woods,['Shade','#ffe2b0']];
   const materials='<basematerials id="20">'+colors.map(([name,color])=>'<base name="'+name+'" displaycolor="'+color.toUpperCase()+'"/>').join('')+'</basematerials>';
   const objects=parts.map((part,i)=>{
-    const color=part.name==='shade'?woods.length:(part.tone??p.wood??0);
+    const color=part.wall?woods.length:(part.tone??p.wood??0);
     const m=geometry(part);
     const points=m.vertices.map(v=>v.map(n=>+n.toFixed(5))).map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
     const tris=m.faces.map(f=>'<triangle v1="'+f[0]+'" v2="'+f[1]+'" v3="'+f[2]+'"/>').join('');
@@ -976,7 +978,7 @@ for(const value of [.05,.1,.15,.2,.25,.3,.35,.4])$('#fit').add(new Option(value+
 $('#fit').onchange=()=>{p.fit=Number($('#fit').value);update()};
 function buildInfo(){
   $('#fit').value=fit(p);
-  $('#fitNote').textContent=L("The fit coupon is one corner socket and a short post with " + fit(p) + " mm of clearance per side. The lantern is held by its joints and its own weight with no locks, so support the base when moving it. Not yet test printed. For unpowered fit checks only.",
+  $('#fitNote').textContent=L("The fit kit includes a corner socket and a short post with " + fit(p) + " mm of clearance per side. The lantern is held by its joints and its own weight with no locks, so support the base when moving it. Not yet test printed. For unpowered fit checks only.",
     "試插小樣包括一個角槽同短柱，預留每邊 " + fit(p) + " mm。全套靠插槽同自重定位，無鎖扣，移動要托底。未經實物試印，只供無電試拼。",
     "试插小样包括一个角槽和短柱，每边预留 " + fit(p) + " mm。整套靠插槽和自重定位，无锁扣，移动时要托底。未经实物试印，仅供无电试拼。",
     "はめ合い試験片は角のほぞ穴 1 つと短い柱で、片側 " + fit(p) + " mm のすき間があります。全体は差し込みと自重だけで固定され、ロックはありません。移動時は底を支えてください。実物での試し刷りは未実施で、通電しない仮組み専用です。",
@@ -984,6 +986,7 @@ function buildInfo(){
   const error=validate(p);
   const rows=error?[]:printList(assembly(p));
   $('#pieceCount').textContent=error?L('Adjust the size','請調整尺寸','请调整尺寸','サイズを調整してください','크기를 조정하세요'):rows.reduce((n,r)=>n+r.count,0)+L(' parts',' 件組裝',' 件组装',' 点','개 부품');
+  $('#wallNote').textContent=wallNote+' '+guideNote;
   $('#partNote').textContent=L('Open Build for part counts and orientations. The 3MF is an assembly reference, so slice the separate STL parts. Preview hardware is not exported.','按「拆裝打印」睇件數同方向。3MF 係組裝參考，切片請用分件 STL。燈座示意唔會匯出。','点「拆装打印」查看件数和方向。3MF 是组装参考，切片请用分件 STL。灯座示意不会导出。','「組立」で点数と向きを確認できます。3MF は組立の参考用なので、スライスには個別の STL を使ってください。器具のプレビューは書き出されません。','「조립」에서 부품 수와 방향을 확인하세요. 3MF는 조립 참고용이므로 슬라이스에는 개별 STL을 사용하세요. 미리보기 부품은 내보내지 않습니다.');
   const container=$('#inventory');container.innerHTML='';
   for(const row of rows){
@@ -1008,11 +1011,10 @@ function layoutPreview(model,W,H){
     if(scale<=0)continue;
     ctx.save();ctx.translate(x+cw/2-w*scale/2,y+(ch-(narrow?14:23)+d*scale)/2);
     ctx.scale(scale,-scale);
-    ctx.fillStyle=row.a.name==='shade'?'#ffe1a6':'#d0a475';
-    if(row.a.name==='shade'){
+    ctx.fillStyle=row.a.wall?'#ffe1a6':'#d0a475';
+    if(row.a.wall){
       ctx.fillRect(0,0,w,d);ctx.fillStyle='#574337';
-      const b=Math.max(row.a.inset,1.5/scale);
-      ctx.fillRect(b,b,w-2*b,d-2*b);
+      if(row.a.pattern!=='plain')paintPattern(row.a,w);
     }else{
       const m=mesh(row.a,true);
       ctx.beginPath();
@@ -1043,22 +1045,27 @@ function render(){
   const base=view==='base',split=view==='parts',s=p.s,small=H<530;
   const model=assembly(validate(p)?{...p,gap:Math.min(p.gap,p.h-2*s-24),mount:'none'}:p);
   if(view==='layout'){layoutPreview(validate(p)?[]:model,W,H);return}
-  const [bottom,top,shade]=model,posts=model.slice(3,7),grilles=model.filter(a=>a.rects);
+  const [bottom,top]=model,posts=model.slice(2,6),grilles=model.filter(a=>a.rects);
+  const walls=model.filter(a=>a.wall),shade=walls[0];
   const insert=model.find(a=>a.name.startsWith('adapter-'));
   const fixture=view==='fixture',spec=holders[p.mount];
   if(insert&&base)insert.z=0;
-  const panelOffset=split?Math.max(p.w,p.d)*.20:0;
+  const panelOffset=split?Math.max(p.w,p.d)*.43:0;
+  if(split)for(const a of walls){
+    a.x+=a.uy*panelOffset*.48;a.y-=a.ux*panelOffset*.48;
+    a.z+=panelOffset*.85;
+  }
   for(const a of grilles){
-    a.x+=a.uy*panelOffset;a.y-=a.ux*panelOffset;a.z+=panelOffset*1.925;
+    a.x+=a.uy*panelOffset;a.y-=a.ux*panelOffset;a.z+=panelOffset*.85;
   }
   const spread=split?Math.max(p.w,p.d)*.22:0;
   if(split){
     if(insert)insert.z+=spread*.7;
-    top.z+=spread*2.4;shade.z+=spread*1.75;
+    top.z+=spread*2.4;
     for(const a of posts){a.x+=Math.sign(a.x)*spread;a.y+=Math.sign(a.y)*spread;a.z+=spread*.6}
   }
   const C=Math.cos(yaw),S=Math.sin(yaw),E=Math.cos(pitch),T=Math.sin(pitch);
-  const w=p.w+2*spread,d=p.d+2*spread,h=base?(insert?.h||s):p.h+spread*2.4;
+  const w=p.w+2*panelOffset,d=p.d+2*panelOffset,h=base?(insert?.h||s):p.h+spread*2.4;
   const width=Math.abs(C)*w+Math.abs(S)*d,depth=Math.abs(S)*w+Math.abs(C)*d;
   const zoom=Math.min(W*.79/width,H*(small?.66:.695)/(h*E+depth*T),Math.min(H,W)*.0065+3.5);
   const cx=W/2,cy=H*(small?.515:.49),floor=cy+zoom*h*E/2;
@@ -1082,7 +1089,7 @@ function render(){
     glow(...center,width*zoom*.88,(shade.h*E+depth*T)*zoom*.82,'#ffbb5960');
   }
   function paintPart(a){
-    const paper=a.name==='shade',post=a.name==='post';
+    const post=a.name==='post';
     const map=(loop,z)=>loop.map(([x,y])=>project(x+a.x,y+a.y,z+a.z));
     const outer=a.raised?a.outer.filter((_,i)=>i%32===1||i%32===31):rectangle(a.w,a.d);
     const inner=a.inner;
@@ -1098,30 +1105,18 @@ function render(){
         const A=hi[i],B=hi[j],D=lo[i];
         ctx.save();ctx.transform((B[0]-A[0])/length,(B[1]-A[1])/length,(D[0]-A[0])/a.h,(D[1]-A[1])/a.h,A[0],A[1]);
         function fill(style){ctx.fillStyle=style;ctx.fillRect(0,0,length,a.h)}
-        if(paper){
-          fill(gradient(ctx.createLinearGradient(0,0,0,a.h),lit?
-          [[0,'#bb8860'],[.085,'#efd0a7'],[.4,'#ffedca'],[.75,'#fff4db'],[.98,'#ffdbac'],[1,'#c28f63']]:
-          [[0,'#99856e'],[.12,'#d0bd9f'],[.9,'#ddcaae'],[1,'#b49b80']]));
-          fill(gradient(ctx.createLinearGradient(0,0,length,0),[[0,'#73361555'],[.18,'#984f2208'],[.6,'#fff5da44'],[.92,'#9a501310'],[1,'#83452242']]));
-          if(!inside&&!fixture)paintPattern(a,length);
-          else if(!fixture&&a.pattern==='bamboo')fill('#eda14566');
-          if(i%2)fill('#9a47121f');
-          if(inside)fill(lit?'#ffc36a4a':'#3e2f2444');
-          if(lit)fill('rgba(101,50,24,'+Math.max(0,(p.t-1)*.14)+')');
-        }else{
-          fill(tint);
-          if(inside)fill(lit?'#feac5a40':'#22181242');
-          else fill(i%2?'#210f0644':'#ffc07812');
-          if(post){
-            fill(gradient(ctx.createLinearGradient(0,0,0,a.h),[[0,'#1a080768'],[.61,'#0000'],[.82,lit?'#f99c4338':'#0000'],[1,'#1a080738']]));
-            ctx.drawImage(tex.wood,0,0,Math.min(length*7,512),512,0,0,length,a.h);
-          }else if(!a.raised&&(!a.bore||!inside)){
-            ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
-            ctx.drawImage(tex.wood,0,0,Math.min(a.h*7,512),512,0,0,a.h,length);ctx.restore();
-          }
-          ctx.fillStyle='#ffdda630';ctx.fillRect(0,0,.42,a.h);ctx.fillRect(0,0,length,.35);
-          ctx.fillStyle='#1e0f0936';ctx.fillRect(length-.4,0,.4,a.h);ctx.fillRect(0,a.h-.35,length,.35);
+        fill(tint);
+        if(inside)fill(lit?'#feac5a40':'#22181242');
+        else fill(i%2?'#210f0644':'#ffc07812');
+        if(post){
+          fill(gradient(ctx.createLinearGradient(0,0,0,a.h),[[0,'#1a080768'],[.61,'#0000'],[.82,lit?'#f99c4338':'#0000'],[1,'#1a080738']]));
+          ctx.drawImage(tex.wood,0,0,Math.min(length*7,512),512,0,0,length,a.h);
+        }else if(!a.raised&&(!a.bore||!inside)){
+          ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
+          ctx.drawImage(tex.wood,0,0,Math.min(a.h*7,512),512,0,0,a.h,length);ctx.restore();
         }
+        ctx.fillStyle='#ffdda630';ctx.fillRect(0,0,.42,a.h);ctx.fillRect(0,0,length,.35);
+        ctx.fillStyle='#1e0f0936';ctx.fillRect(length-.4,0,.4,a.h);ctx.fillRect(0,a.h-.35,length,.35);
         ctx.restore();
       }
     }
@@ -1129,7 +1124,7 @@ function render(){
     side(outer,false);
     if(T>.00001){
       ctx.save();ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.clip('evenodd');
-      ctx.fillStyle=paper?'#ffe5bc':tint;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
       ctx.fillStyle=lit&&a.name==='base'?'#ffc07855':'#ffd6a32d';ctx.fillRect(0,0,W,H);
       ctx.globalAlpha=.64;ctx.fillStyle=ctx.createPattern(tex.wood,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
       ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.lineWidth=.65;ctx.strokeStyle='#ffe5b954';ctx.stroke();
@@ -1222,8 +1217,33 @@ function render(){
     const i=-Math.sign(a.x),j=-Math.sign(a.y);
     paintPart(a);
     paintPart(part('ledge',a.x+i*3.5,a.y+j*3.5,a.z+a.gap-joint.ledge,s+7,s+7,joint.ledge));
-    paintPart(part('guide',a.x+i*(s+joint.lip)/2,a.y-j*(1+fit(a)/2),a.z+a.gap,joint.lip,s-2-fit(a),a.h-a.gap));
-    paintPart(part('guide',a.x-i*(1+fit(a)/2),a.y+j*(s+joint.lip)/2,a.z+a.gap,s-2-fit(a),joint.lip,a.h-a.gap));
+    const extra=joint.extension;
+    paintPart(part('guide',a.x+i*extra/2,a.y+j*extra/2,a.z+a.gap,s+extra,s+extra,a.h-a.gap));
+  }
+  function paintWall(a){
+    const facing=a.uy*S+a.ux*C;
+    if(!split&&!fixture&&facing<=0)return;
+    const face=facing>=0?a.depth:0;
+    const map=(u,v,t)=>project(...panelPoint(a,u,v,t));
+    const A=map(0,a.h,face),B=map(1,a.h,face),D=map(0,a.h-1,face);
+    ctx.save();
+    if(fixture)ctx.globalAlpha=.12;
+    ctx.fillStyle='#c49968';ctx.beginPath();
+    trace([map(0,a.h,0),map(a.w,a.h,0),map(a.w,a.h,a.depth),map(0,a.h,a.depth)]);ctx.fill();
+    const edge=(a.ux*S-a.uy*C)>0?a.w:0;
+    ctx.beginPath();trace([map(edge,0,0),map(edge,a.h,0),map(edge,a.h,a.depth),map(edge,0,a.depth)]);ctx.fill();
+    if(Math.abs(facing)>.0001){
+      ctx.transform(B[0]-A[0],B[1]-A[1],D[0]-A[0],D[1]-A[1],A[0],A[1]);
+      ctx.fillStyle=gradient(ctx.createLinearGradient(0,0,0,a.h),lit?
+        [[0,'#bb8860'],[.085,'#efd0a7'],[.4,'#ffedca'],[.75,'#fff4db'],[.98,'#ffdbac'],[1,'#c28f63']]:
+        [[0,'#99856e'],[.12,'#d0bd9f'],[.9,'#ddcaae'],[1,'#b49b80']]);
+      ctx.fillRect(0,0,a.w,a.h);
+      if(facing>0&&!fixture)paintPattern(a,a.w);
+      ctx.fillStyle='rgba(101,50,24,'+((a.uy?.1:0)+Math.max(0,(p.t-1)*.14))+')';
+      ctx.fillRect(0,0,a.w,a.h);
+      if(fixture){ctx.globalAlpha=.8;ctx.strokeStyle='#fff1ce';ctx.setLineDash([5,4]);ctx.strokeRect(0,0,a.w,a.h)}
+    }
+    ctx.restore();
   }
   if(!base){
     const rank=a=>a.x*S-a.y*C;
@@ -1232,14 +1252,7 @@ function render(){
     tray();
     if(fixture||split)hardware();
     if(split)grilles.filter(a=>a.uy*S+a.ux*C<0).forEach(paintGrille);
-    if(fixture){
-      ctx.save();ctx.globalAlpha=.055;paintPart(shade);ctx.restore();
-      ctx.save();ctx.strokeStyle='#fff1cecf';ctx.lineWidth=1.4;ctx.setLineDash([5,4]);
-      for(const z of [shade.z,shade.z+shade.h]){
-        ctx.beginPath();trace(shade.outer.map(([x,y])=>project(x,y,z)));ctx.stroke();
-      }
-      ctx.restore();
-    }else paintPart(shade);
+    walls.slice().sort((a,b)=>rank(a)-rank(b)).forEach(paintWall);
     if(!fixture)grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
     sorted.filter(a=>rank(a)>=0).forEach(pillar);
     paintPart(top);
@@ -1498,7 +1511,7 @@ function exportButtons(){
 }
 function cadJob(parts,mode){
   return new Promise((resolve,reject)=>{
-    const w=new Worker('./andon-cad.mjs',{type:'module'});
+    const w=new Worker('./andon-cad.mjs?v=panels1',{type:'module'});
     const stop=()=>{clearTimeout(timer);w.terminate()};
     const timer=setTimeout(()=>{stop();reject(Error('CAD timeout'))},45000);
     w.onmessage=({data})=>{stop();data.error?reject(Error(data.error)):resolve(data.files)};
@@ -1511,7 +1524,7 @@ async function download(mode,row){
   // Freeze settings so the filename and model always refer to the same revision.
   const design=JSON.parse(JSON.stringify(p)),gap=fit(design),fitText=$('#fitNote').textContent;
   const key='-fit-'+gap+'mm';
-  const shadeOnly=row&&(row.a.rects||row.a.name==='shade');
+  const shadeOnly=row&&(row.a.rects||row.a.wall);
   const useCad=!offline&&!shadeOnly;
   exporting=true;exportButtons();
   statusLine.textContent=useCad?'Sculta · '+L('Building…','建模中…','建模中…','生成中…','생성 중…'):'…';
@@ -1523,14 +1536,14 @@ async function download(mode,row){
     }
     const flat=a=>encodeStl(cadMesh(files,a,true));
     if(mode==='coupon'){
-      saveFile(sampleZip(design,files),'andon-post-'+design.s+'mm'+key+'.zip');
+      saveFile(sampleZip(design,files),'andon-4panel-post-'+design.s+'mm-wall-'+channels(design).depth.toFixed(1)+'mm'+key+'.zip');
     }else if(row){
-      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),row.filename.replace('.stl',key+'.stl'));
+      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),'4panel-'+channels(design).depth.toFixed(1)+'mm-'+row.filename.replace('.stl',key+'.stl'));
     }else{
       const {front,side,wood,pattern,density,w,d,h,mount,bore,bar}=design;
       const lattice=[front,side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?wood:o.tone)).join('-');
       const prefix=lattice==='none-none'?'':lattice+'-'+bar+'mm-';
-      const name='andon-'+prefix+pattern+'-'+(pattern==='plain'?'':density+'-')+[w,d,h].join('x')+'-'+mount+(bore?'-'+bore:'')+key;
+      const name='andon-4panel-'+channels(design).depth.toFixed(1)+'mm-'+prefix+pattern+'-'+(pattern==='plain'?'':density+'-')+[w,d,h].join('x')+'-'+mount+(bore?'-'+bore:'')+key;
       if(mode==='cad'){
         saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText}),name+'-sculta.zip');
       }else if(mode==='3mf'){
