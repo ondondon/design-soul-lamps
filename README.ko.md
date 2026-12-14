@@ -153,11 +153,15 @@
 
 | 트레이 | 형태 | 기본 구멍 | 참고 제품 |
 |---|---|---|---|
-| **Bambu LED** | 평평한 트레이. 깊이 1.4 mm 홈, 바닥 1.6 mm | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001) (공식 표기 Ø59 × 18 mm) |
+| **Bambu LED** | 4발 고정 링 | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
 | **E27** | 지지대 네 개가 달린 원형 받침, 두께 3 mm | Ø40.5 mm | [Creative Cables E27 더블 링 소켓](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **E14** | 지지대 네 개가 달린 원형 받침, 두께 3 mm | Ø29.5 mm | [Creative Cables E14 더블 링 소켓](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **사용자 지정 구멍** | 원하는 지름의 둥근 구멍 | 8~200 mm | 직접 측정 |
 | **없음** | 바닥 없음, 트레이 없음 | 해당 없음 | 해당 없음 |
+
+**[4발 고정 링](https://ondondon.github.io/design-soul-lamps/?lang=ko#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+제조사 CAD의 원판은 Ø59.6 × 8 mm입니다. 한쪽 여유가 0.1 mm이면 클립 안쪽 폭은 59.8 mm입니다. 외경과 바닥부터 테두리까지 높이를 재세요. 일반 모드로 클립이 위로 향하게 시험 링을 출력하세요. 전원을 분리하고 선을 클립 사이에 놓으세요. 빡빡하면 중단하세요. 시험 링과 트레이는 겹치지 않습니다.
 
 - 구멍 지름은 임시 값입니다. 출력 전에 가지고 있는 부품을 직접 재어 보세요.
 - E27과 E14는 전구 높이를 입력할 수 있습니다. 전구가 갓 위쪽을 넘으면 경고가 표시되고 내보내기가 중단됩니다. 이 검사는 2 mm의 기하학적 여유만 확인하며, 방열이나 안전 거리를 뜻하지 않습니다.
@@ -176,7 +180,7 @@
 | 윗덮개 | 1 | 매끄러운 면 아래로, 일반 모드 |
 | 앞뒤 격자 | 2 | 눕혀서 |
 | 좌우 격자 | 2 | 눕혀서 |
-| Bambu LED 트레이 | 1 | 홈이 위로 |
+| Bambu LED 트레이 | 1 | 클립이 위로 |
 | E27/E14 트레이 | 1 | 뒤집어서 |
 
 격자와 트레이는 선택한 경우에만 내보냅니다. STL에는 색 정보가 없으므로 ZIP 안의 설명에 따라 필라멘트를 고르세요.
@@ -208,7 +212,7 @@
 | **개별 STL** | 「조립」에서 부품별로 내려받기 |
 | **끼움 시험편** | 짧은 기둥과 모서리 홈. 공차 확인용 |
 
-파일 이름에는 무늬, 밀도, 크기, 트레이가 들어갑니다. 예: `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. 3MF 색 처리 방식은 슬라이서마다 다르므로 필라멘트 지정을 확인하세요.
+파일 이름에는 무늬, 밀도, 크기, 트레이가 들어갑니다. 예: `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`. 3MF 색 처리 방식은 슬라이서마다 다르므로 필라멘트 지정을 확인하세요.
 
 ## 자주 묻는 질문
 
@@ -236,7 +240,7 @@ node web/test.mjs                # 형상 및 내보내기 검사 (Node 20 이�
 node web/test.mjs exports/andon  # 확인용 샘플 압축 파일도 출력
 ```
 
-테스트는 치수·트레이 25건, 갓 128건, 격자 부품 336건을 다루며 push와 pull request마다 자동으로 실행됩니다. (Sculta × 26, 갓 출력과 윗덮개 × 64)
+테스트는 치수·트레이 24건, 갓 128건, 격자 부품 336건을 다루며 push와 pull request마다 자동으로 실행됩니다. (Sculta × 25, MH001 × 54, 갓 출력과 윗덮개 × 64)
 
 지금 가장 도움이 되는 기여는 시험 출력 결과와 부품 실측값입니다. [기여 가이드](CONTRIBUTING.md)와 시험 출력 이슈 템플릿을 참고하세요.
 

@@ -1733,9 +1733,9 @@ function render(){
     for(let k=0;k<steps;k++)layer(a.depth-t+(2*t-a.depth)*k/steps,false);
     layer(t,true);
   }
-  if(!(base&&insert))paintPart(bottom);
+  if(!focus&&!(base&&insert))paintPart(bottom);
   // Four upward-facing pockets in the base.
-  if(!(base&&insert))for(const post of posts){
+  if(!focus&&!(base&&insert))for(const post of posts){
     const x=Math.sign(post.x)*((p.w-s)/2-joint.setback),y=Math.sign(post.y)*((p.d-s)/2-joint.setback);
     ctx.beginPath();trace(rectangle(s+2*fit(p),s+2*fit(p)).map(([u,v])=>project(u+x,v+y,s)));
     ctx.fillStyle='#261910';ctx.fill();

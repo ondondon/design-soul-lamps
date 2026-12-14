@@ -153,11 +153,15 @@
 
 | 托板 | 设计 | 默认开孔 | 参考配件 |
 |---|---|---|---|
-| **Bambu LED** | 平托板，凹位深 1.4 mm，保留 1.6 mm 封底 | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001)，官方标注 Ø59 × 18 mm |
+| **Bambu LED** | 四爪托环 | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
 | **E27** | 架高四臂圆座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 双环灯座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **E14** | 架高四臂圆座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 双环灯座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **自定义圆孔** | 自行输入孔径 | 8 至 200 mm | 自行测量 |
 | **无接口** | 通底，无托板 | 不适用 | 不适用 |
+
+**[四爪托环](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+厂商 CAD 中的灯盘尺寸为 Ø59.6 × 8 mm，每边间隙 0.1 mm，爪内距为 59.8 mm。请先测量实物外径和底面到外缘顶部的高度。试环用普通模式平放打印，四爪朝上。断电试装，电线放在两爪之间，过紧时停止。试环和托座分开使用。
 
 - 孔径是暂定值，打印前请测量手上的配件。
 - E27、E14 可以输入灯泡露高，超出罩顶会提示并暂停导出。检查只预留 2 mm 几何余量，不代表散热或安全距离。
@@ -176,7 +180,7 @@
 | 透光顶片 | 1 | 平滑面朝下，普通模式 |
 | 前后格栅 | 2 | 平放 |
 | 左右格栅 | 2 | 平放 |
-| Bambu LED 托板 | 1 | 凹位朝上 |
+| Bambu LED 托板 | 1 | 四爪朝上 |
 | E27／E14 托板 | 1 | 倒置 |
 
 格栅和托板只有在选用时才会导出。STL 没有颜色，请按压缩包里的说明选择线材。
@@ -208,7 +212,7 @@
 | **逐件 STL** | 在「拆装打印」逐件下载 |
 | **试插小样** | 短柱和角槽，用来测试松紧 |
 
-文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
+文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
 
 ## 常见问题
 
@@ -236,7 +240,7 @@ node web/test.mjs                # 几何及导出检查，需 Node 20 或以上
 node web/test.mjs exports/andon  # 另外输出样本压缩包
 ```
 
-测试涵盖 25 组尺寸及灯座、128 组罩壁和 336 件格栅，每次 push 和 pull request 都会自动运行。 (Sculta × 26, 罩壁打印和顶片 × 64)
+测试涵盖 24 组尺寸及灯座、128 组罩壁和 336 件格栅，每次 push 和 pull request 都会自动运行。 (Sculta × 25, MH001 × 54, 罩壁打印和顶片 × 64)
 
 目前最需要的贡献是试印结果和配件实测尺寸，详见[贡献指南](CONTRIBUTING.md)和试印反馈模板。
 

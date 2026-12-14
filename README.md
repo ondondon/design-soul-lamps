@@ -153,11 +153,15 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 
 | Tray | Design | Default opening | Reference hardware |
 |---|---|---|---|
-| **Bambu LED** | Flat tray with a blind pocket, 1.4 mm deep over a 1.6 mm floor | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001), listed as Ø59 × 18 mm |
+| **Bambu LED** | Four-claw ring | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
 | **E27** | Raised four-arm seat, 3 mm plate | Ø40.5 mm | [Creative Cables E27 double-ring kit](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **E14** | Raised four-arm seat, 3 mm plate | Ø29.5 mm | [Creative Cables E14 double-ring kit](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **Custom** | Round opening of your own size | 8 to 200 mm | Your own measurement |
 | **None** | Open base, no tray | n/a | n/a |
+
+**[Four-claw ring](https://ondondon.github.io/design-soul-lamps/?lang=en#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+The MH001 disc measures Ø59.6 × 8 mm in the manufacturer’s CAD. At 0.1 mm clearance per side the claws span 59.8 mm. Measure your disc and rim height first. Print the test ring flat, claws up, in normal mode. Try it without power, with the cable between two claws. Stop if it binds. Remove the test ring before fitting the four-arm tray.
 
 - Opening sizes are provisional. Measure your own hardware before printing.
 - For E27 and E14, enter the bulb height. The designer warns and pauses the export when the bulb would pass the top of the shade. That check allows a 2 mm geometric margin. It is not a heat or safety clearance.
@@ -176,7 +180,7 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | Top diffuser | 1 | Smooth side down, normal mode |
 | Lattice panel, front/back | 2 | Flat |
 | Lattice panel, left/right | 2 | Flat |
-| Bambu LED tray | 1 | Pocket facing up |
+| Bambu LED tray | 1 | Claws up |
 | E27 or E14 tray | 1 | Upside down |
 
 Lattice panels and the tray are only included when selected. STL files carry no colour, so follow the filament list inside the ZIP.
@@ -208,7 +212,7 @@ Reverse the steps to take it apart. The lantern is held by its own weight and ha
 | **Single STL parts** | Download part by part from Build |
 | **Fit coupon** | Short post and corner socket for a tolerance test |
 
-File names record the texture, spacing, size and tray, for example `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
+File names record the texture, spacing, size and tray, for example `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
 
 ## FAQ
 
@@ -236,7 +240,7 @@ node web/test.mjs                # geometry and export checks, Node 20 or newer
 node web/test.mjs exports/andon  # also write sample archives for inspection
 ```
 
-The suite covers 25 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request. (Sculta × 26, Shade printing and top × 64)
+The suite covers 24 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request. (Sculta × 25, MH001 × 54, Shade printing and top × 64)
 
 ```
 docs/index.html   designer, geometry, exporters and the nine interface languages

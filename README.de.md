@@ -62,10 +62,14 @@ Für die vier Platten stehen Bambus, Shoji, Rauten, Rillen, Rippen und eine glat
 
 Drucke alle übrigen Teile im Normalmodus. Runde Halter gibt es für [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=de#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?lang=de#e27) und [E14](https://ondondon.github.io/design-soul-lamps/?lang=de#e14). Die frei wählbare Öffnung sitzt weiterhin in einer rechteckigen Platte. Elektrische Teile dienen nur der Vorschau.
 
+**[Vierkrallenring](https://ondondon.github.io/design-soul-lamps/?lang=de#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+Die Scheibe im CAD misst Ø59,6 × 8 mm. Bei 0,1 mm Spiel je Seite beträgt das Innenmaß 59,8 mm, die mittlere Öffnung Ø51,6 mm. Durchmesser und Randhöhe nachmessen. Testring separat im Normalmodus mit Krallen nach oben drucken. Stromlos mit dem Kabel zwischen zwei Krallen testen. Bei Widerstand stoppen.
+
 ## Passprobe und Aufbau
 
 1. Teste unter [Aufbau](https://ondondon.github.io/design-soul-lamps/?lang=de#build) den 9-mm-Pfosten in der 9,2-mm-Aufnahme. Das Spiel beträgt standardmäßig 0,1 mm je Seite und ist von 0,05 bis 0,4 mm einstellbar.
-2. Drucke Bodenrahmen, vier Pfosten, den umgedrehten Deckrahmen und den Schirm. Drucke jedes gewählte Gitter zweimal. Die LED-Vertiefung zeigt nach oben. Erhöhte Halter umgedreht drucken.
+2. Drucke Bodenrahmen, vier Pfosten, den umgedrehten Deckrahmen und den Schirm. Drucke jedes gewählte Gitter zweimal. Die LED-Krallen zeigen nach oben. Erhöhte Halter umgedreht drucken.
 3. Stecke die Pfosten mit den Auflagen nach innen in den Bodenrahmen. Schiebe die Platten ein oder setze den ganzen Schirm zwischen die Pfosten. Lege den Halter auf die vier Auflagen, schiebe die Gitter ein und setze den Deckrahmen und gegebenenfalls den Deckel auf. Stütze beim Tragen den Boden.
 
 ## Dateien und Mitwirkende

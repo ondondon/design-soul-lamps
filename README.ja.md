@@ -153,11 +153,15 @@
 
 | トレイ | 形状 | 既定の穴 | 参考にした製品 |
 |---|---|---|---|
-| **Bambu LED** | 平らなトレイ。深さ 1.4 mm のくぼみと 1.6 mm の底 | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001)（公式表記 Ø59 × 18 mm） |
+| **Bambu LED** | 四つ爪リング | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
 | **E27** | 4本のアーム付き丸台座。板厚 3 mm | Ø40.5 mm | [Creative Cables E27 ダブルリングソケット](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **E14** | 4本のアーム付き丸台座。板厚 3 mm | Ø29.5 mm | [Creative Cables E14 ダブルリングソケット](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **カスタム丸穴** | 任意の直径の丸穴 | 8〜200 mm | ご自身で採寸 |
 | **なし** | 底なし、トレイなし | 該当なし | 該当なし |
+
+**[四つ爪リング](https://ondondon.github.io/design-soul-lamps/?lang=ja#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+メーカーの CAD 上の円盤は Ø59.6 × 8 mm。片側 0.1 mm のすき間で、爪の内寸は 59.8 mm です。外径と底面から縁までの高さを実測し、通常モードで爪を上にしてリングを試し刷りしてください。通電せず、コードは爪の間に通します。きつければ中止してください。試作リングとトレイは重ねません。
 
 - 穴径は暫定値です。印刷前にお手持ちの器具を測ってください。
 - E27 と E14 では電球の高さを入力できます。電球がシェードの上端を超える場合は警告が表示され、書き出しが止まります。このチェックは 2 mm の幾何学的な余裕を見ているだけで、放熱や安全上の距離を示すものではありません。
@@ -176,7 +180,7 @@
 | 天板 | 1 | 平滑面を下に、通常モード |
 | 前後の格子 | 2 | 平置き |
 | 左右の格子 | 2 | 平置き |
-| Bambu LED トレイ | 1 | くぼみを上 |
+| Bambu LED トレイ | 1 | 爪を上に |
 | E27／E14 トレイ | 1 | 逆さ |
 
 格子とトレイは、選択した場合のみ書き出されます。STL には色情報がないため、ZIP 内の説明に従ってフィラメントを選んでください。
@@ -208,7 +212,7 @@
 | **個別 STL** | 「組立」から部品ごとにダウンロード |
 | **はめ合い試験片** | 短い柱と角のほぞ穴。公差の確認用 |
 
-ファイル名には模様、密度、サイズ、トレイが入ります。例：`andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。3MF の色の扱いはスライサーによって異なるため、フィラメントの割り当てを確認してください。
+ファイル名には模様、密度、サイズ、トレイが入ります。例：`andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`。3MF の色の扱いはスライサーによって異なるため、フィラメントの割り当てを確認してください。
 
 ## よくある質問
 
@@ -236,7 +240,7 @@ node web/test.mjs                # 形状と書き出しのチェック（Node 2
 node web/test.mjs exports/andon  # 確認用のサンプルアーカイブも出力
 ```
 
-テストは寸法とトレイ 25 件、シェード 128 件、格子部品 336 件を対象とし、push と pull request のたびに自動実行されます。 (Sculta × 26, シェードの印刷と天板 × 64)
+テストは寸法とトレイ 24 件、シェード 128 件、格子部品 336 件を対象とし、push と pull request のたびに自動実行されます。 (Sculta × 25, MH001 × 54, シェードの印刷と天板 × 64)
 
 いま最も役立つ貢献は、試し刷りの結果と器具の実測値です。[コントリビュートガイド](CONTRIBUTING.md)と試し刷り報告用の Issue テンプレートをご覧ください。
 

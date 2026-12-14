@@ -153,11 +153,15 @@
 
 | 托板 | 設計 | 預設開孔 | 參考配件 |
 |---|---|---|---|
-| **Bambu LED** | 平托板，凹位深 1.4 mm，保留 1.6 mm 密底 | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001)，官方列出 Ø59 × 18 mm |
+| **Bambu LED** | 四爪托環 | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
 | **E27** | 架高四臂圓座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 雙環燈座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **E14** | 架高四臂圓座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 雙環燈座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **自訂圓孔** | 自行輸入孔徑 | 8 至 200 mm | 自行量度 |
 | **無接口** | 通底，無托板 | 不適用 | 不適用 |
+
+**[四爪托環](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+廠方 CAD 的燈盤尺寸為 Ø59.6 × 8 mm，每邊間隙 0.1 mm，爪內距為 59.8 mm。請先量度實物外徑和底面至外緣頂部的高度。試環以普通模式平放打印，四爪朝上。請斷電試拼，電線置於兩爪之間，過緊時停止。試環與托座分開使用。
 
 - 孔徑是暫定值，打印前請量度手上的配件。
 - E27、E14 可以輸入燈膽露高，超出罩頂會提示並暫停匯出。檢查只預留 2 mm 幾何餘位，不代表散熱或安全距離。
@@ -176,7 +180,7 @@
 | 透光頂片 | 1 | 平滑面向下，普通模式 |
 | 前後格柵 | 2 | 平放 |
 | 左右格柵 | 2 | 平放 |
-| Bambu LED 托板 | 1 | 凹位朝上 |
+| Bambu LED 托板 | 1 | 四爪朝上 |
 | E27／E14 托板 | 1 | 倒轉 |
 
 格柵與托板只會在有選擇時匯出。STL 無顏色，請按壓縮包內的說明選擇線材。
@@ -208,7 +212,7 @@
 | **逐件 STL** | 在「拆裝打印」逐件下載 |
 | **試插小樣** | 短柱與角槽，用來測試鬆緊 |
 
-檔名會標明罩壁紋、疏密、尺寸與燈座，例如 `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。不同切片軟件對 3MF 配色的支援有差異，請核對線材。
+檔名會標明罩壁紋、疏密、尺寸與燈座，例如 `andon-4panel-1.4mm-open-bamboo-normal-120x120x240-bambu-4claw-D59.6-H8-fit-0.1mm-stl.zip`。不同切片軟件對 3MF 配色的支援有差異，請核對線材。
 
 ## 常見問題
 
@@ -236,7 +240,7 @@ node web/test.mjs                # 幾何及匯出檢查，需 Node 20 或以上
 node web/test.mjs exports/andon  # 另外輸出樣本壓縮包
 ```
 
-測試涵蓋 25 組尺寸及燈座、128 組罩壁與 336 件格柵，每次 push 與 pull request 都會自動執行。 (Sculta × 26, 罩壁打印與頂片 × 64)
+測試涵蓋 24 組尺寸及燈座、128 組罩壁與 336 件格柵，每次 push 與 pull request 都會自動執行。 (Sculta × 25, MH001 × 54, 罩壁打印與頂片 × 64)
 
 ```
 docs/index.html   設計器、幾何及匯出程式

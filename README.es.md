@@ -62,10 +62,14 @@ Los cuatro paneles admiten bambú, shoji, rombos, estrías, nervios o acabado li
 
 El resto de piezas se imprime en modo normal. Elige un soporte redondo para [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=es#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?lang=es#e27) o [E14](https://ondondon.github.io/design-soul-lamps/?lang=es#e14). La opción de orificio a medida conserva la placa cuadrada. Los componentes eléctricos son solo una referencia visual.
 
+**[Aro de cuatro pinzas](https://ondondon.github.io/design-soul-lamps/?lang=es#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+El disco del CAD mide Ø59,6 × 8 mm. Con 0,1 mm por lado quedan 59,8 mm entre pinzas y un hueco central de Ø51,6 mm. Mide el diámetro y la altura del borde. Prueba el aro por separado en modo normal, pinzas arriba, sin corriente y con el cable entre dos pinzas. No fuerces el ajuste.
+
 ## Prueba y montaje
 
 1. En [Montaje](https://ondondon.github.io/design-soul-lamps/?lang=es#build), prueba el poste de 9 mm en la esquina de 9,2 mm. La holgura inicial es de 0,1 mm por lado, ajustable entre 0,05 y 0,4 mm.
-2. Imprime la base, cuatro postes, el marco superior invertido y la pantalla elegida. Imprime cada celosía seleccionada dos veces. El rebaje del soporte LED va hacia arriba y los soportes elevados van invertidos.
+2. Imprime la base, cuatro postes, el marco superior invertido y la pantalla elegida. Imprime cada celosía seleccionada dos veces. Las pinzas del soporte LED van hacia arriba y los soportes elevados van invertidos.
 3. Encaja los postes en la base con los apoyos hacia dentro. Desliza los paneles o baja la pantalla entera entre los postes. Coloca el soporte en los cuatro apoyos, inserta las celosías, monta el marco y añade la tapa si la elegiste. Sujeta la base al mover el conjunto.
 
 ## Archivos y créditos

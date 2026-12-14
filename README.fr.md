@@ -62,10 +62,14 @@ Les quatre panneaux se déclinent en bambou, shoji, losanges, cannelures, stries
 
 Imprimez toutes les autres pièces en mode normal. Choisissez un support rond pour [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=fr#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?lang=fr#e27) ou [E14](https://ondondon.github.io/design-soul-lamps/?lang=fr#e14). Le trou sur mesure conserve la plaque carrée. Les composants électriques sont présentés à titre indicatif.
 
+**[Bague à quatre griffes](https://ondondon.github.io/design-soul-lamps/?lang=fr#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+
+Le disque du modèle CAO mesure Ø59,6 × 8 mm. Avec 0,1 mm par côté, les griffes sont espacées de 59,8 mm et le trou central mesure Ø51,6 mm. Mesurez le diamètre et la hauteur du bord. Testez la bague séparément en mode normal, griffes en haut, hors tension et avec le câble entre deux griffes. Ne forcez pas.
+
 ## Essai et montage
 
 1. Dans [Montage](https://ondondon.github.io/design-soul-lamps/?lang=fr#build), essayez le montant de 9 mm dans le logement de 9,2 mm. Le jeu par côté est de 0,1 mm par défaut, réglable de 0,05 à 0,4 mm.
-2. Imprimez le socle, quatre montants, le cadre haut retourné et votre abat-jour. Imprimez chaque grille choisie en double. Orientez le logement LED vers le haut et retournez les supports surélevés.
+2. Imprimez le socle, quatre montants, le cadre haut retourné et votre abat-jour. Imprimez chaque grille choisie en double. Orientez les griffes LED vers le haut et retournez les supports surélevés.
 3. Emboîtez les montants dans le socle, appuis vers l’intérieur. Glissez les panneaux ou descendez le tube entre les montants. Posez le support sur les quatre appuis, glissez les grilles puis placez le cadre haut et le couvercle éventuel. Soutenez le socle lors du transport.
 
 ## Fichiers et crédits
