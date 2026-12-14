@@ -1,41 +1,222 @@
+<div align="center">
+
 # Design Soul Lamps · Andon 行燈
 
-[繁體中文](README.zh-HK.md) · **[Open the live 3D designer](https://ondondon.github.io/design-soul-lamps/)** · [Print guide](web/README.md)
+**Design a Japanese andon lantern in your browser, then download the parts for 3D printing.**
 
-Design a Japanese lantern in your browser and download the parts for 3D printing. Start with a tall, square or wide frame, then adjust the dimensions in millimetres.
+[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/)
 
-## Removable light tray
+[![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/#build)
+[繁體中文](README.zh-HK.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 ![Three cutaway views, complete lantern, exploded view and print orientations](images/andon-mounts.jpg)
 
-The insert rests inside the bottom of the shade. The space below stays open. Preview hardware is excluded from print files. Print the fit coupon first, then use the separate oriented STLs. The frame uses gravity-fit joints and slide-in grilles. See the [assembly guide](web/README.md) before printing. For unpowered fit checks only.
+</div>
 
-## Wood lattice panels
+> [!WARNING]
+> **Prototype, not yet test printed.** The geometry passes automated checks, but no physical print, load, heat or electrical test has been done. There is no cable channel or electrical retention. Use the files for unpowered fit checks only.
 
-**[Try the stepped corner design](https://ondondon.github.io/design-soul-lamps/#lattice)** · Choose a layout and wood tone for all four faces or set the front/back and left/right pairs separately. Combine any lattice with the shade textures below.
+## Contents
 
-![Seven lattice layouts and a bare shade](images/andon-grilles.jpg)
+- [What you can do](#what-you-can-do)
+- [Quick start](#quick-start)
+- [Sizes and limits](#sizes-and-limits)
+- [Shade textures](#shade-textures)
+- [Wood lattice panels](#wood-lattice-panels)
+- [Light trays](#light-trays)
+- [Parts and printing](#parts-and-printing)
+- [Assembly](#assembly)
+- [Downloads](#downloads)
+- [FAQ](#faq)
+- [Development](#development)
+- [Licence](#licence)
 
-Top row from left to right shows stepped corners, offset panels, shoji and vertical slats. Bottom row shows horizontal rails, paired lines, a four-bar grid and no lattice. Set the spacing and shared bar width. Panels are 2 mm deep.
+## What you can do
+
+| | |
+|---|---|
+| 🏮 **Live 3D preview** | Drag to orbit with a warm lit-shade effect, and switch between front, base and exploded views. |
+| 📐 **Fully parametric** | Set width, depth, height, lower gap, post size and wall thickness in millimetres. |
+| 🎋 **6 shade textures** | Bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain. |
+| 🪵 **7 lattice layouts** | Separate wood-tone panels for the front/back and left/right pairs. |
+| 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
+| 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
+| 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
+| 🌐 **No install** | One HTML file. No account, build step or server. Works offline. |
+
+## Quick start
+
+1. Open the **[designer](https://ondondon.github.io/design-soul-lamps/)** and pick the tall, square or wide preset.
+2. Adjust the dimensions, then choose a shade texture and wood tone.
+3. Optional: add lattice panels under **木色間格** and choose a light tray under **燈座接口**.
+4. Open **拆裝打印** and print the fit coupon first to check the joint tolerance.
+5. Download the **STL bundle** for slicing, or the **3MF assembly** to see how everything fits.
+
+Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [Lattice sample](https://ondondon.github.io/design-soul-lamps/#lattice) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/#build)
+
+The designer interface is currently in Traditional Chinese.
+
+## Sizes and limits
+
+| Preset | Width × depth × height | Lower gap | Post | Wall |
+|---|---|---|---|---|
+| Tall 直身 (default) | 120 × 120 × 240 mm | 66 mm | 9 mm | 1.0 mm |
+| Square 方形 | 150 × 150 × 166 mm | 32 mm | 10 mm | 1.0 mm |
+| Wide 橫長 | 210 × 108 × 145 mm | 25 mm | 9 mm | 1.0 mm |
+
+| Setting | Range |
+|---|---|
+| Width, depth | 90 to 300 mm |
+| Height | 95 to 450 mm |
+| Lower gap | From 4 mm. The designer keeps at least 24 mm of shade. |
+| Post size | 7 to 16 mm |
+| Shade wall | 0.8 to 2.0 mm |
+| Lattice bar width | 1.2 to 4.8 mm, limited on short shades |
+| Custom round opening | 8 to 200 mm |
+| Bulb height (E27, E14) | 25 to 140 mm |
+
+The lower gap is the distance from the top of the base frame to the bottom edge of the shade. Check every part against your printer's bed size in the slicer.
 
 ## Shade textures
 
 ![Six Andon shade patterns in the live preview](images/andon-shades.jpg)
 
-From top left, the designs are **bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain**. Choose open, medium or fine spacing on any raised pattern. The STL and 3MF files include the relief. The wall setting is the minimum thickness, with up to 0.4 mm added at the ridges.
+| Texture | Look |
+|---|---|
+| **Bamboo blind 竹簾** (default) | Fine vertical reeds tied with evenly spaced horizontal lines |
+| **Shoji grid 障子格** | Rectangular paper-screen grid |
+| **Diamond folds 菱紋** | Diagonal folded facets |
+| **Vertical flutes 直坑** | Upright grooves |
+| **Horizontal ribs 橫坑** | Stacked horizontal bands |
+| **Plain 素面** | Smooth shade |
 
-1. Set the width, depth, height, lower gap, post size and shade thickness.
-2. Choose an open base or a circular opening. Use the base view to check the hole and the exploded view to see how the parts fit together.
-3. Download the **STL bundle** for slicing or the **3MF assembly** for reference. Print four posts, two copies of each included grille file and one copy of each remaining part. The 3MF includes base colours. Assign the actual filaments in your slicer.
+- Every raised texture comes in open, medium and fine spacing. Whole repeats are fitted to each panel.
+- The relief is real geometry in both the STL and the 3MF.
+- The wall setting is the minimum thickness. Ridges add up to 0.4 mm, so a 1.0 mm wall peaks at 1.4 mm.
+- The inner face stays flat and the outer dimensions do not change.
 
-The mount diameters are provisional. Measure your hardware and check the fit before assembly. The enclosure has not been test printed. Wood grain, fabric and lighting are preview effects.
+## Wood lattice panels
+
+**[Try the stepped corner sample](https://ondondon.github.io/design-soul-lamps/#lattice)**
+
+![Seven lattice layouts and a bare shade](images/andon-grilles.jpg)
+
+Top row, left to right: stepped corners 回角, offset panels 錯落, shoji 障子, vertical slats 直櫺. Bottom row: horizontal rails 橫格, paired lines 雙線, four-bar grid 井字, no lattice.
+
+- **Five wood tones:** walnut, white oak, ink black, cherry and light maple. A panel can also follow the frame colour.
+- **Per-pair control:** style all four faces together, or set the front/back and left/right pairs separately.
+- **Adjustable:** spacing changes the bar count on regular layouts and the line positions on decorative ones. Bar width is shared across all faces.
+- **Separate parts:** each panel is 2 mm deep with a continuous border, prints flat in one piece and combines with any shade texture.
+
+Wood grain, fabric fibres and lighting are preview effects. The printed colour comes from your filament.
+
+## Light trays
+
+The tray sits inside the bottom of the shade, so the shade covers the light source and the space below stays open. Use **透視罩底** to look inside and **完整燈罩** to see the finished lantern.
+
+| Tray | Design | Default opening | Reference hardware |
+|---|---|---|---|
+| **Bambu LED** | Flat tray with a blind pocket, 1.4 mm deep over a 1.6 mm floor | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001), listed as Ø59 × 18 mm |
+| **E27** | Raised hollow stand, 3 mm top plate | Ø40.5 mm | [Creative Cables E27 double-ring kit](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** | Raised hollow stand, 3 mm top plate | Ø29.5 mm | [Creative Cables E14 double-ring kit](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **Custom** | Round opening of your own size | 8 to 200 mm | Your own measurement |
+| **None** | Open base, no tray | n/a | n/a |
+
+- Opening sizes are provisional. Measure your own hardware before printing.
+- For E27 and E14, enter the bulb height. The designer warns and pauses the export when the bulb would pass the top of the shade. That check allows a 2 mm geometric margin. It is not a heat or safety clearance.
+- The LED disc, sockets and bulbs in the preview are for scale only and are never exported.
+- Swapping the light source only needs a new tray. The frame, posts, shade and grilles stay the same.
+
+## Parts and printing
+
+| Part | Copies | Print orientation |
+|---|---|---|
+| Base frame | 1 | Sockets facing up |
+| Crown (top frame) | 1 | Upside down, sockets facing up |
+| Post | 4 | Lying flat |
+| Shade | 1 | Upright |
+| Lattice panel, front/back | 2 | Flat |
+| Lattice panel, left/right | 2 | Flat |
+| Bambu LED tray | 1 | Pocket facing up |
+| E27 or E14 tray | 1 | Upside down |
+
+Lattice panels and the tray are only included when selected. STL files carry no colour, so follow the filament list inside the ZIP.
+
+**Print the fit coupon first.** It is a short post with a matching corner socket. Each socket is 4 mm deep with 0.25 mm of clearance per side. Confirm the fit before printing a whole lantern.
+
+## Assembly
+
+1. Stand the base frame with its sockets facing up.
+2. Push the short end of each post into the base. The support ledges face inward and the long guide slots face up.
+3. Lower the shade onto the four ledges.
+4. Place the tray inside the shade from above.
+5. Slide the lattice panels down the post guides.
+6. Cap the lantern with the crown, sockets facing down.
+
+Reverse the steps to take it apart. The lantern is held by its own weight and has no clips, so support the base when moving it. Parts from the earlier glued version are not compatible. Full details are in the [print and assembly guide](web/README.md).
+
+## Downloads
+
+| File | Use |
+|---|---|
+| **STL bundle** (`…-stl.zip`) | Separate, pre-oriented parts for slicing, plus a filament list |
+| **3MF assembly** (`.3mf`) | Assembled reference with base colours. No printer profile or plate layout. |
+| **Single STL parts** | Download part by part from 拆裝打印 |
+| **Fit coupon** | Short post and corner socket for a tolerance test |
+
+File names record the texture, spacing, size and tray, for example `andon-bamboo-normal-120x120x240-bambu-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
+
+## FAQ
+
+**Do I need to install anything or sign in?**
+No. Everything runs in the browser and the models are generated on your device.
+
+**Can I use it offline?**
+Yes. Save [docs/index.html](docs/index.html) and open it in a browser.
+
+**Can I sell prints?**
+Yes, with credit. See the [design licence](LICENSE-DESIGNS.md).
+
+**Which filament should I use?**
+The shade works best in a translucent white or warm white filament and the frame in a wood-tone filament. Because nothing has been test printed yet, please treat this as a starting point and share your results.
+
+**Is it safe to wire up?**
+Not yet. See the warning at the top.
 
 ## Development
 
-Open [docs/index.html](docs/index.html) locally to run the designer offline. Run `node web/test.mjs` with Node 20 or newer to check the geometry and exports. See the [contribution guide](CONTRIBUTING.md).
+The designer is a single file, [docs/index.html](docs/index.html), with no build step or runtime dependency. The 3D view, STL parts and 3MF assembly all come from the same part definitions.
 
-Code under [MIT](LICENSE). Designs and presets under [CC BY 4.0](LICENSE-DESIGNS.md).
+```sh
+node web/test.mjs                # geometry and export checks, Node 20 or newer
+node web/test.mjs exports/andon  # also write sample archives for inspection
+```
 
-Made by [Design Soul Company Limited 設計魂](https://designsoul.studio/), Hong Kong.
+The suite covers 26 dimension and mount cases, 32 shade cases and 336 lattice parts, and runs on every push and pull request.
+
+```
+docs/index.html   designer, geometry and exporters
+docs/roadmap.md   roadmap
+web/README.md     print and assembly guide
+web/test.mjs      geometry and export tests
+images/           README previews
+```
+
+Test prints and hardware measurements are the most useful contributions right now. See the [contribution guide](CONTRIBUTING.md) and the test print issue template.
+
+## Licence
+
+Code under [MIT](LICENSE). Designs and presets under [CC BY 4.0](LICENSE-DESIGNS.md). Please credit "Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/".
+
+Bambu Lab and Creative Cables are named for hardware reference only. This project is not affiliated with or endorsed by them.
+
+---
+
+<div align="center">
+
+Made in Hong Kong by [Design Soul Company Limited 設計魂有限公司](https://designsoul.studio/)
+
+</div>

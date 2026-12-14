@@ -1,41 +1,220 @@
+<div align="center">
+
 # 設計魂燈具 · Andon 日式行燈
 
-[English](README.md) · **[開啟即時 3D 設計器](https://ondondon.github.io/design-soul-lamps/)** · [試印指南](web/README.md)
+**喺瀏覽器設計日式行燈，再下載分件模型做 3D 打印。**
 
-喺瀏覽器設計日式行燈，再下載模型試印。可以由直身、方形或橫長款開始，所有尺寸以毫米計。
+[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/)
 
-## 罩底可拆燈座托板
+[![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/#build)
+[English](README.md) · [試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
 
 ![三款罩底透視、完整燈罩、拆件圖同打印方向](images/andon-mounts.jpg)
 
-托板放喺罩底內側，燈源藏喺罩壁入面，下面保持通空。燈座同燈膽只供示意。先印試插小樣，再按 STL 方向分件打印。角柱插入上下框，格柵滑入柱槽。詳見[組裝指南](web/README.md)。未經實物測試，只供無電試拼。
+</div>
 
-## 木色間格
+> [!WARNING]
+> **原型階段，未經實物試印。** 模型已通過自動幾何檢查，但未做過實物打印、負重、耐熱或電氣測試，亦未有走線槽同電氣固定件。檔案只供無電試拼。
 
-**[試用回角配素面](https://ondondon.github.io/design-soul-lamps/#lattice)** · 可以四面同款，亦可以前後、左右分開揀款同木色。格柵可以配搭下方任何一款罩壁紋。
+## 目錄
 
-![七款木格柵及無間格預覽](images/andon-grilles.jpg)
+- [功能一覽](#功能一覽)
+- [快速開始](#快速開始)
+- [尺寸及範圍](#尺寸及範圍)
+- [罩壁紋](#罩壁紋)
+- [木色間格](#木色間格)
+- [燈座托板](#燈座托板)
+- [零件及打印](#零件及打印)
+- [組裝步驟](#組裝步驟)
+- [下載檔案](#下載檔案)
+- [常見問題](#常見問題)
+- [開發](#開發)
+- [授權](#授權)
 
-上排由左至右係回角、錯落、障子、直櫺，下排係橫格、雙線、井字同無間格。可以調疏密同共用條闊，每件格柵厚 2 mm。
+## 功能一覽
+
+| | |
+|---|---|
+| 🏮 **即時 3D 預覽** | 拖動旋轉，有暖色亮燈效果，可以切換正面、托板俯視同拆件視角。 |
+| 📐 **全參數化** | 外闊、外深、總高、下方留空、柱粗同罩壁厚度，全部以毫米設定。 |
+| 🎋 **6 款罩壁紋** | 竹簾、障子格、菱紋、直坑、橫坑、素面。 |
+| 🪵 **7 款木色間格** | 前後、左右兩組可以分開揀款同木色。 |
+| 💡 **3 款燈座托板** | Bambu LED、E27、E14，換款唔使改外框。 |
+| 🧩 **免膠組裝** | 角柱插槽、可揭頂框、滑入式格柵。 |
+| 🖨️ **即印檔案** | 已擺好方向嘅 STL 分件、附配色嘅 3MF 組裝檔同試插小樣。 |
+| 🌐 **免安裝** | 單一 HTML 檔，唔使登入、唔使伺服器，可以離線用。 |
+
+## 快速開始
+
+1. 開啟 **[設計器](https://ondondon.github.io/design-soul-lamps/)**，揀直身、方形或橫長預設。
+2. 調整尺寸，再揀罩壁紋同木框效果。
+3. 有需要可以喺「木色間格」加格柵，喺「燈座接口」揀托板。
+4. 撳「拆裝打印」，先印試插小樣，確認插槽鬆緊。
+5. 下載 **STL 分件包**去切片，或者用 **3MF 組裝檔**睇裝配效果。
+
+直接連結：[Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [回角間格示範](https://ondondon.github.io/design-soul-lamps/#lattice) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/#build)
+
+## 尺寸及範圍
+
+| 預設 | 闊 × 深 × 高 | 下方留空 | 柱粗 | 壁厚 |
+|---|---|---|---|---|
+| 直身（預設） | 120 × 120 × 240 mm | 66 mm | 9 mm | 1.0 mm |
+| 方形 | 150 × 150 × 166 mm | 32 mm | 10 mm | 1.0 mm |
+| 橫長 | 210 × 108 × 145 mm | 25 mm | 9 mm | 1.0 mm |
+
+| 設定 | 範圍 |
+|---|---|
+| 外闊、外深 | 90 至 300 mm |
+| 總高 | 95 至 450 mm |
+| 下方留空 | 最少 4 mm，設計器會保留最少 24 mm 罩高 |
+| 柱粗 | 7 至 16 mm |
+| 罩壁厚度 | 0.8 至 2.0 mm |
+| 格柵條闊 | 1.2 至 4.8 mm，短罩會再收窄上限 |
+| 自訂圓孔 | 8 至 200 mm |
+| 燈膽露高（E27、E14） | 25 至 140 mm |
+
+「下方留空」係底框頂面至罩壁下沿嘅距離。切片時請逐件核對打印機嘅打印範圍。
 
 ## 罩壁紋
 
 ![六款行燈罩壁紋預覽](images/andon-shades.jpg)
 
-由左至右，上排係**竹簾、障子格、菱紋**，下排係**直坑、橫坑、素面**。除咗素面，其餘五款都可以揀疏、中、密。STL 同 3MF 都會保留浮雕，設定嘅罩壁厚度係最薄處嘅厚度，紋理最高位會厚多 0.4 mm。
+| 罩壁紋 | 效果 |
+|---|---|
+| **竹簾**（預設） | 幼直竹枝配等距橫線 |
+| **障子格** | 長方紙窗格 |
+| **菱紋** | 斜向摺面 |
+| **直坑** | 直身坑紋 |
+| **橫坑** | 層疊橫帶 |
+| **素面** | 平滑罩面 |
 
-1. 調整外闊、外深、總高、下方留空、框柱粗度同燈罩壁厚。
-2. 揀無接口通底或自訂圓孔。用「托板俯視」檢查開孔，揀「拆件」睇配件嘅組裝位置。
-3. 下載 **STL 分件包**去切片，或者用 **3MF 組裝檔**睇裝配效果。柱件印四支，每個格柵檔印兩件，其他各印一件。3MF 附分件配色，請喺切片軟件核對線材。
+- 立體紋可以揀疏、中、密，會按每塊罩壁嘅尺寸排成完整花紋。
+- STL 同 3MF 都有實際浮雕。
+- 設定嘅壁厚係最薄處，紋理最高位厚多最多 0.4 mm，例如揀 1.0 mm，最厚係 1.4 mm。
+- 內壁保持平滑，外尺寸不變。
 
-燈座孔徑係暫定值，請量度實物再試配。模型未經實物試印，木紋、布紋同光效只供預覽。
+## 木色間格
+
+**[試用回角款示範](https://ondondon.github.io/design-soul-lamps/#lattice)**
+
+![七款木格柵及無間格預覽](images/andon-grilles.jpg)
+
+上排由左至右：回角、錯落、障子、直櫺。下排：橫格、雙線、井字、無間格。
+
+- **5 款木色：** 胡桃木、白橡木、墨黑、櫻桃木、淺楓木，亦可以揀「跟木框」。
+- **分面設定：** 可以四面同款，或者前後、左右分開揀款同木色。
+- **可調疏密同粗幼：** 規則款會改條數，回角、錯落、雙線、井字會改線條位置。條闊四面共用。
+- **獨立分件：** 每件厚 2 mm，連外圍幼框一件平放印好，可以配搭任何罩壁紋。
+
+木紋、纖維同光效只供預覽，實物顏色由線材決定。
+
+## 燈座托板
+
+托板放喺罩底內側，罩壁會遮住燈源，下面保持通空。撳「透視罩底」睇內部，撳「完整燈罩」睇成品外觀。
+
+| 托板 | 設計 | 預設開孔 | 參考配件 |
+|---|---|---|---|
+| **Bambu LED** | 平托板，凹位深 1.4 mm，保留 1.6 mm 密底 | Ø60 mm | [Bambu Lab LED Lamp Kit 001](https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001)，官方列出 Ø59 × 18 mm |
+| **E27** | 中空架高托座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 雙環燈座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** | 中空架高托座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 雙環燈座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **自訂圓孔** | 自行輸入孔徑 | 8 至 200 mm | 自行量度 |
+| **無接口** | 通底，無托板 | 不適用 | 不適用 |
+
+- 孔徑係暫定值，打印前請量度手上嘅配件。
+- E27、E14 可以輸入燈膽露高，超出罩頂會提示並暫停匯出。檢查只預留 2 mm 幾何餘位，唔代表散熱或安全距離。
+- 預覽入面嘅燈盤、燈座同燈膽只供睇比例，唔會匯出。
+- 換燈源只需換托板，外框、角柱、燈罩同格柵照用。
+
+## 零件及打印
+
+| 零件 | 件數 | 打印方向 |
+|---|---|---|
+| 底框 | 1 | 槽口朝上 |
+| 頂框 | 1 | 倒轉，槽口朝上 |
+| 角柱 | 4 | 平放 |
+| 燈罩 | 1 | 直立 |
+| 前後格柵 | 2 | 平放 |
+| 左右格柵 | 2 | 平放 |
+| Bambu LED 托板 | 1 | 凹位朝上 |
+| E27／E14 托板 | 1 | 倒轉 |
+
+格柵同托板只會喺有揀嘅時候匯出。STL 無顏色，請按壓縮包入面嘅說明揀線材。
+
+**請先印試插小樣。** 小樣包括短柱同角槽，柱槽深 4 mm，每邊預留 0.25 mm。確認鬆緊先印整盞燈。
+
+## 組裝步驟
+
+1. 底框槽口朝上放好。
+2. 四支柱較短一端插入底框，承托角朝內，長滑槽向上。
+3. 將燈罩落到四個承托角上。
+4. 由上方將托板放入罩內。
+5. 格柵沿柱槽由上滑入。
+6. 頂框槽口向下合上。
+
+拆卸時反向進行。燈身靠自重定位，無卡扣，搬動時要托住底部。請勿混用舊版平接零件。詳見[試印及組裝指南](web/README.md)。
+
+## 下載檔案
+
+| 檔案 | 用途 |
+|---|---|
+| **STL 分件包**（`…-stl.zip`） | 已擺好方向嘅獨立零件，附線材配色說明 |
+| **3MF 組裝檔**（`.3mf`） | 組裝參考，附基本配色，無打印機設定同排盤 |
+| **逐件 STL** | 喺「拆裝打印」逐件下載 |
+| **試插小樣** | 短柱同角槽，用嚟試鬆緊 |
+
+檔名會標明罩壁紋、疏密、尺寸同燈座，例如 `andon-bamboo-normal-120x120x240-bambu-stl.zip`。唔同切片軟件對 3MF 配色嘅支援有差異，請核對線材。
+
+## 常見問題
+
+**使唔使安裝或者登入？**
+唔使。全部喺瀏覽器運行，模型喺你部機生成。
+
+**可唔可以離線用？**
+可以。儲存 [docs/index.html](docs/index.html) 再用瀏覽器開啟。
+
+**可唔可以賣打印成品？**
+可以，但要註明出處，詳見[設計授權](LICENSE-DESIGNS.md)。
+
+**用咩線材好？**
+燈罩建議用透光白或暖白線材，外框用木色線材。由於未經實物試印，呢個只係起步建議，歡迎分享你嘅結果。
+
+**可唔可以接電用？**
+暫時唔建議，請睇頁頂提示。
 
 ## 開發
 
-下載 [docs/index.html](docs/index.html) 後，可以直接用瀏覽器離線開啟。用 Node 20 或以上版本執行 `node web/test.mjs`，就可以檢查模型幾何同匯出功能。詳見[貢獻指南](CONTRIBUTING.md)。
+設計器係單一檔案 [docs/index.html](docs/index.html)，無建置步驟，亦無外部依賴。3D 預覽、STL 分件同 3MF 組裝檔共用同一套零件定義。
 
-程式碼採用 [MIT](LICENSE)，設計同預設採用 [CC BY 4.0](LICENSE-DESIGNS.md)。
+```sh
+node web/test.mjs                # 幾何及匯出檢查，需 Node 20 或以上
+node web/test.mjs exports/andon  # 另外輸出樣本壓縮包
+```
 
-由香港 [設計魂有限公司 Design Soul Company Limited](https://designsoul.studio/) 製作。
+測試涵蓋 26 組尺寸及燈座、32 組罩壁同 336 件格柵，每次 push 同 pull request 都會自動執行。
+
+```
+docs/index.html   設計器、幾何及匯出程式
+docs/roadmap.md   發展路線
+web/README.md     試印及組裝指南
+web/test.mjs      幾何及匯出測試
+images/           README 預覽圖
+```
+
+而家最需要嘅貢獻係試印結果同配件實測尺寸，詳見[貢獻指南](CONTRIBUTING.md)同試印回報範本。
+
+## 授權
+
+程式碼採用 [MIT](LICENSE)，設計同預設採用 [CC BY 4.0](LICENSE-DESIGNS.md)。請註明「Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/」。
+
+Bambu Lab 同 Creative Cables 只作配件參考，本項目與兩者並無關連，亦未獲其認可。
+
+---
+
+<div align="center">
+
+由香港 [設計魂有限公司 Design Soul Company Limited](https://designsoul.studio/) 製作
+
+</div>
