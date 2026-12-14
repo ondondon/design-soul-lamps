@@ -1,0 +1,89 @@
+// Design Soul Lamps • MIT. Sculta 0.4.6 is GPL-3.0-or-later (see sculta/README.md).
+import {loadSculta} from './sculta/lib/edge.mjs';
+
+// Mechanical solids in the same Z-up mm coordinates used by the designer.
+// Round before emitting Sculta-Pipe so coplanar features have identical coordinates.
+const n=v=>{
+  if(!Number.isFinite(v))throw Error('Invalid dimension');
+  return Number(v.toFixed(6));
+};
+const tuple=(...v)=>'('+v.map(n).join(',')+')';
+const box=(w,d,h,x=0,y=0,z=0)=>'box('+[w,d,h].map(n).join(',')+',at='+tuple(x,y,z+h/2)+')';
+const move=(...v)=>' | move'+tuple(...v);
+const cut=b=>' | cut('+b+')';
+const add=b=>' | add('+b+')';
+
+function frame(a,j){
+  const {w,d,h:s,fit}=a, crown=a.name==='crown';
+  const rail=s+j.skirt+(crown?1.5:0), side=s+2*fit;
+  const x=(w-s)/2-j.setback,y=(d-s)/2-j.setback;
+  const holes=[[-x,-y],[x,-y],[x,y],[-x,y]].map(([u,v])=>tuple(u,v,s-j.seat/2+.5));
+  return box(w,d,s)+cut(box(w-2*rail,d-2*rail,s+2,0,0,-1))+
+    ' | cut(box('+[side,side,j.seat+1].map(n).join(',')+'),at=['+holes.join(',')+'])'+
+    (crown?' | rot(180,0,0)'+move(0,0,a.z+s):'');
+}
+function post(a,j){
+  const s=a.w, k=j.seat+a.gap, end=a.h+j.seat;
+  // Extend guides into the ledge by 1 mm to avoid a coplanar Boolean seam.
+  const block=(x,y,z,h)=>box(x,y,h,x/2,y/2,z);
+  const rail=(x,y)=>add(block(x,y,k-1,end-k+1));
+  return block(s,s,0,end+j.seat)+add(block(s+7,s+7,k-j.ledge,j.ledge))+
+    rail(s+j.lip,s-2-a.fit)+rail(s-2-a.fit,s+j.lip)+move(-s/2,-s/2,0)+
+    ' | rot(0,0,'+n(a.turn*90)+')'+move(a.x,a.y,a.z-j.seat);
+}
+function tray(a,j){
+  const {w,d,h}=a;
+  const floor=a.recess?1.6:a.raised?h-j.plate-1:-1;
+  const bevel=' | bevel(vertical,1.5)';
+  const shell=a.raised?bevel+cut(box(w-4,d-4,h-j.plate+1,0,0,-1)+bevel):'';
+  return box(w,d,h)+shell+cut('cyl('+n(a.bore/2)+','+n(h-floor+1)+',segs=128,z0='+n(floor)+')')+move(0,0,a.z);
+}
+export function program(parts,j,coupon){
+  if(coupon){
+    const {h:s,fit}=parts[0],b=s+4,side=s+2*fit;
+    return {socket:box(b,b,s)+cut(box(side,side,j.seat+1,0,0,s-j.seat))+move(b/2,b/2,0),
+      stub:box(22,s,s,11,s/2)};
+  }
+  const solids={base:frame(parts[0],j),crown:frame(parts[1],j)};
+  for(const a of parts.slice(3,7))solids['post'+a.turn]=post(a,j);
+  const last=parts.at(-1);
+  if(last.bore)solids.tray=tray(last,j);
+  return solids;
+}
+export async function generate({parts,j,mode},wasm){
+  const engine=await loadSculta(wasm), session=engine.createSession();
+  try{
+    const solids=program(parts,j,mode==='coupon');
+    const source='units("mm")\n'+Object.entries(solids).map(([name,expr])=>name+' = '+expr).join('\n')+'\n';
+    const obs=session.eval(source,{strict:true});
+    if(!obs.ok)throw Error(obs.text);
+    const files={};
+    for(const name of Object.keys(solids)){
+      const info=obs.parts[name];
+      if(!info?.watertight||!info.consistent_winding||info.components!==1||!(info.signed_volume>0)||info.degenerate_faces)
+        throw Error('Invalid solid '+name);
+      if(mode!=='cad')files[name]=session.exportBytes('stl',{part:name});
+    }
+    if(mode==='cad'){
+      files['frame.step']=session.exportSceneBytes('step');
+      files['frame.svg']=session.exportSceneSvg();
+      files['frame.pipe']=source;
+      // A short post end floats 1 mm above the socket floor. This isolates
+      // lateral clearance from the intentional seated contact in the assembly.
+      const {w:s,x,y,z,fit}=parts[3];
+      const query='gauge = '+box(s,s,j.seat-1,x,y,z-j.seat+1)+'\nclearance(base,gauge)';
+      const result=session.eval(query,{strict:true});
+      const distance=result.text.match(/min_dist=([0-9.]+)/);
+      if(!result.ok||!distance||Math.abs(+distance[1]-fit)>.001)throw Error('Socket gap check failed: '+result.text);
+      files['checks.json']=JSON.stringify({units:'mm',engine:'sculta-3d@0.4.6',
+        socketSideGap:+distance[1],test:query,solids:obs.parts},null,2);
+    }
+    return files;
+  }finally{session.free()}
+}
+if(typeof WorkerGlobalScope!=='undefined' && self instanceof WorkerGlobalScope){
+  self.onmessage=async ({data})=>{
+    try{self.postMessage({files:await generate(data)})}
+    catch(err){self.postMessage({error:String(err)})}
+  };
+}

@@ -7,7 +7,7 @@
 [![打开设计器](https://img.shields.io/badge/打开-实时%203D%20设计器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN)
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
 [English](README.md) · [繁體中文](README.zh-HK.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [试印及组装指南（繁体）](web/README.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
@@ -46,7 +46,7 @@
 | 🧩 **免胶组装** | 角柱插槽、可揭顶框、滑入式格栅。 |
 | 🖨️ **即印文件** | 已摆好方向的 STL 分件、带配色的 3MF 组装文件和试插小样。 |
 | 🈯 **五种语言** | English、繁體中文、简体中文、日本語、한국어，在页面顶部切换。 |
-| 🌐 **免安装** | 单个 HTML 文件，不用登录、不用服务器，可以离线使用。 |
+| 🌐 **免安装** | Sculta 在浏览器中运行，无需登录或上传模型。 |
 
 ## 快速开始
 
@@ -146,7 +146,9 @@
 
 格栅和托板只有在选用时才会导出。STL 没有颜色，请按压缩包里的说明选择线材。
 
-**请先打印试插小样。** 小样包括短柱和角槽，柱槽深 4 mm，每边预留 0.25 mm。确认松紧后再打印整盏灯。
+**请先打印试插小样。** 小样包括短柱和角槽，柱槽深 4 mm，每边预留 0.1 mm。确认松紧后再打印整盏灯。
+
+在「拆装打印」中可选每边 0.05 至 0.4 mm。默认 9 mm 方柱配 9.2 mm 方槽。灯罩、格栅导槽和托板外围同步调整，灯座孔径不变。配套零件请使用相同的间隙设置。
 
 ## 组装步骤
 
@@ -165,10 +167,11 @@
 |---|---|
 | **STL 分件包**（`…-stl.zip`） | 已摆好方向的独立零件，附线材配色说明 |
 | **3MF 组装文件**（`.3mf`） | 组装参考，带基本配色，没有打印机设置和排盘 |
+| **Sculta · STEP + SVG** | 上下框、角柱、所选托板、可编辑 Pipe 文件和柱槽间隙检查。灯罩和格栅仅包含在 STL 和 3MF 中。 |
 | **逐件 STL** | 在「拆装打印」逐件下载 |
 | **试插小样** | 短柱和角槽，用来测试松紧 |
 
-文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-bamboo-normal-120x120x240-bambu-60-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
+文件名会标明罩壁纹、疏密、尺寸和灯座，例如 `andon-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。不同切片软件对 3MF 配色的支持有差异，请核对线材。
 
 ## 常见问题
 
@@ -176,7 +179,7 @@
 不需要。全部在浏览器里运行，模型在你的设备上生成。
 
 **可以离线使用吗？**
-可以。保存 [docs/index.html](docs/index.html) 后用浏览器打开。
+保存 [docs/index.html](docs/index.html) 即可用内置建模功能离线预览、下载试插小样、STL 和 3MF。Sculta 和 STEP + SVG 需使用网页版。
 
 **可以出售打印成品吗？**
 可以，但要注明出处，详见[设计许可](LICENSE-DESIGNS.md)。
@@ -189,7 +192,7 @@
 
 ## 开发
 
-设计器是单个文件 [docs/index.html](docs/index.html)，没有构建步骤，也没有外部依赖。3D 预览、STL 分件和 3MF 组装文件共用同一套零件定义。
+通过 HTTP 打开 [docs/](docs/)。网页版导出时用 [Sculta](docs/sculta/README.md) 生成上下框、角柱、试插小样和托板。预览、罩壁纹理和格栅沿用原有参数模型。
 
 ```sh
 node web/test.mjs                # 几何及导出检查，需 Node 20 或以上
@@ -203,6 +206,8 @@ node web/test.mjs exports/andon  # 另外输出样本压缩包
 ## 许可
 
 代码采用 [MIT](LICENSE)，设计和预设采用 [CC BY 4.0](LICENSE-DESIGNS.md)。请注明「Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/」。
+
+包含 [Sculta](docs/sculta/README.md) 的整合版以 GPL-3.0-or-later 发布。
 
 Bambu Lab 和 Creative Cables 仅作配件参考，本项目与两者没有关联，也未获其认可。
 

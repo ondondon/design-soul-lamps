@@ -7,7 +7,7 @@
 [![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=ja)
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
 [English](README.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md) · [印刷・組立ガイド（中国語・英語）](web/README.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
@@ -46,7 +46,7 @@
 | 🧩 **接着剤不要** | 差し込み式の柱、取り外せる上枠、スライド式の格子。 |
 | 🖨️ **すぐ印刷できるデータ** | 向きを調整済みの STL、色情報付きの組立 3MF、はめ合い試験片。 |
 | 🈯 **5 言語対応** | English、繁體中文、简体中文、日本語、한국어。ヘッダーで切り替えられます。 |
-| 🌐 **インストール不要** | HTML ファイル 1 つだけ。ログインもサーバーも不要で、オフラインでも動きます。 |
+| 🌐 **インストール不要** | Sculta はブラウザで動作します。ログインやモデルの送信は不要です。 |
 
 ## クイックスタート
 
@@ -146,7 +146,9 @@
 
 格子とトレイは、選択した場合のみ書き出されます。STL には色情報がないため、ZIP 内の説明に従ってフィラメントを選んでください。
 
-**先にはめ合い試験片を印刷してください。** 短い柱と角のほぞ穴のセットです。ほぞ穴の深さは 4 mm、すき間は片側 0.25 mm です。はまり具合を確認してから全体を印刷してください。
+**先にはめ合い試験片を印刷してください。** 短い柱と角のほぞ穴のセットです。ほぞ穴の深さは 4 mm、すき間は片側 0.1 mm です。はまり具合を確認してから全体を印刷してください。
+
+「組立」で片側のすき間を 0.05～0.4 mm に設定できます。初期設定では 9 mm 角の柱に対して穴は 9.2 mm 角です。シェード、格子の溝、トレイの外周も連動します。照明用の穴径は変わりません。組み合わせる部品には同じ設定を使ってください。
 
 ## 組立手順
 
@@ -165,10 +167,11 @@
 |---|---|
 | **STL 部品一式**（`…-stl.zip`） | 向きを調整済みの個別部品と、フィラメント色の説明 |
 | **3MF 組立**（`.3mf`） | 基本色付きの組立参考データ。プリンター設定やプレート配置は含みません。 |
+| **Sculta · STEP + SVG** | 上下の枠、柱、選択したトレイ、編集用 Pipe ファイル、ほぞ穴のすき間の検査結果。シェードと格子は STL と 3MF のみです。 |
 | **個別 STL** | 「組立」から部品ごとにダウンロード |
 | **はめ合い試験片** | 短い柱と角のほぞ穴。公差の確認用 |
 
-ファイル名には模様、密度、サイズ、トレイが入ります。例：`andon-bamboo-normal-120x120x240-bambu-60-stl.zip`。3MF の色の扱いはスライサーによって異なるため、フィラメントの割り当てを確認してください。
+ファイル名には模様、密度、サイズ、トレイが入ります。例：`andon-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。3MF の色の扱いはスライサーによって異なるため、フィラメントの割り当てを確認してください。
 
 ## よくある質問
 
@@ -176,7 +179,7 @@
 不要です。すべてブラウザ上で動き、モデルはお使いの端末で生成されます。
 
 **オフラインで使えますか？**
-使えます。[docs/index.html](docs/index.html) を保存してブラウザで開いてください。
+[docs/index.html](docs/index.html) を保存すれば、内蔵の形状生成機能でプレビュー、試験片、STL、3MF をオフラインで利用できます。Sculta と STEP + SVG はウェブ版で利用できます。
 
 **印刷したものを販売できますか？**
 クレジットを表示すれば可能です。[デザインのライセンス](LICENSE-DESIGNS.md)をご覧ください。
@@ -189,7 +192,7 @@
 
 ## 開発
 
-デザイナーは [docs/index.html](docs/index.html) の 1 ファイルだけで、ビルド手順も外部依存もありません。3D 表示、STL 部品、3MF 組立はすべて同じ部品定義から生成されます。
+[docs/](docs/) を HTTP で配信します。ウェブ版では [Sculta](docs/sculta/README.md) が上下の枠、柱、試験片、トレイを生成します。プレビュー、シェードと格子には従来のパラメトリックモデルを使います。
 
 ```sh
 node web/test.mjs                # 形状と書き出しのチェック（Node 20 以上）
@@ -203,6 +206,8 @@ node web/test.mjs exports/andon  # 確認用のサンプルアーカイブも出
 ## ライセンス
 
 コードは [MIT](LICENSE)、デザインとプリセットは [CC BY 4.0](LICENSE-DESIGNS.md) です。「Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/」とクレジットを表示してください。
+
+[Sculta](docs/sculta/README.md) を含む統合版は GPL-3.0-or-later で配布します。
 
 Bambu Lab と Creative Cables は器具の参考として記載しているだけで、本プロジェクトは両社と提携しておらず、承認も受けていません。
 

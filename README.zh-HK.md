@@ -7,7 +7,7 @@
 [![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=zh-HK)
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
@@ -46,7 +46,7 @@
 | 🧩 **免膠組裝** | 角柱插槽、可揭頂框、滑入式格柵。 |
 | 🖨️ **即印檔案** | 已擺好方向嘅 STL 分件、附配色嘅 3MF 組裝檔同試插小樣。 |
 | 🈯 **五種語言** | English、繁體中文、简体中文、日本語、한국어，喺頁頂切換。 |
-| 🌐 **免安裝** | 單一 HTML 檔，唔使登入、唔使伺服器，可以離線用。 |
+| 🌐 **免安裝** | Sculta 喺瀏覽器內運行，唔使登入或上傳模型。 |
 
 ## 快速開始
 
@@ -144,7 +144,9 @@
 
 格柵同托板只會喺有揀嘅時候匯出。STL 無顏色，請按壓縮包入面嘅說明揀線材。
 
-**請先印試插小樣。** 小樣包括短柱同角槽，柱槽深 4 mm，每邊預留 0.25 mm。確認鬆緊先印整盞燈。
+**請先印試插小樣。** 小樣包括短柱同角槽，柱槽深 4 mm，每邊預留 0.1 mm。確認鬆緊先印整盞燈。
+
+喺「拆裝打印」可以揀每邊 0.05 至 0.4 mm。預設 9 mm 方柱配 9.2 mm 方槽。燈罩、格柵導槽同托板外圍跟住調整，燈座孔徑不變。配套零件請用同一間隙設定。
 
 ## 組裝步驟
 
@@ -163,10 +165,11 @@
 |---|---|
 | **STL 分件包**（`…-stl.zip`） | 已擺好方向嘅獨立零件，附線材配色說明 |
 | **3MF 組裝檔**（`.3mf`） | 組裝參考，附基本配色，無打印機設定同排盤 |
+| **Sculta · STEP + SVG** | 上下框、角柱、所選托板、可編輯 Pipe 檔同柱槽間隙檢查。燈罩同格柵只收錄喺 STL 同 3MF。 |
 | **逐件 STL** | 喺「拆裝打印」逐件下載 |
 | **試插小樣** | 短柱同角槽，用嚟試鬆緊 |
 
-檔名會標明罩壁紋、疏密、尺寸同燈座，例如 `andon-bamboo-normal-120x120x240-bambu-60-stl.zip`。唔同切片軟件對 3MF 配色嘅支援有差異，請核對線材。
+檔名會標明罩壁紋、疏密、尺寸同燈座，例如 `andon-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`。唔同切片軟件對 3MF 配色嘅支援有差異，請核對線材。
 
 ## 常見問題
 
@@ -174,7 +177,7 @@
 唔使。全部喺瀏覽器運行，模型喺你部機生成。
 
 **可唔可以離線用？**
-可以。儲存 [docs/index.html](docs/index.html) 再用瀏覽器開啟。
+儲存 [docs/index.html](docs/index.html) 就可以用內置建模功能離線預覽、下載試插小樣、STL 同 3MF。Sculta 同 STEP + SVG 要用網頁版。
 
 **可唔可以賣打印成品？**
 可以，但要註明出處，詳見[設計授權](LICENSE-DESIGNS.md)。
@@ -187,7 +190,7 @@
 
 ## 開發
 
-設計器係單一檔案 [docs/index.html](docs/index.html)，無建置步驟，亦無外部依賴。3D 預覽、STL 分件同 3MF 組裝檔共用同一套零件定義。
+用 HTTP 開啟 [docs/](docs/)。網頁版匯出時會用 [Sculta](docs/sculta/README.md) 建立上下框、角柱、試插小樣同托板。預覽、罩壁紋同格柵沿用原有參數模型。
 
 ```sh
 node web/test.mjs                # 幾何及匯出檢查，需 Node 20 或以上
@@ -209,6 +212,8 @@ images/           README 預覽圖
 ## 授權
 
 程式碼採用 [MIT](LICENSE)，設計同預設採用 [CC BY 4.0](LICENSE-DESIGNS.md)。請註明「Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/」。
+
+包含 [Sculta](docs/sculta/README.md) 嘅整合版以 GPL-3.0-or-later 發布。
 
 Bambu Lab 同 Creative Cables 只作配件參考，本項目與兩者並無關連，亦未獲其認可。
 

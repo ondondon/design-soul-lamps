@@ -7,7 +7,7 @@
 [![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/)
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
 [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
@@ -46,7 +46,7 @@
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
 | 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
 | 🈯 **Five languages** | English, 繁體中文, 简体中文, 日本語 and 한국어, switchable in the header. |
-| 🌐 **No install** | One HTML file. No account, build step or server. Works offline. |
+| 🌐 **No install** | Sculta runs in the browser. No sign-in or model upload. |
 
 ## Quick start
 
@@ -146,7 +146,9 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 
 Lattice panels and the tray are only included when selected. STL files carry no colour, so follow the filament list inside the ZIP.
 
-**Print the fit coupon first.** It is a short post with a matching corner socket. Each socket is 4 mm deep with 0.25 mm of clearance per side. Confirm the fit before printing a whole lantern.
+**Print the fit coupon first.** It is a short post with a matching corner socket. Each socket is 4 mm deep with 0.1 mm of clearance per side. Confirm the fit before printing a whole lantern.
+
+In **Build**, set clearance per side from 0.05 to 0.4 mm. The default 9 mm post fits a 9.2 mm square socket. The same setting adjusts the shade, grille guides and tray perimeter. It leaves the hardware bore unchanged. Print matching parts with the same setting.
 
 ## Assembly
 
@@ -165,10 +167,11 @@ Reverse the steps to take it apart. The lantern is held by its own weight and ha
 |---|---|
 | **STL bundle** (`…-stl.zip`) | Separate, pre-oriented parts for slicing, plus a filament list |
 | **3MF assembly** (`.3mf`) | Assembled reference with base colours. No printer profile or plate layout. |
+| **Sculta · STEP + SVG** | Frame, posts and optional tray, editable Pipe file and a socket gap check. Shade and grilles are included only in STL and 3MF. |
 | **Single STL parts** | Download part by part from Build |
 | **Fit coupon** | Short post and corner socket for a tolerance test |
 
-File names record the texture, spacing, size and tray, for example `andon-bamboo-normal-120x120x240-bambu-60-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
+File names record the texture, spacing, size and tray, for example `andon-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. Slicers differ in how they read 3MF colours, so check the filament assignments.
 
 ## FAQ
 
@@ -176,7 +179,7 @@ File names record the texture, spacing, size and tray, for example `andon-bamboo
 No. Everything runs in the browser and the models are generated on your device.
 
 **Can I use it offline?**
-Yes. Save [docs/index.html](docs/index.html) and open it in a browser.
+Save [docs/index.html](docs/index.html) for offline preview, fit coupons, STL and 3MF using the built-in geometry code. Use the hosted designer for Sculta and STEP + SVG.
 
 **Can I sell prints?**
 Yes, with credit. See the [design licence](LICENSE-DESIGNS.md).
@@ -189,7 +192,7 @@ Not yet. See the warning at the top.
 
 ## Development
 
-The designer is a single file, [docs/index.html](docs/index.html), with no build step or runtime dependency. The 3D view, STL parts and 3MF assembly all come from the same part definitions.
+Serve [docs/](docs/) over HTTP. [Sculta](docs/sculta/README.md) generates the frames, posts, fit coupon and tray in a Web Worker for online exports. The preview, shade and lattice meshes use the original parametric code.
 
 ```sh
 node web/test.mjs                # geometry and export checks, Node 20 or newer
@@ -211,6 +214,8 @@ Test prints and hardware measurements are the most useful contributions right no
 ## Licence
 
 Code under [MIT](LICENSE). Designs and presets under [CC BY 4.0](LICENSE-DESIGNS.md). Please credit "Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/".
+
+The combined application with [Sculta](docs/sculta/README.md) is distributed under GPL-3.0-or-later.
 
 Bambu Lab and Creative Cables are named for hardware reference only. This project is not affiliated with or endorsed by them.
 

@@ -7,7 +7,7 @@
 [![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=ko)
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
 [English](README.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [출력·조립 가이드(중국어·영어)](web/README.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
@@ -46,7 +46,7 @@
 | 🧩 **접착제 없는 조립** | 끼움식 기둥, 들어 올리는 상부 프레임, 밀어 넣는 격자. |
 | 🖨️ **바로 출력하는 파일** | 방향이 맞춰진 STL 부품, 색 정보가 담긴 조립 3MF, 끼움 시험편. |
 | 🈯 **5개 언어** | English, 繁體中文, 简体中文, 日本語, 한국어. 머리글에서 전환합니다. |
-| 🌐 **설치 불필요** | HTML 파일 하나입니다. 로그인도 서버도 필요 없고 오프라인에서도 작동합니다. |
+| 🌐 **설치 불필요** | Sculta는 브라우저에서 실행되며 로그인이나 모델 업로드가 필요 없습니다. |
 
 ## 빠른 시작
 
@@ -146,7 +146,9 @@
 
 격자와 트레이는 선택한 경우에만 내보냅니다. STL에는 색 정보가 없으므로 ZIP 안의 설명에 따라 필라멘트를 고르세요.
 
-**끼움 시험편을 먼저 출력하세요.** 짧은 기둥과 모서리 홈으로 이루어져 있습니다. 홈 깊이는 4 mm, 여유는 한쪽 0.25 mm입니다. 끼움 정도를 확인한 뒤 전체를 출력하세요.
+**끼움 시험편을 먼저 출력하세요.** 짧은 기둥과 모서리 홈으로 이루어져 있습니다. 홈 깊이는 4 mm, 여유는 한쪽 0.1 mm입니다. 끼움 정도를 확인한 뒤 전체를 출력하세요.
+
+「조립」에서 한쪽 여유를 0.05~0.4 mm로 설정할 수 있습니다. 기본 설정은 9 mm 정사각 기둥에 9.2 mm 정사각 홈입니다. 갓, 격자 홈과 트레이 외곽도 함께 조정됩니다. 소켓 구멍 지름은 바뀌지 않습니다. 조립할 부품은 같은 설정으로 출력하세요.
 
 ## 조립 순서
 
@@ -165,10 +167,11 @@
 |---|---|
 | **STL 부품 묶음** (`…-stl.zip`) | 방향이 맞춰진 개별 부품과 필라멘트 색 안내 |
 | **3MF 조립** (`.3mf`) | 기본 색이 들어간 조립 참고 파일. 프린터 설정이나 플레이트 배치는 없습니다. |
+| **Sculta · STEP + SVG** | 위아래 프레임, 기둥, 선택한 트레이, 편집용 Pipe 파일 및 홈 간격 검사 결과. 갓과 격자는 STL 및 3MF에만 포함됩니다. |
 | **개별 STL** | 「조립」에서 부품별로 내려받기 |
 | **끼움 시험편** | 짧은 기둥과 모서리 홈. 공차 확인용 |
 
-파일 이름에는 무늬, 밀도, 크기, 트레이가 들어갑니다. 예: `andon-bamboo-normal-120x120x240-bambu-60-stl.zip`. 3MF 색 처리 방식은 슬라이서마다 다르므로 필라멘트 지정을 확인하세요.
+파일 이름에는 무늬, 밀도, 크기, 트레이가 들어갑니다. 예: `andon-bamboo-normal-120x120x240-bambu-60-fit-0.1mm-stl.zip`. 3MF 색 처리 방식은 슬라이서마다 다르므로 필라멘트 지정을 확인하세요.
 
 ## 자주 묻는 질문
 
@@ -176,7 +179,7 @@
 아니요. 모두 브라우저에서 작동하며 모델은 사용자의 기기에서 생성됩니다.
 
 **오프라인에서 쓸 수 있나요?**
-네. [docs/index.html](docs/index.html)을 저장한 뒤 브라우저로 여세요.
+[docs/index.html](docs/index.html)을 저장하면 내장 기능으로 오프라인에서 미리보기, 시험편, STL, 3MF를 이용할 수 있습니다. Sculta와 STEP + SVG는 웹 버전에서 지원합니다.
 
 **출력물을 판매해도 되나요?**
 출처를 표시하면 가능합니다. [디자인 라이선스](LICENSE-DESIGNS.md)를 참고하세요.
@@ -189,7 +192,7 @@
 
 ## 개발
 
-디자이너는 [docs/index.html](docs/index.html) 파일 하나이며 빌드 과정이나 외부 의존성이 없습니다. 3D 보기, STL 부품, 3MF 조립 파일은 모두 같은 부품 정의에서 만들어집니다.
+[docs/](docs/)를 HTTP로 제공합니다. 웹 버전에서 [Sculta](docs/sculta/README.md)는 위아래 프레임, 기둥, 시험편, 트레이를 생성합니다. 미리보기, 갓과 격자는 기존 파라메트릭 모델을 사용합니다.
 
 ```sh
 node web/test.mjs                # 형상 및 내보내기 검사 (Node 20 이상)
@@ -203,6 +206,8 @@ node web/test.mjs exports/andon  # 확인용 샘플 압축 파일도 출력
 ## 라이선스
 
 코드는 [MIT](LICENSE), 디자인과 프리셋은 [CC BY 4.0](LICENSE-DESIGNS.md)입니다. “Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/” 로 출처를 표시해 주세요.
+
+[Sculta](docs/sculta/README.md)가 포함된 통합 버전은 GPL-3.0-or-later로 배포합니다.
 
 Bambu Lab과 Creative Cables는 부품 참고용으로만 언급했으며, 이 프로젝트는 두 회사와 제휴하거나 승인받지 않았습니다.
 

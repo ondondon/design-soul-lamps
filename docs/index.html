@@ -137,7 +137,11 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 #inventory button{border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;justify-content:space-between;padding:8px 0;font-size:13px}
 #inventory button:hover{color:var(--red)}
 #inventory .sizes{font:12px ui-monospace,monospace;color:var(--muted)}
+.fit{margin:10px 0;font-size:13px}
 #buildViews{margin:10px 0}
+#cadPanel{margin:12px 0;background:#efece3;border-radius:8px;padding:12px 14px}
+#cadPanel button{background:#faf8f3;font-size:13px;padding:7px 10px}
+#cadStatus{font-size:12px;color:var(--red);margin-top:6px}
 #steps{margin:8px 0;padding-left:21px;font-size:13px;line-height:1.75}
 #steps li::marker{color:var(--red)}
 #fixtureLabel{top:12%}
@@ -181,13 +185,18 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 </div>
 <div id="buildPage" hidden>
 <div class="row"><h2>Assembly and printing</h2><button class="plain" id="sample">↓ Fit coupon</button></div>
+<div class="row fit"><label for="fit"></label><select id="fit"></select></div>
 <div class="segment" id="buildViews">
 <button data-view="parts">Exploded view</button><button data-view="layout">Orientation</button><button data-view="orbit">Assembled</button>
 </div>
 <p>Click a part to download its STL. Length, width and height follow the print orientation, in mm. The crown prints upside down, and raised trays print face down too.</p>
+<div id="cadPanel">
+<div class="row"><strong>Sculta <small>0.4.6</small></strong><button id="cad">↓ STEP + SVG</button></div>
+<p id="cadNote"></p>
+</div>
 <div id="inventory"></div>
 <ol id="steps"></ol>
-<p>The fit coupon is one corner socket and a short post with 0.25 mm of clearance per side. The lantern is held by its joints and its own weight with no locks, so support the base when moving it. Not yet test printed. For unpowered fit checks only.</p>
+<p id="fitNote"></p>
 </div>
 <div id="latticePage" hidden>
 <div class="row"><h2>Wood lattice</h2><button class="plain" id="example">Corner sample</button></div>
@@ -226,11 +235,12 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 <div class="row"><strong class="mono" id="measure"></strong><span id="pieceCount" class="muted">7 parts</span></div>
 <p id="notice" role="status"></p>
 <div class="actions"><button class="primary" id="stl">↓ STL parts</button><button id="mf">↓ 3MF assembly</button></div>
+<div id="cadStatus" role="status"></div>
 <p id="partNote">The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.</p>
 </div>
 </section>
 </div>
-<footer><span>© Design Soul &nbsp; · &nbsp; Hong Kong</span><span>Code MIT &nbsp; / &nbsp; Design CC BY 4.0</span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/web/README.md" target="_blank" rel="noopener">Print guide ↗</a></footer>
+<footer><span>© Design Soul &nbsp; · &nbsp; Hong Kong</span><span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/docs/sculta/README.md">Sculta · GPL-3.0+</a> &nbsp; / &nbsp; Design CC BY 4.0</span><a href="https://github.com/ondondon/design-soul-lamps/blob/main/web/README.md" target="_blank" rel="noopener">Print guide ↗</a></footer>
 </main>
 <script id="geometry">
 // Millimetres. CCW outlines, Z up. The same outlines drive the 3D view and both exporters.
@@ -240,15 +250,16 @@ const LANG=(()=>{try{return Math.max(0,LANGS.indexOf(new URLSearchParams(locatio
 const L=(...s)=>s[LANG]??s[0];
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
 const bores={none:0,bambu:60,e27:40.5,e14:29.5,custom:45};
-const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,fit:joint.slack,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
-const joint={setback:1.8,slack:.25,seat:4,ledge:3.2,lip:2.2,plate:3,skirt:4};
+const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,lip:2.2,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
-function trayMargin(p){return p.s+joint.setback+.3+p.t+((p.pattern??'plain')==='plain'?0:relief)+.35}
+function fit(p){return p.fit??joint.slack}
+function trayMargin(p){return p.s+joint.setback+2*fit(p)+p.t+((p.pattern??'plain')==='plain'?0:relief)}
 function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
 function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
 function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?19.6:0}
-function headroom(p){return p.h-2*p.s-p.gap-.4-sourceTop(p)}
+function headroom(p){return p.h-2*p.s-p.gap-fit(p)-sourceTop(p)}
 function raised(p){return p.mount==='e27'||p.mount==='e14'}
 function validate(p){
   if(raised(p)){
@@ -256,7 +267,7 @@ function validate(p){
     if(plateLimit(p)<ring+1)return L('Not enough room for the double-ring socket. Widen the frame or reduce the post size.','雙環燈座所需空間不足，請加闊外框或減小柱粗。','双环灯座所需空间不足，请加宽外框或减小柱粗。','ダブルリングソケットのスペースが足りません。フレームを広げるか、柱を細くしてください。','더블 링 소켓을 넣을 공간이 부족합니다. 프레임을 넓히거나 기둥을 가늘게 하세요.');
     if(p.bore>=ring||p.bore<(p.mount==='e27'?40:28))return L('The opening must fit the socket body and stay smaller than the outer ring. For other sizes choose a custom opening.','孔徑要容納座身，同時細過外環。其他尺寸請選自訂圓孔。','孔径要容纳座身，同时小于外环。其他尺寸请选自定义圆孔。','穴径はソケット本体が入り、外側リングより小さくしてください。その他のサイズはカスタム丸穴を選んでください。','구멍은 소켓 본체가 들어가면서 바깥 링보다 작아야 합니다. 다른 크기는 사용자 지정 구멍을 선택하세요.');
   }
-  if(raised(p)&&headroom(p)<2)return L('The shade does not fully cover the preview bulb. Raise the height to '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+2.4))+' mm, reduce the lower gap or use a shorter bulb.','罩壁未能完全遮住示意燈膽。請將總高加至 '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+2.4))+' mm，或縮短下方留空、改用較短燈膽。','罩壁未能完全遮住示意灯泡。请将总高加至 '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+2.4))+' mm，或缩短下方留空、改用较短灯泡。','シェードが電球を完全に隠せません。全高を '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+2.4))+' mm 以上にするか、下の空きを減らすか、短い電球にしてください。','갓이 전구를 완전히 가리지 못합니다. 전체 높이를 '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+2.4))+' mm 이상으로 올리거나, 아래 여백을 줄이거나, 더 짧은 전구를 사용하세요.');
+  if(raised(p)&&headroom(p)<2)return L('The shade does not fully cover the preview bulb. Raise the height to '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+fit(p)+2))+' mm, reduce the lower gap or use a shorter bulb.','罩壁未能完全遮住示意燈膽。請將總高加至 '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+fit(p)+2))+' mm，或縮短下方留空、改用較短燈膽。','罩壁未能完全遮住示意灯泡。请将总高加至 '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+fit(p)+2))+' mm，或缩短下方留空、改用较短灯泡。','シェードが電球を完全に隠せません。全高を '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+fit(p)+2))+' mm 以上にするか、下の空きを減らすか、短い電球にしてください。','갓이 전구를 완전히 가리지 못합니다. 전체 높이를 '+(Math.ceil(2*p.s+p.gap+sourceTop(p)+fit(p)+2))+' mm 이상으로 올리거나, 아래 여백을 줄이거나, 더 짧은 전구를 사용하세요.');
   if(p.gap<4||p.gap>p.h-2*p.s-24)return L('The lower gap must be at least 4 mm and leave at least 24 mm of shade.','下方留空最少 4 mm，罩身位置最少 24 mm。','下方留空最少 4 mm，罩身最少保留 24 mm。','下の空きは 4 mm 以上、シェードは 24 mm 以上必要です。','아래 여백은 4 mm 이상, 갓 높이는 24 mm 이상이어야 합니다.');
   if(p.mount==='bambu'&&(p.bore<59.2||p.bore>62))return L('The LED pocket adjusts from 59.2 to 62 mm. For other hardware choose a custom opening.','燈盤凹位可調 59.2–62 mm。其他配件請揀自訂圓孔。','灯盘凹位可调 59.2–62 mm。其他配件请选自定义圆孔。','LED 用のくぼみは 59.2〜62 mm で調整できます。他の器具はカスタム丸穴を選んでください。','LED 홈은 59.2~62 mm 범위에서 조절할 수 있습니다. 다른 부품은 사용자 지정 구멍을 선택하세요.');
   if(p.mount!=='none'&&p.bore>plateLimit(p))
@@ -295,7 +306,7 @@ function frameMesh(a,flat){
   const hole=b+(crown?1.5:0);
   const boxes=[[-X,-Y,0,X,Y,s],[-X+hole,-Y+hole,0,X-hole,Y-hole,s,true]];
 
-  const m=joint.setback-joint.slack,n=joint.setback+s+joint.slack;
+  const m=joint.setback-fit(a),n=joint.setback+s+fit(a);
   for(const i of [-1,1])for(const j of [-1,1]){
     const x=i<0?-X+m:X-n,y=j<0?-Y+m:Y-n;
     boxes.push([x,y,s-joint.seat,x+n-m,y+n-m,s,true]);
@@ -306,7 +317,7 @@ function frameMesh(a,flat){
 function postMesh(a,flat){
   const s=a.w,k=joint.seat+a.gap,end=a.h+joint.seat;
   const boxes=[[0,0,0,s,s,end+joint.seat],[0,0,k-joint.ledge,s+7,s+7,k],
-    [0,0,k,s+joint.lip,s-2.05,end],[0,0,k,s-2.05,s+joint.lip,end]];
+    [0,0,k,s+joint.lip,s-2-fit(a),end],[0,0,k,s-2-fit(a),s+joint.lip,end]];
   return boxesMesh(boxes,(u,v,z)=>{
     if(flat)return [z,u,v];
     let x=u-s/2,y=v-s/2;
@@ -518,8 +529,8 @@ function grilleLayout(W,H,opt,bar){
 function grillePart(p,shade,i){
   const axis=i%2?'side':'front',opt=p[axis]??latticeOptions();
   if(opt.style==='none')return null;
-  const w=(i%2?shade.d:shade.w)-.4,h=shade.h,depth=2;
-  const [ux,uy]=[[1,0],[0,1],[-1,0],[0,-1]][i],distance=(i%2?shade.w:shade.d)/2;
+  const w=(i%2?shade.d:shade.w),h=shade.h,depth=2;
+  const [ux,uy]=[[1,0],[0,1],[-1,0],[0,-1]][i],distance=(i%2?shade.w:shade.d)/2+fit(p);
   return {name:'grille-'+['front','right','back','left'][i],axis,ux,uy,w,h,depth,
     x:uy*distance,y:-ux*distance,z:shade.z,tone:opt.tone<0?p.wood:opt.tone,
     rects:grilleLayout(w,h,opt,p.bar)};
@@ -567,7 +578,7 @@ function assembly(p){
   const edge=s+joint.setback;
   const parts=[part('base',0,0,0,w,d,s,s+joint.skirt),
     part('crown',0,0,h-s,w,d,s,s+joint.skirt+1.5),
-    part('shade',0,0,s+gap,w-2*edge-.6,d-2*edge-.6,h-2*s-gap-.4,inset)];
+    part('shade',0,0,s+gap,w-2*(edge+fit(p)),d-2*(edge+fit(p)),h-2*s-gap-fit(p),inset)];
   Object.assign(parts[2],{pattern,density,inset});
   for(const [turn,[a,b]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
     const post=part('post',a*((w-s)/2-joint.setback),b*((d-s)/2-joint.setback),s,s,s,h-2*s);
@@ -578,6 +589,7 @@ function assembly(p){
     if(panel)parts.push(panel);
   }
   if(p.mount!=='none')parts.push(adapter(p));
+  for(const a of parts)a.fit=fit(p);
   return parts;
 }
 function mesh(p,flat=false){
@@ -604,6 +616,40 @@ function mesh(p,flat=false){
   return {vertices,faces};
 }
 function stl(p){return encodeStl(mesh(p,true))}
+// Sculta emits assembled, Z-up STL. Deduplicate its triangle soup for 3MF
+// and apply only rigid rotations/translations for print orientation.
+function readSolid(bytes){
+  const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const vertices=[],faces=[],ids=new Map(),count=dv.getUint32(80,true);
+  if(!count||bytes.length!==84+50*count)throw Error('Invalid Sculta STL');
+  for(let i=0;i<count;i++){
+    const face=[];
+    for(let j=0;j<3;j++){
+      const xyz=[0,1,2].map(k=>+dv.getFloat32(96+50*i+12*j+4*k,true).toFixed(5));
+      const key=xyz.join(',');
+      if(!ids.has(key))ids.set(key,vertices.push(xyz)-1);
+      face.push(ids.get(key));
+    }
+    if(new Set(face).size!==3)throw Error('Collapsed triangle');
+    faces.push(face);
+  }
+  return {vertices,faces};
+}
+function cadMesh(files,a,flat=false){
+  const key=a.name==='post'?'post'+a.turn:a.bore?'tray':a.name;
+  if(!files||a.rects||a.name==='shade')return mesh(a,flat);
+  const m=readSolid(files[key]);
+  if(flat)m.vertices=m.vertices.map(([x,y,z])=>{
+    if(a.name==='post'){
+      x-=a.x;y-=a.y;
+      for(let i=0;i<a.turn;i++)[x,y]=[y,-x];
+      return [z-a.z+joint.seat,x+a.w/2,y+a.w/2];
+    }
+    const flip=a.name==='crown'||a.raised;
+    return [a.w/2+x,a.d/2+(flip?-y:y),flip?a.z+a.h-z:z-a.z];
+  }).map(v=>v.map(k=>Math.abs(k)<.00002?0:k));
+  return m;
+}
 function encodeStl({vertices,faces}){
   const buf=new Uint8Array(84+50*faces.length),dv=new DataView(buf.buffer);
   dv.setUint32(80,faces.length,true);
@@ -662,35 +708,35 @@ function assemblySteps(p){
   list.push(L('Fit the crown over the four posts with its sockets facing down. Reverse the steps to take it apart.','頂框槽口向下，對準四支柱合上。拆卸時反向操作。','顶框槽口向下，对准四支柱合上。拆卸时反向操作。','上枠をほぞ穴を下にして 4 本の柱にかぶせます。分解は逆の手順です。','상부 프레임을 홈이 아래로 오게 하여 네 기둥에 씌웁니다. 분해는 반대 순서로 합니다.'));
   return list;
 }
-function sampleZip(p){
-  const s=p.s,b=s+4,c=2-joint.slack;
+function sampleZip(p,files){
+  const s=p.s,b=s+4,c=2-fit(p);
   const block=boxesMesh([[0,0,0,b,b,s],[c,c,s-joint.seat,b-c,b-c,s,true]],(x,y,z)=>[x,y,z]);
   const stub=boxesMesh([[0,0,0,22,s,s]],(x,y,z)=>[x,y,z]);
-  return zip({'socket.stl':encodeStl(block),'short-post.stl':encodeStl(stub),
-    'README.txt':L('Post size '+(s)+' mm, socket depth 4 mm, 0.25 mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.','柱粗 '+(s)+' mm，槽深 4 mm，每邊鬆位 0.25 mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。','柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 0.25 mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 0.25 mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 0.25 mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.')});
+  return zip({'socket.stl':files?.socket??encodeStl(block),'short-post.stl':files?.stub??encodeStl(stub),
+    'README.txt':L('Post size '+(s)+' mm, socket depth 4 mm, '+fit(p)+' mm clearance per side. Print as oriented. Test the short post in the corner socket, then print the full set. For unpowered fit checks only.','柱粗 '+(s)+' mm，槽深 4 mm，每邊鬆位 '+fit(p)+' mm。按原方向印，短柱試插角槽，確認配合後再印整套。只供無電試拼。','柱粗 '+(s)+' mm，槽深 4 mm，每边间隙 '+fit(p)+' mm。按原方向打印，用短柱试插角槽，确认配合后再打印整套。仅供无电试拼。','柱の太さ '+(s)+' mm、ほぞ穴の深さ 4 mm、片側のすき間 '+fit(p)+' mm。そのままの向きで印刷し、短い柱を角のほぞ穴に差して確認してから全体を印刷してください。通電しない仮組み専用です。','기둥 굵기 '+(s)+' mm, 홈 깊이 4 mm, 한쪽 여유 '+fit(p)+' mm. 방향 그대로 출력하고, 짧은 기둥을 모서리 홈에 끼워 확인한 뒤 전체를 출력하세요. 전원을 연결하지 않는 가조립 전용입니다.')});
 }
-function exportParts(p){
+function exportParts(p,writePart=stl){
   const parts=assembly(p);
   const screens={},guide=assemblySteps(p);
   for(const a of parts.slice(7)){
-    if(!a.rects){screens[a.name+'.stl']=stl(a);continue}
+    if(!a.rects){screens[a.name+'.stl']=writePart(a);continue}
     const path='grille-'+a.axis+'-print-2.stl';
     if(screens[path])continue;
-    screens[path]=stl(a);
+    screens[path]=writePart(a);
     guide.push(path+' × 2 / '+woods[a.tone][0]+' '+woods[a.tone][1]+' / '+latticeStyles[p[a.axis].style]);
   }
   if(parts.some(a=>a.rects))guide.push(L('Front = front and back, Side = left and right. Print each listed panel twice, flat. Slide into the post guides from above.','Front = 前後，Side = 左右。每款格柵平放印兩件，由上滑入柱槽。','Front = 前后，Side = 左右。每款格栅平放打印两件，由上滑入柱槽。','Front = 前後、Side = 左右。各格子を平置きで 2 枚印刷し、上から柱の溝に差し込みます。','Front = 앞뒤, Side = 좌우. 각 격자를 눕혀서 2장씩 출력하고 위에서 기둥 홈에 밀어 넣습니다.'));
-  return zip({...screens,'base.stl':stl(parts[0]),'crown.stl':stl(parts[1]),'shade.stl':stl(parts[2]),'post-print-4.stl':stl(parts[3]),
+  return zip({...screens,'base.stl':writePart(parts[0]),'crown.stl':writePart(parts[1]),'shade.stl':writePart(parts[2]),'post-print-4.stl':writePart(parts[3]),
     'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':credit+'\n'+guide.join('\n')+'\n'+L('Print 4 posts, 2 of each grille and 1 of each remaining part. Print as oriented. Fit the posts with ledges facing inward. Lower the shade, then place its tray inside the shade on the corner ledges. Slide in the grilles and fit the crown with its sockets facing down. Lift the crown off to take it apart. Gravity fit only, so support the base when moving it. No electrical hardware is provided. For unpowered fit checks only. Not yet test printed.','柱印四支，格柵每款檔印兩件，其餘各一件，按原方向印。先插柱（承托向內、近底），放燈罩、由罩內放入托板、滑入格柵，最後頂框槽口向下合上。無鎖扣，移動時托底。只供無電試拼，未經實物測試。','柱打印四支，每款格栅文件打印两件，其余各一件，按原方向打印。先插柱（承托向内、靠近底部），放灯罩、由罩内放入托板、滑入格栅，最后顶框槽口向下合上。无锁扣，移动时托底。仅供无电试拼，未经实物测试。','柱は 4 本、格子は各 2 枚、その他は各 1 点をそのままの向きで印刷します。柱を受けが内向きになるよう差し込み、シェードを載せ、内側にトレイを入れ、格子を差し込み、最後に上枠をほぞ穴を下にしてかぶせます。ロックはないので移動時は底を支えてください。通電しない仮組み専用で、実物での試し刷りは未実施です。','기둥은 4개, 격자는 종류별로 2장, 나머지는 1개씩 방향 그대로 출력합니다. 받침턱이 안쪽을 향하게 기둥을 끼우고, 갓을 올린 뒤 갓 안쪽 받침턱에 트레이를 놓습니다. 격자를 밀어 넣고 상부 프레임을 홈이 아래로 오게 씌웁니다. 분해할 때는 상부 프레임을 들어 올립니다. 자체 무게로만 고정되므로 옮길 때는 바닥을 받쳐 주세요. 전기 부품은 포함되지 않습니다. 전원을 연결하지 않는 가조립 전용이며, 실물 시험 출력은 아직 하지 않았습니다.')+'\nhttps://github.com/ondondon/design-soul-lamps/blob/main/web/README.md'});
 }
-function export3mf(p){
+function export3mf(p,geometry=mesh){
   const parts=assembly(p);
   const group=parts.length+1;
   const colors=[...woods,['Shade','#ffe2b0']];
   const materials='<basematerials id="20">'+colors.map(([name,color])=>'<base name="'+name+'" displaycolor="'+color.toUpperCase()+'"/>').join('')+'</basematerials>';
   const objects=parts.map((part,i)=>{
     const color=part.name==='shade'?woods.length:(part.tone??p.wood??0);
-    const m=mesh(part);
+    const m=geometry(part);
     const points=m.vertices.map(v=>v.map(n=>+n.toFixed(5))).map(v=>'<vertex x="'+v[0]+'" y="'+v[1]+'" z="'+v[2]+'"/>').join('');
     const tris=m.faces.map(f=>'<triangle v1="'+f[0]+'" v2="'+f[1]+'" v3="'+f[2]+'"/>').join('');
     return '<object id="'+(i+1)+'" name="'+part.name+'" type="model" pid="20" pindex="'+color+'"><mesh><vertices>'+points+'</vertices><triangles>'+tris+'</triangles></mesh></object>';
@@ -704,7 +750,7 @@ function export3mf(p){
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 // The page is written in English. Other languages replace whole text nodes and labels from this table.
-const I18N={"Andon Lantern Designer · Design Soul Lamps":["行燈 Andon · Design Soul Lamps","行灯 Andon · Design Soul Lamps","行灯 Andon · Design Soul Lamps","안돈 Andon · Design Soul Lamps"],"GitHub ↗":["GitHub 開源 ↗","GitHub 开源 ↗","GitHub で公開 ↗","GitHub ↗"],"Andon 3D preview. Drag or use the arrow keys to rotate.":["行燈 3D 預覽，可拖動或按方向鍵旋轉","行灯 3D 预览，可拖动或按方向键旋转","行灯の 3D プレビュー。ドラッグまたは矢印キーで回転できます。","안돈 3D 미리보기. 드래그하거나 방향키로 회전할 수 있습니다."],"Light on":["亮燈","亮灯","点灯","켜짐"],"Drag to rotate · arrow keys to nudge":["拖動旋轉 · 方向鍵微調","拖动旋转 · 方向键微调","ドラッグで回転 · 矢印キーで微調整","드래그로 회전 · 방향키로 미세 조정"],"View":["視角","视角","視点","보기"],"3D":["立體","立体","立体","입체"],"Front":["正面","正面","正面","정면"],"Exploded":["拆件","拆件","分解","분해"],"Tray":["托板俯視","托板俯视","トレイ上面","트레이 위"],"Editor sections":["編輯項目","编辑项目","編集項目","편집 항목"],"Shape":["尺寸罩壁","尺寸罩壁","寸法・模様","치수·무늬"],"Lattice":["木色間格","木色间格","木格子","나무 격자"],"Light":["燈座","灯座","照明","조명"],"Build":["拆裝打印","拆装打印","組立","조립"],"Light source preview":["燈座試擺","灯座试摆","照明の仮置き","조명 미리 놓기"],"Remove tray":["移除接口","移除接口","トレイなし","트레이 없음"],"Light source type":["燈座款式","灯座款式","照明の種類","조명 종류"],"Reference product ↗":["實物參考 ↗","实物参考 ↗","参考製品 ↗","참고 제품 ↗"],"Light source views":["燈座視角","灯座视角","照明の視点","조명 보기"],"Inside":["透視罩底","透视罩底","内部透視","내부 투시"],"Full shade":["完整燈罩","完整灯罩","シェード全体","갓 전체"],"Opening":["睇開孔","看开孔","穴を見る","구멍 보기"],"Show preview hardware in the exploded view":["拆件圖顯示燈座示意","拆件图显示灯座示意","分解図に器具を表示","분해도에 조명 부품 표시"],"The hardware is shown for scale only and its details are illustrative. The STL and 3MF include the removable tray, not the socket, bulb or any electrical parts.":["燈座只供對照比例，細節係示意。STL 同 3MF 包括可拆托板，唔包含燈座、燈膽或電氣配件。","灯座仅供对照比例，细节为示意。STL 和 3MF 包括可拆托板，不包含灯座、灯泡或电气配件。","器具は比率確認用で、細部はイメージです。STL と 3MF には取り外し式トレイが含まれますが、ソケット、電球、電気部品は含まれません。","조명 부품은 비율 확인용이며 세부는 예시입니다. STL과 3MF에는 분리형 트레이가 포함되지만 소켓, 전구, 전기 부품은 포함되지 않습니다."],"Assembly and printing":["拆裝與打印","拆装与打印","組立と印刷","조립과 출력"],"↓ Fit coupon":["↓ 試插小樣","↓ 试插小样","↓ はめ合い試験片","↓ 끼움 시험편"],"Exploded view":["拆件圖","拆件图","分解図","분해도"],"Orientation":["打印方向","打印方向","印刷向き","출력 방향"],"Assembled":["組裝圖","组装图","組立図","조립도"],"Click a part to download its STL. Length, width and height follow the print orientation, in mm. The crown prints upside down, and raised trays print face down too.":["撳零件下載單件 STL。長闊高按打印方向顯示，單位 mm。頂框反轉印，架高托座亦係面朝下印。","点击零件下载单件 STL。长宽高按打印方向显示，单位 mm。顶框反转打印，架高托座也是面朝下打印。","部品をクリックすると STL を個別にダウンロードできます。寸法は印刷向きでの長さ・幅・高さ (mm) です。上枠は逆さに、かさ上げトレイも面を下にして印刷します。","부품을 누르면 STL을 하나씩 내려받을 수 있습니다. 치수는 출력 방향 기준의 길이·너비·높이(mm)입니다. 상부 프레임은 뒤집어서, 높임 트레이도 윗면이 아래로 가게 출력합니다."],"The fit coupon is one corner socket and a short post with 0.25 mm of clearance per side. The lantern is held by its joints and its own weight with no locks, so support the base when moving it. Not yet test printed. For unpowered fit checks only.":["試插小樣包括一個角槽同短柱，預留每邊 0.25 mm。全套靠插槽同自重定位，無鎖扣，移動要托底。未經實物試印，只供無電試拼。","试插小样包括一个角槽和短柱，每边预留 0.25 mm。整套靠插槽和自重定位，无锁扣，移动时要托底。未经实物试印，仅供无电试拼。","はめ合い試験片は角のほぞ穴 1 つと短い柱で、片側 0.25 mm のすき間があります。全体は差し込みと自重だけで固定され、ロックはありません。移動時は底を支えてください。実物での試し刷りは未実施で、通電しない仮組み専用です。","끼움 시험편은 모서리 홈 하나와 짧은 기둥이며, 한쪽 여유는 0.25 mm입니다. 전체는 끼움과 자체 무게로만 고정되고 잠금 장치가 없으니 옮길 때는 바닥을 받쳐 주세요. 실물 시험 출력은 아직 하지 않았으며, 전원을 연결하지 않는 가조립 전용입니다."],"Wood lattice":["木格柵","木格栅","木格子の設定","나무 격자 설정"],"Corner sample":["回角配素面","回角配素面","角飾りの例","모서리 장식 예시"],"Apply to":["套用面向","应用面","適用面","적용 면"],"All":["四面","四面","四面","네 면"],"Front/back":["前後","前后","前後","앞뒤"],"Sides":["左右","左右","左右","좌우"],"Lattice layout":["間格款式","间格款式","格子の種類","격자 종류"],"Spacing":["間格疏密","间格疏密","格子の間隔","격자 간격"],"Open":["疏","疏","粗","성김"],"Medium":["中","中","中","보통"],"Fine":["密","密","密","촘촘"],"Lattice tone":["格柵木色","格栅木色","格子の色","격자 색"],"Grilles are 2 mm deep and share one bar width on all faces. Print each grille twice, flat, and slide it into the post guides from above. The real colour comes from your filament.":["格柵厚 2 mm，四面共用條闊。每組格柵平放印兩件，從上方插入柱槽。實物顏色由線材決定。","格栅厚 2 mm，四面共用条宽。每组格栅平放打印两件，从上方插入柱槽。实物颜色由线材决定。","格子の厚さは 2 mm で、桟の幅は四面共通です。各格子を平置きで 2 枚印刷し、上から柱の溝に差し込みます。実物の色はフィラメントで決まります。","격자 두께는 2 mm이며 살 폭은 네 면이 같습니다. 각 격자를 눕혀서 2장씩 출력하고 위에서 기둥 홈에 밀어 넣습니다. 실제 색은 필라멘트에 따라 달라집니다."],"Dimensions":["外形尺寸","外形尺寸","外形寸法","외형 치수"],"↺ Reset":["↺ 重設","↺ 重置","↺ リセット","↺ 초기화"],"Tall":["直身","直身","縦長","세로형"],"Square":["方形","方形","正方形","정사각형"],"Wide":["橫長","横长","横長","가로형"],"Shade texture":["罩壁紋","罩壁纹","シェードの模様","갓 무늬"],"Texture spacing":["紋理密度","纹理密度","模様の密度","무늬 밀도"],"Frame finish":["木框效果","木框效果","枠の仕上げ","프레임 마감"],"Light tray":["燈座接口","灯座接口","照明トレイ","조명 트레이"],"None · open base":["無接口 · 通底","无接口 · 通底","なし · 底なし","없음 · 바닥 없음"],"Custom opening":["自訂圓孔","自定义圆孔","カスタム丸穴","사용자 지정 구멍"],"7 parts":["7 件組裝","7 件组装","7 点","7개 부품"],"↓ STL parts":["↓ STL 分件包","↓ STL 分件包","↓ STL 部品一式","↓ STL 부품 묶음"],"↓ 3MF assembly":["↓ 3MF 組裝","↓ 3MF 组装","↓ 3MF 組立","↓ 3MF 조립"],"The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.":["STL 包含上框、底框、燈罩同柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維同光效只供預覽。","STL 包含上框、底框、灯罩和柱件（打印 4 支）。以插槽组装，未经实物试印。木色、纤维和光效仅供预览。","STL には上枠、下枠、シェード、柱（4 本印刷）が含まれます。差し込み式で、実物での試し刷りは未実施です。木目、繊維、光はプレビュー用です。","STL에는 상부 프레임, 하부 프레임, 갓, 기둥(4개 출력)이 들어 있습니다. 끼움식이며 실물 시험 출력은 아직 하지 않았습니다. 나뭇결, 섬유, 빛 효과는 미리보기용입니다."],"Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗"]};
+const I18N={"Andon Lantern Designer · Design Soul Lamps":["行燈 Andon · Design Soul Lamps","行灯 Andon · Design Soul Lamps","行灯 Andon · Design Soul Lamps","안돈 Andon · Design Soul Lamps"],"GitHub ↗":["GitHub 開源 ↗","GitHub 开源 ↗","GitHub で公開 ↗","GitHub ↗"],"Andon 3D preview. Drag or use the arrow keys to rotate.":["行燈 3D 預覽，可拖動或按方向鍵旋轉","行灯 3D 预览，可拖动或按方向键旋转","行灯の 3D プレビュー。ドラッグまたは矢印キーで回転できます。","안돈 3D 미리보기. 드래그하거나 방향키로 회전할 수 있습니다."],"Light on":["亮燈","亮灯","点灯","켜짐"],"Drag to rotate · arrow keys to nudge":["拖動旋轉 · 方向鍵微調","拖动旋转 · 方向键微调","ドラッグで回転 · 矢印キーで微調整","드래그로 회전 · 방향키로 미세 조정"],"View":["視角","视角","視点","보기"],"3D":["立體","立体","立体","입체"],"Front":["正面","正面","正面","정면"],"Exploded":["拆件","拆件","分解","분해"],"Tray":["托板俯視","托板俯视","トレイ上面","트레이 위"],"Editor sections":["編輯項目","编辑项目","編集項目","편집 항목"],"Shape":["尺寸罩壁","尺寸罩壁","寸法・模様","치수·무늬"],"Lattice":["木色間格","木色间格","木格子","나무 격자"],"Light":["燈座","灯座","照明","조명"],"Build":["拆裝打印","拆装打印","組立","조립"],"Light source preview":["燈座試擺","灯座试摆","照明の仮置き","조명 미리 놓기"],"Remove tray":["移除接口","移除接口","トレイなし","트레이 없음"],"Light source type":["燈座款式","灯座款式","照明の種類","조명 종류"],"Reference product ↗":["實物參考 ↗","实物参考 ↗","参考製品 ↗","참고 제품 ↗"],"Light source views":["燈座視角","灯座视角","照明の視点","조명 보기"],"Inside":["透視罩底","透视罩底","内部透視","내부 투시"],"Full shade":["完整燈罩","完整灯罩","シェード全体","갓 전체"],"Opening":["睇開孔","看开孔","穴を見る","구멍 보기"],"Show preview hardware in the exploded view":["拆件圖顯示燈座示意","拆件图显示灯座示意","分解図に器具を表示","분해도에 조명 부품 표시"],"The hardware is shown for scale only and its details are illustrative. The STL and 3MF include the removable tray, not the socket, bulb or any electrical parts.":["燈座只供對照比例，細節係示意。STL 同 3MF 包括可拆托板，唔包含燈座、燈膽或電氣配件。","灯座仅供对照比例，细节为示意。STL 和 3MF 包括可拆托板，不包含灯座、灯泡或电气配件。","器具は比率確認用で、細部はイメージです。STL と 3MF には取り外し式トレイが含まれますが、ソケット、電球、電気部品は含まれません。","조명 부품은 비율 확인용이며 세부는 예시입니다. STL과 3MF에는 분리형 트레이가 포함되지만 소켓, 전구, 전기 부품은 포함되지 않습니다."],"Assembly and printing":["拆裝與打印","拆装与打印","組立と印刷","조립과 출력"],"↓ Fit coupon":["↓ 試插小樣","↓ 试插小样","↓ はめ合い試験片","↓ 끼움 시험편"],"Exploded view":["拆件圖","拆件图","分解図","분해도"],"Orientation":["打印方向","打印方向","印刷向き","출력 방향"],"Assembled":["組裝圖","组装图","組立図","조립도"],"Click a part to download its STL. Length, width and height follow the print orientation, in mm. The crown prints upside down, and raised trays print face down too.":["撳零件下載單件 STL。長闊高按打印方向顯示，單位 mm。頂框反轉印，架高托座亦係面朝下印。","点击零件下载单件 STL。长宽高按打印方向显示，单位 mm。顶框反转打印，架高托座也是面朝下打印。","部品をクリックすると STL を個別にダウンロードできます。寸法は印刷向きでの長さ・幅・高さ (mm) です。上枠は逆さに、かさ上げトレイも面を下にして印刷します。","부품을 누르면 STL을 하나씩 내려받을 수 있습니다. 치수는 출력 방향 기준의 길이·너비·높이(mm)입니다. 상부 프레임은 뒤집어서, 높임 트레이도 윗면이 아래로 가게 출력합니다."],"Wood lattice":["木格柵","木格栅","木格子の設定","나무 격자 설정"],"Corner sample":["回角配素面","回角配素面","角飾りの例","모서리 장식 예시"],"Apply to":["套用面向","应用面","適用面","적용 면"],"All":["四面","四面","四面","네 면"],"Front/back":["前後","前后","前後","앞뒤"],"Sides":["左右","左右","左右","좌우"],"Lattice layout":["間格款式","间格款式","格子の種類","격자 종류"],"Spacing":["間格疏密","间格疏密","格子の間隔","격자 간격"],"Open":["疏","疏","粗","성김"],"Medium":["中","中","中","보통"],"Fine":["密","密","密","촘촘"],"Lattice tone":["格柵木色","格栅木色","格子の色","격자 색"],"Grilles are 2 mm deep and share one bar width on all faces. Print each grille twice, flat, and slide it into the post guides from above. The real colour comes from your filament.":["格柵厚 2 mm，四面共用條闊。每組格柵平放印兩件，從上方插入柱槽。實物顏色由線材決定。","格栅厚 2 mm，四面共用条宽。每组格栅平放打印两件，从上方插入柱槽。实物颜色由线材决定。","格子の厚さは 2 mm で、桟の幅は四面共通です。各格子を平置きで 2 枚印刷し、上から柱の溝に差し込みます。実物の色はフィラメントで決まります。","격자 두께는 2 mm이며 살 폭은 네 면이 같습니다. 각 격자를 눕혀서 2장씩 출력하고 위에서 기둥 홈에 밀어 넣습니다. 실제 색은 필라멘트에 따라 달라집니다."],"Dimensions":["外形尺寸","外形尺寸","外形寸法","외형 치수"],"↺ Reset":["↺ 重設","↺ 重置","↺ リセット","↺ 초기화"],"Tall":["直身","直身","縦長","세로형"],"Square":["方形","方形","正方形","정사각형"],"Wide":["橫長","横长","横長","가로형"],"Shade texture":["罩壁紋","罩壁纹","シェードの模様","갓 무늬"],"Texture spacing":["紋理密度","纹理密度","模様の密度","무늬 밀도"],"Frame finish":["木框效果","木框效果","枠の仕上げ","프레임 마감"],"Light tray":["燈座接口","灯座接口","照明トレイ","조명 트레이"],"None · open base":["無接口 · 通底","无接口 · 通底","なし · 底なし","없음 · 바닥 없음"],"Custom opening":["自訂圓孔","自定义圆孔","カスタム丸穴","사용자 지정 구멍"],"7 parts":["7 件組裝","7 件组装","7 点","7개 부품"],"↓ STL parts":["↓ STL 分件包","↓ STL 分件包","↓ STL 部品一式","↓ STL 부품 묶음"],"↓ 3MF assembly":["↓ 3MF 組裝","↓ 3MF 组装","↓ 3MF 組立","↓ 3MF 조립"],"The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.":["STL 包含上框、底框、燈罩同柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維同光效只供預覽。","STL 包含上框、底框、灯罩和柱件（打印 4 支）。以插槽组装，未经实物试印。木色、纤维和光效仅供预览。","STL には上枠、下枠、シェード、柱（4 本印刷）が含まれます。差し込み式で、実物での試し刷りは未実施です。木目、繊維、光はプレビュー用です。","STL에는 상부 프레임, 하부 프레임, 갓, 기둥(4개 출력)이 들어 있습니다. 끼움식이며 실물 시험 출력은 아직 하지 않았습니다. 나뭇결, 섬유, 빛 효과는 미리보기용입니다."],"Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗"]};
 document.documentElement.lang=LANGS[LANG];
 if(LANG){
   const tr=t=>I18N[t.replace(/\s+/g,' ').trim()]?.[LANG-1];
@@ -924,8 +970,17 @@ function saveFile(file,filename){
   link.href=url;link.download=filename;
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-$('#sample').onclick=()=>saveFile(sampleZip(p),'andon-fit-'+p.s+'mm.zip');
+
+$('label[for="fit"]').textContent=L('Clearance per side','每邊間隙','每边间隙','片側のすき間','한쪽 여유');
+for(const value of [.05,.1,.15,.2,.25,.3,.35,.4])$('#fit').add(new Option(value+' mm',value));
+$('#fit').onchange=()=>{p.fit=Number($('#fit').value);update()};
 function buildInfo(){
+  $('#fit').value=fit(p);
+  $('#fitNote').textContent=L("The fit coupon is one corner socket and a short post with " + fit(p) + " mm of clearance per side. The lantern is held by its joints and its own weight with no locks, so support the base when moving it. Not yet test printed. For unpowered fit checks only.",
+    "試插小樣包括一個角槽同短柱，預留每邊 " + fit(p) + " mm。全套靠插槽同自重定位，無鎖扣，移動要托底。未經實物試印，只供無電試拼。",
+    "试插小样包括一个角槽和短柱，每边预留 " + fit(p) + " mm。整套靠插槽和自重定位，无锁扣，移动时要托底。未经实物试印，仅供无电试拼。",
+    "はめ合い試験片は角のほぞ穴 1 つと短い柱で、片側 " + fit(p) + " mm のすき間があります。全体は差し込みと自重だけで固定され、ロックはありません。移動時は底を支えてください。実物での試し刷りは未実施で、通電しない仮組み専用です。",
+    "끼움 시험편은 모서리 홈 하나와 짧은 기둥이며, 한쪽 여유는 " + fit(p) + " mm입니다. 전체는 끼움과 자체 무게로만 고정되고 잠금 장치가 없으니 옮길 때는 바닥을 받쳐 주세요. 실물 시험 출력은 아직 하지 않았으며, 전원을 연결하지 않는 가조립 전용입니다.");
   const error=validate(p);
   const rows=error?[]:printList(assembly(p));
   $('#pieceCount').textContent=error?L('Adjust the size','請調整尺寸','请调整尺寸','サイズを調整してください','크기를 조정하세요'):rows.reduce((n,r)=>n+r.count,0)+L(' parts',' 件組裝',' 件组装',' 点','개 부품');
@@ -934,7 +989,7 @@ function buildInfo(){
   for(const row of rows){
     const b=document.createElement('button');
     b.innerHTML='<span>'+row.label+' × '+row.count+'</span><span class="sizes">'+row.dims+'</span><span>↓</span>';
-    b.onclick=()=>saveFile(new Blob([stl(row.a)],{type:'model/stl'}),row.filename);container.append(b);
+    b.onclick=()=>download('part',row);container.append(b);
   }
   $('#steps').innerHTML=assemblySteps(p).map(t=>'<li>'+t+'</li>').join('');
   return rows.some(r=>Math.max(...r.sizes)>250);
@@ -969,7 +1024,7 @@ function layoutPreview(model,W,H){
       if(row.a.name==='base'||row.a.name==='crown'){
         ctx.fillStyle='#765035';
         for(const i of [joint.setback,w-row.a.h-joint.setback])for(const j of [joint.setback,d-row.a.h-joint.setback])
-          ctx.fillRect(i,j,row.a.h,row.a.h);
+          ctx.fillRect(i-fit(row.a),j-fit(row.a),row.a.h+2*fit(row.a),row.a.h+2*fit(row.a));
       }
     }
     ctx.restore();ctx.fillStyle='#fff2de';ctx.textAlign='center';
@@ -1117,7 +1172,7 @@ function render(){
   // Four upward-facing pockets in the base.
   if(!(base&&insert))for(const post of posts){
     const x=Math.sign(post.x)*((p.w-s)/2-joint.setback),y=Math.sign(post.y)*((p.d-s)/2-joint.setback);
-    ctx.beginPath();trace(rectangle(s+.5,s+.5).map(([u,v])=>project(u+x,v+y,s)));
+    ctx.beginPath();trace(rectangle(s+2*fit(p),s+2*fit(p)).map(([u,v])=>project(u+x,v+y,s)));
     ctx.fillStyle='#261910';ctx.fill();
   }
   function tray(){
@@ -1167,8 +1222,8 @@ function render(){
     const i=-Math.sign(a.x),j=-Math.sign(a.y);
     paintPart(a);
     paintPart(part('ledge',a.x+i*3.5,a.y+j*3.5,a.z+a.gap-joint.ledge,s+7,s+7,joint.ledge));
-    paintPart(part('guide',a.x+i*(s+joint.lip)/2,a.y-j*1.025,a.z+a.gap,joint.lip,s-2.05,a.h-a.gap));
-    paintPart(part('guide',a.x-i*1.025,a.y+j*(s+joint.lip)/2,a.z+a.gap,s-2.05,joint.lip,a.h-a.gap));
+    paintPart(part('guide',a.x+i*(s+joint.lip)/2,a.y-j*(1+fit(a)/2),a.z+a.gap,joint.lip,s-2-fit(a),a.h-a.gap));
+    paintPart(part('guide',a.x-i*(1+fit(a)/2),a.y+j*(s+joint.lip)/2,a.z+a.gap,s-2-fit(a),joint.lip,a.h-a.gap));
   }
   if(!base){
     const rank=a=>a.x*S-a.y*C;
@@ -1389,7 +1444,8 @@ function update(editing){
   $('#measure').textContent=[p.w,p.d,p.h].join(' × ')+' mm';
   const error=validate(p);
   $('#notice').textContent=error||(large?L('A part is longer than 250 mm. Check your print area.','有分件長過 250 mm，請核對打印範圍。','有分件长于 250 mm，请核对打印范围。','250 mm を超える部品があります。印刷範囲を確認してください。','250 mm를 넘는 부품이 있습니다. 출력 범위를 확인하세요.'):'');
-  $('#stl').disabled=$('#mf').disabled=!!error;
+  exportButtons();
+  if(!exporting)statusLine.textContent=(offline?localMode:ready)+' · '+fit(p)+' mm';
   pressed($('#light'),lit);$('#light span').textContent=lit?L('Light on','亮燈','亮灯','点灯','켜짐'):L('Light off','熄燈','熄灯','消灯','꺼짐');
   draw();
 }
@@ -1424,16 +1480,73 @@ canvas.onkeydown=e=>{
   const a={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowDown:[0,.08],ArrowUp:[0,-.08]}[e.key];
   if(a){e.preventDefault();orbit(...a)}
 };
-function download(mf){
-  if(validate(p))return;
-  const file=mf?export3mf(p):exportParts(p),url=URL.createObjectURL(file);
-  const link=document.createElement('a');
-  const grilleKey=[p.front,p.side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?p.wood:o.tone)).join('-');
-  const suffix=grilleKey==='none-none'?'':grilleKey+'-'+p.bar+'mm-';
-  link.href=url;link.download='andon-'+suffix+p.pattern+'-'+(p.pattern==='plain'?'':p.density+'-')+[p.w,p.d,p.h].join('x')+'-'+p.mount+(p.bore?'-'+p.bore:'')+(mf?'.3mf':'-stl.zip');
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+const offline=location.protocol==='file:';
+const statusLine=$('#cadStatus');
+const localMode=L('Offline mode · STL and 3MF only','離線版 · 只提供 STL 同 3MF','离线版 · 仅提供 STL 和 3MF','オフライン版 · STL と 3MF のみ','오프라인 · STL 및 3MF만 지원');
+const ready=L('Sculta · Frame and tray','Sculta · 框架同托板','Sculta · 框架和托板','Sculta · フレームとトレイ','Sculta · 프레임 및 트레이');
+$('#cadNote').textContent=L('Frame, posts and optional tray. Includes a socket clearance check. Shade and grilles are in STL and 3MF only.',
+  '包括上下框、角柱、所選托板同柱槽間隙檢查。燈罩同格柵只收錄喺 STL 同 3MF。',
+  '包含上下框、角柱、所选托板和柱槽间隙检查。灯罩和格栅仅包含在 STL 和 3MF 中。',
+  '上下の枠、柱、選択したトレイとほぞ穴のすき間の検査結果を収録。シェードと格子は STL と 3MF のみです。',
+  '위아래 프레임, 기둥, 선택한 트레이와 홈 간격 검사 결과를 포함합니다. 갓과 격자는 STL 및 3MF에만 포함됩니다.');
+$('#cadPanel').hidden=offline;
+let exporting=false;
+function exportButtons(){
+  const blocked=exporting||!!validate(p);
+  for(const el of all('#stl,#mf,#cad,#inventory button'))el.disabled=blocked;
+  $('#sample').disabled=exporting;
 }
-$('#stl').onclick=()=>download(false);$('#mf').onclick=()=>download(true);
+function cadJob(parts,mode){
+  return new Promise((resolve,reject)=>{
+    const w=new Worker('./andon-cad.mjs',{type:'module'});
+    const stop=()=>{clearTimeout(timer);w.terminate()};
+    const timer=setTimeout(()=>{stop();reject(Error('CAD timeout'))},45000);
+    w.onmessage=({data})=>{stop();data.error?reject(Error(data.error)):resolve(data.files)};
+    w.onerror=e=>{stop();reject(Error(e.message||'Sculta unavailable'))};
+    w.postMessage({parts,j:joint,mode});
+  });
+}
+async function download(mode,row){
+  if(exporting||(mode!=='coupon'&&validate(p)))return;
+  // Freeze settings so the filename and model always refer to the same revision.
+  const design=JSON.parse(JSON.stringify(p)),gap=fit(design),fitText=$('#fitNote').textContent;
+  const key='-fit-'+gap+'mm';
+  const shadeOnly=row&&(row.a.rects||row.a.name==='shade');
+  const useCad=!offline&&!shadeOnly;
+  exporting=true;exportButtons();
+  statusLine.textContent=useCad?'Sculta · '+L('Building…','建模中…','建模中…','生成中…','생성 중…'):'…';
+  try{
+    let files;
+    if(useCad){
+      const parts=mode==='coupon'?[{h:design.s,fit:gap}]:assembly(design);
+      files=await cadJob(parts,mode);
+    }
+    const flat=a=>encodeStl(cadMesh(files,a,true));
+    if(mode==='coupon'){
+      saveFile(sampleZip(design,files),'andon-post-'+design.s+'mm'+key+'.zip');
+    }else if(row){
+      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),row.filename.replace('.stl',key+'.stl'));
+    }else{
+      const {front,side,wood,pattern,density,w,d,h,mount,bore,bar}=design;
+      const lattice=[front,side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?wood:o.tone)).join('-');
+      const prefix=lattice==='none-none'?'':lattice+'-'+bar+'mm-';
+      const name='andon-'+prefix+pattern+'-'+(pattern==='plain'?'':density+'-')+[w,d,h].join('x')+'-'+mount+(bore?'-'+bore:'')+key;
+      if(mode==='cad'){
+        saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText}),name+'-sculta.zip');
+      }else if(mode==='3mf'){
+        saveFile(export3mf(design,a=>cadMesh(files,a)),name+'.3mf');
+      }else saveFile(exportParts(design,flat),name+'-stl.zip');
+    }
+    statusLine.textContent=(useCad?'Sculta · ':'')+L('File ready','檔案已生成','文件已生成','生成完了','파일 생성 완료')+' · '+gap+' mm';
+  }catch(err){
+    console.error(err);
+    statusLine.textContent=L('Export failed. Reload the page and retry.','匯出失敗，請重新載入網頁再試。','导出失败，请刷新页面重试。','出力に失敗しました。ページを再読み込みしてください。','내보내기에 실패했습니다. 페이지를 새로고침하세요.');
+  }finally{exporting=false;exportButtons()}
+}
+$('#sample').onclick=()=>download('coupon');
+$('#cad').onclick=()=>download('cad');
+$('#stl').onclick=()=>download('stl');
+$('#mf').onclick=()=>download('3mf');
 new ResizeObserver(draw).observe(canvas);
 all('#lang button').forEach(b=>{
   pressed(b,b.dataset.lang===LANGS[LANG]);

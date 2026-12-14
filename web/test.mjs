@@ -141,7 +141,7 @@ for(const style of Object.keys(latticeStyles)){
         assert.ok(Math.abs(x)<=settings.w/2&&Math.abs(y)<=settings.d/2);
         assert.equal(z,a.z+v);
         const distance=a.axis==='front'?Math.abs(y)-parts[2].d/2:Math.abs(x)-parts[2].w/2;
-        assert.ok(Math.abs(distance-t)<1e-5);
+        assert.ok(Math.abs(distance-t-joint.slack)<1e-5);
       }
       assert.equal(points.size,m.vertices.length);
       for(const tri of m.faces)for(let j=0;j<3;j++){
@@ -179,3 +179,5 @@ for(const mount of ['bambu','e27','e14']){
   }
 }
 assert.ok(validate({...defaults(),mount:'e27',bore:40.5,bulb:100,gap:90}));
+
+await import('./sculta-test.mjs');
