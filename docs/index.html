@@ -869,19 +869,22 @@ function curvedGrid(W,H,opt,bar){
   // A wave belongs to the lowest circle covering the sample. Staggering
   // the centres by half a repeat hides the feet of each concentric fan.
   if(waves){
-    // Drift sideways through the height. Vary the crest line across the
-    // width so each fan leans into the next without breaking its arcs.
-    const rise=.62*R;
-    const bend=Float64Array.from({length:nx},(_,i)=>R*(.26+.25*Math.sin((i+.5)*dx*1.12/R)));
+    // Fit whole half-repeats across the opening. Alternate a centred
+    // crest and a centred valley, with the same crop at the two rails.
+    const span=W-2*rim;
+    const repeats=Math.max(1,Math.min(Math.round(span/R),Math.floor(span/(7*line))));
+    const radius=Math.max(7*line,span/repeats);
+    const rise=.62*radius,offset=radius*.34;
     for(let j=0;j<ny;j++){
-      const y=(j+.5)*dy,drift=.39*R*Math.sin(.63*y/R);
-      for(let i=0;i<nx;i++){
-        const h=y+bend[i],level=Math.floor(h/rise),v=h-level*rise;
-        const x=Math.abs((i+.5)*dx-W/2+drift),u=Math.abs((x+(level%2?0:R))%(2*R)-R);
-        let d=Math.hypot(R-u,v+rise);
-        if(d>R)d=Math.hypot(u,v);
-        if(d>R)d=Math.hypot(R-u,rise-v);
-        if(d>R-line||(d>R/8&&Math.abs(d-Math.round(4*d/R)*R/4)<line/2))rows[j][i]=1;
+      const h=(j+.5)*dy+offset,level=Math.floor(h/rise),v=h-level*rise;
+      for(let i=0;i<Math.ceil(nx/2);i++){
+        const x=W/2-(i+.5)*dx;
+        const u=Math.abs((x+(level%2?0:radius))%(2*radius)-radius);
+        let d=Math.hypot(radius-u,v+rise);
+        if(d>radius)d=Math.hypot(u,v);
+        if(d>radius)d=Math.hypot(radius-u,rise-v);
+        if(d>radius-line||(d>radius/8&&Math.abs(d-Math.round(4*d/radius)*radius/4)<line/2))
+          rows[j][i]=rows[j][nx-1-i]=1;
       }
     }
   }

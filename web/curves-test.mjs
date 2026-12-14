@@ -26,6 +26,15 @@ function connected({vertices,faces,holes}){
   }
   assert.equal(vertices.length-edges.size+faces.length,1-holes.length);
 }
+// Reflection reverses the winding of every aperture and the outer frame.
+function mirrored({w,kumiko:{vertices,border}}){
+  const point=(x,y)=>Math.round(x*1e6)+','+Math.round(y*1e6);
+  const coords=vertices.map(([x,y])=>point(x,y));
+  const reflected=vertices.map(([x,y])=>point(w-x,y));
+  const edges=new Set(border.map(([a,b])=>coords[a]+'>'+coords[b]));
+  for(const [a,b] of border)
+    assert.ok(edges.has(reflected[b]+'>'+reflected[a]),'Asymmetric wave at '+coords[a]);
+}
 let count=0;
 for(const style of curves){
   const sample=defaults();
@@ -40,7 +49,9 @@ for(const style of curves){
     p.front={style,tone:3,spacing};p.bar=bar;
     for(const w of [90,120,221]){
       p.w=w;
-      connected(grillePart(p,0).kumiko);
+      const panel=grillePart(p,0);
+      connected(panel.kumiko);
+      if(style==='seigaiha')mirrored(panel);
       count++;
     }
     for(const reach of [0,12])for(const other of ['none','asanoha',...curves]){
