@@ -12,7 +12,12 @@ assert.deepEqual([...options.matchAll(/value="([^"]+)"/g)].map(m=>m[1]).sort(),[
 assert.equal(model().LANG,0);
 assert.equal(model('unknown').LANG,0);
 assert.equal(model('yue').LANG,LANGS.indexOf('yue-HK'));
-assert.equal(model(null,'fr').LANG,LANGS.indexOf('fr'));
+// A previous visit in any language must not override the default of a new link.
+for(const saved of LANGS){
+  assert.equal(model(null,saved).LANG,0);
+  assert.equal(model('en',saved).LANG,0);
+  assert.equal(model('yue-HK',saved).LANG,LANGS.indexOf('yue-HK'));
+}
 const labels=JSON.parse(ui.split('const I18N=')[1].split(';\ndocument.documentElement.lang')[0]);
 for(const [name,row] of Object.entries(labels)){
   assert.equal(row.length,LANGS.length-1,name);

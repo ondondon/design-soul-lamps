@@ -326,10 +326,9 @@ header{position:relative;z-index:4}
 <script id="geometry">
 // Millimetres. CCW outlines, Z up. The same outlines drive the 3D view and both exporters.
 const LANGS=['en','zh-HK','zh-CN','ja','ko','yue-HK','es','fr','de'];
-// Interface language. English unless ?lang= or a saved choice says otherwise.
+// Each link opens in English unless it explicitly selects a supported language.
 const LANG=(()=>{
-  let code=typeof location!=='undefined' && new URLSearchParams(location.search).get('lang');
-  try{code ||= localStorage.getItem('andon-lang')}catch{}
+  const code=typeof location!=='undefined' && new URLSearchParams(location.search).get('lang');
   return Math.max(0,LANGS.indexOf(code==='yue'?'yue-HK':code));
 })();
 const L=(...s)=>s[LANG]??s[0];
@@ -340,7 +339,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='5';
+const linkVersion='6';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -3142,7 +3141,6 @@ languagePicker.onchange=()=>{
   const url=new URL(location.href);
   try{
     sessionStorage.setItem('andon-state',JSON.stringify({p,lit,scope,view,hash:url.hash,page:['shape','lattice','holder','build'].find(id=>!$('#'+id+'Page').hidden)}));
-    localStorage.setItem('andon-lang',code);
   }catch{}
   url.searchParams.set('lang',code);
   location.href=url.href;

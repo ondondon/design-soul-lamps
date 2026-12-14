@@ -1,6 +1,6 @@
 # Andon roadmap
 
-[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=5#JcJVRUsKUeAhaM1lA)
+[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=6#JcJVRUsKUeAhaM1lA)
 
 - [x] Adjustable frame and shade with live 3D preview
 - [x] Open base and customisable circular openings

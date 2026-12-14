@@ -18,6 +18,7 @@ assert.equal(designCode(legacy),'AKc');
 const current=designURL(designCode(defaults()));
 const edited=designURL(designCode(defaults()),'https://ondondon.github.io/design-soul-lamps/?lang=yue-HK&mode=vase&lid=1&v=old#AKc');
 assert.ok(current.searchParams.has('v'));
+assert.equal(current.searchParams.has('lang'),false);
 assert.equal(edited.searchParams.get('v'),current.searchParams.get('v'));
 assert.equal(edited.searchParams.get('lang'),'yue-HK');
 assert.equal(edited.searchParams.has('mode')||edited.searchParams.has('lid'),false);
