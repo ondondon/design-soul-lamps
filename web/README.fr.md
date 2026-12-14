@@ -98,6 +98,10 @@ Imprimez les supports surélevés à quatre bras à l’envers. La plaque de 3 m
 
 [Vagues](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#S5JclBQUsKUeAhaM16M) · [Fleurs et vagues](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#SaJclBQUsKUeAhaM1Ad) · [Cerisiers](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#SfJclBQUsKUeAhaM1iP) · [Angles](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#K8759mz)
 
+[01 Koï](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#W9JclBQUsKUeAhaM1US) · [02 Dragon](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WiJclBQUsKUeAhaM1Aq) · [03 Tigre](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WAJclBQUsKUeAhaM1Gc) · [05 Phénix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WJJclBQUsKUeAhaM1-e) · [06 Serpent blanc](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WSJclBQUsKUeAhaM1Yp) · [07 Renard à neuf queues](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#W_JclBQUsKUeAhaM1uB)
+
+**Wabori · Proportions fixes. La hauteur détermine la largeur ou la profondeur. 97.4 ∶ 215.9** · Ces motifs ignorent les réglages d’espacement et de largeur des barreaux. Après réduction, vérifiez les traits fins dans le trancheur.
+
 Réglez les quatre faces ensemble ou par paires avant/arrière et gauche/droite. Reprenez la teinte du cadre, changez de couleur ou retirez la grille. Chaque grille fait 2 mm d’épaisseur. La largeur commune des baguettes varie de 1,2 à 4,8 mm et reste limitée sur les panneaux bas. Pour Asanoha, touchez les triangles et enregistrez le lien avant de changer le nombre de cellules.
 
 Imprimez chaque grille deux fois à plat par étage. Traits des feuilles à 60 % de la largeur.

@@ -98,6 +98,10 @@ Drucke die erhöhten vierarmigen Träger kopfüber. Die 3 mm starke Platte hat v
 
 [Wellen](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#S5JclBQUsKUeAhaM16M) · [Blütenwellen](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#SaJclBQUsKUeAhaM1Ad) · [Kirschzweig](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#SfJclBQUsKUeAhaM1iP) · [Ecken](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#K8759mz)
 
+[01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#W9JclBQUsKUeAhaM1US) · [02 Drache](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WiJclBQUsKUeAhaM1Aq) · [03 Tiger](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WAJclBQUsKUeAhaM1Gc) · [05 Phönix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WJJclBQUsKUeAhaM1-e) · [06 Weiße Schlange](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WSJclBQUsKUeAhaM1Yp) · [07 Neunschwänziger Fuchs](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#W_JclBQUsKUeAhaM1uB)
+
+**Wabori · Festes Verhältnis. Die Höhe bestimmt Breite oder Tiefe. 97.4 ∶ 215.9** · Abstand und Leistenbreite ändern diese Motive nicht. Nach dem Verkleinern feine Linien im Slicer prüfen.
+
 Stelle alle vier Seiten zusammen oder Vorder- und Rückseite sowie links und rechts paarweise ein. Übernimm die Rahmenfarbe, wähle eine andere Farbe oder entferne das Gitter. Es ist 2 mm dick. Die gemeinsame Stabbreite beträgt 1,2–4,8 mm und ist bei kurzen Schirmen begrenzt. Tippe bei Asanoha auf Dreiecke und sichere vor Änderungen der Zellenzahl den Link.
 
 Je Ebene zwei Exemplare pro Gitterdatei flach drucken. Blattlinien haben 60 % der Stabbreite.

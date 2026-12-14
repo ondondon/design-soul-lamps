@@ -98,6 +98,10 @@ Print the raised four-arm supports upside down. The 3 mm plate has a provisional
 
 [Seigaiha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#S5JclBQUsKUeAhaM16M) · [Sakura waves](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#SaJclBQUsKUeAhaM1Ad) · [Sakura boughs](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#SfJclBQUsKUeAhaM1iP) · [Corners](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#K8759mz)
 
+[01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#W9JclBQUsKUeAhaM1US) · [02 Dragon](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WiJclBQUsKUeAhaM1Aq) · [03 Tiger](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WAJclBQUsKUeAhaM1Gc) · [05 Phoenix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WJJclBQUsKUeAhaM1-e) · [06 White snake](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WSJclBQUsKUeAhaM1Yp) · [07 Nine-tailed fox](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#W_JclBQUsKUeAhaM1uB)
+
+**Wabori · Panel ratio locked. Height sets the matching width or depth. 97.4 ∶ 215.9** · Spacing and bar width do not change these drawings. Check thin strokes in the slicer when scaling down.
+
 Choose all four faces or separate the front/back and left/right pairs. Match the frame colour, pick another or remove the grille. Each panel is 2 mm deep. Bar width is shared, 1.2–4.8 mm, limited on short panels. For Asanoha tap triangles to edit and save the link before changing the cell count.
 
 Print each grille file twice per level, flat. Leaves use 60% of the bar width.

@@ -98,6 +98,10 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 [청해파](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#S5JclBQUsKUeAhaM16M) · [벚꽃 물결](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#SaJclBQUsKUeAhaM1Ad) · [벚꽃 가지](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#SfJclBQUsKUeAhaM1iP) · [모서리 장식](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#lattice) · [아사노하](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#K8759mz)
 
+[01 비단잉어](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#W9JclBQUsKUeAhaM1US) · [02 용](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WiJclBQUsKUeAhaM1Aq) · [03 호랑이](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WrJclBQUsKUeAhaM192) · [04 한냐](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WAJclBQUsKUeAhaM1Gc) · [05 봉황](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WJJclBQUsKUeAhaM1-e) · [06 백사](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WSJclBQUsKUeAhaM1Yp) · [07 구미호](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#W_JclBQUsKUeAhaM1uB)
+
+**이레즈미 · 격자 비율 고정. 높이에 따라 너비나 깊이가 조정됩니다. 97.4 ∶ 215.9** · 간격과 살 두께 설정은 이 무늬에 적용되지 않습니다. 축소 시 슬라이서에서 가는 선을 확인하세요.
+
 네 면을 함께 또는 앞뒤와 좌우를 따로 설정합니다. 틀과 같은 색이나 다른 색을 고르거나 격자를 뺄 수 있습니다. 격자 두께는 2 mm, 공통 살 너비는 1.2–4.8 mm이며 짧은 갓은 상한이 낮아집니다. 아사노하는 삼각형을 눌러 편집하고 칸 수를 바꾸기 전에 링크를 저장하세요.
 
 각 단마다 격자 파일별로 두 개씩 평평하게 출력하세요. 잎 무늬 선은 살 폭의 60%입니다.

@@ -98,6 +98,10 @@ Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tien
 
 [Olas](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#S5JclBQUsKUeAhaM16M) · [Flor y ola](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#SaJclBQUsKUeAhaM1Ad) · [Cerezos](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#SfJclBQUsKUeAhaM1iP) · [Esquinas](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#K8759mz)
 
+[01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#W9JclBQUsKUeAhaM1US) · [02 Dragón](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WiJclBQUsKUeAhaM1Aq) · [03 Tigre](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WAJclBQUsKUeAhaM1Gc) · [05 Fénix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WJJclBQUsKUeAhaM1-e) · [06 Serpiente blanca](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WSJclBQUsKUeAhaM1Yp) · [07 Zorro de nueve colas](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#W_JclBQUsKUeAhaM1uB)
+
+**Wabori · Proporción fija. La altura determina el ancho o el fondo. 97.4 ∶ 215.9** · El espaciado y el ancho de los listones no afectan a estos dibujos. Al reducir el tamaño, comprueba los trazos finos en el laminador.
+
 Configura las cuatro caras juntas o por pares, frontal y trasera, izquierda y derecha. Puedes igualar el marco, elegir otro color o quitar la celosía. Cada celosía mide 2 mm de grosor. Los listones comparten un ancho de 1,2–4,8 mm, limitado en paneles bajos. En Asanoha, toca los triángulos para editar y guarda el enlace antes de cambiar el número de celdas.
 
 Imprime dos copias planas por archivo y nivel. Las hojas usan el 60 % del ancho.

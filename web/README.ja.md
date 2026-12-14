@@ -98,6 +98,10 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 [青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#S5JclBQUsKUeAhaM16M) · [桜と波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#SaJclBQUsKUeAhaM1Ad) · [桜の枝](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#SfJclBQUsKUeAhaM1iP) · [角飾り](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#lattice) · [麻の葉](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#K8759mz)
 
+[01 錦鯉](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#W9JclBQUsKUeAhaM1US) · [02 雲龍](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WiJclBQUsKUeAhaM1Aq) · [03 猛虎](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WrJclBQUsKUeAhaM192) · [04 般若](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WAJclBQUsKUeAhaM1Gc) · [05 鳳凰](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WJJclBQUsKUeAhaM1-e) · [06 白蛇](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WSJclBQUsKUeAhaM1Yp) · [07 九尾の狐](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#W_JclBQUsKUeAhaM1uB)
+
+**和彫 · 格子の比率を固定。高さに合わせて幅や奥行きを調整します。 97.4 ∶ 215.9** · 間隔と桟幅の設定は和彫には適用されません。縮小時はスライサーで細部を確認してください。
+
 四面一括または前後と左右の組ごとに選びます。枠と同色、別の色、格子なしを指定できます。格子は厚さ 2 mm。桟幅は四面共通で 1.2–4.8 mm、背が低い場合は上限が下がります。麻の葉は三角形を押して編集します。マス数を変える前にリンクを保存してください。
 
 格子は各段で各ファイルを2枚ずつ平らに印刷。麻の葉の線幅は桟幅の60%。

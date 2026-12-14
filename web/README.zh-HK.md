@@ -98,6 +98,10 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 [青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-HK#S5JclBQUsKUeAhaM16M) · [櫻花青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-HK#SaJclBQUsKUeAhaM1Ad) · [櫻花枝](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-HK#SfJclBQUsKUeAhaM1iP) · [回角](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-HK#lattice) · [麻之葉](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-HK#K8759mz)
 
+[01 錦鯉](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#W9JclBQUsKUeAhaM1US) · [02 雲雷龍](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#WiJclBQUsKUeAhaM1Aq) · [03 猛虎](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#WrJclBQUsKUeAhaM192) · [04 般若](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#WAJclBQUsKUeAhaM1Gc) · [05 鳳凰](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#WJJclBQUsKUeAhaM1-e) · [06 白蛇](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#WSJclBQUsKUeAhaM1Yp) · [07 九尾狐](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-HK#W_JclBQUsKUeAhaM1uB)
+
+**和彫 · 格柵比例鎖定，闊度或深度隨高度調整。 97.4 ∶ 215.9** · 疏密及條闊設定不會改動和彫圖案。縮小後請在切片預覽檢查幼線。
+
 可選四面同款或分開設定前後、左右兩組。可跟隨框架木色、另選顏色或移除格柵。格柵厚 2 mm，條寬四面共用，範圍 1.2–4.8 mm，短罩另有限制。麻之葉可點選三角格編輯，改變格數前請先複製連結。
 
 每層各款格柵平印兩件。麻葉線寬為條寬的 60%。
