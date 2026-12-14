@@ -10,7 +10,7 @@ Diseña tu farol en 3D en el navegador y descarga las piezas para imprimirlas.
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Guía de impresión y montaje](web/README.es.md)
+[▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?lang=es) · [Guía de impresión y montaje](web/README.es.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=es#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Negro tinta · Esquinas · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=es#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Arce claro · Asanoha · 136 × 136 × 256 mm" width="32%"></a>

@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#build) · [README](../README.es.md)
+[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?lang=es)
 
 > [!WARNING]
 > Solo para comprobar el ajuste sin corriente. No se han hecho impresiones físicas ni ensayos de estabilidad, carga, calor o seguridad eléctrica. Faltan el canal de cableado, la fijación eléctrica y los cierres. Sujeta la base al mover la lámpara.

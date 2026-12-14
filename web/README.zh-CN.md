@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#build) · [README](../README.zh-CN.md)
+[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#build) · [README](../README.zh-CN.md) · [▶ 3D 组装演示 · 默认款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-CN)
 
 > [!WARNING]
 > 仅供断电试装。尚未实物试印，也未测试稳定性、承重、耐热或电气安全。没有走线槽、电气固定件或锁扣。移动时请托住底部。

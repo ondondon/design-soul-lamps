@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
-[Ouvrir le créateur](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#build) · [README](../README.fr.md)
+[Ouvrir le créateur](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#build) · [README](../README.fr.md) · [▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr)
 
 > [!WARNING]
 > Montage à blanc uniquement, hors tension. Aucune impression physique ni aucun essai de stabilité, de charge, de résistance thermique ou de sécurité électrique. La maquette ne comporte ni passage de câble, ni fixation électrique, ni verrou. Soutenez le socle lors du déplacement.

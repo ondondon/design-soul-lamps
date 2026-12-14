@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[디자이너 열기](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#JcJVRUsKUeAhaM1lA) · [조립](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#build) · [README](../README.ko.md)
+[디자이너 열기](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#JcJVRUsKUeAhaM1lA) · [조립](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ko#build) · [README](../README.ko.md) · [▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ko)
 
 > [!WARNING]
 > 전원을 연결하지 않고 가조립하는 시제품입니다. 실제 출력, 안정성, 하중, 내열 및 전기 안전 시험을 거치지 않았습니다. 배선 홈이나 전기 부품 고정 장치, 잠금 장치가 없습니다. 옮길 때 바닥을 받치세요.

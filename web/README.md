@@ -2,7 +2,7 @@
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Open designer](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#build) · [README](../README.md)
+[Open designer](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=8&lang=en#build) · [README](../README.md) · [▶ 3D assembly · Default design](https://ondondon.github.io/design-soul-lamps/assembly/?lang=en)
 
 > [!WARNING]
 > Unpowered fit checks only. No prototypes have been printed or tested for stability, load, heat or electrical safety. There is no wiring channel, electrical retention or latch. Support the base whenever you move the lantern.

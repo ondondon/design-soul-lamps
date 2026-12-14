@@ -2,7 +2,7 @@
 
 [English](README.md) · **香港粵語** · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[開設計器](https://ondondon.github.io/design-soul-lamps/?v=8&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [點樣砌](https://ondondon.github.io/design-soul-lamps/?v=8&lang=yue-HK#build) · [README](../README.yue-HK.md)
+[開設計器](https://ondondon.github.io/design-soul-lamps/?v=8&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [點樣砌](https://ondondon.github.io/design-soul-lamps/?v=8&lang=yue-HK#build) · [README](../README.yue-HK.md) · [▶ 睇 3D 組裝 · 預設款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=yue-HK)
 
 > [!WARNING]
 > 只供無電試拼。未實物試印，亦未試過穩唔穩、受幾重、耐唔耐熱同電氣安全。未有走線槽、電氣固定件或者鎖扣。搬盞燈要托住個底。

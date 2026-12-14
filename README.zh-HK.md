@@ -10,7 +10,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[試印及組裝指南](web/README.zh-HK.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
+[▶ 3D 組裝示範 · 預設款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-HK) · [試印及組裝指南](web/README.zh-HK.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=zh-HK#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="墨黑・回角 · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=zh-HK#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="淺楓木・麻之葉 · 136 × 136 × 256 mm" width="32%"></a>

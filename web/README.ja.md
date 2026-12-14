@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#build) · [README](../README.ja.md)
+[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=8&lang=ja#build) · [README](../README.ja.md) · [▶ 3D 組み立て · 標準モデル](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ja)
 
 > [!WARNING]
 > 通電せずに仮組みするための試作モデルです。実機での印刷、安定性、耐荷重、耐熱性、電気安全の試験は行っていません。配線溝、電装品の固定具、ロックはありません。移動時は底を支えてください。

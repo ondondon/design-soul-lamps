@@ -10,7 +10,7 @@ Design a Japanese andon lantern in your browser, then download the parts for 3D 
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+[▶ 3D assembly · Default design](https://ondondon.github.io/design-soul-lamps/assembly/?lang=en) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Ink black · Corners · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=en#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Light maple · Asanoha · 136 × 136 × 256 mm" width="32%"></a>

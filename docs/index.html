@@ -145,6 +145,9 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 #inventory .sizes{font:12px ui-monospace,monospace;color:var(--muted)}
 .fit{margin:10px 0;font-size:13px}
 #buildViews{margin:10px 0}
+#assemblyDemo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:9px 12px;margin:12px 0;border-radius:10px;background:#92462e;color:#fff9ef;text-decoration:none;font-size:14px;text-align:center;line-height:1.4}
+#assemblyDemo:hover{background:#713621}
+#assemblyDemo svg{flex:none}
 #cadPanel{margin:12px 0;background:#efece3;border-radius:8px;padding:12px 14px}
 #cadPanel button{background:#faf8f3;font-size:13px;padding:7px 10px}
 #cadStatus{font-size:12px;color:var(--red);margin-top:6px}
@@ -258,6 +261,7 @@ header{position:relative;z-index:4}
 </div>
 <div id="buildPage" hidden>
 <div class="row"><h2>Assembly and printing</h2><button class="plain" id="sample">↓ Fit coupon</button></div>
+<a id="assemblyDemo" href="./assembly/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2v14l12-7z"/></svg><span>3D assembly · Default design</span></a>
 <div class="row fit"><label for="fit"></label><select id="fit"></select></div>
 <div class="segment" id="buildViews">
 <button data-view="parts">Exploded view</button><button data-view="layout">Orientation</button><button data-view="orbit">Assembled</button>
@@ -1928,10 +1932,12 @@ const I18N={
   "↓ STL parts":["↓ STL 分件包","↓ STL 分件包","↓ STL 部品一式","↓ STL 부품 묶음","↓ STL 分件包","↓ STL sueltos","↓ Pièces STL","↓ STL-Teile"],
   "↓ 3MF assembly":["↓ 3MF 組裝","↓ 3MF 组装","↓ 3MF 組立","↓ 3MF 조립","↓ 3MF 組裝","↓ Conjunto 3MF","↓ Montage 3MF","↓ Aufbau 3MF"],
   "The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.":["STL 包含上框、底框、燈罩和柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維和光效只供預覽。","STL 包含上框、底框、灯罩和柱件（打印 4 支）。以插槽组装，未经实物试印。木色、纤维和光效仅供预览。","STL には上枠、下枠、シェード、柱（4 本印刷）が含まれます。差し込み式で、実物での試し刷りは未実施です。木目、繊維、光はプレビュー用です。","STL에는 상부 프레임, 하부 프레임, 갓, 기둥(4개 출력)이 들어 있습니다. 끼움식이며 실물 시험 출력은 아직 하지 않았습니다. 나뭇결, 섬유, 빛 효과는 미리보기용입니다.","STL 包含上框、底框、燈罩同柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維同光效只供預覽。","El paquete STL incluye marco superior, base, pantalla y postes (4). Unión por encaje. Sin impresión de prueba. Veta, fibras y luz solo en la vista previa.","Le lot STL contient cadre haut, socle, abat-jour et montants (4). Assemblage par emboîtement. Impression non testée. Veines, fibres et lumière visibles uniquement dans l’aperçu.","STL-Paket mit Deckrahmen, Boden, Schirm und Pfosten (4). Steckverbindungen. Kein Probedruck erfolgt. Maserung, Fasern und Licht nur in der Vorschau."],
+  "3D assembly · Default design":["3D 組裝示範 · 預設款", "3D 组装演示 · 默认款", "3D 組み立て · 標準モデル", "3D 조립 · 기본 모델", "睇 3D 組裝 · 預設款", "Montaje 3D · Diseño inicial", "Montage 3D · Modèle par défaut", "3D-Aufbau · Standardmodell"],
   "Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗","點樣試印 ↗","Guía de impresión ↗","Guide d’impression ↗","Druckanleitung ↗"]
 };
 document.documentElement.lang=LANGS[LANG];
 $('#printGuide').href=printGuideURL;
+$('#assemblyDemo').href='./assembly/?lang='+LANGS[LANG];
 if(LANG){
   const tr=t=>I18N[t.replace(/\s+/g,' ').trim()]?.[LANG-1];
   document.title=tr(document.title)||document.title;

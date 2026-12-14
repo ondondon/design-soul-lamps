@@ -191,3 +191,4 @@ await import('./claw-test.mjs');
 await import('./share-test.mjs');
 await import('./joinery-test.mjs');
 await import('./curves-test.mjs');
+await import('./assembly-test.mjs');

@@ -10,7 +10,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[출력·조립 가이드](web/README.ko.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
+[▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ko) · [출력·조립 가이드](web/README.ko.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=ko#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="먹색 · 모서리 장식 · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=ko#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="라이트 메이플 · 아사노하 · 136 × 136 × 256 mm" width="32%"></a>

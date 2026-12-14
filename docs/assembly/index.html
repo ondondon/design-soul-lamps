@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#30241b">
+<title>Andon · 3D Assembly · Design Soul</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#372b23;color:#fff5de;font:16px system-ui,sans-serif;overscroll-behavior:none}
+main{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+nav{position:absolute;bottom:calc(15px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(510px,96vw);padding:5px 8px;display:flex;align-items:center;background:rgba(41,29,21,.84);border-radius:32px;box-shadow:0 6px 28px #24140729,inset 0 0 0 1px #fff2;backdrop-filter:blur(14px)}
+button{background:transparent;border:none;display:grid;place-items:center;width:44px;height:44px;flex:none;color:inherit;border-radius:50%;cursor:pointer;touch-action:manipulation;padding:0}
+button:active{background:#fff2}
+@media(hover:hover){button:hover{background:#fff2}}
+:focus-visible{outline:2px solid #ffcb84;outline-offset:2px}
+svg{width:21px;height:21px;fill:currentColor}
+#play{color:#412718;background:#fff0d5}
+#play:hover{background:#ffdfac}
+#seek{flex:1;min-width:0;margin:0 9px 0 6px;display:grid;align-items:center;position:relative;--at:0%}
+#seek::before{content:"";position:absolute;width:100%;height:3px;background:linear-gradient(90deg,#ffcf88 var(--at),#ffffff40 var(--at));border-radius:3px}
+input{position:relative;appearance:none;-webkit-appearance:none;background:none;width:100%;height:42px;margin:0;cursor:pointer;touch-action:none;border-radius:6px}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#ffe8c2;width:13px;height:13px;border-radius:50%}
+input::-moz-range-thumb{background:#ffe8c2;width:13px;height:13px;border-radius:50%;border:0}
+aside{position:absolute;inset:0;display:grid;place-content:center;gap:20px;justify-items:center;padding:1rem;text-align:center;background:#3d3028}
+aside[hidden],nav[hidden]{display:none}
+a{color:inherit}
+@media(max-height:460px){nav{bottom:calc(5px + env(safe-area-inset-bottom));padding:2px 5px;width:min(400px,96vw)}button{height:38px;width:38px}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="view" role="img"></canvas>
+<nav>
+<button id="prev"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0v14L8 12z"/></svg></button>
+<button id="play"><svg viewBox="0 0 24 24"><path/></svg></button>
+<button id="next"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
+<div id="seek"><input id="time" type="range" min="0" max="45" value="0" step=".01"></div>
+<button id="reset"><svg viewBox="0 0 24 24" fill="none" style="fill:none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></button>
+</nav>
+<aside hidden><span></span><a></a></aside>
+</main>
+<script src="model.js"></script>
+<script src="motion.js"></script>
+<script src="render.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

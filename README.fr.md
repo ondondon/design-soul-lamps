@@ -10,7 +10,7 @@ Dessinez votre lanterne en 3D dans le navigateur et téléchargez les pièces à
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
-[Guide d’impression et de montage](web/README.fr.md)
+[▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr) · [Guide d’impression et de montage](web/README.fr.md)
 
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=fr#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Noir d’encre · Angles · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=7&amp;lang=fr#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Érable clair · Asanoha · 136 × 136 × 256 mm" width="32%"></a>

@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
-[Designer öffnen](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#build) · [README](../README.de.md)
+[Designer öffnen](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=8&lang=de#build) · [README](../README.de.md) · [▶ 3D-Aufbau · Standardmodell](https://ondondon.github.io/design-soul-lamps/assembly/?lang=de)
 
 > [!WARNING]
 > Nur zur stromlosen Passprobe. Probedrucke und Prüfungen auf Standsicherheit, Belastbarkeit, Wärmebeständigkeit und elektrische Sicherheit stehen aus. Kabelkanal, elektrische Befestigungen und Verriegelungen fehlen. Beim Tragen den Sockel stützen.
