@@ -21,7 +21,7 @@ Design a Japanese andon lantern in your browser, then download the parts for 3D 
 
 ## How much room does a little light need?
 
-Picture a Hong Kong bedroom at the end of the day. A book lies open on the bedside table. There’s a glass of water, a charging cable and, if you move the book, a place for a lamp. We wanted to leave the book where it was.
+You set your book down, still open to the page you’re reading. Between the book, a glass of water and a charging cable, there’s just one small corner of your bedside table left. What if you could design a lamp to fit that corner?
 
 At Design Soul in Hong Kong, we took our cue from the Japanese **andon**. A few slender lines frame a softly lit surface. The space under the shade matters as much as the shade itself. Our first preset gives that idea a 12 cm square footprint. Measure the spot beside your book and make yours fit.
 

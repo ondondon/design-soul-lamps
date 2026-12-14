@@ -19,7 +19,7 @@ Dessinez votre lanterne en 3D dans le navigateur et téléchargez les pièces à
 
 ## Combien de place reste-t-il sur votre table de nuit ?
 
-Imaginez une soirée à Hong Kong. Sur la table de nuit, un verre d’eau, un câble de recharge et un livre ouvert. Pour y poser une lampe, il faudrait déplacer le livre. Chez Design Soul, nous avons préféré garder la page ouverte et adapter les dimensions de la lampe.
+Vous posez votre livre ouvert à la page où vous vous êtes arrêté. Entre le livre, le verre d’eau et le câble du chargeur, il reste tout juste un petit coin libre sur votre table de nuit. Et si vous dessiniez une lampe sur mesure pour ce coin-là ?
 
 Nous nous sommes inspirés de l’**andon** japonais. Quelques lignes fines encadrent une lumière douce. Le vide sous l’abat-jour semble la faire flotter au-dessus de la table. Notre premier modèle occupe un carré de 12 cm de côté. Mesurez l’espace à côté du livre pour dessiner le vôtre.
 

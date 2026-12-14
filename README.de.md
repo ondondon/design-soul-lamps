@@ -19,7 +19,7 @@ Gestalte deine Laterne im Browser in 3D und lade die Teile für den Druck herunt
 
 ## Wie viel Platz bleibt auf dem Nachttisch?
 
-Stell dir einen Abend in Hongkong vor. Auf dem Nachttisch stehen ein Glas Wasser und daneben liegen ein Ladekabel und ein aufgeschlagenes Buch. Für eine Leuchte müsste das Buch weichen. Wir bei Design Soul wollten es liegen lassen und die Leuchte passend machen.
+Du legst dein Buch aufgeschlagen auf den Nachttisch. Neben dem Buch, dem Wasserglas und dem Ladekabel bleibt nur noch eine kleine Ecke frei. Wie wäre es, wenn du eine Leuchte entwirfst, die genau dorthin passt?
 
 Unser Vorbild war die japanische **Andon**. Feine Linien rahmen eine sanft leuchtende Fläche ein. Durch den Freiraum unter dem Schirm scheint das Licht zu schweben. Unser erstes Modell braucht nur 12 × 12 cm. Miss den Platz neben deinem Buch und gestalte deine eigene Variante.
 

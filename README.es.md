@@ -19,7 +19,7 @@ Diseña tu farol en 3D en el navegador y descarga las piezas para imprimirlas.
 
 ## ¿Cuánto espacio queda en tu mesita?
 
-Imagina una noche en Hong Kong. En la mesita de noche hay un vaso de agua, un cable de carga y un libro abierto por la mitad. Para poner una lámpara habría que apartar el libro. En Design Soul decidimos dejarlo ahí y cambiar el tamaño de la lámpara.
+Dejas el libro abierto por la página que estás leyendo. Entre el libro, un vaso de agua y el cable del cargador, apenas queda un rincón libre en tu mesita de noche. ¿Y si diseñaras una lámpara justo para ese rincón?
 
 Nos inspiramos en el **andon** japonés. Unas líneas finas enmarcan la luz suave. El espacio vacío bajo la pantalla hace que la luz parezca flotar. Nuestro primer modelo ocupa un cuadrado de 12 cm de lado. Mide el hueco junto a tu libro y adapta el tuyo.
 
