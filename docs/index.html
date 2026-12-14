@@ -305,8 +305,10 @@ const LANG=(()=>{
 })();
 const L=(...s)=>s[LANG]??s[0];
 const presets=[[120,120,240,66,9,1],[150,150,166,32,10,1],[210,108,145,25,9,1]];
-const bores={none:0,bambu:59,e27:40.5,e14:29.5,custom:45};
-const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,ledD:59,ledH:18,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
+// Bambu Lab MH001 CAD, 2025-01-13. The disc is separate from the inline switch.
+const mh001={diameter:59.6,height:8};
+const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
+const defaults=()=>({w:120,d:120,h:240,gap:66,s:9,t:1,mode:'panels',lid:false,line:.45,vaseStyle:'plain',fit:joint.slack,ledD:mh001.diameter,ledH:mh001.height,mount:'none',bore:0,pattern:'bamboo',density:'normal',front:latticeOptions(),side:latticeOptions(),wood:0,bar:2.4});
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
 const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
 // The tray seats on the same corner ledges as the shade, inside its clear opening.
@@ -314,7 +316,7 @@ function fit(p){return p.fit??joint.slack}
 function trayMargin(p){return joint.setback+p.s+joint.extension+fit(p)}
 function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
 function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
-function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?joint.plate+(p.ledH??18):0}
+function sourceTop(p){return raised(p)?58.45+bulbHeight(p):p.mount==='bambu'?joint.plate+(p.ledH??mh001.height):0}
 function headroom(p){return p.h-2*p.s-p.gap-fit(p)-sourceTop(p)}
 function raised(p){return p.mount==='e27'||p.mount==='e14'}
 function validate(p){
@@ -343,15 +345,15 @@ function validate(p){
     "Unten mindestens 4 mm und für den Schirm mindestens 24 mm lassen.");
   if(p.mount==='bambu'){
     const clip=clipProfile(p);
-    if(!(p.bore>=57&&p.bore<=61&&clip.height>=8&&clip.height<=20))return L("Measure the LED rim. Enter Ø57–61 mm and a height of 8–20 mm.",
-    "請量度燈盤外緣，輸入直徑 57–61 mm、高度 8–20 mm。",
-    "请测量灯盘外缘，输入直径 57–61 mm、高度 8–20 mm。",
-    "外径 57〜61 mm、縁の高さ 8〜20 mm を入力してください。",
-    "테두리 지름 57–61 mm, 높이 8–20 mm를 입력하세요.",
-    "度吓燈盤外邊，直徑可以填 57–61 mm，邊高 8–20 mm。",
-    "Mide el borde LED. Introduce Ø57–61 mm y una altura de 8–20 mm.",
-    "Mesurez le bord LED. Saisissez Ø57–61 mm et une hauteur de 8–20 mm.",
-    "LED-Rand messen. Ø57–61 mm und Höhe 8–20 mm eingeben.");
+    if(!(p.bore>=57&&p.bore<=61&&clip.height>=7&&clip.height<=20))return L("Measure the LED rim. Enter Ø57–61 mm and a height of 7–20 mm.",
+    "請量度燈盤外緣，輸入直徑 57–61 mm、高度 7–20 mm。",
+    "请测量灯盘外缘，输入直径 57–61 mm、高度 7–20 mm。",
+    "外径 57〜61 mm、縁の高さ 7〜20 mm を入力してください。",
+    "테두리 지름 57–61 mm, 높이 7–20 mm를 입력하세요.",
+    "度吓燈盤外邊，直徑可以填 57–61 mm，邊高 7–20 mm。",
+    "Mide el borde LED. Introduce Ø57–61 mm y una altura de 7–20 mm.",
+    "Mesurez le bord LED. Saisissez Ø57–61 mm et une hauteur de 7–20 mm.",
+    "LED-Rand messen. Ø57–61 mm und Höhe 7–20 mm eingeben.");
     if(Math.min(p.w,p.d)/2-trayMargin(p)<clip.outer+1.2||p.h-2*p.s-p.gap-fit(p)<clip.top+.2)
       return L("Allow room for the four clips. Widen or raise the frame, or reduce the lower gap.",
     "四爪空間不足，請加闊或加高外框，或減少下方留空。",
@@ -426,7 +428,7 @@ function postMesh(a,flat){
 // LED dimensions are measured at the housing rim, from the bearing surface.
 // Polygon apothems (not vertex radii) define the gap across opposite claws.
 function clipProfile(p){
-  const height=p.ledH??18, gap=fit(p), r=p.bore/2, z=joint.plate+height+gap;
+  const height=p.ledH??mh001.height, gap=fit(p), r=p.bore/2, z=joint.plate+height+gap;
   const factor=1/Math.cos(Math.PI/128);
   const reach=height<12?.45:.75, wall=height<12?1.2:1.6;
   const levels=[[joint.plate,0],[z,0],[z+reach,-reach],
@@ -989,9 +991,27 @@ const clipNote=L("Print flat, clips up. Measure the outer diameter and rim heigh
     "Imprime en plano con las pinzas hacia arriba. Mide el diámetro exterior y la altura del borde desde la base. Prueba sin corriente con el cable entre dos pinzas. No fuerces el encaje ni aprietes el cable.",
     "Imprimez à plat, griffes en haut. Mesurez le diamètre extérieur et la hauteur du bord depuis le dessous. Essayez hors tension avec le câble entre deux griffes. Arrêtez si ça force ou pince le câble.",
     "Flach mit Krallen nach oben drucken. Außendurchmesser und Randhöhe ab Unterseite messen. Stromlos mit Kabel zwischen zwei Krallen testen. Bei Widerstand oder gequetschtem Kabel stoppen.");
+const clipGapText=L("Inside span",
+    "爪內距",
+    "爪内距",
+    "爪の内寸",
+    "클립 안쪽 폭",
+    "爪內距",
+    "Luz interior",
+    "Entre griffes",
+    "Innenmaß");
+const holeText=L("Opening",
+    "中心孔",
+    "中心孔",
+    "中央穴",
+    "중앙 구멍",
+    "中間個窿",
+    "Orificio",
+    "Trou",
+    "Öffnung");
 function clipDims(p){
   const c=clipProfile(p);
-  return clipName+' · LED Ø'+c.diameter+' × '+c.height+' mm · ↔ Ø'+(p.bore+2*fit(p)).toFixed(2)+' mm · ⌀'+c.hole+' mm';
+  return clipName+' · LED Ø'+c.diameter+' × '+c.height+' mm · '+clipGapText+' Ø'+(p.bore+2*fit(p)).toFixed(2)+' mm · '+holeText+' Ø'+c.hole+' mm';
 }
 const credit='Design Soul Lamps by Design Soul Company Limited — https://designsoul.studio/ (CC BY 4.0)';
 // Part counts and build orientation share the same part catalogue as the ZIP.
@@ -1378,27 +1398,9 @@ function paintPattern(a,length){
 }
 // Reference silhouettes only. Hardware must never enter assembly(), STL or 3MF.
 // Source dimensions and the limits of the approximation are listed in web/README.md.
-const clipGapText=L("Inside span",
-    "爪內距",
-    "爪内距",
-    "爪の内寸",
-    "클립 안쪽 폭",
-    "爪內距",
-    "Luz interior",
-    "Entre griffes",
-    "Innenmaß");
-const holeText=L("Opening",
-    "中心孔",
-    "中心孔",
-    "中央穴",
-    "중앙 구멍",
-    "中間個窿",
-    "Orificio",
-    "Trou",
-    "Öffnung");
 const holders={
-  bambu:{label:'Bambu LED',name:'Bambu LED Lamp Kit 001',diameter:59,height:18,ring:0,
-    link:'https://bambu-lab-global.myshopify.com/products/led-lamp-kit-001'},
+  bambu:{label:'Bambu LED',name:'Bambu LED Lamp Kit 001',...mh001,ring:0,
+    link:'https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001'},
   e27:{label:'E27',name:L('E27 double-ring socket',"E27 雙環燈座",'E27 双环灯座','E27 ダブルリングソケット','E27 더블 링 소켓',
     "E27 雙環燈座",
     "Portalámparas E27 de doble aro",
@@ -1453,10 +1455,11 @@ function drawHolder(c,id,x,y,scale,tilt,angle,on,spec=holders[id]){
     disk(z+4.56,r+.9,'#877b6b');
   }
   if(id==='bambu'){
-    band(0,1,r-2,r-1,alloy);
-    band(1,3,r-1,r,alloy);
-    band(3,h-2,r,r,alloy);
-    band(h-.4,h,r,r-.35,alloy,'#efeae1');
+    band(0,.2,r-.2,r,alloy);
+    band(.2,h/2-.1,r,r,alloy);
+    band(h/2-.1,h/2+.1,r,r,'#665449');
+    band(h/2+.1,h-.2,r,r,alloy);
+    band(h-.2,h,r,r-.2,alloy,'#efeae1');
     disk(h,r-2.4,'#645c52');
     disk(h,r-3.1,'#d4c5ac');
     const g=c.createRadialGradient(-4,-E*h-1,.2,0,-E*h,r);
@@ -1953,7 +1956,7 @@ labels.push(L("LED Ø",
     "Altura borde",
     "Haut. bord",
     "Randhöhe"));
-const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',4,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2],['bulb',25,140,1],['ledD',57,61,.1],['ledH',8,20,.1]];
+const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',4,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2],['bulb',25,140,1],['ledD',57,61,.1],['ledH',7,20,.1]];
 for(const [i,[key,min,max,step]] of fields.entries()){
   const row=document.createElement('div');row.className='slider';
   row.innerHTML='<label for="'+key+'">'+labels[i]+'</label><input type="range" aria-label="'+labels[i]+L(' slider',"滑桿",'滑块',' スライダー',' 슬라이더',
@@ -2431,7 +2434,8 @@ async function download(mode,row){
   if(exporting||(mode!=='coupon'&&validate(p)))return;
   // Freeze settings so the filename and model always refer to the same revision.
   const design=JSON.parse(JSON.stringify(p)),gap=fit(design),fitText=$('#fitNote').textContent;
-  const key=(design.mount==='bambu'?'-'+clipKey(design):'-fit-'+gap)+'mm';
+  const key='-fit-'+gap+'mm';
+  const clipTag=design.mount==='bambu'?'-'+clipKey(design)+'mm':key;
   const variant=(isVase(design)?'vase-'+design.vaseStyle+'-'+vaseLine(design):'4panel-'+channels(design).depth.toFixed(1))+'mm-'+(design.lid?'lid':'open');
   const shadeOnly=row&&(row.a.rects||row.a.wall||row.a.vase||row.a.lid);
   const useCad=!offline&&!shadeOnly;
@@ -2449,14 +2453,14 @@ async function download(mode,row){
     }
     const flat=a=>encodeStl(cadMesh(files,a,true));
     if(mode==='coupon'){
-      saveFile(sampleZip(design,files),'andon-'+variant+'-post-'+design.s+'mm'+key+'.zip');
+      saveFile(sampleZip(design,files),'andon-'+variant+'-post-'+design.s+'mm'+clipTag+'.zip');
     }else if(row){
-      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),variant+'-'+row.filename.replace('.stl',key+'.stl'));
+      saveFile(new Blob([flat(row.a)],{type:'model/stl'}),variant+'-'+row.filename.replace('.stl',clipTag+'.stl'));
     }else{
       const {front,side,wood,pattern,density,w,d,h,mount,bore,bar}=design;
       const lattice=[front,side].map(o=>o.style==='none'?'none':o.style+o.spacing+'c'+(o.tone<0?wood:o.tone)).join('-');
       const prefix=lattice==='none-none'?'':lattice+'-'+bar+'mm-';
-      const name='andon-'+variant+'-'+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+'-'+mount+(bore?'-'+bore:'')+key;
+      const name='andon-'+variant+'-'+prefix+(isVase(design)?'':pattern+'-'+(pattern==='plain'?'':density+'-'))+[w,d,h].join('x')+(design.mount==='bambu'?clipTag:'-'+mount+(bore?'-'+bore:'')+key);
       if(mode==='cad'){
         saveFile(zip({...files,'dimensions-mm.json':JSON.stringify(design,null,2),'README.txt':credit+'\n'+$('#cadNote').textContent+'\n'+fitText+(files['tray.stl']?'\ntray.stl → frame.pipe (Sculta)':'')}),name+'-sculta.zip');
       }else if(mode==='3mf'){
