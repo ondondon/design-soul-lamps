@@ -10,7 +10,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[English](README.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [印刷・組立ガイド（中国語・英語）](web/README.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
+[English](README.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md) · [印刷・組立ガイド（中国語・英語）](web/README.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
 
 ![3 種類の内部透視、完成した行灯、分解図、印刷向き](images/andon-mounts.jpg)
 
@@ -45,7 +45,7 @@
 | 💡 **照明トレイ 3 種** | Bambu LED、E27、E14。フレームはそのままで交換できます。 |
 | 🧩 **接着剤不要** | 差し込み式の柱、取り外せる上枠、スライド式の格子。 |
 | 🖨️ **すぐ印刷できるデータ** | 向きを調整済みの STL、色情報付きの組立 3MF、はめ合い試験片。 |
-| 🈯 **4 言語対応** | English、繁體中文、简体中文、日本語。ヘッダーで切り替えられます。 |
+| 🈯 **5 言語対応** | English、繁體中文、简体中文、日本語、한국어。ヘッダーで切り替えられます。 |
 | 🌐 **インストール不要** | HTML ファイル 1 つだけ。ログインもサーバーも不要で、オフラインでも動きます。 |
 
 ## クイックスタート
@@ -58,7 +58,7 @@
 
 直接リンク：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=ja#e14) · [格子のサンプル](https://ondondon.github.io/design-soul-lamps/?lang=ja#lattice) · [組立と印刷](https://ondondon.github.io/design-soul-lamps/?lang=ja#build)
 
-デザイナーは既定で英語表示です。ヘッダーの **EN / 繁 / 简 / 日** で切り替えられ、選択は保存されます。
+デザイナーは既定で英語表示です。ヘッダーの **EN / 繁 / 简 / 日 / 한** で切り替えられ、選択は保存されます。
 
 ## サイズと範囲
 

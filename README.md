@@ -10,7 +10,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+[繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 ![Three cutaway views, complete lantern, exploded view and print orientations](images/andon-mounts.jpg)
 
@@ -45,7 +45,7 @@
 | 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
 | 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
-| 🈯 **Four languages** | English, 繁體中文, 简体中文 and 日本語, switchable in the header. |
+| 🈯 **Five languages** | English, 繁體中文, 简体中文, 日本語 and 한국어, switchable in the header. |
 | 🌐 **No install** | One HTML file. No account, build step or server. Works offline. |
 
 ## Quick start
@@ -58,7 +58,7 @@
 
 Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [Lattice sample](https://ondondon.github.io/design-soul-lamps/#lattice) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/#build)
 
-The designer opens in English. Use the **EN / 繁 / 简 / 日** switch in the header for Traditional Chinese, Simplified Chinese or Japanese. Your choice is remembered, and `?lang=zh-HK`, `?lang=zh-CN` or `?lang=ja` links straight to a language.
+The designer opens in English. Use the **EN / 繁 / 简 / 日 / 한** switch in the header for Traditional Chinese, Simplified Chinese, Japanese or Korean. Your choice is remembered, and `?lang=zh-HK`, `?lang=zh-CN`, `?lang=ja` or `?lang=ko` links straight to a language.
 
 ## Sizes and limits
 
@@ -199,7 +199,7 @@ node web/test.mjs exports/andon  # also write sample archives for inspection
 The suite covers 26 dimension and mount cases, 32 shade cases and 336 lattice parts, and runs on every push and pull request.
 
 ```
-docs/index.html   designer, geometry, exporters and the four interface languages
+docs/index.html   designer, geometry, exporters and the five interface languages
 docs/roadmap.md   roadmap
 web/README.md     print and assembly guide
 web/test.mjs      geometry and export tests

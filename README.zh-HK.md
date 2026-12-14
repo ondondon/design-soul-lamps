@@ -10,7 +10,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [試印及組裝指南](web/README.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
 
 ![三款罩底透視、完整燈罩、拆件圖同打印方向](images/andon-mounts.jpg)
 
@@ -45,7 +45,7 @@
 | 💡 **3 款燈座托板** | Bambu LED、E27、E14，換款唔使改外框。 |
 | 🧩 **免膠組裝** | 角柱插槽、可揭頂框、滑入式格柵。 |
 | 🖨️ **即印檔案** | 已擺好方向嘅 STL 分件、附配色嘅 3MF 組裝檔同試插小樣。 |
-| 🈯 **四種語言** | English、繁體中文、简体中文、日本語，喺頁頂切換。 |
+| 🈯 **五種語言** | English、繁體中文、简体中文、日本語、한국어，喺頁頂切換。 |
 | 🌐 **免安裝** | 單一 HTML 檔，唔使登入、唔使伺服器，可以離線用。 |
 
 ## 快速開始

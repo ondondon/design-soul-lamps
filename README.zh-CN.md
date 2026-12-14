@@ -10,7 +10,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
 
-[English](README.md) · [繁體中文](README.zh-HK.md) · [日本語](README.ja.md) · [试印及组装指南（繁体）](web/README.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
+[English](README.md) · [繁體中文](README.zh-HK.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [试印及组装指南（繁体）](web/README.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
 
 ![三款罩底透视、完整灯罩、拆件图和打印方向](images/andon-mounts.jpg)
 
@@ -45,7 +45,7 @@
 | 💡 **3 款灯座托板** | Bambu LED、E27、E14，换款不用改外框。 |
 | 🧩 **免胶组装** | 角柱插槽、可揭顶框、滑入式格栅。 |
 | 🖨️ **即印文件** | 已摆好方向的 STL 分件、带配色的 3MF 组装文件和试插小样。 |
-| 🈯 **四种语言** | English、繁體中文、简体中文、日本語，在页面顶部切换。 |
+| 🈯 **五种语言** | English、繁體中文、简体中文、日本語、한국어，在页面顶部切换。 |
 | 🌐 **免安装** | 单个 HTML 文件，不用登录、不用服务器，可以离线使用。 |
 
 ## 快速开始
@@ -58,7 +58,7 @@
 
 直接链接：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#e14) · [回角间格示范](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#lattice) · [拆装打印](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#build)
 
-设计器默认显示英文，点页面顶部的 **EN / 繁 / 简 / 日** 即可切换，选择会被记住。
+设计器默认显示英文，点页面顶部的 **EN / 繁 / 简 / 日 / 한** 即可切换，选择会被记住。
 
 ## 尺寸及范围
 
