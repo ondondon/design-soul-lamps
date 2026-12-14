@@ -189,3 +189,4 @@ await import('./vase-test.mjs');
 await import('./locale-test.mjs');
 await import('./claw-test.mjs');
 await import('./share-test.mjs');
+await import('./joinery-test.mjs');

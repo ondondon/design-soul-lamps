@@ -47,8 +47,24 @@ export function program(parts,j,coupon){
     return {socket:box(b,b,s)+cut(box(side,side,j.seat+1,0,0,s-j.seat))+move(b/2,b/2,0),
       stub:box(22,s,s,11,s/2)};
   }
-  const solids={base:frame(parts[0],j),crown:frame(parts[1],j)};
-  for(const a of parts.slice(2,6))solids['post'+a.turn]=post(a,j);
+  const solids={};
+  if(parts[0].jointPart){
+    for(const a of parts.filter(a=>a.jointPart)){
+      let shape='';
+      for(const [x,y,z,u,v,w,remove] of a.boxes){
+        const block=box(u-x,v-y,w-z,(x+u)/2,(y+v)/2,z);
+        shape+=!shape?block:remove?cut(block):add(block);
+      }
+      const rotation={'1,2,3':[0,0,0],'2,1,-3':[180,0,90],'1,-2,-3':[180,0,0],
+        '2,3,1':[0,-90,-90],'-3,2,1':[0,-90,0],'-2,-3,1':[0,-90,90],'3,-2,1':[0,-90,180]};
+      const r=rotation[a.axes.join(',')];
+      solids[a.cadId]=shape+' | rot('+r.join(',')+')'+move(...a.origin);
+    }
+  }else{
+    solids.base=frame(parts[0],j);
+    solids.crown=frame(parts[1],j);
+    for(const a of parts.slice(2,6))solids['post'+a.turn]=post(a,j);
+  }
   const last=parts.at(-1);
   if(last.bore)solids.tray=tray(last);
   return solids;
@@ -73,6 +89,11 @@ export async function generate({parts,j,mode,asset},wasm){
       files['frame.svg']=session.exportSceneSvg();
       files['frame.pipe']=source;
       if(asset)files['tray.stl']=asset;
+      if(parts[0].jointPart){
+        files['checks.json']=JSON.stringify({units:'mm',engine:'sculta-3d@0.4.6',
+          designedSideGap:parts[0].fit,parts:parts.filter(a=>a.jointPart).map(a=>[a.cadId,a.name]),solids:obs.parts},null,2);
+        return files;
+      }
       // A short post end floats 1 mm above the socket floor. This isolates
       // lateral clearance from the intentional seated contact in the assembly.
       const {w:s,x,y,z,fit}=parts[2];
