@@ -2,22 +2,47 @@
 
 # Design Soul Lamps · Andon 안돈
 
-**브라우저에서 일본식 등롱 ‘안돈’을 디자인하고, 3D 프린팅용 부품 파일을 내려받으세요.**
+**읽던 책 옆에 작은 등불 하나.**
+
+브라우저에서 일본식 등롱 ‘안돈’을 디자인하고, 3D 프린팅용 부품 파일을 내려받으세요.
 
 [![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=ko)
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[출력·조립 가이드(중국어·영어)](web/README.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="덮개가 있는 일체형 갓과 4장 분리형 조립도" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ko&amp;lid=1#build"><img src="images/andon-exploded.png" alt="덮개가 있는 일체형 갓과 4장 분리형 조립도" width="49%"></a>
+
+*디자이너 미리보기 · 덮개가 있는 일체형 갓과 4장 분리형 조립도*
+
+</div>
+
+## 머리맡에 얼마나 자리가 남았나요?
+
+홍콩의 어느 밤을 떠올려 보세요. 침대 옆 작은 탁자에 물 한 잔과 충전 케이블, 읽다 펼쳐 놓은 책이 있습니다. 등을 놓으려면 책부터 치워야 할 것 같습니다. 저희는 책을 그대로 두고 등의 크기를 바꿔 보기로 했습니다.
+
+홍콩의 Design Soul은 일본 전통 등인 **안돈(行燈)** 에서 영감을 받았습니다. 가느다란 틀이 부드러운 빛을 감싸고, 갓 아래의 빈 공간 덕분에 빛이 살짝 떠 보입니다. 첫 모델의 바닥은 가로세로 12 cm입니다. 책 옆의 여백을 재고 그 자리에 맞춰 보세요.
+
+### 조립하면 보이지 않는 디테일
+
+첫 모델에는 소켓을 받치는 네모난 판이 있었습니다. 아래에서 모델을 보니 판에 가려져 갓 아래쪽까지 빛이 닿기 어려워 보였습니다. 그래서 소켓 둘레에 원을 그리고 네 모서리로 뻗는 가느다란 팔만 남겼습니다. 트레이를 위에서 보면 빛이 지나는 길이 보입니다.
+
+이어지는 면이 좋다면 화병 모드로 갓을 한 번에 출력하세요. 침대 쪽에 대나무 발 무늬를 넣고 싶다면 네 장을 따로 출력하세요. 위쪽 틀을 들어 올리면 한 장만 바꿀 수 있습니다.
+
+### 모서리 하나부터
+
+짧은 기둥이 홈에 부드럽게 들어가는지는 화면으로 알 수 없습니다. 모서리 하나를 시험 출력해 필라멘트 종류와 끼울 때의 느낌, 전원 없이 조립한 사진을 공유해 주세요. 다음 설계에 반영하겠습니다.
+
+**[모서리 장식 보기](https://ondondon.github.io/design-soul-lamps/?lang=ko#lattice)** · **[화병 모드 보기](https://ondondon.github.io/design-soul-lamps/?lang=ko&mode=vase&lid=1)** · **[시험 출력 공유](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+
+> [!WARNING]
+> **시제품 단계이며, 아직 실물로 시험 출력하지 않았습니다.** 형상은 자동 검사를 통과했지만 실물 출력, 하중, 내열, 전기 시험은 하지 않았습니다. 배선 홈이나 전기 부품 고정 장치도 없습니다. 파일은 전원을 연결하지 않는 가조립 용도로만 사용하세요.
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
-
-[English](README.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [출력·조립 가이드(중국어·영어)](web/README.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
-
-![세 가지 내부 투시, 완성된 등, 분해도, 출력 방향](images/andon-mounts.jpg)
-
-</div>
-
-> [!WARNING]
-> **시제품 단계이며, 아직 실물로 시험 출력하지 않았습니다.** 형상은 자동 검사를 통과했지만 실물 출력, 하중, 내열, 전기 시험은 하지 않았습니다. 배선 홈이나 전기 부품 고정 장치도 없습니다. 파일은 전원을 연결하지 않는 가조립 용도로만 사용하세요.
 
 ## 목차
 
@@ -45,10 +70,12 @@
 | 💡 **조명 트레이 3종** | Bambu LED, E27, E14. 프레임은 그대로 두고 트레이만 바꿉니다. |
 | 🧩 **접착제 없는 조립** | 끼움식 기둥, 들어 올리는 상부 프레임, 밀어 넣는 격자. |
 | 🖨️ **바로 출력하는 파일** | 방향이 맞춰진 STL 부품, 색 정보가 담긴 조립 3MF, 끼움 시험편. |
-| 🈯 **5개 언어** | English, 繁體中文, 简体中文, 日本語, 한국어. 머리글에서 전환합니다. |
+| 🈯 **9개 언어** | English · 香港粵語 · 繁體中文 · 简体中文 · 日本語 · 한국어 · Español · Français · Deutsch |
 | 🌐 **설치 불필요** | Sculta는 브라우저에서 실행되며 로그인이나 모델 업로드가 필요 없습니다. |
 
 ## 빠른 시작
+
+기본 언어는 영어입니다. 상단 메뉴에서 언어를 바꿔도 설계는 유지되며 선택한 언어가 저장됩니다.
 
 1. **[디자이너](https://ondondon.github.io/design-soul-lamps/?lang=ko)** 를 열고 세로형, 정사각형, 가로형 프리셋 중 하나를 고릅니다.
 2. 치수를 조정하고 갓 무늬와 프레임 마감을 고릅니다.
@@ -57,8 +84,6 @@
 5. 슬라이스용 **STL 부품 묶음** 또는 조립 확인용 **3MF 조립** 파일을 내려받습니다.
 
 바로 가기: [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=ko#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=ko#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=ko#e14) · [격자 예시](https://ondondon.github.io/design-soul-lamps/?lang=ko#lattice) · [조립과 출력](https://ondondon.github.io/design-soul-lamps/?lang=ko#build)
-
-디자이너는 기본적으로 영어로 열립니다. 머리글의 **EN / 繁 / 简 / 日 / 한** 으로 전환할 수 있으며 선택은 저장됩니다.
 
 ## 크기와 범위
 

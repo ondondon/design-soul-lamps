@@ -2,22 +2,47 @@
 
 # Design Soul Lamps · Andon 行灯
 
-**ブラウザで和風の行灯をデザインし、3D プリント用の部品データをダウンロードできます。**
+**読みかけの本の隣に、小さな行灯を。**
+
+ブラウザで和風の行灯をデザインし、3D プリント用の部品データをダウンロードできます。
 
 [![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=ja)
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[印刷・組立ガイド（中国語・英語）](web/README.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ja&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="天板付きの一体型とパネル 4 枚の分解図" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=ja&amp;lid=1#build"><img src="images/andon-exploded.png" alt="天板付きの一体型とパネル 4 枚の分解図" width="49%"></a>
+
+*設計画面のイメージ · 天板付きの一体型とパネル 4 枚の分解図*
+
+</div>
+
+## 枕元に、あと何センチありますか
+
+香港の夜。ベッド脇の小さな台には、水の入ったグラスと充電ケーブル、そして開いたままの本。明かりを置くには、本をどけるしかない。そこで私たちは、本はそのままにして、灯りの寸法を変えてみることにしました。
+
+香港の Design Soul が手本にしたのは、日本の**行灯**です。細い枠に囲まれた柔らかな光。シェードの下の余白が、光をふわりと浮かせて見せます。最初のモデルは一辺 12 cm。まずは本の隣の余白を測ってみてください。
+
+### 組み上がると見えなくなる工夫
+
+初めのモデルでは、四角い板でソケットを支えていました。下から眺めると、これではシェードの下端まで光が届きにくいのでは、と気づきました。そこでソケットを囲む円と、四隅に伸びる細い腕だけを残しました。トレイを上から見ると、光の通り道がわかります。
+
+ひと続きの面を楽しむなら花瓶モードで。枕元に竹すだれの模様を添えるなら、4 枚を別々に印刷します。上枠を外せば、手前の 1 枚だけを交換できます。
+
+### まずは角をひとつ
+
+短い柱がすっと溝に入るかどうかは、画面ではわかりません。角をひとつ試し刷りして、フィラメントの種類、はめ心地、通電せずに仮組みした写真をお寄せください。次の設計に生かします。
+
+**[角飾りを試す](https://ondondon.github.io/design-soul-lamps/?lang=ja#lattice)** · **[花瓶モードを見る](https://ondondon.github.io/design-soul-lamps/?lang=ja&mode=vase&lid=1)** · **[試し刷りを報告](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+
+> [!WARNING]
+> **試作段階で、実物での試し刷りはまだ行っていません。** 形状は自動チェックに合格していますが、実物の印刷、荷重、耐熱、電気の試験は未実施です。配線溝や電気部品の固定機構もありません。データは通電しない仮組み専用としてお使いください。
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
-
-[English](README.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md) · [印刷・組立ガイド（中国語・英語）](web/README.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
-
-![3 種類の内部透視、完成した行灯、分解図、印刷向き](images/andon-mounts.jpg)
-
-</div>
-
-> [!WARNING]
-> **試作段階で、実物での試し刷りはまだ行っていません。** 形状は自動チェックに合格していますが、実物の印刷、荷重、耐熱、電気の試験は未実施です。配線溝や電気部品の固定機構もありません。データは通電しない仮組み専用としてお使いください。
 
 ## 目次
 
@@ -45,10 +70,12 @@
 | 💡 **照明トレイ 3 種** | Bambu LED、E27、E14。フレームはそのままで交換できます。 |
 | 🧩 **接着剤不要** | 差し込み式の柱、取り外せる上枠、スライド式の格子。 |
 | 🖨️ **すぐ印刷できるデータ** | 向きを調整済みの STL、色情報付きの組立 3MF、はめ合い試験片。 |
-| 🈯 **5 言語対応** | English、繁體中文、简体中文、日本語、한국어。ヘッダーで切り替えられます。 |
+| 🈯 **9 言語対応** | English · 香港粵語 · 繁體中文 · 简体中文 · 日本語 · 한국어 · Español · Français · Deutsch |
 | 🌐 **インストール不要** | Sculta はブラウザで動作します。ログインやモデルの送信は不要です。 |
 
 ## クイックスタート
+
+初期表示は英語です。上部のメニューで言語を切り替えても設計は維持され、選んだ言語が保存されます。
 
 1. **[デザイナー](https://ondondon.github.io/design-soul-lamps/?lang=ja)** を開き、縦長・正方形・横長のプリセットを選びます。
 2. 寸法を調整し、シェードの模様と枠の仕上げを選びます。
@@ -57,8 +84,6 @@
 5. スライス用に **STL 部品一式**、組立確認用に **3MF 組立** をダウンロードします。
 
 直接リンク：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=ja#e14) · [格子のサンプル](https://ondondon.github.io/design-soul-lamps/?lang=ja#lattice) · [組立と印刷](https://ondondon.github.io/design-soul-lamps/?lang=ja#build)
-
-デザイナーは既定で英語表示です。ヘッダーの **EN / 繁 / 简 / 日 / 한** で切り替えられ、選択は保存されます。
 
 ## サイズと範囲
 

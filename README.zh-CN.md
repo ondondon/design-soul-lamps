@@ -2,22 +2,47 @@
 
 # 设计魂灯具 · Andon 日式行灯
 
-**在浏览器里设计日式行灯，再下载分件模型进行 3D 打印。**
+**给床头那本书，留一盏灯的位置。**
+
+在浏览器里设计日式行灯，再下载分件模型进行 3D 打印。
 
 [![打开设计器](https://img.shields.io/badge/打开-实时%203D%20设计器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN)
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[试印及组装指南（繁体）](web/README.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=zh-CN&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="左为带顶片的一体式灯罩，右为四片平印爆炸图" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=zh-CN&amp;lid=1#build"><img src="images/andon-exploded.png" alt="左为带顶片的一体式灯罩，右为四片平印爆炸图" width="49%"></a>
+
+*设计器预览 · 左为带顶片的一体式灯罩，右为四片平印爆炸图*
+
+</div>
+
+## 床头还有多少空间？
+
+想象一下香港家中的夜晚。床头柜上放着一杯水，充电线占去半边，还有一本摊开的书。想添一盏灯，似乎得先把书挪开。我们想试试改变灯的尺寸，让书留在原处。
+
+在香港的设计魂工作室，我们从日本**行灯**中找到灵感。细细的框线围起一片柔光，灯罩下方的留白让光仿佛浮在桌面上。第一款行灯只占 12 cm 见方。量一下书旁的空隙，就能为自己的床头调整比例。
+
+### 藏在灯罩里的设计
+
+第一版的灯座下面是一块方形托板。从下方看模型时，我们想到，这块板会挡住多少照向灯罩下沿的光？于是我们沿着灯座画了一个圆，只留下四条延伸到角柱的斜臂。打开托板俯视图，就能看见为光线留出的空间。
+
+喜欢连续的光面，可以用花瓶模式打印一体式灯罩。希望床边多一片竹帘纹，可以选四片平印。以后只需掀开顶框，就能单独替换朝向自己的一片。
+
+### 从一个角开始
+
+短柱插进角槽时是否顺畅，效果图无法告诉我们。欢迎试印一个角，分享耗材、松紧程度和不接电的试装照片，帮我们改进下一版的连接结构。
+
+**[试试回角款](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#lattice)** · **[看看花瓶模式](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN&mode=vase&lid=1)** · **[分享试印结果](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+
+> [!WARNING]
+> **原型阶段，未经实物试印。** 模型已通过自动几何检查，但未做过实物打印、承重、耐热或电气测试，也没有走线槽和电气固定件。文件仅供无电试拼。
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
-
-[English](README.md) · [繁體中文](README.zh-HK.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [试印及组装指南（繁体）](web/README.md) · [路线图](docs/roadmap.md) · [参与贡献](CONTRIBUTING.md)
-
-![三款罩底透视、完整灯罩、拆件图和打印方向](images/andon-mounts.jpg)
-
-</div>
-
-> [!WARNING]
-> **原型阶段，未经实物试印。** 模型已通过自动几何检查，但未做过实物打印、承重、耐热或电气测试，也没有走线槽和电气固定件。文件仅供无电试拼。
 
 ## 目录
 
@@ -45,10 +70,12 @@
 | 💡 **3 款灯座托板** | Bambu LED、E27、E14，换款不用改外框。 |
 | 🧩 **免胶组装** | 角柱插槽、可揭顶框、滑入式格栅。 |
 | 🖨️ **即印文件** | 已摆好方向的 STL 分件、带配色的 3MF 组装文件和试插小样。 |
-| 🈯 **五种语言** | English、繁體中文、简体中文、日本語、한국어，在页面顶部切换。 |
+| 🈯 **九种语言** | English · 香港粵語 · 繁體中文 · 简体中文 · 日本語 · 한국어 · Español · Français · Deutsch |
 | 🌐 **免安装** | Sculta 在浏览器中运行，无需登录或上传模型。 |
 
 ## 快速开始
+
+默认语言为英语。顶部菜单会记住你的语言选择，切换时保留当前设计。
 
 1. 打开 **[设计器](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN)**，选择直身、方形或横长预设。
 2. 调整尺寸，再选罩壁纹和木框效果。
@@ -57,8 +84,6 @@
 5. 下载 **STL 分件包**去切片，或者用 **3MF 组装文件**查看装配效果。
 
 直接链接：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#e14) · [回角间格示范](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#lattice) · [拆装打印](https://ondondon.github.io/design-soul-lamps/?lang=zh-CN#build)
-
-设计器默认显示英文，点页面顶部的 **EN / 繁 / 简 / 日 / 한** 即可切换，选择会被记住。
 
 ## 尺寸及范围
 

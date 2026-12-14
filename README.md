@@ -2,22 +2,47 @@
 
 # Design Soul Lamps · Andon 行燈
 
-**Design a Japanese andon lantern in your browser, then download the parts for 3D printing.**
+**A lantern for the space beside your book.**
 
-[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/)
+Design a Japanese andon lantern in your browser, then download the parts for 3D printing.
+
+[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=en)
+
+**English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+[Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=en&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="Spiral shade with a lift-off top and an exploded four-panel build" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=en&amp;lid=1#build"><img src="images/andon-exploded.png" alt="Spiral shade with a lift-off top and an exploded four-panel build" width="49%"></a>
+
+*Designer renders · Spiral shade with a lift-off top and an exploded four-panel build*
+
+</div>
+
+## How much room does a little light need?
+
+Picture a Hong Kong bedroom at the end of the day. A book lies open on the bedside table. There’s a glass of water, a charging cable and, if you move the book, a place for a lamp. We wanted to leave the book where it was.
+
+At Design Soul in Hong Kong, we took our cue from the Japanese **andon**. A few slender lines frame a softly lit surface. The space under the shade matters as much as the shade itself. Our first preset gives that idea a 12 cm square footprint. Measure the spot beside your book and make yours fit.
+
+### The detail you might never see
+
+In the first model, a square tray sat behind the shade. Looking at it from below, we wondered how much light could reach the bottom edge. We drew a circle around the socket and kept just four narrow arms reaching out to the corners. Open the tray view and you can see the space we gave back to the light.
+
+Try a quiet, seamless silhouette with the spiral shade. Or print four panels and swap the one facing your chair for a bamboo pattern. Lift the top, slide out a panel and put the frame back together.
+
+### Start with a corner
+
+One short post and a corner socket tell us something a render can’t. Does the joint slide in cleanly on your printer? Share the fit, your filament and a photo of the unpowered prototype. That’s how you can help shape the next version.
+
+**[Try the corner lattice](https://ondondon.github.io/design-soul-lamps/?lang=en#lattice)** · **[Explore the spiral shade](https://ondondon.github.io/design-soul-lamps/?lang=en&mode=vase&lid=1)** · **[Share a test print](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+
+> [!WARNING]
+> **Prototype, not yet test printed.** The geometry passes automated checks, but no physical print, load, heat or electrical test has been done. There is no cable channel or electrical retention. Use the files for unpowered fit checks only.
 
 [![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
 [![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
 [![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
-
-[繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Print and assembly guide](web/README.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
-
-![Three cutaway views, complete lantern, exploded view and print orientations](images/andon-mounts.jpg)
-
-</div>
-
-> [!WARNING]
-> **Prototype, not yet test printed.** The geometry passes automated checks, but no physical print, load, heat or electrical test has been done. There is no cable channel or electrical retention. Use the files for unpowered fit checks only.
 
 ## Contents
 
@@ -45,10 +70,12 @@
 | 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
 | 🖨️ **Print-ready files** | Oriented STL parts, an assembled 3MF with colours and a fit coupon. |
-| 🈯 **Five languages** | English, 繁體中文, 简体中文, 日本語 and 한국어, switchable in the header. |
+| 🈯 **Nine languages** | English · 香港粵語 · 繁體中文 · 简体中文 · 日本語 · 한국어 · Español · Français · Deutsch |
 | 🌐 **No install** | Sculta runs in the browser. No sign-in or model upload. |
 
 ## Quick start
+
+The designer opens in English by default. Changing language keeps the current design. The menu remembers your choice. Link directly with `?lang=yue-HK`, `?lang=zh-HK`, `?lang=zh-CN`, `?lang=ja`, `?lang=ko`, `?lang=es`, `?lang=fr`, `?lang=de` or `?lang=en`.
 
 1. Open the **[designer](https://ondondon.github.io/design-soul-lamps/)** and pick the tall, square or wide preset.
 2. Adjust the dimensions, then choose a shade texture and wood tone.
@@ -57,8 +84,6 @@
 5. Download the **STL bundle** for slicing, or the **3MF assembly** to see how everything fits.
 
 Direct links: [Bambu LED](https://ondondon.github.io/design-soul-lamps/#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/#e27) · [E14](https://ondondon.github.io/design-soul-lamps/#e14) · [Lattice sample](https://ondondon.github.io/design-soul-lamps/#lattice) · [Assembly and printing](https://ondondon.github.io/design-soul-lamps/#build)
-
-The designer opens in English. Use the **EN / 繁 / 简 / 日 / 한** switch in the header for Traditional Chinese, Simplified Chinese, Japanese or Korean. Your choice is remembered, and `?lang=zh-HK`, `?lang=zh-CN`, `?lang=ja` or `?lang=ko` links straight to a language.
 
 ## Sizes and limits
 
@@ -214,7 +239,7 @@ node web/test.mjs exports/andon  # also write sample archives for inspection
 The suite covers 25 dimension and mount cases, 128 shade cases and 336 lattice parts, and runs on every push and pull request. (Sculta × 26, Shade printing and top × 64)
 
 ```
-docs/index.html   designer, geometry, exporters and the five interface languages
+docs/index.html   designer, geometry, exporters and the nine interface languages
 docs/roadmap.md   roadmap
 web/README.md     print and assembly guide
 web/test.mjs      geometry and export tests

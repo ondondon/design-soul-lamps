@@ -5,8 +5,11 @@ title: "[Print] <preset name>"
 labels: test-print
 ---
 
-**Preset / parameters:**
-**Printer & nozzle:**
-**Filament (brand, colour, translucency):**
-**Mount interface used & did it fit?**
-**Photos (lit and unlit):**
+- **Preset / parameters**
+- **Printer & nozzle**
+- **Slicer and settings**
+- **Filament (brand, colour, translucency)**
+- **Mount and fit**
+- **Four panels or spiral vase, open or covered**
+- **Clearance per side and joint feel**
+- **Unpowered fit photos**

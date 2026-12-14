@@ -1,0 +1,77 @@
+<div align="center">
+
+# Design Soul Lamps · Farol japonés Andon 行燈
+
+**Una lámpara que deja sitio a tu libro.**
+
+Diseña tu farol en 3D en el navegador y descarga las piezas para imprimirlas.
+
+[![Abrir el diseñador](https://img.shields.io/badge/Abrir%20el%20diseñador-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?lang=es)
+
+[English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
+
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=es&amp;mode=vase&amp;lid=1#lattice"><img src="images/andon-corner.png" alt="Pantalla en espiral con tapa y despiece de la versión de cuatro paneles" width="49%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?lang=es&amp;lid=1#build"><img src="images/andon-exploded.png" alt="Pantalla en espiral con tapa y despiece de la versión de cuatro paneles" width="49%"></a>
+
+*Vistas 3D del diseñador · Pantalla en espiral con tapa y despiece de la versión de cuatro paneles*
+
+</div>
+
+## ¿Cuánto espacio queda en tu mesita?
+
+Imagina una noche en Hong Kong. En la mesita de noche hay un vaso de agua, un cable de carga y un libro abierto por la mitad. Para poner una lámpara habría que apartar el libro. En Design Soul decidimos dejarlo ahí y cambiar el tamaño de la lámpara.
+
+Nos inspiramos en el **andon** japonés. Unas líneas finas enmarcan la luz suave. El espacio vacío bajo la pantalla hace que la luz parezca flotar. Nuestro primer modelo ocupa un cuadrado de 12 cm de lado. Mide el hueco junto a tu libro y adapta el tuyo.
+
+### El detalle que desaparece al montar la lámpara
+
+Al mirar el primer modelo desde abajo nos preguntamos cuánta luz llegaría al borde inferior con una placa cuadrada de por medio. Dibujamos un círculo alrededor del portalámparas y dejamos cuatro brazos finos hacia las esquinas. En la vista del soporte verás el espacio que ahora tiene la luz para pasar.
+
+Imprime la pantalla en espiral para crear una superficie continua. O imprime cuatro paneles con una trama de bambú de cara a la cama. Cuando quieras cambiarla, levanta el marco superior y desliza un solo panel.
+
+### Empieza por una esquina
+
+Una imagen no puede decirnos si el poste entra con suavidad. Prueba una esquina y comparte el filamento, el ajuste y una foto del montaje sin corriente. Tu experiencia nos ayudará a mejorar la siguiente versión.
+
+**[Prueba la celosía](https://ondondon.github.io/design-soul-lamps/?lang=es#lattice)** · **[Explora el modo jarrón](https://ondondon.github.io/design-soul-lamps/?lang=es&mode=vase&lid=1)** · **[Comparte tu prueba](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+
+> [!WARNING]
+> **Prototipo sin impresión de prueba.** Solo para comprobar el ajuste sin corriente. No se han realizado ensayos de carga, temperatura ni seguridad eléctrica. Sin conducto de cable ni fijación eléctrica.
+
+[![Tests](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml/badge.svg)](https://github.com/ondondon/design-soul-lamps/actions/workflows/andon.yml)
+[![Andon MIT](https://img.shields.io/badge/Andon-MIT-blue.svg)](LICENSE) [![Sculta GPL](https://img.shields.io/badge/Sculta-GPL--3.0%2B-775744.svg)](docs/sculta/README.md)
+[![Designs: CC BY 4.0](https://img.shields.io/badge/designs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DESIGNS.md)
+
+## Diseña tu versión
+
+Elige **Alto** (120 × 120 × 240 mm), **Cuadrado** (150 × 150 × 166 mm) o **Ancho** (210 × 108 × 145 mm). Ajusta el ancho y el fondo entre 90 y 300 mm y la altura entre 95 y 450 mm. Comprueba las dimensiones de cada pieza en tu laminador.
+
+Cambia entre los nueve idiomas en la parte superior sin perder el diseño. El idioma inicial es el inglés. Todo se genera en el navegador, sin cuenta ni subida de modelos.
+
+![Seis relieves para los paneles](images/andon-shades.jpg)
+
+Los cuatro paneles admiten bambú, shoji, rombos, estrías, nervios o acabado liso. Prueba siete diseños de celosía y cinco tonos de madera, con ajustes independientes para frente y dorso y para los laterales. El filamento determina el color final.
+
+![Siete celosías y una versión sin celosía](images/andon-grilles.jpg)
+
+## Dos formas de imprimir
+
+- **4 paneles** es la opción inicial. Imprime cada panel en plano, con el relieve hacia arriba. Los postes de doble ranura sujetan la pantalla por dentro y las celosías por fuera.
+- **Jarrón espiral** crea una pantalla lisa o estriada. Prueba primero el aro de 10 mm. Lamina cada STL macizo de la pantalla o del aro de pie, solo en su placa, con 1 pared, 0 capas arriba y abajo, 0 % de relleno y sin soportes. Ancho exterior inicial de 0,45 mm. Verifica que ambos extremos queden abiertos. Usa postes de una ranura y sus celosías.
+- **Tapa** opcional para ambos modos. Imprímela en modo normal con la cara lisa hacia abajo. Añade 1,2 mm. El modelo inicial está abierto por arriba.
+
+El resto de piezas se imprime en modo normal. Elige un soporte redondo para [Bambu LED](https://ondondon.github.io/design-soul-lamps/?lang=es#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?lang=es#e27) o [E14](https://ondondon.github.io/design-soul-lamps/?lang=es#e14). La opción de orificio a medida conserva la placa cuadrada. Los componentes eléctricos son solo una referencia visual.
+
+## Prueba y montaje
+
+1. En [Montaje](https://ondondon.github.io/design-soul-lamps/?lang=es#build), prueba el poste de 9 mm en la esquina de 9,2 mm. La holgura inicial es de 0,1 mm por lado, ajustable entre 0,05 y 0,4 mm.
+2. Imprime la base, cuatro postes, el marco superior invertido y la pantalla elegida. Imprime cada celosía seleccionada dos veces. El rebaje del soporte LED va hacia arriba y los soportes elevados van invertidos.
+3. Encaja los postes en la base con los apoyos hacia dentro. Desliza los paneles o baja la pantalla entera entre los postes. Coloca el soporte en los cuatro apoyos, inserta las celosías, monta el marco y añade la tapa si la elegiste. Sujeta la base al mover el conjunto.
+
+## Archivos y créditos
+
+Los STL individuales sirven para laminar. El 3MF muestra el montaje. Sculta exporta STEP y SVG de los marcos, postes y soporte. Las pantallas, la tapa y las celosías se incluyen en STL y 3MF.
+
+Diseño de [Design Soul Company Limited](https://designsoul.studio/) en Hong Kong. [OpenAI Codex](https://openai.com/codex/) ayudó con el código, la documentación y las pruebas. Los modelos mecánicos usan [Sculta](https://github.com/wrong-nebula/sculta) de wrong-nebula y sus colaboradores.
+
+[Código MIT](LICENSE) · [Diseños CC BY 4.0](LICENSE-DESIGNS.md) · [Aplicación con Sculta GPL-3.0 o posterior](docs/sculta/README.md) · [Guía de impresión en inglés y chino](web/README.md) · [Referencia técnica en inglés](README.md)

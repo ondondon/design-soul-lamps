@@ -9,7 +9,7 @@
 - [x] Seven wood lattice layouts with separate tones per face pair
 - [x] Removable Bambu LED, E27 and E14 trays inside the shade
 - [x] Glue-free drop-in joints, fit coupon and oriented STL downloads
-- [x] Designer and README in English, Traditional Chinese, Simplified Chinese, Japanese and Korean
+- [x] Designer and README in English, Hong Kong Cantonese, Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French and German
 - [x] Sculta mechanical exports, socket gap check and adjustable clearance (0.1 mm per side by default)
 - [x] Four individual flat-printed shade panels and dual-track posts
 - [x] Switchable spiral-vase sleeve, optional removable top and four-arm round seats
