@@ -98,7 +98,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木目調の格子
 
-[登竜門](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P24JclBQAy-M9F1.10.10Zc)
+[登竜門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P24JclBQAy-M9F1.10.10Zc)
 
 各面を押して個別に編集。細線、狭い穴、孤立部は推定です。図を押すと枠幅 2 mm の実寸試験片を保存できます。月夜の富士は厚さの差が 0.4 mm の平面パネル4枚。透光性を先に確認してください。
 

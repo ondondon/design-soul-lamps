@@ -98,7 +98,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 나무 격자
 
-[등용문](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
+[등용문](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
 
 면을 눌러 개별 편집하세요. 가는 선, 좁은 틈, 분리된 부분의 표시는 추정치입니다. 위치를 눌러 테두리 2 mm가 있는 실물 크기 샘플을 저장하세요. 달빛 모드는 두께 차이 0.4 mm인 평판 4장을 사용합니다. 먼저 투광성을 시험하세요.
 

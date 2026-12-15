@@ -98,7 +98,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木色間格
 
-[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#P24JclBQAy-M9F1.10.10Zc)
+[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=yue-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#P24JclBQAy-M9F1.10.10Zc)
 
 撳四面展開圖逐面改紋。打開「檢查幼線 · 局部試印」，紅色係浮件、橙色係幼線、藍色係窄孔。揀位置下載原大試片，四邊另加 2 mm 框。標記係估算，試片按約 0.05 mm 取樣，記得再睇切片。月夜富士用四塊平印罩片，厚薄差 0.4 mm，先印透光試片睇效果。換罩片厚度要重新配對柱槽。
 

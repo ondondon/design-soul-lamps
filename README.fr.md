@@ -22,7 +22,7 @@ Dessinez votre lanterne en 3D dans le navigateur et téléchargez les pièces à
 
 </div>
 
-[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
+[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=13&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
 
 ## Combien de place reste-t-il sur votre table de nuit ?
 

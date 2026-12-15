@@ -98,7 +98,7 @@ Drucke die erhöhten vierarmigen Träger kopfüber. Die 3 mm starke Platte hat v
 
 ## 5 · Gitter
 
-[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
+[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=13&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
 
 Jede Seite einzeln bearbeiten. Die Karte schätzt dünne Linien, enge Lücken und lose Teile. Antippen für eine Probe in Originalgröße mit 2 mm Rand. Das Mondmotiv nutzt vier flache Platten mit 0,4 mm Relief. Lichtdurchlässigkeit vorab testen.
 

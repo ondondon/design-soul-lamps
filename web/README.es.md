@@ -98,7 +98,7 @@ Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tien
 
 ## 5 · Celosías
 
-[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
+[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=13&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
 
 Elige cada cara por separado. El mapa estima líneas finas, huecos y piezas sueltas. Toca para obtener una muestra a escala real con marco de 2 mm. El modo lunar usa cuatro paneles planos y 0,4 mm de relieve. Comprueba la transmisión de luz.
 

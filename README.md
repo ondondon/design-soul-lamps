@@ -22,7 +22,7 @@ Design a Japanese andon lantern in your browser, then download the parts for 3D 
 
 </div>
 
-[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P24JclBQAy-M9F1.10.10Zc)
+[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=13&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P24JclBQAy-M9F1.10.10Zc)
 
 ## How much room does a little light need?
 

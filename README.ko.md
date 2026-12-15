@@ -22,7 +22,7 @@
 
 </div>
 
-[등용문](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
+[등용문](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
 
 ## 머리맡에 얼마나 자리가 남았나요?
 

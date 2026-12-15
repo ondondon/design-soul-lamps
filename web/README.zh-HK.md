@@ -98,7 +98,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木色間格
 
-[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-HK#P24JclBQAy-M9F1.10.10Zc)
+[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=zh-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-HK#P24JclBQAy-M9F1.10.10Zc)
 
 按圖單獨編輯各面。局部檢查會估算幼線、窄孔及浮件。點選位置可下載附 2 mm 邊框的原大試片。月夜款以四片平印罩片做出 0.4 mm 厚薄差，請先試印確認透光效果。
 

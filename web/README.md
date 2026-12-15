@@ -98,7 +98,7 @@ Print the raised four-arm supports upside down. The 3 mm plate has a provisional
 
 ## 5 · Lattice
 
-[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P24JclBQAy-M9F1.10.10Zc)
+[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=13&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P24JclBQAy-M9F1.10.10Zc)
 
 Pick a face to change just that panel. The detail check estimates thin strokes, small openings and loose pieces. Tap the map for a full-size sample with a 2 mm border. Moon mode uses four flat shades with 0.4 mm of relief. Test light transmission with your filament.
 

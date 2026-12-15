@@ -22,7 +22,7 @@ Diseña tu farol en 3D en el navegador y descarga las piezas para imprimirlas.
 
 </div>
 
-[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
+[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=13&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
 
 ## ¿Cuánto espacio queda en tu mesita?
 

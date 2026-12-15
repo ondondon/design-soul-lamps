@@ -98,7 +98,7 @@ Imprimez les supports surélevés à quatre bras à l’envers. La plaque de 3 m
 
 ## 5 · Grilles
 
-[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
+[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=13&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
 
 Modifiez chaque face séparément. La carte estime les traits fins, les fentes et les pièces isolées. Touchez pour créer un essai à taille réelle avec bord de 2 mm. Le mode nuit utilise quatre panneaux plats avec 0,4 mm de relief. Testez la transmission lumineuse.
 

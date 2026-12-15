@@ -88,9 +88,23 @@ function edgeOpenings(i,x) {
   return ys.sort((a,b)=>a-b);
 }
 const lastEdge=edgeOpenings(3,94.999),firstEdge=edgeOpenings(0,2.401);
-assert.equal(lastEdge.length,72);
+// The two rims enclose 30 openings separated by 29 continuous strokes.
+assert.equal(lastEdge.length,2*(29+1));
 assert.equal(firstEdge.length,lastEdge.length);
-lastEdge.forEach((y,i)=>assert.ok(Math.abs(y-firstEdge[i])<.02));
+lastEdge.forEach((y,i)=>assert.ok(Math.abs(y-firstEdge[i])<.01));
+// Sample solid material and adjacent negative space at the three V7 repairs.
+// Coordinates are measured in mm from the top left of the dragon grille.
+function dragonSolid(x,y){
+  return edgeOpenings(3,x).filter(v=>v<215.9-y).length%2===0;
+}
+for(const [part,x,y,openX,openY] of [
+  ['neck fin',91.82,71,89.10,65.41],
+  ['belly plate',63.34,148.42,64.96,147.99],
+  ['lower fin',86.14,151.87,83.95,149.71]
+]){
+  assert.ok(dragonSolid(x,y),part+' has a gap');
+  assert.ok(!dragonSolid(openX,openY),part+' lost its opening');
+}
 // Keep the sky clear above Fuji and both ends of the gate roof inside panel III.
 function emptyRect(i,x,y,w,h){
   const {kumiko:{holes}}=grillePart(story,i);

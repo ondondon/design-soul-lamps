@@ -22,7 +22,7 @@
 
 </div>
 
-[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-HK#P24JclBQAy-M9F1.10.10Zc)
+[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=zh-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-HK#P24JclBQAy-M9F1.10.10Zc)
 
 ## 床頭還剩多少空間？
 
