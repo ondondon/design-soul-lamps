@@ -1,11 +1,9 @@
 // Shared buffer of flat-shaded triangles, one draw range per printable part + LED.
 function unpack(data){
-  const bytes=Uint8Array.from(atob(data),s=>s.charCodeAt(0));
-  const buf=new DataView(bytes.buffer);
   let pos=0;
-  function next(){const n=buf.getInt16(pos,true);pos+=2;return n;}
+  function next(){return data[pos++]}
   const vertices=[],parts=[];
-  while(pos<bytes.length){
+  while(pos<data.length){
     const n=next(),faces=next();
     const points=Array.from({length:n},()=>[next()/100,next()/100,next()/100]);
     parts.push([vertices.length/6,faces*3]);

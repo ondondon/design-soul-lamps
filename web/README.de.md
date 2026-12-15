@@ -2,7 +2,9 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
-[Designer öffnen](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#build) · [README](../README.de.md) · [▶ 3D-Aufbau · Standardmodell](https://ondondon.github.io/design-soul-lamps/assembly/?lang=de)
+[Designer öffnen](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#build) · [README](../README.de.md) · [▶ 3D-Aufbau · Standardmodell](https://ondondon.github.io/design-soul-lamps/assembly/?lang=de)
+
+[♫ Gitter mit Musik · 32 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=15&lang=de) · [Rahmenproben · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v15.zip?lang=de) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=de)
 
 > [!WARNING]
 > Nur zur stromlosen Passprobe. Probedrucke und Prüfungen auf Standsicherheit, Belastbarkeit, Wärmebeständigkeit und elektrische Sicherheit stehen aus. Kabelkanal, elektrische Befestigungen und Verriegelungen fehlen. Beim Tragen den Sockel stützen.
@@ -11,7 +13,9 @@ Nach dem Zurücksetzen hat die Leuchte vier glatte Platten, eine offene Oberseit
 
 STL und 3MF enthalten standardmäßig bis zu 0,4 mm tiefe Holzrillen am Rahmen. Für ebene Flächen „Glatt“ wählen. STEP bleibt glatt. Die Maße der Verbindungen bleiben gleich.
 
-[Holzrillen](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) · [Glatt](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#FJcJVRUsKUeAhaM1_c)
+[Holzrillen](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#JcJVRUsKUeAhaM1lA) · [Glatt](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#FJcJVRUsKUeAhaM1_c)
+
+**Rahmenproben · ↑** Nur Rahmen. Nur die Oberseite hat Maserung. Ausrichtung beibehalten. Geschlitzte Pfosten vom Druckbett aus abstützen. Brücken an den Zapfenlöchern prüfen und die Maserung nach außen richten.
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="Bauteile" width="45%">
@@ -74,7 +78,7 @@ Bambus · Shoji · Rauten · Rillen · Rippen · Glatt
 
 Probiere zunächst eine kurze Platte. Die Innenseite bleibt glatt. Die drei Abstände lassen ganze Muster auf die Fläche passen. Bei 1 mm Wandstärke erreicht das Relief bis zu 1,4 mm. Ändert sich die Gesamtdicke, drucke die passenden Pfosten neu.
 
-### [Spiralvase](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#vase)
+### [Spiralvase](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -84,11 +88,11 @@ Verwende die Pfosten mit einer Nut. Senke den Schirm zwischen die Pfosten und nu
 
 ## 4 · Leuchtenträger
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#e14)
 
 Der Sockel bleibt offen. Der Träger folgt der Schirmunterkante, die in der Innenansicht gestrichelt erscheint. Prüfe zuerst den einzelnen Ring und verwende für die Montage den vollständigen Träger.
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
@@ -102,11 +106,11 @@ Drucke die erhöhten vierarmigen Träger kopfüber. Die 3 mm starke Platte hat v
 
 ## 5 · Gitter
 
-[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
+[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#P24JclBQAy-M9F1.10.10Zc)
 
 Jede Seite einzeln bearbeiten. Die Karte schätzt dünne Linien, enge Lücken und lose Teile. Antippen für eine Probe in Originalgröße mit 2 mm Rand. Das Mondmotiv nutzt vier flache Platten mit 0,4 mm Relief. Lichtdurchlässigkeit vorab testen.
 
-[Wellen](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#S5JclBQUsKUeAhaM16M) · [Blütenwellen](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#SaJclBQUsKUeAhaM1Ad) · [Kirschzweig](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#SfJclBQUsKUeAhaM1iP) · [Ecken](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#K8759mz)
+[Wellen](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#S5JclBQUsKUeAhaM16M) · [Blütenwellen](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#SaJclBQUsKUeAhaM1Ad) · [Kirschzweig](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#SfJclBQUsKUeAhaM1iP) · [Ecken](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#K8759mz)
 
 [01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#W9JclBQUsKUeAhaM1US) · [02 Drache](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WiJclBQUsKUeAhaM1Aq) · [03 Tiger](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WAJclBQUsKUeAhaM1Gc) · [05 Phönix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WJJclBQUsKUeAhaM1-e) · [06 Weiße Schlange](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#WSJclBQUsKUeAhaM1Yp) · [07 Neunschwänziger Fuchs](https://ondondon.github.io/design-soul-lamps/?v=9&lang=de#W_JclBQUsKUeAhaM1uB)
 
@@ -134,7 +138,7 @@ Jeder Rahmen besteht aus zwei X-Leisten, zwei Y-Leisten und vier Stiften. Benach
 
 ### Segmente
 
-[Beispiele · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#K8759mz)
+[Beispiele · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#K8759mz)
 
 Ziehe Platz für Brim und Klammern ab. Die Rahmenhöhe bis 960 mm wird gleichmäßig aufgeteilt. Die Leisten bleiben ganz und müssen mit 6–16 mm Überstand je Ende in beiden Richtungen auf das Druckbett passen.
 
@@ -142,7 +146,7 @@ Ebenen · Von unten Leisten, Stifte, Pfosten und Platten wiederholen. Halter nur
 
 Das 616-mm-Beispiel nutzt 250 mm Druckraum. Die Unterseiten der vier Rahmen liegen 8, 104,8, 350,4 und 596 mm über dem Tisch. Jeder Nutpfosten ist 233,6 mm lang.
 
-### [Bündig](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#AA1uN)
+### [Bündig](https://ondondon.github.io/design-soul-lamps/?v=15&lang=de#AA1uN)
 
 1. Bodenrahmen mit den Aufnahmen nach oben legen. Die Mitte bleibt frei.
 2. Kurze Pfostenenden in den Bodenrahmen stecken. Auflagen nach innen und lange Nuten nach oben richten.

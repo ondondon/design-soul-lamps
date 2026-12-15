@@ -197,3 +197,4 @@ await import('./assembly-test.mjs');
 await import('./wabori-test.mjs');
 await import('./scene-test.mjs');
 await import('./surface-test.mjs');
+await import('./showcase-test.mjs');

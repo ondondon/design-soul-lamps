@@ -1,13 +1,13 @@
 # Andon roadmap
 
-[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=14#JcJVRUsKUeAhaM1lA)
+[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=15#JcJVRUsKUeAhaM1lA)
 
 - [x] Adjustable frame and shade with live 3D preview
 - [x] Open base and customisable circular openings
 - [x] STL parts and assembled 3MF export
 - [x] Six shade textures with three spacing options
 - [x] Printable wood grooves or smooth frame surfaces in STL and 3MF
-- [x] Eight wood lattice layouts with separate tones per face pair
+- [x] Eleven wood lattice styles with adjustable tones
 - [x] Removable Bambu LED, E27 and E14 trays inside the shade
 - [x] Glue-free drop-in joints, fit coupon and oriented STL downloads
 - [x] Designer and README in English, Hong Kong Cantonese, Traditional Chinese, Simplified Chinese, Japanese, Korean, Spanish, French and German
@@ -24,3 +24,27 @@
 - [ ] Verify dimensions and assembly with test prints
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention
+
+## V15 · 15 December 2026
+
+[香港粵語進度、試印次序同待辦](STATUS.yue-HK.md) · [Showcase](https://ondondon.github.io/design-soul-lamps/showcase/?v=15) · [Assembly](https://ondondon.github.io/design-soul-lamps/assembly/) · [Animation source notes](../web/showcase.md) · [Print guide](../web/README.md)
+
+- [x] Vertical grooves and small knots, plus a separate one-face-up frame STL set and [two test coupons](samples/wood-v15.zip).
+- [x] Inside shade surfaces visible through the open top.
+- [x] [Dragon Gate V8](samples/dragon-gate-v8.zip) with revised first panel, three retained panels and 29 matching strokes across the wrap.
+- [x] Eleven lattice styles, a second Asanoha layout and four finishes in a 32-second interactive showcase. The fox and the four-panel panorama share 4.5 seconds. Tap ♫ for the [original score](showcase/woodlight.mp3).
+- [x] Updated default assembly mesh and links in all nine guides.
+
+### Priorities for the prototype
+
+1. Print the two knot coupons and joint kit. Record fit, line retention, material, nozzle, layer height and measured dimensions before a complete build.
+2. Reduce support under the face-up slotted post. The shelf currently lifts the default post body about 3 mm above the bed. Check that the tray height and both guide channels survive a revision.
+3. Measure real LED, E14 and E27 hardware and check the unloaded fit. Cable routing, retention, stability, heat and electrical validation are still open. Only unpowered mock-ups are covered.
+4. Check sound, seeking, resume and frame rate on iOS Safari and Android Chrome.
+
+### Ideas for later
+
+- [ ] Open a selected pattern and finish directly in the designer.
+- [ ] Localise the Cantonese showcase controls and captions for the other eight languages.
+- [ ] Add real print and lighting photos alongside renders.
+- [ ] Benchmark optional detailed STEP surfaces before committing to textured CAD exports.
