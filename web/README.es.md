@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?lang=es)
+[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?lang=es)
 
 > [!WARNING]
 > Solo para comprobar el ajuste sin corriente. No se han hecho impresiones físicas ni ensayos de estabilidad, carga, calor o seguridad eléctrica. Faltan el canal de cableado, la fijación eléctrica y los cierres. Sujeta la base al mover la lámpara.
@@ -16,7 +16,9 @@ Al restablecer el diseño aparecen cuatro paneles lisos sin tapa, celosías de e
 
 ## 1 · Prueba de ajuste
 
-Ajusta las dimensiones y el espacio entre la cara superior de la base y el borde inferior de la pantalla. Reserva 24 mm como mínimo para la pantalla. Descarga primero las probetas. Mantén la misma holgura en todo el conjunto, **0,1 mm por lado** por defecto, ajustable de 0,05 a 0,4 mm. Un poste de 9 mm entra en un alojamiento de 9,2 mm.
+Ajusta las dimensiones y el espacio entre la cara superior de la base y el borde inferior de la pantalla. Reserva 24 mm como mínimo para la pantalla. Descarga primero las probetas. Mantén la misma holgura en todo el conjunto, **0,1 mm por lado** por defecto, ajustable de −0,1 a 0,5 mm. Un poste de 9 mm entra en un alojamiento de 9,2 mm.
+
+> ⚠ Conserva 0,1 mm por lado. Un valor negativo crea interferencia, cero no deja juego y un exceso puede aflojar las piezas. Prueba primero una muestra.
 
 ### Salientes
 
@@ -68,7 +70,7 @@ Bambú · Shoji · Rombos · Estrías · Nervios · Lisa
 
 Prueba primero un panel corto. La cara interior queda lisa. Hay tres separaciones para repetir motivos enteros. Con una pared de 1 mm el relieve llega a 1,4 mm. Si cambia el grosor total, vuelve a imprimir los postes correspondientes.
 
-### [Jarrón en espiral](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#vase)
+### [Jarrón en espiral](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -78,11 +80,11 @@ Usa postes de una sola ranura. Baja el tubo entre los postes y reserva las ranur
 
 ## 4 · Soporte de luz
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#e14)
 
 La base queda abierta. El soporte se desplaza con el borde inferior de la pantalla, señalado con una línea discontinua en la vista interior. Prueba primero el aro suelto y sustitúyelo por el soporte completo.
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
@@ -96,7 +98,11 @@ Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tien
 
 ## 5 · Celosías
 
-[Olas](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#S5JclBQUsKUeAhaM16M) · [Flor y ola](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#SaJclBQUsKUeAhaM1Ad) · [Cerezos](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#SfJclBQUsKUeAhaM1iP) · [Esquinas](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#K8759mz)
+[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
+
+Elige cada cara por separado. El mapa estima líneas finas, huecos y piezas sueltas. Toca para obtener una muestra a escala real con marco de 2 mm. El modo lunar usa cuatro paneles planos y 0,4 mm de relieve. Comprueba la transmisión de luz.
+
+[Olas](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#S5JclBQUsKUeAhaM16M) · [Flor y ola](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#SaJclBQUsKUeAhaM1Ad) · [Cerezos](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#SfJclBQUsKUeAhaM1iP) · [Esquinas](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#K8759mz)
 
 [01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#W9JclBQUsKUeAhaM1US) · [02 Dragón](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WiJclBQUsKUeAhaM1Aq) · [03 Tigre](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WAJclBQUsKUeAhaM1Gc) · [05 Fénix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WJJclBQUsKUeAhaM1-e) · [06 Serpiente blanca](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WSJclBQUsKUeAhaM1Yp) · [07 Zorro de nueve colas](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#W_JclBQUsKUeAhaM1uB)
 
@@ -124,7 +130,7 @@ Cada marco lleva dos travesaños X, dos Y y cuatro espigas. Dos niveles contiguo
 
 ### Por tramos
 
-[Ejemplos · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#K8759mz)
+[Ejemplos · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#K8759mz)
 
 Descuenta el borde de adherencia y las pinzas. La altura del marco, hasta 960 mm, se divide en tramos iguales. Los travesaños se imprimen enteros y deben caber en ambos ejes incluidos los salientes de 6–16 mm por extremo.
 
@@ -132,7 +138,7 @@ niveles · Repite listones, espigas, postes y paneles desde abajo. Soporte solo 
 
 El ejemplo de 616 mm usa 250 mm de espacio útil. Los cuatro marcos empiezan a 8, 104,8, 350,4 y 596 mm sobre la mesa. Cada poste ranurado mide 233,6 mm.
 
-### [Liso](https://ondondon.github.io/design-soul-lamps/?v=8&lang=es#AA1uN)
+### [Liso](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#AA1uN)
 
 1. Coloca la base con los alojamientos hacia arriba. El centro queda libre, sin luz.
 2. Encaja el extremo corto de cada poste en la base, con los apoyos hacia dentro y las ranuras largas hacia arriba.

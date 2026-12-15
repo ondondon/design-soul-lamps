@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
-[Ouvrir le créateur](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#build) · [README](../README.fr.md) · [▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr)
+[Ouvrir le créateur](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#build) · [README](../README.fr.md) · [▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr)
 
 > [!WARNING]
 > Montage à blanc uniquement, hors tension. Aucune impression physique ni aucun essai de stabilité, de charge, de résistance thermique ou de sécurité électrique. La maquette ne comporte ni passage de câble, ni fixation électrique, ni verrou. Soutenez le socle lors du déplacement.
@@ -16,7 +16,9 @@ La réinitialisation rétablit quatre panneaux lisses sans couvercle, des grille
 
 ## 1 · Vérifier le jeu
 
-Réglez les dimensions et la distance entre le dessus du socle et le bas de l’abat-jour. Réservez au moins 24 mm de hauteur à l’abat-jour. Téléchargez d’abord les éprouvettes. Gardez le même jeu partout, **0,1 mm par côté** par défaut, réglable de 0,05 à 0,4 mm. Un montant de 9 mm entre dans un logement de 9,2 mm.
+Réglez les dimensions et la distance entre le dessus du socle et le bas de l’abat-jour. Réservez au moins 24 mm de hauteur à l’abat-jour. Téléchargez d’abord les éprouvettes. Gardez le même jeu partout, **0,1 mm par côté** par défaut, réglable de −0,1 à 0,5 mm. Un montant de 9 mm entre dans un logement de 9,2 mm.
+
+> ⚠ Gardez 0,1 mm par côté. Une valeur négative crée une interférence, zéro supprime le jeu et un jeu excessif risque de desserrer les pièces. Testez un échantillon.
 
 ### Traverses saillantes
 
@@ -68,7 +70,7 @@ Bambou · Shoji · Losanges · Cannelé · Stries · Uni
 
 Testez un panneau court. La face intérieure reste plane. Les trois espacements conservent des motifs entiers. Une paroi de 1 mm atteint 1,4 mm au sommet du relief. Si l’épaisseur totale change, réimprimez les montants adaptés.
 
-### [Vase en spirale](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#vase)
+### [Vase en spirale](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -78,11 +80,11 @@ Utilisez les montants à rainure unique. Descendez le tube entre les montants et
 
 ## 4 · Support de lampe
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#e14)
 
 Le socle reste ouvert. Le support suit le bord inférieur de l’abat-jour, indiqué en pointillé dans la vue intérieure. Essayez d’abord la bague seule puis remplacez-la par le support complet.
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
@@ -96,7 +98,11 @@ Imprimez les supports surélevés à quatre bras à l’envers. La plaque de 3 m
 
 ## 5 · Grilles
 
-[Vagues](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#S5JclBQUsKUeAhaM16M) · [Fleurs et vagues](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#SaJclBQUsKUeAhaM1Ad) · [Cerisiers](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#SfJclBQUsKUeAhaM1iP) · [Angles](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#K8759mz)
+[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
+
+Modifiez chaque face séparément. La carte estime les traits fins, les fentes et les pièces isolées. Touchez pour créer un essai à taille réelle avec bord de 2 mm. Le mode nuit utilise quatre panneaux plats avec 0,4 mm de relief. Testez la transmission lumineuse.
+
+[Vagues](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#S5JclBQUsKUeAhaM16M) · [Fleurs et vagues](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#SaJclBQUsKUeAhaM1Ad) · [Cerisiers](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#SfJclBQUsKUeAhaM1iP) · [Angles](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#K8759mz)
 
 [01 Koï](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#W9JclBQUsKUeAhaM1US) · [02 Dragon](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WiJclBQUsKUeAhaM1Aq) · [03 Tigre](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WAJclBQUsKUeAhaM1Gc) · [05 Phénix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WJJclBQUsKUeAhaM1-e) · [06 Serpent blanc](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#WSJclBQUsKUeAhaM1Yp) · [07 Renard à neuf queues](https://ondondon.github.io/design-soul-lamps/?v=9&lang=fr#W_JclBQUsKUeAhaM1uB)
 
@@ -124,7 +130,7 @@ Chaque cadre comporte deux traverses X, deux Y et quatre chevilles. Les étages 
 
 ### Par étages
 
-[Exemples · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#K8759mz)
+[Exemples · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#K8759mz)
 
 Déduisez la bordure d’adhérence et les pinces. La hauteur du cadre, jusqu’à 960 mm, est divisée en sections égales. Les traverses restent entières et doivent tenir sur les deux axes avec 6–16 mm de dépassement à chaque extrémité.
 
@@ -132,7 +138,7 @@ Déduisez la bordure d’adhérence et les pinces. La hauteur du cadre, jusqu’
 
 Le modèle de 616 mm utilise 250 mm d’espace utile. Les quatre cadres commencent à 8, 104,8, 350,4 et 596 mm au-dessus de la table. Chaque montant rainuré mesure 233,6 mm.
 
-### [Simple](https://ondondon.github.io/design-soul-lamps/?v=8&lang=fr#AA1uN)
+### [Simple](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#AA1uN)
 
 1. Orientez les logements du socle vers le haut. Le centre reste ouvert, sans lampe.
 2. Insérez le bout court de chaque montant dans le socle, appuis vers l’intérieur et longues rainures vers le haut.

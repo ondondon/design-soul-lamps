@@ -97,12 +97,15 @@ export async function generate({parts,j,mode,asset},wasm){
       // A short post end floats 1 mm above the socket floor. This isolates
       // lateral clearance from the intentional seated contact in the assembly.
       const {w:s,x,y,z,fit}=parts[2];
-      const query='gauge = '+box(s,s,j.seat-1,x,y,z-j.seat+1)+'\nclearance(base,gauge)';
+      // A smaller gauge measures interference without requesting an unsigned
+      // clearance between overlapping solids. Remove the gauge offset below.
+      const inset=fit<=0?.5:0;
+      const query='gauge = '+box(s-2*inset,s-2*inset,j.seat-1,x,y,z-j.seat+1)+'\nclearance(base,gauge)';
       const result=session.eval(query,{strict:true});
       const distance=result.text.match(/min_dist=([0-9.]+)/);
-      if(!result.ok||!distance||Math.abs(+distance[1]-fit)>.001)throw Error('Socket gap check failed: '+result.text);
+      if(!result.ok||!distance||Math.abs(+distance[1]-inset-fit)>.001)throw Error('Socket gap check failed: '+result.text);
       files['checks.json']=JSON.stringify({units:'mm',engine:'sculta-3d@0.4.6',
-        socketSideGap:+distance[1],test:query,solids:obs.parts},null,2);
+        gaugeInset:inset,socketSideGap:n(+distance[1]-inset),test:query,solids:obs.parts},null,2);
     }
     return files;
   }finally{session.free()}

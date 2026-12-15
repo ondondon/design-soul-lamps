@@ -2,7 +2,7 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#build) · [README](../README.zh-CN.md) · [▶ 3D 组装演示 · 默认款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-CN)
+[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#build) · [README](../README.zh-CN.md) · [▶ 3D 组装演示 · 默认款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-CN)
 
 > [!WARNING]
 > 仅供断电试装。尚未实物试印，也未测试稳定性、承重、耐热或电气安全。没有走线槽、电气固定件或锁扣。移动时请托住底部。
@@ -16,7 +16,9 @@
 
 ## 1 · 试装与间隙
 
-先设置宽、深、高和底框顶面到灯罩下沿的间距。罩板至少保留 24 mm 高度。先下载试装件。整套使用相同间隙，默认**每侧 0.1 mm**，可调范围 0.05–0.4 mm。例如 9 mm 方柱搭配 9.2 mm 方槽。
+先设置宽、深、高和底框顶面到灯罩下沿的间距。罩板至少保留 24 mm 高度。先下载试装件。整套使用相同间隙，默认**每侧 0.1 mm**，可调范围 −0.1–0.5 mm。例如 9 mm 方柱搭配 9.2 mm 方槽。
+
+> ⚠ 默认每边 0.1 mm，请勿随意更改。负数会使零件重叠，零值无余量，过大可能松脱。请先试印。
 
 ### 出头榫架
 
@@ -68,7 +70,7 @@
 
 建议先试印一块短罩板。内壁平滑，三档疏密均按完整图案排列。壁厚设为 1 mm 时，浮雕最高处可达 1.4 mm。总厚度变化后应重新打印配套角柱。
 
-### [螺旋花瓶](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#vase)
+### [螺旋花瓶](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -78,11 +80,11 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 4 · 灯座托板
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#e14)
 
 底部保持通空，托板随灯罩下沿升降。透视图中的虚线表示罩边。先试印独立托环，组装时改用完整托板。
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
@@ -96,7 +98,11 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木色格栅
 
-[青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#S5JclBQUsKUeAhaM16M) · [樱花青海波](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#SaJclBQUsKUeAhaM1Ad) · [樱花枝](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#SfJclBQUsKUeAhaM1iP) · [回角](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#lattice) · [麻叶纹](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#K8759mz)
+[鲤鱼跃龙门](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#P24JclBQAy-M9F1.10.10Zc)
+
+点图单独编辑每面。局部检查会估算细线、窄孔及浮件。点选位置可下载带 2 mm 边框的原大试片。月夜款用四片平印罩片做出 0.4 mm 厚度差，请先试印確認透光效果。
+
+[青海波](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#S5JclBQUsKUeAhaM16M) · [樱花青海波](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#SaJclBQUsKUeAhaM1Ad) · [樱花枝](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#SfJclBQUsKUeAhaM1iP) · [回角](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#lattice) · [麻叶纹](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#K8759mz)
 
 [01 锦鲤](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#W9JclBQUsKUeAhaM1US) · [02 云雷龙](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#WiJclBQUsKUeAhaM1Aq) · [03 猛虎](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#WrJclBQUsKUeAhaM192) · [04 般若](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#WAJclBQUsKUeAhaM1Gc) · [05 凤凰](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#WJJclBQUsKUeAhaM1-e) · [06 白蛇](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#WSJclBQUsKUeAhaM1Yp) · [07 九尾狐](https://ondondon.github.io/design-soul-lamps/?v=9&lang=zh-CN#W_JclBQUsKUeAhaM1uB)
 
@@ -124,7 +130,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ### 大型分段
 
-[示例 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#K8759mz)
+[示例 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#K8759mz)
 
 预留裙边和夹具空间后再选可用打印尺寸。框高最高 960 mm，分成等高段。横梁不分段，宽度与深度均要容纳每端 6–16 mm 的伸出部分。
 
@@ -132,7 +138,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 616 mm 示例采用 250 mm 可用打印尺寸，四圈横梁底面距桌面 8、104.8、350.4、596 mm。每根滑槽柱长 233.6 mm。
 
-### [平框](https://ondondon.github.io/design-soul-lamps/?v=8&lang=zh-CN#AA1uN)
+### [平框](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#AA1uN)
 
 1. 底框槽口向上。底框中央留空，不放灯座。
 2. 四支柱短端插入底框，承托角朝内，长滑槽朝上。

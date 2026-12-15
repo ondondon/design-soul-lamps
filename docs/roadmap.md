@@ -17,6 +17,9 @@
 - [x] Projecting half-lap rails, corner test kit and adjustable square pins
 - [x] Editable Asanoha triangles and compact share links for custom layouts
 - [x] Height-based segmentation with shared rails, repeated shade sections and selectable print size
+- [x] Four independently editable faces and the Dragon Gate panorama with a flat preview
+- [x] Grille detail map, local framed STL coupons and transmitted-light Fuji relief
+- [x] Signed per-side clearance from −0.10 to 0.50 mm with warnings and reset
 - [ ] Verify dimensions and assembly with test prints
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention

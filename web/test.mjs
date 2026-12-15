@@ -119,11 +119,11 @@ for(const pattern of Object.keys(patterns)){
 console.log(count+' dimension/mount cases and '+textures+' shade cases passed');
 
 // Each opposing pair shares one flat STL. Both panels are separate 3MF components.
-const {latticeStyles,wabori,sizeWabori}=Function(engine+';return {latticeStyles,wabori,sizeWabori}')();
+const {latticeStyles,wabori,chapters,sizeWabori}=Function(engine+';return {latticeStyles,wabori,chapters,sizeWabori}')();
 let panels=0;
 for(const style of Object.keys(latticeStyles)){
   if(style==='none')continue;
-  for(const spacing of wabori.includes(style)?[0]:[0,1,2])for(const [caseId,dims] of [
+  for(const spacing of [...wabori,...chapters].includes(style)?[0]:[0,1,2])for(const [caseId,dims] of [
     ['sample',{w:120,d:103,h:230,gap:18,bar:2.4}],
     ['short',{w:90,d:97,h:95,gap:39,s:16,bar:2.6}],
     ['long',{w:300,d:90,h:450,gap:4,s:7,bar:4.8}],
@@ -131,7 +131,7 @@ for(const style of Object.keys(latticeStyles)){
   ]){
     const settings={...readDesign('AA1uN'),...dims,pattern:'plain',
       front:{style,spacing,tone:2},side:{style,spacing,tone:1}};
-    if(wabori.includes(style))sizeWabori(settings);
+    if([...wabori,...chapters].includes(style))sizeWabori(settings);
     const parts=assembly(settings);
     assert.equal(parts.length,14);
     for(const a of parts.slice(10)){
@@ -195,3 +195,4 @@ await import('./curves-test.mjs');
 await import('./assembly-test.mjs');
 
 await import('./wabori-test.mjs');
+await import('./scene-test.mjs');
