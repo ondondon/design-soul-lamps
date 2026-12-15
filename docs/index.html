@@ -3285,7 +3285,8 @@ function render(){
   }
   function paintWall(a){
     const facing=a.uy*S+a.ux*C;
-    if(!split&&!fixture&&facing<=0)return;
+    // An open top exposes the smooth inside of the far panels.
+    // Their local depth is zero. Only the exterior carries relief.
     const face=facing>=0?a.depth:0;
     const map=(u,v,t)=>project(...panelPoint(a,u,v,t));
     const A=map(0,a.h,face),B=map(1,a.h,face),D=map(0,a.h-1,face);
@@ -3302,6 +3303,9 @@ function render(){
         [[0,'#99856e'],[.12,'#d0bd9f'],[.9,'#ddcaae'],[1,'#b49b80']]);
       ctx.fillRect(0,0,a.w,a.h);
       if(facing>0&&!fixture){paintPattern(a,a.w);if(a.moon)drawMoon(ctx,a,false)}
+      if(facing<0&&!fixture){
+        ctx.save();ctx.globalAlpha=.52;ctx.drawImage(tex.linen,0,0,a.w,a.h);ctx.restore();
+      }
       ctx.fillStyle='rgba(101,50,24,'+((a.uy?.1:0)+Math.max(0,(p.t-1)*.14))+')';
       ctx.fillRect(0,0,a.w,a.h);
       if(fixture){ctx.globalAlpha=.8;ctx.strokeStyle='#fff1ce';ctx.setLineDash([5,4]);ctx.strokeRect(0,0,a.w,a.h)}
@@ -3312,12 +3316,17 @@ function render(){
     const rank=a=>a.x*S-a.y*C;
     const sorted=posts.slice().sort((a,b)=>rank(a)-rank(b));
     sorted.filter(a=>rank(a)<0).forEach(pillar);
+    // The tray sits inside the shade, in front of the far panels. Keep the
+    // exploded and translucent views in their original layer order.
+    const panels=walls.slice().sort((a,b)=>rank(a)-rank(b));
+    const interior=a=>!split&&!fixture&&rank(a)<0;
+    panels.filter(interior).forEach(paintWall);
     tray();
     if(fixture||split)hardware();
     paintClaws(true);
     if(split)grilles.filter(a=>a.uy*S+a.ux*C<0).forEach(paintGrille);
     vases.forEach(paintVase);
-    walls.slice().sort((a,b)=>rank(a)-rank(b)).forEach(paintWall);
+    panels.filter(a=>!interior(a)).forEach(paintWall);
     if(!fixture)grilles.filter(a=>a.uy*S+a.ux*C>=0).forEach(paintGrille);
     sorted.filter(a=>rank(a)>=0).forEach(pillar);
     const caps=a=>lid&&!split&&a.z>=p.h+p.reach-.001&&rank(a)>0;
