@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {generate} from '../docs/andon-cad.mjs';
 const read=f=>readFileSync(new URL('../docs/'+f,import.meta.url));
+// The preview fills its stage. In-flow panel thumbnails and the coupon must
+// never overlay the editor navigation or intercept adjacent controls.
+const css=read('index.html').toString().split('<style>')[1].split('</style>')[0];
+assert.match(css,/\.stage > canvas\{[^}]*position:absolute/);
+assert.doesNotMatch(css,/(?:^|})\s*canvas\{[^}]*position:absolute/m);
+assert.match(css,/#spread canvas\{[^}]*pointer-events:none/);
 const wasm=read('sculta/wasm/sculta.wasm');
 const engine=read('index.html').toString().split('<script id="geometry">')[1].split('</script>')[0];
 const {defaults,chapters,storyDesign,sizeWabori,grillePart,wallPart,designCode,readDesign,printList,
