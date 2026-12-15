@@ -2,12 +2,16 @@
 
 [English](README.md) · **香港粵語** · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[開設計器](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [點樣砌](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#build) · [README](../README.yue-HK.md) · [▶ 睇 3D 組裝 · 預設款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=yue-HK)
+[開設計器](https://ondondon.github.io/design-soul-lamps/?v=14&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [點樣砌](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#build) · [README](../README.yue-HK.md) · [▶ 睇 3D 組裝 · 預設款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=yue-HK)
 
 > [!WARNING]
 > 只供無電試拼。未實物試印，亦未試過穩唔穩、受幾重、耐唔耐熱同電氣安全。未有走線槽、電氣固定件或者鎖扣。搬盞燈要托住個底。
 
 撳重設會返到無頂、四塊素面罩片、四面墨黑疏回角同 Bambu LED 托板。框身 120 × 120 × 256 mm，每頭伸出 12 mm，連埋兩頭係 **144 × 144 × 280 mm**。
+
+木框預設印木坑紋，STL 同 3MF 嘅凹槽最深 0.4 mm。喺「木框表面」揀「平面」就可以取消坑紋。STEP 保留平面，兩款嘅榫位尺寸一樣。
+
+[木坑紋](https://ondondon.github.io/design-soul-lamps/?v=14&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [平面](https://ondondon.github.io/design-soul-lamps/?v=14&lang=yue-HK#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="零件" width="45%">
@@ -98,7 +102,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木色間格
 
-[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=yue-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#P24JclBQAy-M9F1.10.10Zc)
+[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=14&lang=yue-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=yue-HK#P24JclBQAy-M9F1.10.10Zc)
 
 撳四面展開圖逐面改紋。打開「檢查幼線 · 局部試印」，紅色係浮件、橙色係幼線、藍色係窄孔。揀位置下載原大試片，四邊另加 2 mm 框。標記係估算，試片按約 0.05 mm 取樣，記得再睇切片。月夜富士用四塊平印罩片，厚薄差 0.4 mm，先印透光試片睇效果。換罩片厚度要重新配對柱槽。
 
@@ -112,7 +116,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 每層每款間格平印兩塊。麻葉線闊係條闊嘅 60%。
 
-切片嗰陣放大睇吓花瓣、枝條同波紋嘅接位。曲線預留嘅幼線約 1 mm。木紋、纖維同光效淨係預覽先見到，浮雕同鏤空格柵就真係跟模型印到。
+切片嗰陣放大睇吓花瓣、枝條同波紋嘅接位。曲線預留嘅幼線約 1 mm。纖維同光效淨係預覽先見到，浮雕同鏤空格柵就真係跟模型印到。
 
 ## 6 · 點樣砌
 

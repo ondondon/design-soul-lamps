@@ -2,12 +2,16 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#build) · [README](../README.ja.md) · [▶ 3D 組み立て · 標準モデル](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ja)
+[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#build) · [README](../README.ja.md) · [▶ 3D 組み立て · 標準モデル](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ja)
 
 > [!WARNING]
 > 通電せずに仮組みするための試作モデルです。実機での印刷、安定性、耐荷重、耐熱性、電気安全の試験は行っていません。配線溝、電装品の固定具、ロックはありません。移動時は底を支えてください。
 
 リセットすると、天板なし、無地のパネル4枚、四面とも間隔の広い墨黒の角飾り、Bambu LED 用トレイに戻ります。枠は 120 × 120 × 256 mm。両端が各 12 mm 突き出すため、外形は **144 × 144 × 280 mm** です。
+
+標準では枠に深さ最大 0.4 mm の木目の溝が入ります（STL、3MF）。「枠の表面」で「平滑」を選ぶと溝を省けます。STEP は平滑で、どちらも継ぎ手の寸法は同じです。
+
+[木目の溝](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA) · [平滑](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="部品一覧" width="45%">
@@ -98,7 +102,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木目調の格子
 
-[登竜門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P24JclBQAy-M9F1.10.10Zc)
+[登竜門](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P24JclBQAy-M9F1.10.10Zc)
 
 各面を押して個別に編集。細線、狭い穴、孤立部は推定です。図を押すと枠幅 2 mm の実寸試験片を保存できます。月夜の富士は厚さの差が 0.4 mm の平面パネル4枚。透光性を先に確認してください。
 
@@ -112,7 +116,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 格子は各段で各ファイルを2枚ずつ平らに印刷。麻の葉の線幅は桟幅の60%。
 
-花びら、枝、波のつなぎ目をスライサーで拡大します。曲線の設計上の最小幅は約 1 mm。木目、繊維、光はプレビュー効果で、凹凸と格子の抜きは実際の形状です。
+花びら、枝、波のつなぎ目をスライサーで拡大します。曲線の設計上の最小幅は約 1 mm。繊維、光はプレビュー効果で、凹凸と格子の抜きは実際の形状です。
 
 ## 6 · 組み立て
 

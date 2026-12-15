@@ -2,12 +2,16 @@
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Open designer](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#build) · [README](../README.md) · [▶ 3D assembly · Default design](https://ondondon.github.io/design-soul-lamps/assembly/?lang=en)
+[Open designer](https://ondondon.github.io/design-soul-lamps/?v=14&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#build) · [README](../README.md) · [▶ 3D assembly · Default design](https://ondondon.github.io/design-soul-lamps/assembly/?lang=en)
 
 > [!WARNING]
 > Unpowered fit checks only. No prototypes have been printed or tested for stability, load, heat or electrical safety. There is no wiring channel, electrical retention or latch. Support the base whenever you move the lantern.
 
 Reset gives an open top, four plain panels, widely spaced ink-black corner grilles and a Bambu LED tray. The frame measures 120 × 120 × 256 mm. With 12 mm extensions at both ends the lantern measures **144 × 144 × 280 mm**.
+
+The frame defaults to wood grooves up to 0.4 mm deep in STL and 3MF. Select Smooth for flat faces. STEP keeps the smooth mechanical surfaces. The joint dimensions stay the same.
+
+[Wood grooves](https://ondondon.github.io/design-soul-lamps/?v=14&lang=en#JcJVRUsKUeAhaM1lA) · [Smooth](https://ondondon.github.io/design-soul-lamps/?v=14&lang=en#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="Parts" width="45%">
@@ -98,7 +102,7 @@ Print the raised four-arm supports upside down. The 3 mm plate has a provisional
 
 ## 5 · Lattice
 
-[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=13&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P24JclBQAy-M9F1.10.10Zc)
+[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=14&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=10&lang=en#P24JclBQAy-M9F1.10.10Zc)
 
 Pick a face to change just that panel. The detail check estimates thin strokes, small openings and loose pieces. Tap the map for a full-size sample with a 2 mm border. Moon mode uses four flat shades with 0.4 mm of relief. Test light transmission with your filament.
 
@@ -112,7 +116,7 @@ Choose all four faces or separate the front/back and left/right pairs. Match the
 
 Print each grille file twice per level, flat. Leaves use 60% of the bar width.
 
-Check petals, branches and waves in the slicer. Curves use a minimum nominal stroke near 1 mm. Grain, fibres and light are preview effects. The relief and grille openings are in the model.
+Check petals, branches and waves in the slicer. Curves use a minimum nominal stroke near 1 mm. Fibres and light are preview effects. The relief and grille openings are in the model.
 
 ## 6 · Assembly
 

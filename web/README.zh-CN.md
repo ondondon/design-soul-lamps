@@ -2,12 +2,16 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#build) · [README](../README.zh-CN.md) · [▶ 3D 组装演示 · 默认款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-CN)
+[打开设计器](https://ondondon.github.io/design-soul-lamps/?v=14&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [组装](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#build) · [README](../README.zh-CN.md) · [▶ 3D 组装演示 · 默认款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-CN)
 
 > [!WARNING]
 > 仅供断电试装。尚未实物试印，也未测试稳定性、承重、耐热或电气安全。没有走线槽、电气固定件或锁扣。移动时请托住底部。
 
 重置后为敞口顶、四块素面罩板、四面稀疏的墨黑回角格栅和 Bambu LED 托板。框体为 120 × 120 × 256 mm，每端伸出 12 mm，总尺寸为 **144 × 144 × 280 mm**。
+
+木框默认打印木纹凹槽，STL 和 3MF 的凹槽最深 0.4 mm。在「木框表面」选「平面」可取消凹槽。STEP 保留平面，两款榫位尺寸相同。
+
+[木纹凹槽](https://ondondon.github.io/design-soul-lamps/?v=14&lang=zh-CN#JcJVRUsKUeAhaM1lA) · [平面](https://ondondon.github.io/design-soul-lamps/?v=14&lang=zh-CN#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="零件" width="45%">
@@ -98,7 +102,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木色格栅
 
-[鲤鱼跃龙门](https://ondondon.github.io/design-soul-lamps/?v=13&lang=zh-CN#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#P24JclBQAy-M9F1.10.10Zc)
+[鲤鱼跃龙门](https://ondondon.github.io/design-soul-lamps/?v=14&lang=zh-CN#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=zh-CN#P24JclBQAy-M9F1.10.10Zc)
 
 点图单独编辑每面。局部检查会估算细线、窄孔及浮件。点选位置可下载带 2 mm 边框的原大试片。月夜款用四片平印罩片做出 0.4 mm 厚度差，请先试印確認透光效果。
 
@@ -112,7 +116,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 每层每款格栅平印两件。麻叶线宽为条宽的 60%。
 
-切片时放大检查花瓣、枝条和波纹接点。曲线最小设计线宽约 1 mm。木纹、纤维和灯光仅供预览，浮雕和格栅镂空会保留在模型中。
+切片时放大检查花瓣、枝条和波纹接点。曲线最小设计线宽约 1 mm。纤维和灯光仅供预览，浮雕和格栅镂空会保留在模型中。
 
 ## 6 · 组装
 

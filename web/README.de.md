@@ -2,12 +2,16 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
-[Designer öffnen](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#build) · [README](../README.de.md) · [▶ 3D-Aufbau · Standardmodell](https://ondondon.github.io/design-soul-lamps/assembly/?lang=de)
+[Designer öffnen](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#build) · [README](../README.de.md) · [▶ 3D-Aufbau · Standardmodell](https://ondondon.github.io/design-soul-lamps/assembly/?lang=de)
 
 > [!WARNING]
 > Nur zur stromlosen Passprobe. Probedrucke und Prüfungen auf Standsicherheit, Belastbarkeit, Wärmebeständigkeit und elektrische Sicherheit stehen aus. Kabelkanal, elektrische Befestigungen und Verriegelungen fehlen. Beim Tragen den Sockel stützen.
 
 Nach dem Zurücksetzen hat die Leuchte vier glatte Platten, eine offene Oberseite, tintenschwarze Eckgitter mit weitem Abstand und einen Bambu-LED-Träger. Der Rahmen misst 120 × 120 × 256 mm. Mit 12 mm Überstand an jedem Ende ergeben sich **144 × 144 × 280 mm**.
+
+STL und 3MF enthalten standardmäßig bis zu 0,4 mm tiefe Holzrillen am Rahmen. Für ebene Flächen „Glatt“ wählen. STEP bleibt glatt. Die Maße der Verbindungen bleiben gleich.
+
+[Holzrillen](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) · [Glatt](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="Bauteile" width="45%">
@@ -98,7 +102,7 @@ Drucke die erhöhten vierarmigen Träger kopfüber. Die 3 mm starke Platte hat v
 
 ## 5 · Gitter
 
-[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=13&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
+[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
 
 Jede Seite einzeln bearbeiten. Die Karte schätzt dünne Linien, enge Lücken und lose Teile. Antippen für eine Probe in Originalgröße mit 2 mm Rand. Das Mondmotiv nutzt vier flache Platten mit 0,4 mm Relief. Lichtdurchlässigkeit vorab testen.
 
@@ -112,7 +116,7 @@ Stelle alle vier Seiten zusammen oder Vorder- und Rückseite sowie links und rec
 
 Je Ebene zwei Exemplare pro Gitterdatei flach drucken. Blattlinien haben 60 % der Stabbreite.
 
-Prüfe Blütenblätter, Zweige und Wellen im Slicer an den Verbindungen. Die kleinste vorgesehene Strichbreite liegt bei etwa 1 mm. Maserung, Fasern und Licht sind Vorschau-Effekte. Relief und Gitteröffnungen gehören zum Modell.
+Prüfe Blütenblätter, Zweige und Wellen im Slicer an den Verbindungen. Die kleinste vorgesehene Strichbreite liegt bei etwa 1 mm. Fasern und Licht sind Vorschau-Effekte. Relief und Gitteröffnungen gehören zum Modell.
 
 ## 6 · Montage
 

@@ -266,6 +266,10 @@ header{position:relative;z-index:4}
 <div id="printOptions">
 <div class="row"><span data-wood-label="frame"></span><div class="segment" id="frameChoice">
 <button id="flush" data-wood-label="plain"></button><button id="projecting" data-wood-label="join"></button><button id="tall" data-wood-label="large"></button></div></div>
+<div class="row"><span id="surfaceLabel"></span>
+<div class="segment" id="surfaceChoice" role="group" aria-labelledby="surfaceLabel" aria-describedby="surfaceHint">
+<button id="grooved"></button><button id="smooth"></button></div></div>
+<p id="surfaceHint"></p>
 <div class="row" id="reachRow" hidden><label for="reach" data-wood-label="reach"></label><select id="reach"></select></div>
 <div class="row" id="bedRow" hidden><label for="bed" data-wood-label="bed"></label><select id="bed"></select></div>
 <p id="woodSize" hidden></p><p id="stackNote" hidden></p>
@@ -366,7 +370,7 @@ header{position:relative;z-index:4}
 <p id="sliceAlert" hidden></p>
 <div class="actions"><button class="primary" id="stl">↓ STL parts</button><button id="mf">↓ 3MF assembly</button></div>
 <div id="cadStatus" role="status"></div>
-<p id="partNote">The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.</p>
+<p id="partNote"></p>
 </div>
 </section>
 </div>
@@ -389,7 +393,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='13';
+const linkVersion='14';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -404,7 +408,7 @@ function defaults(){
   const corners=()=>({style:'corner',tone:-1,spacing:0});
   return {w,d,h,gap,s,t,reach:defaultReach,mode:'panels',lid:false,line:.45,vaseStyle:'plain',
     fit:joint.slack,ledD:mh001.diameter,ledH:mh001.height,mount:'bambu',bore:bores.bambu,
-    pattern:'plain',density:'normal',front:corners(),side:corners(),wood:2,bar:2.4};
+    pattern:'plain',density:'normal',front:corners(),side:corners(),grain:true,wood:2,bar:2.4};
 }
 // Square-ended posts sit in 4 mm pockets. All numbers are in millimetres.
 const joint={setback:1.8,slack:.1,seat:4,ledge:3.2,extension:4,groove:1.6,plate:3,skirt:4};
@@ -518,6 +522,116 @@ function boxesMesh(boxes,transform){
   }
   return {vertices,faces};
 }
+// Recess the grain into the stock. The millimetre profile drives the shaded
+// preview and both printable formats. The original solid is kept for STEP.
+const grainDepth=.4;
+const surfaceText=L(
+  ['Frame surface','Wood grooves','Smooth','Grooves up to 0.4 mm deep in STL and 3MF. STEP stays smooth.'],
+  ['木框表面','木坑紋','平面','STL 和 3MF 會印出最深 0.4 mm 的木坑紋。STEP 保留平面。'],
+  ['木框表面','木纹凹槽','平面','STL 和 3MF 会打印最深 0.4 mm 的木纹凹槽。STEP 保留平面。'],
+  ['枠の表面','木目の溝','平滑','STL と 3MF に深さ最大 0.4 mm の木目の溝が入ります。STEP は平滑です。'],
+  ['프레임 표면','나뭇결 홈','평면','STL과 3MF에는 최대 0.4 mm 깊이의 나뭇결 홈이 생깁니다. STEP은 평면입니다.'],
+  ['木框表面','木坑紋','平面','STL 同 3MF 會印出最深 0.4 mm 嘅木坑紋。STEP 保留平面。'],
+  ['Superficie del marco','Vetas grabadas','Lisa','Surcos de hasta 0,4 mm en STL y 3MF. STEP conserva la superficie lisa.'],
+  ['Surface du cadre','Veines gravées','Lisse','Sillons de 0,4 mm maximum en STL et 3MF. Le STEP reste lisse.'],
+  ['Rahmenfläche','Holzrillen','Glatt','Bis zu 0,4 mm tiefe Rillen in STL und 3MF. STEP bleibt glatt.']);
+const surfaceNote=p=>surfaceText[0]+' · '+surfaceText[p.grain===false?2:1]+(p.grain===false?'':' · '+surfaceText[3]);
+function grainProfile(length,width,seed){
+  const n=Math.max(2,Math.floor((width-1)/1.92)),pitch=(width-1)/n;
+  const steps=Math.max(4,Math.ceil((length-1)/2));
+  const rows=[];
+  for(let j=0;j<=steps;j++){
+    const x=.5+(length-1)*j/steps;
+    const row=[[x,.5,0]];
+    for(let i=0;i<n;i++){
+      const phase=seed+i*2.39, t=x+seed*11;
+      const knot=Math.exp(-(((x-length*.43)/9)**2));
+      const wave=.085*Math.sin(t*.098+i*.31)+.052*Math.sin(t*.236+phase)+
+        .046*Math.sin(t*.051-i*.8)+.122*knot*Math.tanh(i-(n-1)*.5);
+      const y=.5+pitch*(i+.5+Math.max(-.17,Math.min(.17,wave)));
+      const half=Math.min(.66,pitch*(.258+.03*Math.sin(t*.162+phase)));
+      const strength=.5+.5*Math.cos(t*.092+phase+.6*Math.sin(t*.19));
+      const depth=j===0||j===steps?0:grainDepth*Math.min(1,.42+strength*.78);
+      row.push([x,y-half,0],[x,y,depth],[x,y+half,0]);
+    }
+    row.push([x,width-.5,0]);
+    rows.push(row);
+  }
+  return rows;
+}
+// Replace a rectangular group of external faces. Keep every original boundary
+// edge, including all splits caused by adjacent slots and sockets.
+function engrave(solid,patches){
+  const {vertices:v}=solid,faces=[];
+  let rest=solid.faces;
+  for(const [u,w,sign,plane,x0,x1,y0,y1] of patches){
+    if(x1-x0<5||y1-y0<5)continue;
+    const z=3-u-w,ids=new Set(),keep=[];
+    for(const f of rest){
+      if(f.every(k=>v[k][z]===plane&&v[k][u]>=x0&&v[k][u]<=x1&&v[k][w]>=y0&&v[k][w]<=y1)){
+        for(const k of f)ids.add(k);
+      }else keep.push(f);
+    }
+    rest=keep;
+    const forward=((u+1)%3===w)===(sign>0);
+    const tri=(a,b,c)=>faces.push(forward?[a,b,c]:[c,b,a]);
+    const grid=grainProfile(x1-x0,y1-y0,z+sign*.4).map(row=>row.map(([x,y,d])=>{
+      const q=[];q[u]=x0+x;q[w]=y0+y;q[z]=plane-sign*d;
+      return v.push(q)-1;
+    }));
+    for(let j=1;j<grid.length;j++)for(let i=1;i<grid[j].length;i++){
+      const a=grid[j-1],b=grid[j];
+      tri(a[i-1],b[i-1],b[i]);tri(b[i],a[i],a[i-1]);
+    }
+    // Join the two parallel polylines in perimeter order, without T junctions.
+    function rim(axis,at,dir,inner){
+      const along=axis===u?w:u,coord=k=>dir*v[k][along];
+      const outer=[...ids].filter(k=>v[k][axis]===at).sort((a,b)=>coord(a)-coord(b));
+      if(outer.length<2)throw Error('Incomplete timber face');
+      let i=0,j=0;
+      while(i+1<outer.length||j+1<inner.length){
+        if(j+1===inner.length||i+1<outer.length&&coord(outer[i+1])<=coord(inner[j+1]))
+          {tri(outer[i],outer[i+1],inner[j]);i++}
+        else {tri(outer[i],inner[j+1],inner[j]);j++}
+      }
+    }
+    rim(w,y0,1,grid.map(r=>r[0]));
+    rim(u,x1,1,grid.at(-1));
+    rim(w,y1,-1,grid.map(r=>r.at(-1)).reverse());
+    rim(u,x0,-1,grid[0].slice().reverse());
+  }
+  const vertices=[],index=new Map();
+  return {vertices,faces:rest.concat(faces).map(f=>f.map(k=>{
+    if(!index.has(k))index.set(k,vertices.push(v[k])-1);
+    return index.get(k);
+  }))};
+}
+function timberSolid(boxes,transform,patches){
+  if(!patches.length)return boxesMesh(boxes,transform);
+  const m=engrave(boxesMesh(boxes,(...p)=>p),patches);
+  m.vertices=m.vertices.map(p=>transform(...p));
+  return m;
+}
+// [long axis, transverse axis, outward sign, plane, longitudinal and transverse limits]
+function jointGrain(a){
+  const patches=[];
+  if(!a.grain||a.name==='square-key')return patches;
+  const [stock,second]=a.boxes,[,,,x,y,z]=stock;
+  if(a.name.startsWith('beam')){
+    const spans=[[0,second[0]],[second[3],a.boxes[3]?.[0]??x]];
+    if(a.boxes[3])spans.push([a.boxes[3][3],x]);
+    for(const [lo,hi] of spans){
+      patches.push([0,2,-1,0,lo,hi,0,z],[0,2,1,y,lo,hi,0,z],[0,1,1,z,lo,hi,0,y]);
+    }
+  }else if(a.name==='guide-post'){
+    const [lo,,,hi,b,c]=second;
+    patches.push([0,1,-1,0,lo,hi,0,b],[0,2,-1,0,lo,hi,0,c]);
+  }else for(const sign of [-1,1]){
+    if(a.name==='end-block')patches.push([2,0,sign,sign<0?0:y,0,z,0,x],[2,1,sign,sign<0?0:x,0,z,0,y]);
+    else patches.push([0,1,sign,sign<0?0:z,0,x,0,y],[0,2,sign,sign<0?0:y,0,x,0,z]);
+  }
+  return patches;
+}
 function frameMesh(a,flat){
   const X=a.w/2,Y=a.d/2,s=a.h,b=s+joint.skirt,crown=a.name==='crown';
   const hole=b+(crown?1.5:0);
@@ -529,19 +643,26 @@ function frameMesh(a,flat){
     boxes.push([x,y,s-joint.seat,x+n-m,y+n-m,s,true]);
   }
   // Both print pocket side up. Rotate the crown around X for assembly.
-  return boxesMesh(boxes,(x,y,z)=>flat?[x+X,y+Y,z]:crown?[x,-y,a.z+s-z]:[x,y,z]);
+  const patches=[];
+  if(a.grain)for(const sign of [-1,1])
+    patches.push([0,2,sign,sign*Y,-X,X,0,s],[1,2,sign,sign*X,-Y,Y,0,s]);
+  return timberSolid(boxes,(x,y,z)=>flat?[x+X,y+Y,z]:crown?[x,-y,a.z+s-z]:[x,y,z],patches);
 }
 function postMesh(a,flat){
   const s=a.w,k=joint.seat+a.gap,end=a.h+joint.seat;
   const {width,stop,tracks}=a.channels;
-  const boxes=[[0,0,0,s,s,end+joint.seat],[0,0,k-joint.ledge,s+7,s+7,k],[0,0,k,width,width,end]];
+  const boxes=[[0,0,0,s,s,joint.seat],[0,0,joint.seat,s,s,end+joint.seat],[0,0,k-joint.ledge,s+7,s+7,k],[0,0,k,width,width,end]];
   for(const [lo,hi] of tracks)boxes.push([stop,lo,k,width,hi,end,true],[lo,stop,k,hi,width,end,true]);
-  return boxesMesh(boxes,(u,v,z)=>{
+  const patches=[];
+  if(a.grain)for(const axis of [0,1]){
+    patches.push([2,axis,-1,0,joint.seat,k-joint.ledge,0,s],[2,axis,-1,0,k,end,0,width]);
+  }
+  return timberSolid(boxes,(u,v,z)=>{
     if(flat)return [z,u,v];
     let x=u-s/2,y=v-s/2;
     for(let i=0;i<a.turn;i++)[x,y]=[-y,x];
     return [a.x+x,a.y+y,a.z+z-joint.seat];
-  });
+  },patches);
 }
 // LED dimensions are measured at the housing rim, from the bearing surface.
 // Polygon apothems (not vertex radii) define the gap across opposite claws.
@@ -1727,7 +1848,7 @@ function joineryFrame(p){
   const round=x=>+x.toFixed(5);
   function add(name,level,origin,axes,sizes,boxes){
     origin[2]+=e;
-    frame.push({jointPart:true,name,cadId:'timber'+frame.length,level,origin,axes,fit:f,
+    frame.push({jointPart:true,grain:p.grain!==false&&name!=='square-key',name,cadId:'timber'+frame.length,level,origin,axes,fit:f,
       sizes:sizes.map(round),boxes:boxes.map(b=>b.map((x,i)=>i<6?round(x):x))});
   }
   function beam(length){
@@ -1809,11 +1930,12 @@ function assembly(p){
   }
   if(p.mount!=='none')parts.push(adapter(p));
   for(const a of parts)a.fit=fit(p);
+  for(const a of parts.slice(0,6))a.grain=p.grain!==false;
   if(p.reach)return joineryFrame(p).concat(parts.slice(6).map(a=>({...a,z:a.z+p.reach})));
   return parts;
 }
 function mesh(p,flat=false){
-  if(p.jointPart)return boxesMesh(p.boxes,(...xyz)=>flat?xyz:timberPoint(p,...xyz));
+  if(p.jointPart)return timberSolid(p.boxes,(...xyz)=>flat?xyz:timberPoint(p,...xyz),jointGrain(p));
   if(p.vase)return vaseMesh(p,flat);
   if(p.lid)return lidMesh(p,flat);
   if(p.name==='base'||p.name==='crown')return frameMesh(p,flat);
@@ -1858,6 +1980,7 @@ function readSolid(bytes){
   return {vertices,faces};
 }
 function cadMesh(files,a,flat=false){
+  if(a.grain)return mesh(a,flat);
   if(a.jointPart)return flat||!files?mesh(a,flat):readSolid(files[a.cadId]);
   const key=a.name==='post'?'post'+a.turn:a.bore?'tray':a.name;
   if(!files||a.rects||a.wall||a.vase||a.lid)return mesh(a,flat);
@@ -2145,13 +2268,13 @@ function cornerKit(p,extras){
   const piece={...beam,boxes:beam.boxes.slice(0,3).map(b=>[...b.slice(0,3),Math.min(b[3],length),...b.slice(4)])};
   const samples={'cross-rail-print-2.stl':stl(piece),'square-key.stl':stl(first('square-key')),
     'end-block-print-2.stl':stl(first('end-block'))};
-  return guideZip({...extras,...samples,'README.txt':[credit,'1 × X + 1 × Y + 1 × square-key + 2 × end-block',
+  return guideZip({...extras,...samples,'README.txt':[credit,surfaceNote(p),'1 × X + 1 × Y + 1 × square-key + 2 × end-block',
     timberText.print,timberText.start,timberText.end,fit(p)+' mm '+timberText.fit,
     isVase(p)?vaseTest+' '+vaseNote(p):guideNote].join('\n')});
 }
 function sampleZip(p,files){
   const s=p.s,b=s+4,c=2-fit(p);
-  const guide=postMesh({w:s,h:24,gap:4,channels:channels(p)},true);
+  const guide=postMesh({w:s,h:24,gap:4,channels:channels(p),grain:p.grain!==false},true);
   const samples=isVase(p)?{'grille-post.stl':encodeStl(guide),'shade-vase-test-10mm-spiral-only.stl':stl({...vasePart(p),h:10})}:
     {'dual-track-post.stl':encodeStl(guide),'shade-strip.stl':encodeStl(wallMesh({...wallPart(p,0,1),w:24,h:20},true))};
   const strip=boxesMesh([[0,0,0,24,20,2]],(x,y,z)=>[x,y,z]);
@@ -2172,7 +2295,7 @@ function sampleZip(p,files){
 }
 function exportParts(p,writePart=stl){
   const parts=assembly(p);
-  const screens={},guide=[isVase(p)?vaseNote(p):wallNote,...assemblySteps(p)];
+  const screens={},guide=[surfaceNote(p),isVase(p)?vaseNote(p):wallNote,...assemblySteps(p)];
   if(fit(p)!==.1)guide.push(fit(p)+' mm · '+fitWarning);
   if(parts.some(a=>a.corners))guide.push(seatNote);
   if(p.reach){
@@ -2243,7 +2366,7 @@ const shareFields=[
 function shareState(design,number){
   const reading=design===null;
   // Version A links always describe a flush frame, even after the UI default changes.
-  const out={front:{},side:{},reach:0};
+  const out={front:{},side:{},reach:0,grain:true};
   let mul=1n,value=number??0n;
   for(const [key,min,max,scale=1,initial=min] of shareFields){
     const [parent,child]=key.split('.');
@@ -2283,6 +2406,10 @@ function shareChecksum(body){
 // A is frozen. J adds the projection length. K stores the selected faces,
 // two presets, and optional six-bit edit masks trimmed at their last edit.
 function designCode(design){
+  if(design.grain===false){
+    const body='F'+designCode({...design,grain:true}).slice(0,-2);
+    return body+shareChecksum(body);
+  }
   if(fit(design)<.05||fit(design)>.4||design.back||design.moon||faceList(design).some(o=>chapters.includes(o?.style)))return sceneCode(design);
   // W wraps legacy links, including stacks and edited or curved opposite faces.
   // Omit derived dimensions from the integer-only legacy fields.
@@ -2344,6 +2471,11 @@ function validateEdits(design){
   }
 }
 function readDesign(code,nested=false){
+  if(!nested&&/^F[AJKMSWP]/.test(code)&&code.length<=2049){
+    const raw=code.slice(1,-2);
+    if(shareChecksum('F'+raw)!==code.slice(-2))throw Error('Damaged link');
+    return {...readDesign(raw+shareChecksum(raw)),grain:false};
+  }
   if(!nested&&code[0]==='P'&&code.length<=2048&&/^P[0-3][a-zA-Z0-9_.-]+$/.test(code)&&shareChecksum(code.slice(0,-2))===code.slice(-2))return readScene(code);
   if(code.length>230||!/^[AJKMSW][0-9a-zA-Z_~-]+$/.test(code)||shareChecksum(code.slice(0,-2))!==code.slice(-2))throw Error('Damaged link');
   if(code[0]==='W'){
@@ -2467,7 +2599,6 @@ const I18N={
   "7 parts":["7 件組裝","7 件组装","7 点","7개 부품","7 件組裝","7 piezas","7 pièces","7 Teile"],
   "↓ STL parts":["↓ STL 分件包","↓ STL 分件包","↓ STL 部品一式","↓ STL 부품 묶음","↓ STL 分件包","↓ STL sueltos","↓ Pièces STL","↓ STL-Teile"],
   "↓ 3MF assembly":["↓ 3MF 組裝","↓ 3MF 组装","↓ 3MF 組立","↓ 3MF 조립","↓ 3MF 組裝","↓ Conjunto 3MF","↓ Montage 3MF","↓ Aufbau 3MF"],
-  "The STL bundle has the crown, base, shade and post (print 4). Parts join with sockets. Not yet test printed. Wood grain, fibres and lighting are preview effects.":["STL 包含上框、底框、燈罩和柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維和光效只供預覽。","STL 包含上框、底框、灯罩和柱件（打印 4 支）。以插槽组装，未经实物试印。木色、纤维和光效仅供预览。","STL には上枠、下枠、シェード、柱（4 本印刷）が含まれます。差し込み式で、実物での試し刷りは未実施です。木目、繊維、光はプレビュー用です。","STL에는 상부 프레임, 하부 프레임, 갓, 기둥(4개 출력)이 들어 있습니다. 끼움식이며 실물 시험 출력은 아직 하지 않았습니다. 나뭇결, 섬유, 빛 효과는 미리보기용입니다.","STL 包含上框、底框、燈罩同柱件（印 4 支）。以插槽組裝，未經實物試印。木色、纖維同光效只供預覽。","El paquete STL incluye marco superior, base, pantalla y postes (4). Unión por encaje. Sin impresión de prueba. Veta, fibras y luz solo en la vista previa.","Le lot STL contient cadre haut, socle, abat-jour et montants (4). Assemblage par emboîtement. Impression non testée. Veines, fibres et lumière visibles uniquement dans l’aperçu.","STL-Paket mit Deckrahmen, Boden, Schirm und Pfosten (4). Steckverbindungen. Kein Probedruck erfolgt. Maserung, Fasern und Licht nur in der Vorschau."],
   "3D assembly · Default design":["3D 組裝示範 · 預設款", "3D 组装演示 · 默认款", "3D 組み立て · 標準モデル", "3D 조립 · 기본 모델", "睇 3D 組裝 · 預設款", "Montaje 3D · Diseño inicial", "Montage 3D · Modèle par défaut", "3D-Aufbau · Standardmodell"],
   "Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗","點樣試印 ↗","Guía de impresión ↗","Guide d’impression ↗","Druckanleitung ↗"]
 };
@@ -2791,7 +2922,7 @@ function layoutPreview(model,W,H){
       ctx.fillRect(0,0,w,d);ctx.fillStyle='#574337';
       if(row.a.moon)drawMoon(ctx,row.a,true);else if(row.a.pattern!=='plain')paintPattern(row.a,w);
     }else{
-      const m=mesh(row.a,true);
+      const m=mesh({...row.a,grain:false},true);
       ctx.beginPath();
       for(const f of m.faces){
         const [a,b,c]=f.map(k=>m.vertices[k]);
@@ -2879,8 +3010,23 @@ function render(){
     const center=project(0,0,shade.z+shade.h*.44);
     glow(...center,width*zoom*.88,(shade.h*E+depth*T)*zoom*.82,'#ffbb5960');
   }
+  // Use the same trough centre lines as the printed part.
+  function drawGrooves(length,width,seed){
+    if(length<5||width<5)return;
+    const rows=grainProfile(length,width,seed);
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    for(let i=2;i<rows[0].length;i+=3){
+      for(const [shift,color,weight] of [[.32,'#ffdb9c58',.36],[0,'#10070596',.52]]){
+        ctx.strokeStyle=color;ctx.lineWidth=weight;
+        ctx.beginPath();
+        for(const row of rows)ctx.lineTo(row[i][0],row[i][1]+shift);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
   function paintPart(a){
-    const post=a.name==='post';
+    const post=a.name==='post'||a.name==='guide';
     const map=(loop,z)=>loop.map(([x,y])=>project(x+a.x,y+a.y,z+a.z));
     const outer=a.corners?a.outer:rectangle(a.w,a.d);
     const inner=a.inner;
@@ -2901,8 +3047,14 @@ function render(){
         else fill(i%2?'#210f0644':'#ffc07812');
         if(post){
           fill(gradient(ctx.createLinearGradient(0,0,0,a.h),[[0,'#1a080768'],[.61,'#0000'],[.82,lit?'#f99c4338':'#0000'],[1,'#1a080738']]));
-          ctx.drawImage(tex.wood,0,0,Math.min(length*7,512),512,0,0,length,a.h);
-        }else if(!a.raised&&(!a.bore||!inside)){
+          if(p.grain&&!a.noGrain){
+            ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
+            drawGrooves(a.h,length,i%2?1.6:.6);ctx.restore();
+          }
+        }else if(p.grain&&!inside&&!a.bore&&!a.raised&&!a.noGrain&&
+          (a.beamAxis==null||a.beamAxis===i%2)){
+          drawGrooves(length,a.h,i%2?.4:.6);
+        }else if(a.bore&&!a.raised&&!inside){
           ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
           ctx.drawImage(tex.wood,0,0,Math.min(a.h*7,512),512,0,0,a.h,length);ctx.restore();
         }
@@ -2917,7 +3069,12 @@ function render(){
       ctx.save();ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.clip('evenodd');
       ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
       ctx.fillStyle=lit&&a.name==='base'?'#ffc07855':'#ffd6a32d';ctx.fillRect(0,0,W,H);
-      ctx.globalAlpha=.64;ctx.fillStyle=ctx.createPattern(tex.wood,'repeat');ctx.fillRect(0,0,W,H);ctx.restore();
+      if(p.grain&&a.beamAxis===0&&!a.noGrain){
+        const [A,B,,D]=oTop;
+        ctx.transform((B[0]-A[0])/a.w,(B[1]-A[1])/a.w,(D[0]-A[0])/a.d,(D[1]-A[1])/a.d,A[0],A[1]);
+        drawGrooves(a.w,a.d,2.4);
+      }
+      ctx.restore();
       ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.lineWidth=.65;ctx.strokeStyle='#ffe5b954';ctx.stroke();
     }
   }
@@ -2975,6 +3132,8 @@ function render(){
       const boxes=timberBoxes({...a,origin:u});
       function block([x,y,z,r,t,v],kind='wood'){
         const piece=part(kind,(x+r)/2,(y+t)/2,z,r-x,t-y,v-z);
+        if(beam)piece.beamAxis=a.name==='beam-x'?0:1;
+        piece.noGrain=key||beam&&v-z<p.s-.001||a.name==='guide-post'&&v-z<=joint.ledge;
         blocks.push(piece);
       }
       if(beam){
@@ -3405,7 +3564,16 @@ $('#tall').onclick=()=>{
   p.reach||=defaultReach;p.bed=250;if(levelsFor(p).count===1)p.h=600;
   setView('orbit');update();
 };
+for(const [i,id] of ['surfaceLabel','grooved','smooth'].entries()){
+  const el=$('#'+id);
+  el.textContent=surfaceText[i];
+  if(i)el.onclick=()=>{p.grain=i===1;update()};
+}
 function frameUI(){
+  pressed($('#grooved'),p.grain);
+  pressed($('#smooth'),!p.grain);
+  $('#surfaceHint').textContent=surfaceText[3];
+  $('#surfaceHint').hidden=!p.grain;
   const e=p.reach||0;
   pressed($('#flush'),!e);pressed($('#projecting'),!!e&&!p.bed);pressed($('#tall'),!!p.bed);
   $('#reachRow').hidden=!e;$('#reach').value=e||defaultReach;
@@ -3424,7 +3592,7 @@ function frameUI(){
   for(const input of controls.gap)input.min=e?p.s+14:4;
   for(const [selector,text] of [['#buildViews + p',timberText.print],['#cadNote',timberText.cad.replace('40',String(40+12*(count-1)))]]){
     const el=$(selector);el.dataset.original??=el.textContent;
-    el.textContent=e?text:el.dataset.original;
+    el.textContent=(e?text:el.dataset.original)+(selector==='#cadNote'&&p.grain?' '+surfaceText[3]:'');
   }
 }
 const svgPoly=pts=>pts.map(point=>point.join(',')).join(' ');
@@ -3983,7 +4151,7 @@ async function download(mode,row){
   const design=JSON.parse(JSON.stringify(p)),gap=fit(design),fitText=$('#fitNote').textContent+(fit(p)!==.1?' '+fitWarning:'');
   const key='-fit-'+gap+'mm';
   const clipTag=design.mount==='bambu'?'-'+clipKey(design)+'mm':key;
-  const variant=(design.moon?'fuji-':'')+(design.bed?'stack-'+levelsFor(design).count+'-':'')+(design.reach?'joinery-'+design.reach+'mm-':'')+(isVase(design)?'vase-'+design.vaseStyle+'-'+vaseLine(design):'4panel-'+channels(design).depth.toFixed(1))+'mm-'+(design.lid?'lid':'open');
+  const variant=(mode==='cad'?'':design.grain?'grain-':'smooth-')+(design.moon?'fuji-':'')+(design.bed?'stack-'+levelsFor(design).count+'-':'')+(design.reach?'joinery-'+design.reach+'mm-':'')+(isVase(design)?'vase-'+design.vaseStyle+'-'+vaseLine(design):'4panel-'+channels(design).depth.toFixed(1))+'mm-'+(design.lid?'lid':'open');
   const shadeOnly=row&&(row.a.rects||row.a.wall||row.a.vase||row.a.lid);
   const useCad=!offline&&!shadeOnly&&!(design.reach&&mode==='coupon');
   exporting=true;exportButtons();
@@ -4109,7 +4277,7 @@ function loadEntry(saved){
     p={...p,...saved.p};lit=saved.lit;scope=saved.scope;
     selectEditor(saved.page||'shape');setView(saved.view||'orbit');update();return;
   }
-  if(/^[AJKMSWP]/.test(entry)){
+  if(/^[FAJKMSWP]/.test(entry)){
     let invalid=false;
     try{p=readDesign(entry)}catch{invalid=true}
     selectEditor(p.back||p.moon||faceList(p).some(ornate)?'lattice':'shape');setView('orbit');update();

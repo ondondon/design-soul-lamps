@@ -6,23 +6,23 @@
 
 브라우저에서 일본식 등롱 ‘안돈’을 디자인하고, 3D 프린팅용 부품 파일을 내려받으세요.
 
-[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA)
+[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 [▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ko) · [출력·조립 가이드](web/README.ko.md) · [로드맵](docs/roadmap.md) · [기여하기](CONTRIBUTING.md)
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=ko#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="먹색 · 모서리 장식 · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=14&amp;lang=ko#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="먹색 · 모서리 장식 · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=ko#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="라이트 메이플 · 아사노하 · 136 × 136 × 256 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=ko#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="체리 · 2단 · 201 × 201 × 616 mm" width="32%"></a>
 
-**[먹색 · 모서리 장식](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[라이트 메이플 · 아사노하](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#K8759mz)** &nbsp; · &nbsp; **[체리 · 2단](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#M37VK87nTVvHoBK2tU)**
+**[먹색 · 모서리 장식](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[라이트 메이플 · 아사노하](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#K8759mz)** &nbsp; · &nbsp; **[체리 · 2단](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#M37VK87nTVvHoBK2tU)**
 
 *3D 미리보기 · 사진을 누르면 해당 디자인이 열립니다*
 
 </div>
 
-[등용문](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
+[등용문](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
 
 ## 머리맡에 얼마나 자리가 남았나요?
 
@@ -53,15 +53,17 @@
 
 갓을 가로지르는 선을 보세요. 라이트 메이플은 빛에 부드럽게 녹아들고 먹색은 모서리 무늬를 선명하게 드러냅니다. 아래 사진은 모두 **144 × 144 × 280 mm** 크기의 같은 등입니다. 사진을 눌러 색을 바꿔 보세요.
 
-| [라이트 메이플](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JctZRUsKUeAhaM1vX) | [화이트 오크](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcRTRUsKUeAhaM1Fd) | [체리](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcBXRUsKUeAhaM1fX) | [월넛](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcZRRUsKUeAhaM1Wm) | [먹색](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA) |
+| [라이트 메이플](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JctZRUsKUeAhaM1vX) | [화이트 오크](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcRTRUsKUeAhaM1Fd) | [체리](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcBXRUsKUeAhaM1fX) | [월넛](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcZRRUsKUeAhaM1Wm) | [먹색](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA) |
 | :---: | :---: | :---: | :---: | :---: |
-| [![라이트 메이플](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JctZRUsKUeAhaM1vX) | [![화이트 오크](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcRTRUsKUeAhaM1Fd) | [![체리](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcBXRUsKUeAhaM1fX) | [![월넛](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcZRRUsKUeAhaM1Wm) | [![먹색](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA) |
+| [![라이트 메이플](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JctZRUsKUeAhaM1vX) | [![화이트 오크](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcRTRUsKUeAhaM1Fd) | [![체리](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcBXRUsKUeAhaM1fX) | [![월넛](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcZRRUsKUeAhaM1Wm) | [![먹색](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA) |
 
-**나뭇결도 출력되나요?** 나뭇결은 미리보기 효과입니다. 다섯 색 모두 동일한 STL 파일 13개를 사용하며 3MF는 참고 색상을 저장합니다. 실제 색과 질감은 필라멘트로 결정됩니다. 격자와 갓의 양각 무늬는 실제로 출력됩니다.
+**나뭇결도 출력되나요?** 기본 설정에서는 STL과 3MF의 프레임에 최대 0.4 mm 깊이의 나뭇결 홈이 생깁니다. 프레임 표면에서 평면을 선택하면 홈이 사라집니다. STEP은 평면이며 결합부 치수는 두 옵션이 같습니다.
+
+[나뭇결 홈](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA) · [평면](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#FJcJVRUsKUeAhaM1_c)
 
 ### 한 층씩 쌓아 올리는 등
 
-**[돌출 가로대](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA)** · 시작하거나 초기화하면 먹색 프레임에 간격이 넓은 모서리 격자와 민무늬 패널 4개, Bambu LED 트레이가 적용됩니다. 윗면은 열려 있습니다. 본체는 120 × 120 × 256 mm이고 각 끝이 12 mm씩 돌출되어 전체 크기는 **144 × 144 × 280 mm**입니다.
+**[돌출 가로대](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA)** · 시작하거나 초기화하면 먹색 프레임에 간격이 넓은 모서리 격자와 민무늬 패널 4개, Bambu LED 트레이가 적용됩니다. 윗면은 열려 있습니다. 본체는 120 × 120 × 256 mm이고 각 끝이 12 mm씩 돌출되어 전체 크기는 **144 × 144 × 280 mm**입니다.
 
 **[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#K8759mz)** · 가로대 끝을 6~16 mm 돌출시키고 반턱맞춤으로 겹친 뒤 사각 핀을 꽂으세요. 아사노하의 삼각형을 눌러 모서리부터 잎 무늬를 채워 보세요. 격자는 한 면씩 통째로 눕혀 출력합니다.
 
@@ -104,7 +106,7 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 
 상단의 **링크 복사** 버튼으로 치수, 갓, 격자, 나무 색상, 여유 간격과 트레이 설정을 공유하세요. 링크가 있으면 누구나 비밀번호 없이 열 수 있습니다. 각자 수정해도 원래 링크의 설계는 유지됩니다. [덮개와 모서리 장식, Bambu LED 트레이를 갖춘 화병 모드 보기](https://ondondon.github.io/design-soul-lamps/?v=7#AEk1uO).
 
-1. **[디자이너](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA)** 를 열고 세로형, 정사각형, 가로형 프리셋 중 하나를 고릅니다.
+1. **[디자이너](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA)** 를 열고 세로형, 정사각형, 가로형 프리셋 중 하나를 고릅니다.
 2. 치수를 조정하고 갓 무늬와 프레임 마감을 고릅니다.
 3. 필요하면 「나무 격자」에서 격자를 추가하고 「조명 트레이」에서 트레이를 고릅니다.
 4. 「조립」을 열고 끼움 시험편을 먼저 출력해 끼움 정도를 확인합니다.
@@ -184,7 +186,7 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 - **간격과 굵기 조절:** 규칙적인 디자인은 살의 개수가, 장식적인 디자인은 선의 위치가 바뀝니다. 살 폭은 네 면이 같습니다.
 - **독립 부품:** 두께 2 mm이며 바깥 테두리와 한 몸이라 눕혀서 한 장으로 출력합니다. 어떤 갓 무늬와도 조합할 수 있습니다.
 
-나뭇결, 섬유, 빛 효과는 미리보기용입니다. 실제 색은 필라멘트에 따라 달라집니다.
+섬유, 빛 효과는 미리보기용입니다. 실제 색은 필라멘트에 따라 달라집니다.
 
 ## 조명 트레이
 
@@ -218,7 +220,7 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 
 </div>
 
-> [돌출 가로대](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA) · 돌출형은 조립 화면의 부품 목록을 따르세요. 아래는 평평한 프레임용입니다. [기본](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#AA1uN)
+> [돌출 가로대](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA) · 돌출형은 조립 화면의 부품 목록을 따르세요. 아래는 평평한 프레임용입니다. [기본](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#AA1uN)
 
 | 부품 | 개수 | 출력 방향 |
 |---|---|---|

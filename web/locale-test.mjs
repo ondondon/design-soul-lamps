@@ -46,7 +46,7 @@ for(const [i,lang] of LANGS.entries()){
   for(const [,href] of links){
     const url=new URL(href),code=url.hash.slice(1);
     assert.equal(url.searchParams.get('lang'),lang);
-    if(/^[AJKMSWP]/.test(code))assert.equal(m.designCode(m.readDesign(code)),code);
+    if(/^[FAJKMSWP]/.test(code))assert.equal(m.designCode(m.readDesign(code)),code);
   }
   for(const row of m.printList(m.assembly(m.defaults()))){
     assert.ok(guide.includes('| '+row.label+' | `'+row.filename+'` | '+row.count+' |'),row.filename);

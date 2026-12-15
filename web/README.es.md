@@ -2,12 +2,16 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?lang=es)
+[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=14&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?lang=es)
 
 > [!WARNING]
 > Solo para comprobar el ajuste sin corriente. No se han hecho impresiones físicas ni ensayos de estabilidad, carga, calor o seguridad eléctrica. Faltan el canal de cableado, la fijación eléctrica y los cierres. Sujeta la base al mover la lámpara.
 
 Al restablecer el diseño aparecen cuatro paneles lisos sin tapa, celosías de esquinas en negro tinta con separación amplia y un soporte Bambu LED. El marco mide 120 × 120 × 256 mm. Con 12 mm de saliente en cada extremo, el conjunto mide **144 × 144 × 280 mm**.
+
+El marco incluye por defecto vetas grabadas de hasta 0,4 mm en STL y 3MF. Elige «Lisa» para omitirlas. STEP conserva las superficies lisas. Las uniones mantienen sus medidas.
+
+[Vetas grabadas](https://ondondon.github.io/design-soul-lamps/?v=14&lang=es#JcJVRUsKUeAhaM1lA) · [Lisa](https://ondondon.github.io/design-soul-lamps/?v=14&lang=es#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="Piezas" width="45%">
@@ -98,7 +102,7 @@ Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tien
 
 ## 5 · Celosías
 
-[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=13&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
+[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=14&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=10&lang=es#P24JclBQAy-M9F1.10.10Zc)
 
 Elige cada cara por separado. El mapa estima líneas finas, huecos y piezas sueltas. Toca para obtener una muestra a escala real con marco de 2 mm. El modo lunar usa cuatro paneles planos y 0,4 mm de relieve. Comprueba la transmisión de luz.
 
@@ -112,7 +116,7 @@ Configura las cuatro caras juntas o por pares, frontal y trasera, izquierda y de
 
 Imprime dos copias planas por archivo y nivel. Las hojas usan el 60 % del ancho.
 
-Amplía las uniones de pétalos, ramas y olas en el laminador. El trazo mínimo nominal ronda 1 mm. La veta, las fibras y la luz solo se ven en pantalla. El relieve y los huecos se imprimen.
+Amplía las uniones de pétalos, ramas y olas en el laminador. El trazo mínimo nominal ronda 1 mm. Las fibras y la luz solo se ven en pantalla. El relieve y los huecos se imprimen.
 
 ## 6 · Montaje
 

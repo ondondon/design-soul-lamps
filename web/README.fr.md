@@ -2,12 +2,16 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
-[Ouvrir le créateur](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#build) · [README](../README.fr.md) · [▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr)
+[Ouvrir le créateur](https://ondondon.github.io/design-soul-lamps/?v=14&lang=fr#JcJVRUsKUeAhaM1lA) · [Montage](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#build) · [README](../README.fr.md) · [▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr)
 
 > [!WARNING]
 > Montage à blanc uniquement, hors tension. Aucune impression physique ni aucun essai de stabilité, de charge, de résistance thermique ou de sécurité électrique. La maquette ne comporte ni passage de câble, ni fixation électrique, ni verrou. Soutenez le socle lors du déplacement.
 
 La réinitialisation rétablit quatre panneaux lisses sans couvercle, des grilles noir d’encre à angles espacés et un support Bambu LED. Le cadre mesure 120 × 120 × 256 mm. Avec un dépassement de 12 mm à chaque extrémité, l’ensemble mesure **144 × 144 × 280 mm**.
+
+Par défaut, le cadre comporte des veines gravées de 0,4 mm de profondeur maximale en STL et 3MF. Choisissez « Lisse » pour les retirer. Le STEP reste lisse et les dimensions des assemblages restent identiques.
+
+[Veines gravées](https://ondondon.github.io/design-soul-lamps/?v=14&lang=fr#JcJVRUsKUeAhaM1lA) · [Lisse](https://ondondon.github.io/design-soul-lamps/?v=14&lang=fr#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="Pièces" width="45%">
@@ -98,7 +102,7 @@ Imprimez les supports surélevés à quatre bras à l’envers. La plaque de 3 m
 
 ## 5 · Grilles
 
-[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=13&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
+[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=14&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=10&lang=fr#P24JclBQAy-M9F1.10.10Zc)
 
 Modifiez chaque face séparément. La carte estime les traits fins, les fentes et les pièces isolées. Touchez pour créer un essai à taille réelle avec bord de 2 mm. Le mode nuit utilise quatre panneaux plats avec 0,4 mm de relief. Testez la transmission lumineuse.
 
@@ -112,7 +116,7 @@ Réglez les quatre faces ensemble ou par paires avant/arrière et gauche/droite.
 
 Imprimez chaque grille deux fois à plat par étage. Traits des feuilles à 60 % de la largeur.
 
-Examinez les raccords des pétales, branches et vagues dans le trancheur. Les courbes ont une largeur nominale minimale d’environ 1 mm. Le veinage, les fibres et la lumière sont simulés. Le relief et les ajours font partie du modèle.
+Examinez les raccords des pétales, branches et vagues dans le trancheur. Les courbes ont une largeur nominale minimale d’environ 1 mm. Les fibres et la lumière sont simulés. Le relief et les ajours font partie du modèle.
 
 ## 6 · Montage
 

@@ -6,23 +6,23 @@
 
 ブラウザで和風の行灯をデザインし、3D プリント用の部品データをダウンロードできます。
 
-[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA)
+[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 [▶ 3D 組み立て · 標準モデル](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ja) · [印刷・組立ガイド](web/README.ja.md) · [ロードマップ](docs/roadmap.md) · [コントリビュート](CONTRIBUTING.md)
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=ja#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="墨黒・角飾り · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=14&amp;lang=ja#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="墨黒・角飾り · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=ja#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="ライトメープル・麻の葉 · 136 × 136 × 256 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=ja#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="チェリー・二段 · 201 × 201 × 616 mm" width="32%"></a>
 
-**[墨黒・角飾り](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[ライトメープル・麻の葉](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#K8759mz)** &nbsp; · &nbsp; **[チェリー・二段](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#M37VK87nTVvHoBK2tU)**
+**[墨黒・角飾り](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[ライトメープル・麻の葉](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#K8759mz)** &nbsp; · &nbsp; **[チェリー・二段](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#M37VK87nTVvHoBK2tU)**
 
 *3D プレビュー・画像から各デザインを開けます*
 
 </div>
 
-[登竜門](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P24JclBQAy-M9F1.10.10Zc)
+[登竜門](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#P24JclBQAy-M9F1.10.10Zc)
 
 ## 枕元に、あと何センチありますか
 
@@ -53,15 +53,17 @@
 
 シェードを横切る桟に注目してください。ライトメープルは光に溶け込み、墨黒は角飾りの輪郭を際立たせます。下の画像はすべて **144 × 144 × 280 mm** の同じ行灯です。画像を選んで色を試せます。
 
-| [ライトメープル](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JctZRUsKUeAhaM1vX) | [ホワイトオーク](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcRTRUsKUeAhaM1Fd) | [チェリー](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcBXRUsKUeAhaM1fX) | [ウォルナット](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcZRRUsKUeAhaM1Wm) | [墨黒](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA) |
+| [ライトメープル](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JctZRUsKUeAhaM1vX) | [ホワイトオーク](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcRTRUsKUeAhaM1Fd) | [チェリー](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcBXRUsKUeAhaM1fX) | [ウォルナット](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcZRRUsKUeAhaM1Wm) | [墨黒](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA) |
 | :---: | :---: | :---: | :---: | :---: |
-| [![ライトメープル](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JctZRUsKUeAhaM1vX) | [![ホワイトオーク](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcRTRUsKUeAhaM1Fd) | [![チェリー](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcBXRUsKUeAhaM1fX) | [![ウォルナット](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcZRRUsKUeAhaM1Wm) | [![墨黒](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA) |
+| [![ライトメープル](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JctZRUsKUeAhaM1vX) | [![ホワイトオーク](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcRTRUsKUeAhaM1Fd) | [![チェリー](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcBXRUsKUeAhaM1fX) | [![ウォルナット](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcZRRUsKUeAhaM1Wm) | [![墨黒](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA) |
 
-**木目も印刷できますか？** 木目はプレビュー上の表現です。5 色とも同じ 13 個の STL ファイルを使います。3MF には参考色が保存されます。実物の色や質感はフィラメントで選びます。格子とシェードの浮き模様は造形されます。
+**木目も印刷できますか？** 標準では枠に深さ最大 0.4 mm の木目の溝が入ります（STL、3MF）。「枠の表面」で「平滑」を選ぶと溝を省けます。STEP は平滑で、どちらも継ぎ手の寸法は同じです。
+
+[木目の溝](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA) · [平滑](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#FJcJVRUsKUeAhaM1_c)
 
 ### ほぞを組んで、背の高い行燈に
 
-**[出組み枠](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA)** · 初期設定とリセット時は、墨黒の枠と間隔の広い角飾りの格子、無地のパネル4枚、天板なし、Bambu LED トレイの組み合わせです。枠は 120 × 120 × 256 mm。各端が 12 mm 突き出し、外形は **144 × 144 × 280 mm** です。
+**[出組み枠](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA)** · 初期設定とリセット時は、墨黒の枠と間隔の広い角飾りの格子、無地のパネル4枚、天板なし、Bambu LED トレイの組み合わせです。枠は 120 × 120 × 256 mm。各端が 12 mm 突き出し、外形は **144 × 144 × 280 mm** です。
 
 **[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#K8759mz)** · 桟の端を 6〜16 mm 出し、相欠きに重ねて角ダボで留めます。「麻の葉」の三角を押し、隅から模様を広げてみてください。格子は面ごとに一体で平らに印刷します。
 
@@ -104,7 +106,7 @@ URL で言語を指定しない限り、初期画面とコピーしたリンク�
 
 画面上部の**「リンクをコピー」**で、寸法、シェード、格子、木の色、すき間、トレイの設定を共有できます。リンクを知っている人はパスワードなしで開けます。各自が編集しても元のリンクは変わりません。[天板と角飾り、Bambu LED トレイ付きの花瓶モードを試す](https://ondondon.github.io/design-soul-lamps/?v=7#AEk1uO)。
 
-1. **[デザイナー](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA)** を開き、縦長・正方形・横長のプリセットを選びます。
+1. **[デザイナー](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA)** を開き、縦長・正方形・横長のプリセットを選びます。
 2. 寸法を調整し、シェードの模様と枠の仕上げを選びます。
 3. 必要に応じて「木格子」で格子を追加し、「照明トレイ」でトレイを選びます。
 4. 「組立」を開き、先にはめ合い試験片を印刷して差し込みのきつさを確認します。
@@ -184,7 +186,7 @@ URL で言語を指定しない限り、初期画面とコピーしたリンク�
 - **間隔と太さを調整：** 規則的なデザインでは桟の本数が、装飾的なデザインでは線の位置が変わります。桟の幅は四面共通です。
 - **独立した部品：** 厚さ 2 mm で外周の細枠と一体になっており、平置きで 1 枚として印刷できます。どの模様のシェードとも組み合わせられます。
 
-木目、繊維、光の表現はプレビュー用です。実物の色はフィラメントで決まります。
+繊維、光の表現はプレビュー用です。実物の色はフィラメントで決まります。
 
 ## 照明トレイ
 
@@ -218,7 +220,7 @@ URL で言語を指定しない限り、初期画面とコピーしたリンク�
 
 </div>
 
-> [出組み枠](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#JcJVRUsKUeAhaM1lA) · 初期設定の枠は組立画面の一覧をご覧ください。以下は通常枠用です。 [通常](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#AA1uN)
+> [出組み枠](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ja#JcJVRUsKUeAhaM1lA) · 初期設定の枠は組立画面の一覧をご覧ください。以下は通常枠用です。 [通常](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ja#AA1uN)
 
 | 部品 | 個数 | 印刷向き |
 |---|---|---|

@@ -6,23 +6,23 @@
 
 Gestalte deine Laterne im Browser in 3D und lade die Teile für den Druck herunter.
 
-[![Zum Designer](https://img.shields.io/badge/Zum%20Designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA)
+[![Zum Designer](https://img.shields.io/badge/Zum%20Designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
 [▶ 3D-Aufbau · Standardmodell](https://ondondon.github.io/design-soul-lamps/assembly/?lang=de) · [Druck- und Montageanleitung](web/README.de.md)
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=de#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Tintenschwarz · Ecken · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=14&amp;lang=de#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Tintenschwarz · Ecken · 144 × 144 × 280 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=de#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Ahorn hell · Asanoha · 136 × 136 × 256 mm" width="32%"></a>
 <a href="https://ondondon.github.io/design-soul-lamps/?v=10&amp;lang=de#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="Kirsche · Zwei Ebenen · 201 × 201 × 616 mm" width="32%"></a>
 
-**[Tintenschwarz · Ecken](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[Ahorn hell · Asanoha](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#K8759mz)** &nbsp; · &nbsp; **[Kirsche · Zwei Ebenen](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#M37VK87nTVvHoBK2tU)**
+**[Tintenschwarz · Ecken](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[Ahorn hell · Asanoha](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#K8759mz)** &nbsp; · &nbsp; **[Kirsche · Zwei Ebenen](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#M37VK87nTVvHoBK2tU)**
 
 *3D-Vorschau · Ein Klick auf die Leuchte öffnet den Entwurf*
 
 </div>
 
-[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=13&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
+[Drachentor](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji im Mondlicht](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#P24JclBQAy-M9F1.10.10Zc)
 
 ## Wie viel Platz bleibt auf dem Nachttisch?
 
@@ -53,15 +53,17 @@ Ob der Pfosten leicht in die Aufnahme gleitet, zeigt kein Bildschirm. Drucke ein
 
 Achte auf die Querleisten. In hellem Ahorn verschwimmen sie fast mit dem Licht. In Tintenschwarz zeichnen sie die Ecken deutlich nach. Jedes Bild öffnet dieselbe Leuchte mit **144 × 144 × 280 mm** in einem anderen Holzton.
 
-| [Ahorn hell](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JctZRUsKUeAhaM1vX) | [Weißeiche](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcRTRUsKUeAhaM1Fd) | [Kirsche](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcBXRUsKUeAhaM1fX) | [Nussbaum](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcZRRUsKUeAhaM1Wm) | [Tintenschwarz](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA) |
+| [Ahorn hell](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JctZRUsKUeAhaM1vX) | [Weißeiche](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcRTRUsKUeAhaM1Fd) | [Kirsche](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcBXRUsKUeAhaM1fX) | [Nussbaum](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcZRRUsKUeAhaM1Wm) | [Tintenschwarz](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) |
 | :---: | :---: | :---: | :---: | :---: |
-| [![Ahorn hell](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JctZRUsKUeAhaM1vX) | [![Weißeiche](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcRTRUsKUeAhaM1Fd) | [![Kirsche](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcBXRUsKUeAhaM1fX) | [![Nussbaum](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcZRRUsKUeAhaM1Wm) | [![Tintenschwarz](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA) |
+| [![Ahorn hell](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JctZRUsKUeAhaM1vX) | [![Weißeiche](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcRTRUsKUeAhaM1Fd) | [![Kirsche](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcBXRUsKUeAhaM1fX) | [![Nussbaum](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcZRRUsKUeAhaM1Wm) | [![Tintenschwarz](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) |
 
-**Wird die Holzmaserung mitgedruckt?** Die Maserung ist nur in der Vorschau sichtbar. Alle fünf Holztöne verwenden dieselben 13 STL-Dateien. Die 3MF-Datei speichert die Referenzfarben. Farbe und Haptik bestimmst du mit dem Filament. Das Gitter und die Reliefmuster des Schirms werden mitgedruckt.
+**Wird die Holzmaserung mitgedruckt?** STL und 3MF enthalten standardmäßig bis zu 0,4 mm tiefe Holzrillen am Rahmen. Für ebene Flächen „Glatt“ wählen. STEP bleibt glatt. Die Maße der Verbindungen bleiben gleich.
+
+[Holzrillen](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) · [Glatt](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#FJcJVRUsKUeAhaM1_c)
 
 ### Stück für Stück zur hohen Leuchte
 
-**[Überstand](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA)** · Beim Start und nach dem Zurücksetzen hat die Leuchte vier glatte Platten, ein offenes Dach, tintenschwarze Eckgitter mit weitem Abstand und einen Bambu-LED-Halter. Der Rahmen misst 120 × 120 × 256 mm. Mit 12 mm Überstand je Ende ergibt das **144 × 144 × 280 mm**.
+**[Überstand](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA)** · Beim Start und nach dem Zurücksetzen hat die Leuchte vier glatte Platten, ein offenes Dach, tintenschwarze Eckgitter mit weitem Abstand und einen Bambu-LED-Halter. Der Rahmen misst 120 × 120 × 256 mm. Mit 12 mm Überstand je Ende ergibt das **144 × 144 × 280 mm**.
 
 **[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#K8759mz)** · Lass die Leisten an jedem Ende 6 bis 16 mm überstehen. Verbinde die Überblattungen mit Vierkantstiften. Tippe auf die Asanoha-Dreiecke und gestalte das Blattmuster. Drucke jedes Gitter flach in einem Stück.
 
@@ -118,7 +120,7 @@ Die Scheibe im CAD misst Ø59,6 × 8 mm. Bei 0,1 mm Spiel je Seite beträgt das 
 
 </div>
 
-> [Überstand](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#JcJVRUsKUeAhaM1lA) · Für den Rahmen mit Überstand gilt die Teileliste im Designer. Die folgenden Schritte gelten für den bündigen Rahmen. [Bündig](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#AA1uN)
+> [Überstand](https://ondondon.github.io/design-soul-lamps/?v=14&lang=de#JcJVRUsKUeAhaM1lA) · Für den Rahmen mit Überstand gilt die Teileliste im Designer. Die folgenden Schritte gelten für den bündigen Rahmen. [Bündig](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#AA1uN)
 
 1. Teste unter [Aufbau](https://ondondon.github.io/design-soul-lamps/?v=10&lang=de#build) den 9-mm-Pfosten in der 9,2-mm-Aufnahme. Das Spiel beträgt standardmäßig 0,1 mm je Seite und ist von −0,1 bis 0,5 mm einstellbar.
 

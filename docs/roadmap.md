@@ -1,11 +1,12 @@
 # Andon roadmap
 
-[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=6#JcJVRUsKUeAhaM1lA)
+[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=14#JcJVRUsKUeAhaM1lA)
 
 - [x] Adjustable frame and shade with live 3D preview
 - [x] Open base and customisable circular openings
 - [x] STL parts and assembled 3MF export
 - [x] Six shade textures with three spacing options
+- [x] Printable wood grooves or smooth frame surfaces in STL and 3MF
 - [x] Eight wood lattice layouts with separate tones per face pair
 - [x] Removable Bambu LED, E27 and E14 trays inside the shade
 - [x] Glue-free drop-in joints, fit coupon and oriented STL downloads

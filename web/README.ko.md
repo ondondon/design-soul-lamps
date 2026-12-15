@@ -2,12 +2,16 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[디자이너 열기](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#JcJVRUsKUeAhaM1lA) · [조립](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#build) · [README](../README.ko.md) · [▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ko)
+[디자이너 열기](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA) · [조립](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#build) · [README](../README.ko.md) · [▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ko)
 
 > [!WARNING]
 > 전원을 연결하지 않고 가조립하는 시제품입니다. 실제 출력, 안정성, 하중, 내열 및 전기 안전 시험을 거치지 않았습니다. 배선 홈이나 전기 부품 고정 장치, 잠금 장치가 없습니다. 옮길 때 바닥을 받치세요.
 
 초기화하면 윗덮개 없이 무늬 없는 판 4장, 네 면에 간격이 넓은 먹색 모서리 격자와 Bambu LED 트레이가 적용됩니다. 틀은 120 × 120 × 256 mm이고 양끝이 각각 12 mm 돌출되어 전체 크기는 **144 × 144 × 280 mm**입니다.
+
+기본 설정에서는 STL과 3MF의 프레임에 최대 0.4 mm 깊이의 나뭇결 홈이 생깁니다. 프레임 표면에서 평면을 선택하면 홈이 사라집니다. STEP은 평면이며 결합부 치수는 두 옵션이 같습니다.
+
+[나뭇결 홈](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#JcJVRUsKUeAhaM1lA) · [평면](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#FJcJVRUsKUeAhaM1_c)
 
 <p align="center">
 <img src="../images/andon-ink-build.jpg" alt="부품 목록" width="45%">
@@ -98,7 +102,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 나무 격자
 
-[등용문](https://ondondon.github.io/design-soul-lamps/?v=13&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
+[등용문](https://ondondon.github.io/design-soul-lamps/?v=14&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=10&lang=ko#P24JclBQAy-M9F1.10.10Zc)
 
 면을 눌러 개별 편집하세요. 가는 선, 좁은 틈, 분리된 부분의 표시는 추정치입니다. 위치를 눌러 테두리 2 mm가 있는 실물 크기 샘플을 저장하세요. 달빛 모드는 두께 차이 0.4 mm인 평판 4장을 사용합니다. 먼저 투광성을 시험하세요.
 
@@ -112,7 +116,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 각 단마다 격자 파일별로 두 개씩 평평하게 출력하세요. 잎 무늬 선은 살 폭의 60%입니다.
 
-슬라이서에서 꽃잎, 가지, 물결의 연결부를 확대하세요. 곡선의 최소 설계 폭은 약 1 mm입니다. 나뭇결, 섬유와 빛은 미리보기 효과이며 양각과 격자 구멍은 실제 형상입니다.
+슬라이서에서 꽃잎, 가지, 물결의 연결부를 확대하세요. 곡선의 최소 설계 폭은 약 1 mm입니다. 섬유와 빛은 미리보기 효과이며 양각과 격자 구멍은 실제 형상입니다.
 
 ## 6 · 조립
 
