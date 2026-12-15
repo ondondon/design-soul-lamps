@@ -2,7 +2,7 @@ import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io.wavfile import write
 r=44100
-N=r*32
+N=r*40
 song=np.zeros((N,2))
 rng=np.random.default_rng(4821)
 def noise(n,lo,hi):
@@ -57,6 +57,18 @@ for s,m,v in [(0,69,.86),(.75,72,.45),(1,74,.83),(2,76,.6),(2.5,74,.47),(3.5,69,
 for s,m,d in [(1,62,1.6),(4,65,1.2),(6,69,1.4),(8,67,2.1),(10.5,64,.93),(12,60,1.3),(14,62,1.67),(16,65,1.43),(18,69,1.38),(20,67,1.4),(22,64,1.2),(24,60,1.32),(26,57,1.23),(28,62,2.48)]:
  note(s+.06,m,.68,.07,'flute',d)
 for s in [3.5,5,6.5,8,9.5,11,12.5,14,16,18,20,23.5,25,26.5,28]:hit(s,.11,True)
+# Eight-second pickup for the plain shade and dimension changes.
+for s,root,notes in [(32,38,[50,57,62,65]),(36,36,[48,55,60,64])]:
+ note(s,root,.56,-.1,'bass')
+ note(s+2,root+7,.32,.1,'bass')
+ for k,i in enumerate([0,1,2,1,3,2,1,2]):
+  note(s+k*.5,notes[i],.32 if k%2==0 else .21,-.32)
+ hit(s,.21)
+for s,m in [(32,74),(33,69),(33.5,65),(34,62),(35.5,65),(36,67),(37,72),(38,76),(39,72),(39.5,67)]:
+ note(s,m,.65,.22)
+for s in [34,36,38]:hit(s,.10,True)
+note(32.08,62,.54,.05,'flute',2.45)
+note(36.1,64,.53,.08,'flute',2.1)
 for c in range(2):
  t=np.arange(int(r*2.85))/r
  ir=noise(len(t),140,5100)*np.exp(-2.5*t)*(1-np.exp(-8*t))
@@ -65,6 +77,7 @@ for c in range(2):
  wet=fftconvolve(song[:,c],ir)
  song[:,c]+=wet[:N]
  song[:len(wet)-N,c]+=wet[N:]
+song=np.roll(song,r*8,axis=0)
 song=np.tanh(song*.96)
 song*=.83/np.max(abs(song))
 print('stereo peak, RMS',np.max(abs(song)),np.std(song))

@@ -26,17 +26,44 @@ const fixed=source.replace(/^const patterns=.*;$/m,'const patterns='+JSON.string
  .replace(/atob\('[A-Za-z0-9+/=]{100000,}'\)/,"atob('"+audio.toString('base64')+"')");
 if(process.argv.includes('--refresh'))writeFileSync(page,fixed);
 else assert.ok(source===fixed,'Run node web/showcase-test.mjs --refresh');
-assert.ok(main.includes('href="./showcase/?v=15"'));
+assert.ok(main.includes('href="./showcase/?v=16"'));
 const js=fixed.split('<script>')[1].split('</script>')[0];
 Function(js);
 const {timeline,story,num,stops}=Function(js.slice(js.indexOf('const timeline='),js.indexOf('function type('))+';return {timeline,story,num,stops}')();
-assert.deepEqual(timeline,[0,3.5,14,20,23.5,28,32]);
+assert.deepEqual(timeline,[0,8,11.5,22,28,31.5,36,40]);
 assert.deepEqual(story.map(i=>all[i]),m.chapters);
 assert.equal(stops.length,all.length);
 for(const [i,t] of stops.entries()){
  if(i===11)continue;
- assert.equal(num(t),i===0?0:i<8?1:i<11?2:4);
+ assert.equal(num(t),i===0?1:i<8?2:i<11?3:5);
 }
 assert.equal(new Set(all.slice(0,11)).size,11);
-assert.equal(timeline[5]-timeline[4],4.5);
+assert.equal(timeline[6]-timeline[5],4.5);
 console.log('Showcase passed · 11 wood patterns, 48 combinations, four V8 faces and embedded score');
+// Decode the custom view's links with the actual designer, including the tightest tray.
+const {transfer,dimensions,sequence,grilleLayout,kumiko}=Function(js.slice(js.indexOf('const PI='),js.indexOf('const $=id'))+';return {transfer,dimensions,sequence,grilleLayout,kumiko}')();
+const {readDesign,validate,wallPart,designCode}=Function(geo+';return {readDesign,validate,wallPart,designCode}')();
+for(const [t,a] of [[0,[120,120,256]],[2,[150,150,166]],[4,[210,108,145]],[6,[120,120,256]]])assert.deepEqual(sequence(t),a);
+let count=0;
+for(const style of ['none','asanoha','corner','slats','offset','bands','twin','well','shoji']){
+ for(const w of [90,91,120,150,210,300])for(const d of [90,91,108,120,150,300])for(const h of [95,145,166,256,450]){
+  const a=[w,d,h],code=transfer(a,style),p=readDesign(code),size=dimensions(a);
+  assert.equal(validate(p),'');assert.equal(designCode(p),code);
+  assert.equal(p.pattern,'plain');assert.equal(p.fit,.1);assert.equal(p.wood,0);
+  assert.equal(p.mount,Math.min(w,d)===90?'none':'bambu');
+  assert.deepEqual([p.w,p.d,p.h],a);
+  assert.deepEqual([size.W,size.D,size.H],a.map(n=>n+p.reach*2));
+  for(const [i,face] of [p.front,p.side].entries()){
+   assert.equal(face.style,style);
+   const panel=wallPart(p,i,1),x=i?size.pd:size.pw,y=size.ph;
+   assert(Math.abs(panel.w-x)<1e-6&&Math.abs(panel.h-y)<1e-6);
+   if(w===210&&d===108&&h===145&&style!=='none'){
+    const print=m.grillePart(p,i);
+    if(style==='asanoha')assert.deepEqual(kumiko(x,y,face,2.4).holes,print.kumiko.holes);
+    else assert.deepEqual(grilleLayout(x,y,face,2.4),print.rects);
+   }
+  }
+  count++;
+ }
+}
+console.log('Plain shade, animated sizes and '+count+' design links passed');

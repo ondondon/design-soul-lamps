@@ -316,7 +316,7 @@ header{position:relative;z-index:4}
 <p id="fitNote"></p>
 </div>
 <div id="latticePage" hidden>
-<a id="showcase" href="./showcase/?v=15" target="_blank" rel="noopener">▶ Lattice showcase with music · 32 s</a>
+<a id="showcase" href="./showcase/?v=16" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
 <div class="row"><h2>Wood lattice</h2><button class="plain" id="example">Corner sample</button></div>
 <div class="row" style="margin-top:12px"><span>Apply to</span>
 <div class="segment" id="target" role="group" aria-label="Apply to"><button data-target="both">All</button><button data-target="front">Front/back</button><button data-target="side">Sides</button></div></div>
@@ -398,7 +398,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='15';
+const linkVersion='16';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -577,14 +577,14 @@ function grainProfile(length,width,seed){
   }
   const lanes=new Set(knots.map(q=>q.lane));
   // Refine only around the eyes. Keep all cross sections strictly ordered.
-  const steps=Math.ceil(span/1.9),samples=Array.from({length:steps+1},(_,j)=>span*j/steps);
+  const steps=Math.max(2,Math.ceil(span/1.9)),samples=Array.from({length:steps+1},(_,j)=>span*j/steps);
   for(const {radius,x} of knots)for(let j=-8;j<=8;j++){
     const u=x-.5+j*radius/7;
     if(u>.1&&u<span-.1&&!samples.some(v=>Math.abs(u-v)<.1))samples.push(u);
   }
   return samples.sort((a,b)=>a-b).map(u=>{
     const x=u+.5,t=x+seed*11,row=[[x,.5,0]];
-    const fade=Math.min(1,u/.65,(span-u)/.65);
+    const fade=Math.max(0,Math.min(1,u/.65,(span-u)/.65));
     const active=knots.filter(q=>Math.abs(x-q.x)<q.radius*1.9);
     const lines=[];
     for(let i=0;i<n;i++){
@@ -635,7 +635,7 @@ function engrave(solid,patches){
   const {vertices:v}=solid,faces=[];
   let rest=solid.faces;
   for(const [u,w,sign,plane,x0,x1,y0,y1] of patches){
-    if(x1-x0<5||y1-y0<5)continue;
+    if(x1-x0<2||y1-y0<5)continue;
     const z=3-u-w,ids=new Set(),keep=[];
     for(const f of rest){
       if(f.every(k=>v[k][z]===plane&&v[k][u]>=x0&&v[k][u]<=x1&&v[k][w]>=y0&&v[k][w]<=y1)){
@@ -1022,9 +1022,9 @@ function vaseMesh(a,flat){
   return {vertices,faces};
 }
 function lidPart(p){
-  const rail=p.s+(p.reach?4.9:joint.skirt+1.5);
+  const rail=p.reach?channels(p).width+1.3:p.s+joint.skirt+1.5;
   return {name:'shade-lid',lid:true,rim:p.reach?1.2:2.5,w:p.w-2*rail+5,d:p.d-2*rail+5,h:lidRise+lipDepth,
-    z:p.h-lipDepth,fit:fit(p),x:0,y:0};
+    z:p.h+(p.reach?channels(p).width-p.s:0)-lipDepth,fit:fit(p),x:0,y:0};
 }
 function lidMesh(a,flat){
   const X=a.w/2,Y=a.d/2,u=X-a.rim-a.fit,v=Y-a.rim-a.fit;
@@ -1934,9 +1934,14 @@ function timberBoxes(a){
   });
 }
 function joineryFrame(p){
-  const {w,d,h,s,gap,reach:e}=p,f=fit(p),B=s+2*joint.setback;
-  const X=(w-B)/2,Y=(d-B)/2,K=s-3.2,c=K/2+f,seat=joint.seat,pocket=seat+.2;
-  const frame=[],mid=gap-joint.ledge,levels=[0,mid,h-s];
+  // Match the visible post stock, not the smaller tenon core. Grow rails
+  // away from the shade seats, retaining the tip-to-tip size and panel height.
+  const {w,d,h,s,gap,reach:e}=p,f=fit(p),{width:B,stop,tracks}=channels(p);
+  const extra=B-s,capHeight=e-extra,mid=gap-joint.ledge-extra;
+  const X=(w-B)/2,Y=(d-B)/2,K=s-3.2,c=K/2+f;
+  const short=mid+extra-B,length=h-s-mid-B;
+  const seat=Math.min(joint.seat,capHeight-1,short/2-.7),pocket=seat+.2;
+  const frame=[],levels=[-extra,mid,h-s];
   const round=x=>+x.toFixed(5);
   function add(name,level,origin,axes,sizes,boxes){
     origin[2]+=e;
@@ -1944,35 +1949,35 @@ function joineryFrame(p){
       sizes:sizes.map(round),boxes:boxes.map(b=>b.map((x,i)=>i<6?round(x):x))});
   }
   function beam(length){
-    const blocks=[[0,0,0,length,B,s]];
+    const blocks=[[0,0,0,length,B,B]];
     for(const x of [e+B/2,length-e-B/2]){
-      blocks.push([x-B/2-f,0,s/2,x+B/2+f,B,s,true],
-        [x-c,B/2-c,0,x+c,B/2+c,s,true]);
+      blocks.push([x-B/2-f,0,B/2,x+B/2+f,B,B,true],
+        [x-c,B/2-c,0,x+c,B/2+c,B,true]);
     }
     return blocks;
   }
   for(const [i,z] of levels.entries())for(const sign of [-1,1]){
-    add('beam-x',i,[-w/2-e,sign*Y-B/2,z],[1,2,3],[w+2*e,B,s],beam(w+2*e));
-    add('beam-y',i,[sign*X-B/2,-d/2-e,z+s],[2,1,-3],[d+2*e,B,s],beam(d+2*e));
+    add('beam-x',i,[-w/2-e,sign*Y-B/2,z],[1,2,3],[w+2*e,B,B],beam(w+2*e));
+    add('beam-y',i,[sign*X-B/2,-d/2-e,z+B],[2,1,-3],[d+2*e,B,B],beam(d+2*e));
   }
-  const socket=(z,t)=>[s/2-c,s/2-c,z,s/2+c,s/2+c,t,true];
-  const length=h-2*s-mid,short=mid-s,{width,stop,tracks}=channels(p);
+  const socket=(z,t,k=B/2)=>[k-c,k-c,z,k+c,k+c,t,true];
+  const offset=B/2-joint.setback,width=B;
   const guide=[[0,0,0,s+7,s+7,joint.ledge],[0,0,joint.ledge,width,width,length],
-    socket(0,pocket),socket(length-pocket,length)];
+    socket(0,pocket,offset),socket(length-pocket,length,offset)];
   for(const [lo,hi] of tracks)guide.push([stop,lo,joint.ledge,width,hi,length,true],[lo,stop,joint.ledge,hi,width,length,true]);
   // Long axis lies on the bed. The back and outer faces are continuous.
   const sideways=blocks=>blocks.map(([x,y,z,u,v,t,cut])=>[z,x,y,t,u,v,!!cut]);
-  const cap=[[0,0,0,s,s,e],socket(e-pocket,e)];
+  const cap=[[0,0,0,B,B,capHeight],socket(capHeight-pocket,capHeight)];
   for(const [i,[a,b]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
     const x=a*X,y=b*Y;
-    add('end-block',0,[x-s/2,y-s/2,-e],[1,2,3],[s,s,e],cap);
-    add('end-block',2,[x-s/2,y+s/2,h+e],[1,-2,-3],[s,s,e],cap);
-    add('short-post',0,[x-s/2,y-s/2,s],[2,3,1],[short,s,s],
-      sideways([[0,0,0,s,s,short],socket(0,pocket),socket(short-pocket,short)]));
-    add('guide-post',1,[x+a*s/2,y+b*s/2,mid+s],[[2,3,1],[-3,2,1],[-2,-3,1],[3,-2,1]][i],
+    add('end-block',0,[x-B/2,y-B/2,-e],[1,2,3],[B,B,capHeight],cap);
+    add('end-block',2,[x-B/2,y+B/2,h+e],[1,-2,-3],[B,B,capHeight],cap);
+    add('short-post',0,[x-B/2,y-B/2,s],[2,3,1],[short,B,B],
+      sideways([[0,0,0,B,B,short],socket(0,pocket),socket(short-pocket,short)]));
+    add('guide-post',1,[x+a*offset,y+b*offset,mid+B],[[2,3,1],[-3,2,1],[-2,-3,1],[3,-2,1]][i],
       [length,s+7,s+7],sideways(guide));
     for(const [level,z] of levels.entries())add('square-key',level,[x-K/2,y-K/2,z-seat],
-      [2,3,1],[s+2*seat,K,K],[[0,0,0,s+2*seat,K,K]]);
+      [2,3,1],[B+2*seat,K,K],[[0,0,0,B+2*seat,K,K]]);
   }
   return frame;
 }
@@ -1980,10 +1985,11 @@ function joineryFrame(p){
 // ring and one set of pins. Each slotted post includes its own bottom shelf.
 const beds=[160,180,220,250,256,300,320,350];
 function levelsFor(p){
-  const span=p.h-p.s-p.gap+joint.ledge;
-  const count=p.bed?Math.ceil(span/(p.bed+p.s)):1;
+  const extra=p.reach?channels(p).width-p.s:0;
+  const span=p.h-p.s-p.gap+joint.ledge+extra;
+  const count=p.bed?Math.ceil(span/(p.bed+p.s+extra)):1;
   const stride=span/count;
-  return {count,stride,unit:count===1?p:{...p,bed:0,h:p.gap-joint.ledge+stride+p.s}};
+  return {count,stride,unit:count===1?p:{...p,bed:0,h:p.gap-joint.ledge+stride+p.s-extra}};
 }
 function stackedParts(p,plan){
   const {count,stride,unit}=plan,parts=[];
@@ -2356,7 +2362,7 @@ function guideZip(files){
 }
 function cornerKit(p,extras){
   const frame=joineryFrame(p),first=name=>frame.find(a=>a.name===name);
-  const beam=first('beam-x'),length=p.reach+p.s+2*joint.setback+10;
+  const beam=first('beam-x'),length=p.reach+channels(p).width+10;
   const piece={...beam,boxes:beam.boxes.slice(0,3).map(b=>[...b.slice(0,3),Math.min(b[3],length),...b.slice(4)])};
   const samples={'cross-rail-print-2.stl':stl(piece),'square-key.stl':stl(first('square-key')),
     'end-block-print-2.stl':stl(first('end-block'))};
@@ -2704,7 +2710,7 @@ const I18N={
   "↓ STL parts":["↓ STL 分件包","↓ STL 分件包","↓ STL 部品一式","↓ STL 부품 묶음","↓ STL 分件包","↓ STL sueltos","↓ Pièces STL","↓ STL-Teile"],
   "↓ 3MF assembly":["↓ 3MF 組裝","↓ 3MF 组装","↓ 3MF 組立","↓ 3MF 조립","↓ 3MF 組裝","↓ Conjunto 3MF","↓ Montage 3MF","↓ Aufbau 3MF"],
   "3D assembly · Default design":["3D 組裝示範 · 預設款", "3D 组装演示 · 默认款", "3D 組み立て · 標準モデル", "3D 조립 · 기본 모델", "睇 3D 組裝 · 預設款", "Montaje 3D · Diseño inicial", "Montage 3D · Modèle par défaut", "3D-Aufbau · Standardmodell"],
-  "▶ Lattice showcase with music · 32 s":["▶ 木格柵配樂動畫 · 32 s", "▶ 木格栅配乐动画 · 32 s", "▶ 格子の紹介・音楽付き · 32 s", "▶ 음악과 함께 보는 격자 · 32 s", "▶ 木格柵配樂動畫 · 32 s", "▶ Celosías con música · 32 s", "▶ Treillis en musique · 32 s", "▶ Gitter mit Musik · 32 s"],
+  "▶ Lattice showcase with music · 40 s":["▶ 木格柵配樂動畫 · 40 s", "▶ 木格栅配乐动画 · 40 s", "▶ 格子の紹介・音楽付き · 40 s", "▶ 음악과 함께 보는 격자 · 40 s", "▶ 木格柵配樂動畫 · 40 s", "▶ Celosías con música · 40 s", "▶ Treillis en musique · 40 s", "▶ Gitter mit Musik · 40 s"],
   "Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗","點樣試印 ↗","Guía de impresión ↗","Guide d’impression ↗","Druckanleitung ↗"]
 };
 document.documentElement.lang=LANGS[LANG];
@@ -3237,7 +3243,7 @@ function render(){
       function block([x,y,z,r,t,v],kind='wood'){
         const piece=part(kind,(x+r)/2,(y+t)/2,z,r-x,t-y,v-z);
         if(beam)piece.beamAxis=a.name==='beam-x'?0:1;
-        piece.noGrain=key||beam&&v-z<p.s-.001||a.name==='guide-post'&&v-z<=joint.ledge;
+        piece.noGrain=key||beam&&v-z<a.sizes[2]-.001||a.name==='guide-post'&&v-z<=joint.ledge;
         blocks.push(piece);
       }
       if(beam){
@@ -3490,6 +3496,8 @@ labels.push(L("LED Ø",
     "Altura borde",
     "Haut. bord",
     "Randhöhe"));
+// Share codes keep the joint core. Show the assembled section in the controls.
+const stockOffset=key=>key==='s'&&p.reach?+(channels(p).width-p.s).toFixed(3):0;
 const fields=[['w',90,300,1],['d',90,300,1],['h',95,450,1],['gap',4,412,1],['s',7,16,1],['t',.8,2,.1],['bore',8,200,.1],['bar',1.2,4.8,.2],['bulb',25,140,1],['ledD',57,61,.1],['ledH',7,20,.1]];
 for(const [i,[key,min,max,step]] of fields.entries()){
   const row=document.createElement('div');row.className='slider';
@@ -3509,9 +3517,10 @@ for(const [i,[key,min,max,step]] of fields.entries()){
     input.min=min;input.max=max;input.step=step;
     const change=final=>{
       if(input.disabled)return;
-      if(!final && (input.value===''||+input.value<min||+input.value>+input.max))return;
-      let v=input.value===''?p[key]:+input.value;
-      v=Math.min(+input.max,Math.max(min,v));
+      if(!final && (input.value===''||+input.value<+input.min||+input.value>+input.max))return;
+      const offset=stockOffset(key);
+      let v=input.value===''?p[key]+offset:+input.value;
+      v=Math.min(+input.max,Math.max(+input.min,v))-offset;
       p[key]=Number((Math.round(v/step)*step).toFixed(1));
       if(key==='ledD'&&p.mount==='bambu')p.bore=p.ledD;
       if(key==='bar'&&view==='base')setView('orbit');
@@ -3697,12 +3706,14 @@ function frameUI(){
   const {count,stride}=levelsFor(p);
   const size=$('#woodSize');
   size.hidden=!e;
-  size.textContent=timberText.woodSize+' '+[p.w+2*e,p.d+2*e,overallHeight(p)].map(v=>+v.toFixed(2)).join(' × ')+' mm';
+  const stock=+channels(p).width.toFixed(2);
+  size.textContent=timberText.woodSize+' '+[p.w+2*e,p.d+2*e,overallHeight(p)].map(v=>+v.toFixed(2)).join(' × ')+' mm · '+
+    L('Rail and post','橫木及柱','横木及柱','横桟と柱','가로대와 기둥','橫木同柱','Travesaño y poste','Traverse et montant','Querholz und Pfosten')+' '+stock+' × '+stock+' mm';
   const info=$('#panelSummary + p');
   info.dataset.original??=info.textContent;
   info.textContent=p.back?singleCopy:hasWabori(p)||[p.front,p.side].some(o=>curves.includes(o.style))?timberText.curveCopies:
     p.bed||[p.front,p.side].some(o=>o.style==='asanoha')?timberText.copies:info.dataset.original;
-  $('#stackNote').textContent=count+' '+timberText.stack+' · '+(stride-p.s).toFixed(1)+' mm';
+  $('#stackNote').textContent=count+' '+timberText.stack+' · '+(stride-stock).toFixed(1)+' mm';
   for(const input of controls.h)input.max=p.bed?960:450;
   for(const input of controls.gap)input.min=e?p.s+14:4;
   for(const [selector,text] of [['#buildViews + p',timberText.print],['#cadNote',timberText.cad.replace('40',String(40+12*(count-1)))]]){
@@ -4100,9 +4111,15 @@ function update(editing){
     if(key==='bore'&&p.mount==='none'||key==='bulb'&&!raised(p))continue;
     if(key==='bar')r.max=n.max=barLimit;
     if(key==='gap')r.max=n.max=maxGap;
-    r.value=p[key];
-    if(n!==editing||n.disabled||(hasWabori(p)&&+n.value!==p[key]))n.value=+p[key].toFixed(3);
-    r.style.setProperty('--pos',(100*(p[key]-r.min)/(r.max-r.min))+'%');
+    const offset=stockOffset(key),shown=+(p[key]+offset).toFixed(3);
+    if(key==='s'){
+      r.min=n.min=+(7+offset).toFixed(3);r.max=n.max=+(16+offset).toFixed(3);
+      r.parentElement.querySelector('label').textContent=p.reach?
+        L('Rail / post','橫木及柱','横木及柱','横桟と柱','가로대와 기둥','橫木同柱','Travesaño y poste','Traverse et montant','Querholz und Pfosten'):labels[4];
+    }
+    r.value=shown;
+    if(n!==editing||n.disabled||(hasWabori(p)&&+n.value!==shown))n.value=shown;
+    r.style.setProperty('--pos',(100*(shown-r.min)/(r.max-r.min))+'%');
   }
   all('#presets button').forEach((b,i)=>pressed(b,presets[i].every((v,j)=>v===p[fields[j][0]])));
   all('#patterns button').forEach(b=>pressed(b,!p.moon&&b.dataset.pattern===p.pattern));

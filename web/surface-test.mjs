@@ -84,3 +84,37 @@ console.log('Timber surface profiles, share links, closed meshes, unchanged boun
 const kit=await faceUpZip(defaults()).text();
 assert.ok(kit.includes(upNote)&&kit.includes('guide-post-print-4.stl')&&!kit.includes('shade-front.stl'));
 console.log('Vertical knot profiles and face-up frame STL passed');
+
+// Rail, cap and short-post stock follow the slotted body (not its tray shelf).
+for(const opts of [{},{s:16,reach:6,gap:30},{s:9,h:612,bed:250,lid:true},
+                   {mode:'vase',fit:.5,reach:6},{mode:'vase',fit:.05,line:.42,lid:true}]){
+  const p={...defaults(),...opts},parts=assembly(p);
+  const by=name=>parts.filter(a=>a.name===name);
+  const width=by('guide-post')[0].boxes[1][4];
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-5,a+' vs '+b);
+  for(const a of [...by('beam-x'),...by('beam-y'),...by('short-post')]){
+    near(a.sizes[1],width);near(a.sizes[2],width);
+  }
+  for(const a of by('end-block')){
+    near(a.sizes[0],width);near(a.sizes[1],width);
+    assert(a.boxes[1][2]>=.79);
+  }
+  const rails=by('beam-x');
+  const bottom=rails[0],top=rails.at(-1);
+  near(bottom.origin[2],by('end-block')[0].sizes[2]);
+  near(top.origin[2]+width+bottom.origin[2],p.h+2*p.reach);
+  const key=by('square-key')[0],depth=(key.sizes[0]-width)/2;
+  assert(depth>=1-1e-6&&depth<=4.00001);
+  for(const a of by('guide-post')){
+    const [x,y,z]=a.origin;
+    const above=rails.find(r=>Math.abs(r.origin[2]-z-a.sizes[0])<1e-5);
+    assert(above);
+    const b=a.boxes[2],offset=(b[1]+b[4])/2;
+    near(Math.abs(x)-offset,(p.w-width)/2);
+    near(Math.abs(y)-offset,(p.d-width)/2);
+    near(b[4]-b[1],key.sizes[1]+2*p.fit);
+    near(b[3],depth+.2);
+  }
+  if(p.lid)near(by('shade-lid')[0].z+1.6,top.origin[2]+width);
+}
+console.log('Matched timber, shared tiers, cap seating, pin centres and lid datums passed');
