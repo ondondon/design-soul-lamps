@@ -1,6 +1,6 @@
 # Andon roadmap
 
-[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=16#JcJVRUsKUeAhaM1lA)
+[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=17#JcJVRUsKUeAhaM1lA)
 
 - [x] Adjustable frame and shade with live 3D preview
 - [x] Open base and customisable circular openings
@@ -25,11 +25,12 @@
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention
 
-## V16 · 15 December 2026
+## V17 · 15 December 2026
 
-[香港粵語進度、試印次序同待辦](STATUS.yue-HK.md) · [Showcase](https://ondondon.github.io/design-soul-lamps/showcase/?v=16) · [Assembly](https://ondondon.github.io/design-soul-lamps/assembly/) · [Animation source notes](../web/showcase.md) · [Print guide](../web/README.md)
+[香港粵語進度、試印次序同待辦](STATUS.yue-HK.md) · [Showcase](https://ondondon.github.io/design-soul-lamps/showcase/?v=17) · [Assembly](https://ondondon.github.io/design-soul-lamps/assembly/) · [Animation source notes](../web/showcase.md) · [Print guide](../web/README.md)
 
-- [x] Vertical grooves and small knots, plus a separate one-face-up frame STL set and [two test coupons](samples/wood-v16.zip).
+- [x] Align caps, feet, rail crossings and guide posts on both axes. Update lid seating and the preview-only linen texture in the showcase.
+- [x] Vertical grooves and small knots, plus a separate one-face-up frame STL set and [two test coupons](samples/wood-v17.zip).
 - [x] Inside shade surfaces visible through the open top.
 - [x] [Dragon Gate V8](samples/dragon-gate-v8.zip) with revised first panel, three retained panels and 29 matching strokes across the wrap.
 - [x] Eleven lattice styles, a second Asanoha layout and four finishes in a 40-second interactive showcase. The fox and the four-panel panorama share 4.5 seconds. Tap ♫ for the [original score](showcase/woodlight.mp3).

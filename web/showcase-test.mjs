@@ -26,7 +26,7 @@ const fixed=source.replace(/^const patterns=.*;$/m,'const patterns='+JSON.string
  .replace(/atob\('[A-Za-z0-9+/=]{100000,}'\)/,"atob('"+audio.toString('base64')+"')");
 if(process.argv.includes('--refresh'))writeFileSync(page,fixed);
 else assert.ok(source===fixed,'Run node web/showcase-test.mjs --refresh');
-assert.ok(main.includes('href="./showcase/?v=16"'));
+assert.ok(main.includes('href="./showcase/?v=17"'));
 const js=fixed.split('<script>')[1].split('</script>')[0];
 Function(js);
 const {timeline,story,num,stops}=Function(js.slice(js.indexOf('const timeline='),js.indexOf('function type('))+';return {timeline,story,num,stops}')();
@@ -67,3 +67,26 @@ for(const style of ['none','asanoha','corner','slats','offset','bands','twin','w
  }
 }
 console.log('Plain shade, animated sizes and '+count+' design links passed');
+
+// Compare noise, yarn strokes and rotations without loading a browser.
+function fabricTrace(script,designer=false){
+ const document={createElement(){
+  const trace=[],ctx={
+   createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+   putImageData(img){trace.push(img.data)},
+   translate(...a){trace.push(a)},rotate(a){trace.push(a)},
+   fillRect(...a){trace.push([this.fillStyle,...a])},
+   beginPath(){},moveTo(){},bezierCurveTo(){},stroke(){}
+  };
+  return {getContext:()=>ctx,trace};
+ }};
+ return Function('document',script+(designer?
+   "makeTexture('wood');return makeTexture('linen').trace":"return linen.trace"))(document);
+}
+const actual=fabricTrace(js.slice(js.indexOf('const linen='),js.indexOf('const PI=')));
+const expected=fabricTrace(main.slice(main.indexOf('let seed=53;'),main.indexOf('const tex={wood:')),true);
+assert.equal(actual.length,805);
+assert.deepEqual(actual,expected);
+assert.ok(js.includes('ctx.drawImage(linen,0,0,97.4,215.9)'));
+assert.ok(js.includes('block(x,y,41.8,11,11,top-41.8)'));
+console.log('Aligned posts and matching shade texture passed');

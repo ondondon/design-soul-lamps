@@ -2,20 +2,20 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#build) · [README](../README.ja.md) · [▶ 3D 組み立て · 標準モデル](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ja)
+[デザイナーを開く](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#JcJVRUsKUeAhaM1lA) · [組み立て](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#build) · [README](../README.ja.md) · [▶ 3D 組み立て · 標準モデル](https://ondondon.github.io/design-soul-lamps/assembly/?lang=ja)
 
-[♫ 格子の紹介・音楽付き · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=16&lang=ja) · [木枠の試し刷り · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v16.zip?lang=ja) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=ja)
+[♫ 格子の紹介・音楽付き · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=17&lang=ja) · [木枠の試し刷り · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v17.zip?lang=ja) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=ja)
 
-**V16 · 標準の突き出し枠では横桟と柱が共に 11 × 11 mm です。19 mm の角ピンを含め、枠を一式交換してください。旧部品との混用は避けてください。標準の一段型のシェードと格子はそのまま使えます。平枠は従来通りです。**
+**V17 · 11 × 11 mm の柱、脚、柱頭を一直線に揃えました。V16 の横桟、溝付き柱とオプションのふたは交換してください。シェードと格子は再利用できます。布目はプレビューのみです。**
 
 > [!WARNING]
 > 通電せずに仮組みするための試作モデルです。実機での印刷、安定性、耐荷重、耐熱性、電気安全の試験は行っていません。配線溝、電装品の固定具、ロックはありません。移動時は底を支えてください。
 
-リセットすると、天板なし、無地のパネル4枚、四面とも間隔の広い墨黒の角飾り、Bambu LED 用トレイに戻ります。枠は 120 × 120 × 256 mm。両端が各 12 mm 突き出すため、外形は **144 × 144 × 280 mm** です。
+リセットすると、天板なし、無地のパネル4枚、四面とも間隔の広い墨黒の角飾り、Bambu LED 用トレイに戻ります。枠は 120 × 120 × 256 mm。両端が各 13.8 mm 突き出すため、外形は **144 × 144 × 280 mm** です。
 
 標準では枠に深さ最大 0.4 mm の木目の溝が入ります（STL、3MF）。「枠の表面」で「平滑」を選ぶと溝を省けます。STEP は平滑で、どちらも継ぎ手の寸法は同じです。
 
-[木目の溝](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#JcJVRUsKUeAhaM1lA) · [平滑](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#FJcJVRUsKUeAhaM1_c)
+[木目の溝](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#JcJVRUsKUeAhaM1lA) · [平滑](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#FJcJVRUsKUeAhaM1_c)
 
 **木枠の試し刷り · ↑** 枠のみ。上面だけに木目が入ります。そのままの向きで印刷し、溝付きの柱の下にビルドプレートからサポートを付けてください。ほぞ穴のブリッジを確認し、木目を外に向けて組み立てます。
 
@@ -80,7 +80,7 @@
 
 短いパネルで模様を試します。内面は平らで、模様は3段階の間隔で端まで収まります。壁厚 1 mm の場合、凸部は最大 1.4 mm です。総厚が変われば対応する柱も再印刷します。
 
-### [花瓶モード](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#vase)
+### [花瓶モード](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -90,11 +90,11 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 4 · 光源用トレイ
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#e14)
 
 底は開いたままで、トレイはシェード下端に合わせて上下します。内部透視の破線はシェードの縁です。リング単体で確認してから、本体用トレイに交換します。
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
@@ -108,11 +108,11 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 木目調の格子
 
-[登竜門](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#P24JclBQAy-M9F1.10.10Zc)
+[登竜門](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜の富士](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#P24JclBQAy-M9F1.10.10Zc)
 
 各面を押して個別に編集。細線、狭い穴、孤立部は推定です。図を押すと枠幅 2 mm の実寸試験片を保存できます。月夜の富士は厚さの差が 0.4 mm の平面パネル4枚。透光性を先に確認してください。
 
-[青海波](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#S5JclBQUsKUeAhaM16M) · [桜と波](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#SaJclBQUsKUeAhaM1Ad) · [桜の枝](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#SfJclBQUsKUeAhaM1iP) · [角飾り](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#lattice) · [麻の葉](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#K8759mz)
+[青海波](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#S5JclBQUsKUeAhaM16M) · [桜と波](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#SaJclBQUsKUeAhaM1Ad) · [桜の枝](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#SfJclBQUsKUeAhaM1iP) · [角飾り](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#lattice) · [麻の葉](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#K8759mz)
 
 [01 錦鯉](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#W9JclBQUsKUeAhaM1US) · [02 雲龍](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WiJclBQUsKUeAhaM1Aq) · [03 猛虎](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WrJclBQUsKUeAhaM192) · [04 般若](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WAJclBQUsKUeAhaM1Gc) · [05 鳳凰](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WJJclBQUsKUeAhaM1-e) · [06 白蛇](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#WSJclBQUsKUeAhaM1Yp) · [07 九尾の狐](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ja#W_JclBQUsKUeAhaM1uB)
 
@@ -140,15 +140,15 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ### 分割印刷
 
-[作例 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#K8759mz)
+[作例 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#K8759mz)
 
-ブリムやクリップの分を差し引いた印刷可能寸法を指定します。枠の高さは最大 960 mm で等分されます。桟は分割されないため、幅と奥行きに両端各 6–16 mm の突き出しを含めてください。
+ブリムやクリップの分を差し引いた印刷可能寸法を指定します。枠の高さは最大 960 mm で等分されます。桟は分割されないため、幅と奥行きに両端各 7.8–17.8 mm の突き出しを含めてください。
 
 段・下から桟、角ダボ、柱とパネルを繰り返します。トレイは最下段のみ。各段の安定を確認。
 
 高さ 616 mm の作例では印刷可能寸法を 250 mm とし、各枠の下面は机から 8、104.8、350.4、596 mm の位置にあります。溝付き柱は各 233.6 mm です。
 
-### [通常](https://ondondon.github.io/design-soul-lamps/?v=16&lang=ja#AA1uN)
+### [通常](https://ondondon.github.io/design-soul-lamps/?v=17&lang=ja#AA1uN)
 
 1. 下枠をほぞ穴を上にして置きます。中央は空けたままで、照明は置きません。
 2. 4 本の柱の短い端を下枠に差し込みます。受けは内向き、長い溝は上向きです。

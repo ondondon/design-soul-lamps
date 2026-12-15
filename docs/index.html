@@ -316,7 +316,7 @@ header{position:relative;z-index:4}
 <p id="fitNote"></p>
 </div>
 <div id="latticePage" hidden>
-<a id="showcase" href="./showcase/?v=16" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
+<a id="showcase" href="./showcase/?v=17" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
 <div class="row"><h2>Wood lattice</h2><button class="plain" id="example">Corner sample</button></div>
 <div class="row" style="margin-top:12px"><span>Apply to</span>
 <div class="segment" id="target" role="group" aria-label="Apply to"><button data-target="both">All</button><button data-target="front">Front/back</button><button data-target="side">Sides</button></div></div>
@@ -1022,7 +1022,7 @@ function vaseMesh(a,flat){
   return {vertices,faces};
 }
 function lidPart(p){
-  const rail=p.reach?channels(p).width+1.3:p.s+joint.skirt+1.5;
+  const rail=p.reach?channels(p).width+joint.setback+1.3:p.s+joint.skirt+1.5;
   return {name:'shade-lid',lid:true,rim:p.reach?1.2:2.5,w:p.w-2*rail+5,d:p.d-2*rail+5,h:lidRise+lipDepth,
     z:p.h+(p.reach?channels(p).width-p.s:0)-lipDepth,fit:fit(p),x:0,y:0};
 }
@@ -1938,7 +1938,9 @@ function joineryFrame(p){
   // away from the shade seats, retaining the tip-to-tip size and panel height.
   const {w,d,h,s,gap,reach:e}=p,f=fit(p),{width:B,stop,tracks}=channels(p);
   const extra=B-s,capHeight=e-extra,mid=gap-joint.ledge-extra;
-  const X=(w-B)/2,Y=(d-B)/2,K=s-3.2,c=K/2+f;
+  // Keep the slotted post and panel datums. Centre all joints on its body.
+  const X=(w-B)/2-joint.setback,Y=(d-B)/2-joint.setback,overhang=e+joint.setback;
+  const K=s-3.2,c=K/2+f;
   const short=mid+extra-B,length=h-s-mid-B;
   const seat=Math.min(joint.seat,capHeight-1,short/2-.7),pocket=seat+.2;
   const frame=[],levels=[-extra,mid,h-s];
@@ -1950,7 +1952,7 @@ function joineryFrame(p){
   }
   function beam(length){
     const blocks=[[0,0,0,length,B,B]];
-    for(const x of [e+B/2,length-e-B/2]){
+    for(const x of [overhang+B/2,length-overhang-B/2]){
       blocks.push([x-B/2-f,0,B/2,x+B/2+f,B,B,true],
         [x-c,B/2-c,0,x+c,B/2+c,B,true]);
     }
@@ -1961,7 +1963,7 @@ function joineryFrame(p){
     add('beam-y',i,[sign*X-B/2,-d/2-e,z+B],[2,1,-3],[d+2*e,B,B],beam(d+2*e));
   }
   const socket=(z,t,k=B/2)=>[k-c,k-c,z,k+c,k+c,t,true];
-  const offset=B/2-joint.setback,width=B;
+  const offset=B/2,width=B;
   const guide=[[0,0,0,s+7,s+7,joint.ledge],[0,0,joint.ledge,width,width,length],
     socket(0,pocket,offset),socket(length-pocket,length,offset)];
   for(const [lo,hi] of tracks)guide.push([stop,lo,joint.ledge,width,hi,length,true],[lo,stop,joint.ledge,hi,width,length,true]);
@@ -2173,7 +2175,7 @@ const timberText={
   'frame':L("Frame", "框架", "框架", "枠", "프레임", "木框", "Marco", "Cadre", "Rahmen"),
   'plain':L("Flush", "平框", "平框", "通常", "기본", "平框", "Liso", "Simple", "Bündig"),
   'join':L("Projecting rails", "出頭榫架", "出头榫架", "出組み枠", "돌출 가로대", "出頭榫架", "Salientes", "Traverses saillantes", "Überstand"),
-  'reach':L("Extension per end", "每端伸出", "每端伸出", "端の出幅", "끝 돌출 길이", "每頭伸出", "Saliente por extremo", "Saillie par bout", "Je Ende"),
+  'reach':L("Rail overhang", "橫木每端伸出", "横木每端伸出", "端の出幅", "끝 돌출 길이", "橫木每頭伸出", "Saliente por extremo", "Saillie par bout", "Je Ende"),
   'beam-x':L("Front/back rail", "前後橫木", "前后横木", "前後の桟", "앞뒤 가로대", "前後橫木", "Listón frontal y trasero", "Traverse avant et arrière", "Leiste vorn/hinten"),
   'beam-y':L("Side rail", "側橫木", "侧横木", "側面の桟", "옆 가로대", "左右橫木", "Listón lateral", "Traverse latérale", "Seitenleiste"),
   'end-block':L("Foot / cap", "腳座／柱頭", "脚座／柱头", "脚・柱頭", "발 / 마개", "腳座／柱頭", "Pie / remate", "Pied / embout", "Fuß / Kappe"),
@@ -2362,7 +2364,7 @@ function guideZip(files){
 }
 function cornerKit(p,extras){
   const frame=joineryFrame(p),first=name=>frame.find(a=>a.name===name);
-  const beam=first('beam-x'),length=p.reach+channels(p).width+10;
+  const beam=first('beam-x'),length=p.reach+joint.setback+channels(p).width+10;
   const piece={...beam,boxes:beam.boxes.slice(0,3).map(b=>[...b.slice(0,3),Math.min(b[3],length),...b.slice(4)])};
   const samples={'cross-rail-print-2.stl':stl(piece),'square-key.stl':stl(first('square-key')),
     'end-block-print-2.stl':stl(first('end-block'))};
@@ -3675,7 +3677,7 @@ function holderUI(){
 }
 all('#editors button').forEach(b=>b.onclick=()=>selectEditor(b.dataset.page));
 for(const el of all('[data-wood-label]'))el.textContent=timberText[el.dataset.woodLabel];
-for(let i=6;i<=16;i++)$('#reach').add(new Option(i+' mm',i));
+for(let i=6;i<=16;i++)$('#reach').add(new Option((i+joint.setback).toFixed(1)+' mm',i));
 for(const bed of beds)$('#bed').add(new Option(bed+' mm',bed));
 $('#reach').onchange=e=>changeShade('reach',+e.target.value);
 $('#bed').onchange=e=>changeShade('bed',+e.target.value);
@@ -3708,7 +3710,8 @@ function frameUI(){
   size.hidden=!e;
   const stock=+channels(p).width.toFixed(2);
   size.textContent=timberText.woodSize+' '+[p.w+2*e,p.d+2*e,overallHeight(p)].map(v=>+v.toFixed(2)).join(' × ')+' mm · '+
-    L('Rail and post','橫木及柱','横木及柱','横桟と柱','가로대와 기둥','橫木同柱','Travesaño y poste','Traverse et montant','Querholz und Pfosten')+' '+stock+' × '+stock+' mm';
+    L('Rail and post','橫木及柱','横木及柱','横桟と柱','가로대와 기둥','橫木同柱','Travesaño y poste','Traverse et montant','Querholz und Pfosten')+' '+stock+' × '+stock+' mm · '+
+    timberText.reach+' '+(e+joint.setback).toFixed(1)+' mm';
   const info=$('#panelSummary + p');
   info.dataset.original??=info.textContent;
   info.textContent=p.back?singleCopy:hasWabori(p)||[p.front,p.side].some(o=>curves.includes(o.style))?timberText.curveCopies:

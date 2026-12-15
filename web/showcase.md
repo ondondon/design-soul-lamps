@@ -20,3 +20,5 @@ node web/showcase-test.mjs --refresh
 ```
 
 For a visual check, inspect the line and flower close-ups, all 48 combinations, the two opposite views of the panorama and the final trio. Test audio after a user gesture. Check pause, seek, pattern selection, dragging, background resume and the loop boundary. Verify a real phone separately.
+
+The V17 shade uses the same 512 × 512 linen texture as the designer. The circular swatch magnifies the weave. The plain STL remains smooth. All projecting posts and rail crossings share the same axes.

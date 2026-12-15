@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
 const engine=source.split('<script id="geometry">')[1].split('</script>')[0];
-const {defaults,assembly,mesh,cadMesh,designCode,readDesign,storyDesign,exportParts,export3mf,grainProfile,faceUpMesh,faceUpZip,upNote,jointGrain}=
-  Function(engine+';return {defaults,assembly,mesh,cadMesh,designCode,readDesign,storyDesign,exportParts,export3mf,grainProfile,faceUpMesh,faceUpZip,upNote,jointGrain}')();
+const {defaults,assembly,mesh,cadMesh,designCode,readDesign,storyDesign,exportParts,export3mf,grainProfile,faceUpMesh,faceUpZip,upNote,jointGrain,timberBoxes,joint}=
+  Function(engine+';return {defaults,assembly,mesh,cadMesh,designCode,readDesign,storyDesign,exportParts,export3mf,grainProfile,faceUpMesh,faceUpZip,upNote,jointGrain,timberBoxes,joint}')();
 assert.equal(defaults().grain,true);
 assert.equal(readDesign('JcJVRUsKUeAhaM1lA').grain,true);
 for(const width of [5,7,9.6,11,16,19.6,20]){
@@ -110,10 +110,30 @@ for(const opts of [{},{s:16,reach:6,gap:30},{s:9,h:612,bed:250,lid:true},
     const above=rails.find(r=>Math.abs(r.origin[2]-z-a.sizes[0])<1e-5);
     assert(above);
     const b=a.boxes[2],offset=(b[1]+b[4])/2;
-    near(Math.abs(x)-offset,(p.w-width)/2);
-    near(Math.abs(y)-offset,(p.d-width)/2);
+    near(offset,width/2);
+    near(Math.abs(x)-offset,(p.w-width)/2-joint.setback);
+    const body=timberBoxes(a)[1],outer=(b,i)=>Math.max(Math.abs(b[i]),Math.abs(b[i+3]));
+    const same=b=>[0,1].every(i=>Math.sign(b[i])===Math.sign(body[i]));
+    const corner=['short-post','end-block','square-key'].flatMap(n=>by(n).map(o=>timberBoxes(o)[0]).filter(same));
+    assert(corner.length>=6);
+    for(const b of corner)for(const i of [0,1]){
+      near(b[i]+b[i+3],body[i]+body[i+3]);
+      if(b[i+3]-b[i]>width-.01)near(outer(b,i),outer(body,i));
+    }
+    for(const [i,n] of ['beam-y','beam-x'].entries())for(const beam of by(n)){
+      const [stock,,pin1,,pin2]=timberBoxes(beam);
+      near(outer(stock,i),outer(body,i));
+      for(const hole of [pin1,pin2])for(const j of [0,1])
+        near(Math.abs(hole[j]+hole[j+3]),Math.abs(body[j]+body[j+3]));
+    }
+    near(Math.abs(y)-offset,(p.d-width)/2-joint.setback);
     near(b[4]-b[1],key.sizes[1]+2*p.fit);
     near(b[3],depth+.2);
+  }
+  if(p.lid){
+    const lid=by('shade-lid')[0];
+    near(lid.w/2-lid.rim,p.w/2-joint.setback-width);
+    near(lid.d/2-lid.rim,p.d/2-joint.setback-width);
   }
   if(p.lid)near(by('shade-lid')[0].z+1.6,top.origin[2]+width);
 }
