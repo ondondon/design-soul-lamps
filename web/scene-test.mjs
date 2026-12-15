@@ -70,3 +70,27 @@ for(const piece of [a,moonCoupon(a)]){
 }
 assert.ok((await export3mf(moon)).size>100000);
 console.log('Four-face story, framed coupons, moon relief, 13 clearances and signed CAD checks passed');
+
+// Match the visible cut ends across the fourth-to-first seam, excluding the rim.
+function edgeOpenings(i,x) {
+  const {kumiko:{holes}}=grillePart(story,i);
+  const ys=[];
+  for(const loop of holes)for(let j=0;j<loop.length;j++){
+    const [u,v]=loop[j],[r,s]=loop[(j+1)%loop.length];
+    if((u<x)!==(r<x))ys.push(v+(s-v)*(x-u)/(r-u));
+  }
+  return ys.sort((a,b)=>a-b);
+}
+const lastEdge=edgeOpenings(3,94.999),firstEdge=edgeOpenings(0,2.401);
+assert.equal(lastEdge.length,72);
+assert.equal(firstEdge.length,lastEdge.length);
+lastEdge.forEach((y,i)=>assert.ok(Math.abs(y-firstEdge[i])<.02));
+// Keep the sky clear above Fuji and both ends of the gate roof inside panel III.
+function emptyRect(i,x,y,w,h){
+  const {kumiko:{holes}}=grillePart(story,i);
+  const inBox=([u,v])=>u>x && u<x+w && v>215.9-y-h && v<215.9-y;
+  assert.ok(!holes.some(loop=>loop.some(inBox)));
+}
+emptyRect(1,82,104,12.9,17);
+emptyRect(2,2.5,104,3,7);
+emptyRect(2,92,104,2.9,7);
