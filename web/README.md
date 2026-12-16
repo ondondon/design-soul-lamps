@@ -103,6 +103,14 @@ Place the tray inside the shade so it rests on the four corner ledges. Four-claw
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=en#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=en#JcLVRQWF_i6Xp7m3lDP)
+
+Print the seat with all four arms upside down in one piece. The four separate shoes sit on the 21.4 mm middle pins under the rails. Insert the arms 7.6 mm. No lift lock. Unpowered fit test only.
+
+[E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
+
+#### Other frame sizes and older openings
+
 The round seat has four diagonal arms. Rest all four tips on the post ledges. Unpowered fit test only.
 
 Print the raised four-arm supports upside down. The 3 mm plate has a provisional opening of 40.5 mm for E27 or 29.5 mm for E14. Measure from the socket lip to the bulb tip. The preview assumes 60 mm or 44 mm respectively. The 2 mm allowance checks geometry only. Verify your hardware, which is excluded from the files.

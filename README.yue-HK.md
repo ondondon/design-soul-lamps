@@ -203,10 +203,18 @@
 | 托板 | 設計 | 預設開孔 | 參考配件 |
 |---|---|---|---|
 | **Bambu LED** | 四爪托環 | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
-| **E27** | 架高四臂圓座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 雙環燈座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
-| **E14** | 架高四臂圓座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 雙環燈座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E27** · 其他框架尺寸同舊孔徑 | 架高四臂圓座，面板厚 3 mm | Ø40.5 mm | [Creative Cables E27 雙環燈座](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** · 其他框架尺寸同舊孔徑 | 架高四臂圓座，面板厚 3 mm | Ø29.5 mm | [Creative Cables E14 雙環燈座](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **自訂圓孔** | 自行輸入孔徑 | 8 至 200 mm | 自行量度 |
 | **無接口** | 通底，無托板 | 不適用 | 不適用 |
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=yue-HK#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=yue-HK#JcLVRQWF_i6Xp7m3lDP)
+
+圓托連四支斜臂反轉一體印，另外印四個腳座。用 9.4 mm 短柱，腳座套落橫木下面嘅 21.4 mm 中層方榫，長方孔向內。裝好橫木再插入四臂，插深 7.6 mm。冇防拔鎖，只供斷電試拼。
+
+[E27 STL + 3MF](docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](docs/samples/andon-a60-e14.zip)
+
+![Andon A60](images/andon-a60.jpg)
 
 **[四爪托環](https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 

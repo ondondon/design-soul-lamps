@@ -103,6 +103,14 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ja#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ja#JcLVRQWF_i6Xp7m3lDP)
+
+リングと4本の腕を一体で裏返して印刷します。別刷りの受け4個を横木の下の21.4 mm角ピンに取り付け、腕を7.6 mm差し込みます。抜け止めなし。通電せず仮組みのみ。
+
+[E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
+
+#### 他の寸法と従来の開口径
+
 丸い台座の4本のアームを四隅の受けに載せます。通電しない仮組み専用です。
 
 4本の腕がある台座は逆さに印刷します。板厚は 3 mm、仮の穴径は E27 が 40.5 mm、E14 が 29.5 mm です。ソケットの口から電球の先までを測ります。表示例は順に 60 mm と 44 mm。上部の 2 mm は形状確認用の余裕です。器具は出力に含まれないため、実物を測ってください。

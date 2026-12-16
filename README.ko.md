@@ -201,10 +201,18 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 | 트레이 | 형태 | 기본 구멍 | 참고 제품 |
 |---|---|---|---|
 | **Bambu LED** | 4발 고정 링 | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
-| **E27** | 지지대 네 개가 달린 원형 받침, 두께 3 mm | Ø40.5 mm | [Creative Cables E27 더블 링 소켓](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
-| **E14** | 지지대 네 개가 달린 원형 받침, 두께 3 mm | Ø29.5 mm | [Creative Cables E14 더블 링 소켓](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E27** · 기타 프레임 크기 및 기존 구멍 | 지지대 네 개가 달린 원형 받침, 두께 3 mm | Ø40.5 mm | [Creative Cables E27 더블 링 소켓](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** · 기타 프레임 크기 및 기존 구멍 | 지지대 네 개가 달린 원형 받침, 두께 3 mm | Ø29.5 mm | [Creative Cables E14 더블 링 소켓](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **사용자 지정 구멍** | 원하는 지름의 둥근 구멍 | 8~200 mm | 직접 측정 |
 | **없음** | 바닥 없음, 트레이 없음 | 해당 없음 | 해당 없음 |
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ko#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ko#JcLVRQWF_i6Xp7m3lDP)
+
+고리와 네 팔을 뒤집어 한 번에 출력하세요. 별도 출력한 받침 4개를 가로대 아래 21.4 mm 핀에 끼우고 팔을 7.6 mm 삽입하세요. 잠금장치 없음. 전원 없이 시험 조립만 하세요.
+
+[E27 STL + 3MF](docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](docs/samples/andon-a60-e14.zip)
+
+![Andon A60](images/andon-a60.jpg)
 
 **[4발 고정 링](https://ondondon.github.io/design-soul-lamps/?v=19&lang=ko#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 

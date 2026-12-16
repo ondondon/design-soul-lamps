@@ -6,6 +6,8 @@
 
 ## 今版做咗啲咩
 
+- **A 款升高 60 mm**　[ E27 ](samples/andon-a60-e27.zip) · [ E14 ](samples/andon-a60-e14.zip)　圓托連四支斜臂反轉一體印，另外印四個腳座。用 9.4 mm 短柱，腳座套落橫木下面嘅 21.4 mm 中層方榫，長方孔向內。裝好橫木再插入四臂，插深 7.6 mm。冇防拔鎖，只供斷電試拼。
+
 - **選配雙插銷**　[試印同換件](samples/andon-lock-120.zip) · [互動示範](https://ondondon.github.io/design-soul-lamps/lock/?v=1&lang=yue-HK)。換罩底兩條 X 橫木同托板，加兩支橫插銷，左右罩片止退。只適用預設四片素面罩、Bambu LED、0.1 mm 間隙。
 
 - [白橡木俯視](https://ondondon.github.io/design-soul-lamps/?v=19&view=top&lang=yue-HK#JctzQUsKUeAhaM1zk)　橫木頂面同伸出兩端加順紋，底面同榫位留平。四粒柱頭加 0.24 mm 弧形年輪，腳底照舊平滑。

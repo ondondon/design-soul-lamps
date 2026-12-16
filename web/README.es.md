@@ -103,6 +103,14 @@ Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas. Aro de 4 
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=es#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=es#JcLVRQWF_i6Xp7m3lDP)
+
+Imprime el aro y los cuatro brazos juntos boca abajo. Coloca las cuatro bases bajo los travesaños en los pasadores de 21,4 mm. Inserta los brazos 7,6 mm. Sin bloqueo. Prueba sin corriente.
+
+[E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
+
+#### Otros marcos y aberturas anteriores
+
 Apoya los cuatro brazos diagonales del asiento redondo en los salientes de los postes. Prueba el ajuste sin corriente.
 
 Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tiene aberturas provisionales de 40,5 mm para E27 y 29,5 mm para E14. Mide desde el borde del portalámparas hasta la punta de la bombilla. La vista previa supone 60 y 44 mm respectivamente. El margen de 2 mm solo comprueba la geometría. Mide los componentes reales, excluidos de los archivos.

@@ -201,10 +201,18 @@ URL で言語を指定しない限り、初期画面とコピーしたリンク�
 | トレイ | 形状 | 既定の穴 | 参考にした製品 |
 |---|---|---|---|
 | **Bambu LED** | 四つ爪リング | Ø51.6 mm | [Bambu Lab MH001](https://bambulab-eu.myshopify.com/en-hr/products/led-lamp-kit-001) · CAD Ø59.6 × 8 mm |
-| **E27** | 4本のアーム付き丸台座。板厚 3 mm | Ø40.5 mm | [Creative Cables E27 ダブルリングソケット](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
-| **E14** | 4本のアーム付き丸台座。板厚 3 mm | Ø29.5 mm | [Creative Cables E14 ダブルリングソケット](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E27** · 他の寸法と従来の開口径 | 4本のアーム付き丸台座。板厚 3 mm | Ø40.5 mm | [Creative Cables E27 ダブルリングソケット](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) |
+| **E14** · 他の寸法と従来の開口径 | 4本のアーム付き丸台座。板厚 3 mm | Ø29.5 mm | [Creative Cables E14 ダブルリングソケット](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white) |
 | **カスタム丸穴** | 任意の直径の丸穴 | 8〜200 mm | ご自身で採寸 |
 | **なし** | 底なし、トレイなし | 該当なし | 該当なし |
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ja#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ja#JcLVRQWF_i6Xp7m3lDP)
+
+リングと4本の腕を一体で裏返して印刷します。別刷りの受け4個を横木の下の21.4 mm角ピンに取り付け、腕を7.6 mm差し込みます。抜け止めなし。通電せず仮組みのみ。
+
+[E27 STL + 3MF](docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](docs/samples/andon-a60-e14.zip)
+
+![Andon A60](images/andon-a60.jpg)
 
 **[四つ爪リング](https://ondondon.github.io/design-soul-lamps/?v=19&lang=ja#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 

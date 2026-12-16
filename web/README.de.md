@@ -103,6 +103,14 @@ Halter im Schirm auf die vier Eckauflagen legen. Vierkrallenring · LED Ø59.6 �
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=de#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=de#JcLVRQWF_i6Xp7m3lDP)
+
+Ring und vier Arme zusammen kopfüber drucken. Vier separate Füße unter den Leisten auf die 21,4-mm-Stifte setzen. Arme 7,6 mm einstecken. Ohne Auszugssicherung. Nur stromlos testen.
+
+[E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
+
+#### Andere Rahmen und bisherige Öffnungen
+
 Alle vier Diagonalarme des runden Halters auf die Pfostenauflagen setzen. Nur stromlos anprobieren.
 
 Drucke die erhöhten vierarmigen Träger kopfüber. Die 3 mm starke Platte hat vorläufige Öffnungen von 40,5 mm für E27 und 29,5 mm für E14. Miss vom Fassungsrand bis zur Lampenspitze. Die Vorschau nimmt 60 bzw. 44 mm an. Die 2 mm Reserve dienen nur der geometrischen Prüfung. Miss die tatsächlichen Bauteile nach. Sie sind in den Dateien nicht enthalten.

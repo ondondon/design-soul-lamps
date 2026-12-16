@@ -50,6 +50,7 @@ export function program(parts,j,coupon){
   const solids={};
   if(parts[0].jointPart){
     for(const a of parts.filter(a=>a.jointPart)){
+      if(a.asset60){solids[a.cadId]='load("'+a.cadId+'.stl")';continue}
       let shape='';
       for(const [x,y,z,u,v,w,remove] of a.boxes){
         const block=box(u-x,v-y,w-z,(x+u)/2,(y+v)/2,z);
@@ -66,14 +67,16 @@ export function program(parts,j,coupon){
     for(const a of parts.slice(2,6))solids['post'+a.turn]=post(a,j);
   }
   const last=parts.at(-1);
-  if(last.bore)solids.tray=tray(last);
+  for(const a of parts.filter(a=>a.asset60&&!a.jointPart))solids[a.cadId]='load("'+a.cadId+'.stl")';
+  if(last.bore&&!last.asset60)solids.tray=tray(last);
   return solids;
 }
-export async function generate({parts,j,mode,asset},wasm){
+export async function generate({parts,j,mode,asset,extras={}},wasm){
   const engine=await loadSculta(wasm), session=engine.createSession();
   try{
     const solids=program(parts,j,mode==='coupon');
     const source='units("mm")\n'+Object.entries(solids).map(([name,expr])=>name+' = '+expr).join('\n')+'\n';
+    for(const [name,bytes] of Object.entries(extras))session.insertAsset(name,bytes);
     if(asset)session.insertAsset("tray.stl",asset);
     const obs=session.eval(source,{strict:true});
     if(!obs.ok)throw Error(obs.text);
@@ -88,10 +91,11 @@ export async function generate({parts,j,mode,asset},wasm){
       files['frame.step']=session.exportSceneBytes('step');
       files['frame.svg']=session.exportSceneSvg();
       files['frame.pipe']=source;
+      Object.assign(files,extras);
       if(asset)files['tray.stl']=asset;
       if(parts[0].jointPart){
         files['checks.json']=JSON.stringify({units:'mm',engine:'sculta-3d@0.4.6',
-          designedSideGap:parts[0].fit,parts:parts.filter(a=>a.jointPart).map(a=>[a.cadId,a.name]),solids:obs.parts},null,2);
+          designedSideGap:parts[0].fit,parts:parts.filter(a=>a.jointPart||a.asset60).map(a=>[a.cadId,a.name]),solids:obs.parts},null,2);
         return files;
       }
       // A short post end floats 1 mm above the socket floor. This isolates

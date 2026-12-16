@@ -103,6 +103,14 @@ Posez le support à l’intérieur de l’abat-jour sur les quatre appuis d’an
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=fr#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=fr#JcLVRQWF_i6Xp7m3lDP)
+
+Imprimer la bague et les quatre bras en une pièce retournée. Placer les quatre pieds sous les traverses sur les chevilles de 21,4 mm. Insérer les bras sur 7,6 mm. Sans verrou. Essai hors tension.
+
+[E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
+
+#### Autres cadres et anciens diamètres
+
 Posez les quatre bras diagonaux du support rond sur les appuis des montants. Essai à blanc hors tension uniquement.
 
 Imprimez les supports surélevés à quatre bras à l’envers. La plaque de 3 mm présente des ouvertures indicatives de 40,5 mm pour E27 et de 29,5 mm pour E14. Mesurez du bord de la douille au sommet de l’ampoule. L’aperçu suppose respectivement 60 et 44 mm. Les 2 mm de marge servent au seul contrôle géométrique. Mesurez les composants réels, absents des fichiers.

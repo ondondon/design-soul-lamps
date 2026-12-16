@@ -103,6 +103,14 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=zh-CN#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=zh-CN#JcLVRQWF_i6Xp7m3lDP)
+
+圆托连四臂倒置一体打印，另印四个脚座。脚座套在横木下的 21.4 mm 中层方榫，长方孔朝内。装好横木再插入四臂，插深 7.6 mm。无防拔锁，仅供断电试拼。
+
+[E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
+
+#### 其他框架尺寸及旧孔径
+
 圆座有四根斜臂，四个末端需放稳在角柱托位。仅供断电试装。
 
 四臂架高圆座倒置打印。面板厚 3 mm，E27 和 E14 暂定开孔分别为 40.5 和 29.5 mm。从座口量到灯泡顶端，预览分别假设露出 60 和 44 mm。预留的 2 mm 仅用于几何检查。请测量实物，打印文件不包含灯具五金。
