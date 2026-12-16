@@ -5,22 +5,32 @@ import {fileURLToPath} from 'node:url';
 execFileSync(process.execPath,[fileURLToPath(new URL('assembly-model.mjs',import.meta.url)),'--check']);
 const read=file=>readFileSync(new URL('../docs/assembly/'+file,import.meta.url),'utf8');
 const scripts=['model.js','scene.js','motion.js','render.js','player.js'];
-for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=21"'));
+for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=22"'));
 Function(scripts.map(read).join('\n'));
 const {Andon,makeScene,sequence,duration,triangles,raster}=Function(scripts.slice(0,-1).map(read).join('\n')+
   ';return {Andon,makeScene,sequence,duration,triangles,raster}')();
 const main=read('../index.html'),geo=main.split('<script id="geometry">')[1].split('</script>')[0];
 const {assemblyURL,liftKit60,exportParts,export3mf}=Function(geo+';return {assemblyURL,liftKit60,exportParts,export3mf}')();
 const led=makeScene(Andon.defaults());
-const {pose}=sequence(led);
 assert.equal(led.parts.length,50);
-assert.equal(pose(2).z.filter(x=>x!==null).length,4);
-assert.equal(pose(15.25).z.filter(x=>x===0).length,28);
-assert.equal(pose(22).z.filter(x=>x!==null).length,2);
-assert.equal(pose(24.8).z[49],pose(24.8).z[48]);
-assert.equal(pose(25).z[49],282);
-assert.equal(pose(28).z[49],0);
-assert.equal(pose(34.54).z.filter(x=>x===0).length,38);
+for(const p of [Andon.defaults(),Andon.readDesign('JcJFfaNkI2uhaM1Ct'),
+    {...Andon.defaults(),h:614,bed:220},{...Andon.defaults(),mode:'vase'}]){
+  const scene=makeScene(p),{shots,pose}=sequence(scene);
+  const n=shots.findIndex(s=>s.key==='tray');
+  assert.deepEqual(shots.slice(n-2,n+5).map(s=>s.key),['short','pins','tray','railx','raily','led','posts']);
+  assert.equal(shots.filter(s=>s.key==='tray').length,1);
+  const tray=scene.tray,light=scene.parts.find(a=>a.name==='led');
+  assert.ok(tray.under);
+  const during=pose(shots[n].start+.5);
+  assert.ok(during.z[shots[n].ids[0]]>0);
+  for(const i of shots[n-1].ids)assert.equal(during.z[i],0);
+  for(const i of shots[n+1].ids)assert.equal(during.z[i],null);
+  const base=Math.min(...light.preview.vertices.map(v=>v[2]));
+  assert.ok(Math.abs(base-tray.z-2.4)<1e-5);
+  assert.ok(Math.abs(base+p.ledH-(p.reach+p.gap+p.s-3.2-scene.B+p.ledH))<1e-5);
+  assert.ok((await liftKit60(p).text()).includes(assemblyURL(p)));
+  verify(scene);
+}
 function verify(scene){
   const {parts}=scene,{pose,chapters,shots}=sequence(scene);
   for(const t of [0,duration])assert.ok(pose(t).lit===1&&pose(t).z.every(x=>x===0));

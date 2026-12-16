@@ -2,11 +2,13 @@
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Open designer](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#build) · [README](../README.md) · [▶ 3D assembly · Default design](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=en)
+[Open designer](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#JcJVRUsKUeAhaM1lA) · [Assembly](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#build) · [README](../README.md) · [▶ 3D assembly · Default design](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=en)
 
-[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=en#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=en#JcLFf6fgP60Xp7m3l5a)
+[▶ LED · 120 × 120 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=en&step=seat#JcJVRUsKUeAhaM1lA) · [▶ LED · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=en&step=seat#JcJFfaNkI2uhaM1Ct) · [LED 120 · STL](../docs/samples/andon-led-under-120.zip)
 
-[♫ Lattice showcase with music · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=21&lang=en) · [Frame samples · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip?lang=en) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=en)
+[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=en#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=en#JcLFf6fgP60Xp7m3l5a)
+
+[♫ Lattice showcase with music · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=22&lang=en) · [Frame samples · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip?lang=en) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=en)
 
 **V17 · The 11 × 11 mm posts, feet and caps align. Replace the V16 rails, slotted posts and optional lid together. The shade and grilles still fit. Linen is a preview effect.**
 
@@ -17,7 +19,7 @@ Reset gives an open top, four plain panels, widely spaced ink-black corner grill
 
 The frame defaults to wood grooves up to 0.4 mm deep in STL and 3MF. Select Smooth for flat faces. STEP keeps the smooth mechanical surfaces. The joint dimensions stay the same. Grooves follow the length of each rail and post. Grain follows the tops of the rails. Caps show growth rings. Print as supplied, X notch up, grooved Y notch down. Support downward notches from the bed and check cap and crown socket bridges.
 
-[Wood grooves](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#JcJVRUsKUeAhaM1lA) · [Smooth](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#FJcJVRUsKUeAhaM1_c)
+[Wood grooves](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#JcJVRUsKUeAhaM1lA) · [Smooth](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#FJcJVRUsKUeAhaM1_c)
 
 **Frame samples · ↑** Frame only. One textured face per part, facing up. Print as supplied. Support the underside of slotted posts from the bed. Check the sockets for bridging. Turn the textured faces outward during assembly.
 
@@ -62,14 +64,15 @@ The table covers the default build. Each count is the total for that file. Follo
 | Cap | `top-cap-print-4.stl` | 4 |
 | Lower post | `short-post-print-4.stl` | 4 |
 | Slotted post | `guide-post-print-4.stl` | 4 |
-| Square pin | `square-key-print-12.stl` | 12 |
+| Square pin | `square-key-print-8.stl` | 8 |
+| Square pin | `middle-pin-21.4-print-4.stl` | 4 |
 | Front shade | `shade-front.stl` | 1 |
 | Right shade | `shade-right.stl` | 1 |
 | Back shade | `shade-back.stl` | 1 |
 | Left shade | `shade-left.stl` | 1 |
 | Front/back grille | `grille-front-print-2.stl` | 2 |
 | Side grille | `grille-side-print-2.stl` | 2 |
-| Four-claw ring | `adapter-bambu.stl` | 1 |
+| Under-rail tray | `adapter-bambu.stl` | 1 |
 
 Grain follows the tops of the rails. Caps show growth rings. Print as supplied, X notch up, grooved Y notch down. Support downward notches from the bed and check cap and crown socket bridges.
 
@@ -83,7 +86,7 @@ Bamboo blind · Shoji grid · Diamond · Flutes · Ribs · Plain
 
 Print a short panel first. The inside stays flat. Three spacing choices fit whole repeats. A 1 mm wall reaches 1.4 mm at the highest relief. Reprint the matching posts when the total thickness changes.
 
-### [Spiral vase](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#vase)
+### [Spiral vase](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -93,23 +96,25 @@ Use the matching single-track posts. Lower the sleeve between the posts and rese
 
 ## 4 · Light tray
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#e14)
 
 The bottom stays open. The tray moves with the lower edge of the shade. In the inside view the dashed line marks that edge. Test the separate ring first, then use the full tray.
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
-Place the tray inside the shade so it rests on the four corner ledges. Four-claw ring · LED Ø59.6 × 8 mm · Inside span Ø59.80 mm · Opening Ø51.6 mm · Print flat, clips up. Measure the outer diameter and rim height from the underside. Try the ring without power. Position the cable between claws. Stop if it binds or pinches.
+**LED · Under-rail tray**　Lower post 9.4 mm × 4 → Square pin 21.4 mm × 4 → Under-rail tray 2.4 mm · Clips up. Fit the four square holes over the middle pins before the four rails. Test the LED unpowered. The default 8 mm LED sits 3 mm below the rail tops. Use the matching lower posts and pins from the same ZIP.
+
+Four-claw ring · LED Ø59.6 × 8 mm · Inside span Ø59.80 mm · Opening Ø51.6 mm · Print flat, clips up. Measure the outer diameter and rim height from the underside. Try the ring without power. Position the cable between claws. Stop if it binds or pinches.
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
 For keyed panel frames, the A arms and shoes follow width, depth, post size and lower gap. The opening and 60 mm rise stay fixed. Download matching STLs with the A button in the designer. The kits below fit the default 120 × 120 mm frame only.
 
-**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=en#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=en#JcLFf6fgP60Xp7m3l5a)
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=en#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=en#JcLFf6fgP60Xp7m3l5a)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=en#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=en#JcLVRQWF_i6Xp7m3lDP)
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=en#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=en#JcLVRQWF_i6Xp7m3lDP)
 
 Print the seat with all four arms upside down in one piece. The four separate shoes sit on the 21.4 mm middle pins under the rails. Insert the arms 7.6 mm. No lift lock. Unpowered fit test only.
 
@@ -123,11 +128,11 @@ Print the raised four-arm supports upside down. The 3 mm plate has a provisional
 
 ## 5 · Lattice
 
-[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#P24JclBQAy-M9F1.10.10Zc)
+[Dragon Gate](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji by moonlight](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#P24JclBQAy-M9F1.10.10Zc)
 
 Pick a face to change just that panel. The detail check estimates thin strokes, small openings and loose pieces. Tap the map for a full-size sample with a 2 mm border. Moon mode uses four flat shades with 0.4 mm of relief. Test light transmission with your filament.
 
-[Seigaiha](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#S5JclBQUsKUeAhaM16M) · [Sakura waves](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#SaJclBQUsKUeAhaM1Ad) · [Sakura boughs](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#SfJclBQUsKUeAhaM1iP) · [Corners](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#K8759mz)
+[Seigaiha](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#S5JclBQUsKUeAhaM16M) · [Sakura waves](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#SaJclBQUsKUeAhaM1Ad) · [Sakura boughs](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#SfJclBQUsKUeAhaM1iP) · [Corners](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#K8759mz)
 
 [01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#W9JclBQUsKUeAhaM1US) · [02 Dragon](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WiJclBQUsKUeAhaM1Aq) · [03 Tiger](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WAJclBQUsKUeAhaM1Gc) · [05 Phoenix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WJJclBQUsKUeAhaM1-e) · [06 White snake](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#WSJclBQUsKUeAhaM1Yp) · [07 Nine-tailed fox](https://ondondon.github.io/design-soul-lamps/?v=9&lang=en#W_JclBQUsKUeAhaM1uB)
 
@@ -145,17 +150,20 @@ Check petals, branches and waves in the slicer. Curves use a minimum nominal str
 
 Each rail course takes two X rails, two Y rails and four pins. Adjacent levels share a course. The grille design repeats.
 
+**LED · 120 × 120 mm**
+
 1. Insert pins into four feet. Fit X rails notch up, then Y rails notch down over the pins.
-2. Fit the short posts. Repeat the pins and rails at shade level. Add slotted posts with ledges down and facing inward.
-3. Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
-4. Place the tray inside the shade so it rests on the four corner ledges.
-5. Line each grille up with the post guides, then slide it down to the bottom.
-6. Repeat the cross joints on top and press on four caps. Disassemble from the top.
-7. **Optional lid** · `shade-lid.stl` · Lay the diffuser rim down between the caps.
+2. Lower post 9.4 mm × 4 → Square pin 21.4 mm × 4 → Under-rail tray 2.4 mm · Clips up. Fit the four square holes over the middle pins before the four rails. Test the LED unpowered.
+3. X × 2 ↑ → Y × 2 ↓ → Four-claw ring · LED Ø59.6 × 8 mm · Inside span Ø59.80 mm · Opening Ø51.6 mm · Print flat, clips up. Measure the outer diameter and rim height from the underside. Try the ring without power. Position the cable between claws. Stop if it binds or pinches.
+4. Slotted post × 4
+5. Slide all four shade panels down the inner tracks with the texture facing out. Use the outer tracks for grilles.
+6. Line each grille up with the post guides, then slide it down to the bottom.
+7. Repeat the cross joints on top and press on four caps. Disassemble from the top.
+8. **Optional lid** · `shade-lid.stl` · Lay the diffuser rim down between the caps.
 
 ### Tall build
 
-[Examples · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#K8759mz)
+[Examples · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#K8759mz)
 
 Allow for clips and a brim. Height up to 960 mm is divided into equal sections. Rails stay whole and must fit in both directions including the 7.8–17.8 mm extensions at each end.
 
@@ -163,7 +171,7 @@ Shade levels · Repeat rails, pins, slotted posts and panels from bottom to top.
 
 With 250 mm of usable print space, the 616 mm example has four rail courses starting at 8, 104.8, 350.4 and 596 mm above the table. Each slotted post is 233.6 mm long.
 
-### [Flush](https://ondondon.github.io/design-soul-lamps/?v=21&lang=en#AA1uN)
+### [Flush](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#AA1uN)
 
 1. Stand the base frame with its sockets facing up. The centre stays open and holds no light.
 2. Push the short end of each post into the base, ledges facing inward and long guide slots facing up.

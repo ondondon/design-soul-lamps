@@ -304,8 +304,27 @@ function lamp(X,Y,H,az,wood,ids,lit,ratio=1,small=false,tilt=12,size=null){
  function beam(z,front=0){for(const [x,y,w,d] of bars)if(!front||(depth(x,y,0)<-1e-6?-1:1)===front)block(x,y,z,w,d,11)}
  for(const [x,y] of posts)block(x,y,0,11,11,8);
  beam(8);
- for(const [x,y] of posts)block(x,y,19,11,11,11.8);
- if(!small&&(!size||size.tray))block(0,0,45,94.2+2*dx,94.2+2*dy,3,dark);
+ const under=!size||size.tray;
+ for(const [x,y] of posts){
+  block(x,y,19,11,11,under?9.4:11.8);
+  if(!under)continue;
+  block(x,y,28.4,11,11,2.4,dark);
+  const r=Math.hypot(x,y),u=x/r,v=y/r;
+  const side=(s,t,z)=>pos(u*s-v*t,v*s+u*t,z);
+  for(const t of [-3.8,3.8])
+   poly([side(30,t,28.4),side(r,t,28.4),side(r,t,30.8),side(30,t,30.8)],dark);
+  poly([side(30,-3.8,30.8),side(r,-3.8,30.8),side(r,3.8,30.8),side(30,3.8,30.8)],blend(dark,'#fff1cc',.18));
+ }
+ if(under&&!small){
+  const ring=(radius,z)=>Array.from({length:48},(_,i)=>pos(radius*Math.cos(i*PI/24),radius*Math.sin(i*PI/24),z));
+  const base=ring(31.1,28.4),rim=ring(31.1,30.8),led=ring(29.8,38.8);
+  for(let i=0;i<48;i++){
+   const j=(i+1)%48;
+   poly([base[i],base[j],rim[j],rim[i]],dark);
+   poly([rim[i],rim[j],led[j],led[i]],'#ad9980');
+  }
+  poly(led,lit?'#fff4ce':'#dbd7cb');
+ }
  beam(30.8);
  const corners=(back)=>{for(const [x,y] of posts){
   if((depth(x,y,0)<-1e-6)!==back)continue;
@@ -751,11 +770,11 @@ function renderSize(skip){
  for(const [i,key] of axes.entries()){
   $('slide-'+key).value=current[i];if(skip!==key)$('input-'+key).value=current[i]
  }
- $('info').textContent=dimensions(current).tray?'橫木同柱 11 mm · Bambu LED 托板':'90 mm 放唔落預設燈盤，會套用無托板款。';
+ $('info').textContent=dimensions(current).tray?'橫木同柱 11 mm · LED 下裝托板 2.4 mm':'90 mm 放唔落預設燈盤，會套用無托板款。';
  if(style==='none')$('info').textContent+=' · 布紋只供預覽，打印面平滑。';
  const code=transfer(current,style);
- $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=21&lang=yue-HK#'+code;
- $('buildNow').href='https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=yue-HK#'+code;
+ $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=22&lang=yue-HK#'+code;
+ $('buildNow').href='https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=yue-HK#'+code;
  $('grille').value=style;$('lit').setAttribute('aria-pressed',String(light));$('lit').textContent=light?'熄燈':'開燈';
  update()
 }

@@ -37,7 +37,7 @@ for(const [n,p] of Object.entries({example,tall,edited,
   assert.equal(parts.filter(a=>a.jointPart).length,p.reach?40+12*(count-1):0);
   for(const a of parts){
     const box=bounds(mesh(a,true));
-    const row=rows.find(r=>a.rects?r.a.rects&&r.a.axis===a.axis:r.a.name===a.name);
+    const row=rows.find(r=>a.rects?r.a.rects&&r.a.axis===a.axis:r.a.name===a.name&&r.a.middle60===a.middle60);
     for(let i=0;i<3;i++){
       assert.ok(Math.abs(box[i])<.0001,a.name+' offset '+box);
       assert.ok(Math.abs(box[i+3]-row.sizes[i])<.0001,a.name+' size '+box+' vs '+row.sizes);

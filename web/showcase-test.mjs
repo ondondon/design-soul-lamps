@@ -31,7 +31,7 @@ const fixed=source.replace(/\/\/ BEGIN GRAIN[\s\S]*?\/\/ END GRAIN/,'// BEGIN GR
  .replace(/atob\('[A-Za-z0-9+/=]{100000,}'\)/,"atob('"+audio.toString('base64')+"')");
 if(process.argv.includes('--refresh'))writeFileSync(page,fixed);
 else assert.ok(source===fixed,'Run node web/showcase-test.mjs --refresh');
-assert.ok(main.includes('href="./showcase/?v=21"'));
+assert.ok(main.includes('href="./showcase/?v=22"'));
 const js=fixed.split('<script>')[1].split('</script>')[0];
 Function(js);
 assert.ok(js.includes(grain));

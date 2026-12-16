@@ -16,7 +16,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='21';
+const linkVersion='22';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function assemblyURL(p,seat=false){
   return designerBase+'assembly/?v='+linkVersion+'&lang='+LANGS[LANG]+(seat?'&step=seat':'')+'#'+designCode(p);
@@ -57,7 +57,9 @@ function fit(p){return p.fit??joint.slack}
 function trayMargin(p){return joint.setback+p.s+joint.extension+fit(p)}
 function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
 function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
-function sourceTop(p){return raised(p)?(a60(p)?78.25-p.s:58.45)+bulbHeight(p):p.mount==='bambu'?joint.plate+(p.ledH??mh001.height):0}
+function underLED(p){return p.mount==='bambu'&&p.reach>0}
+function keyedSeat(p){return a60(p)||underLED(p)}
+function sourceTop(p){return raised(p)?(a60(p)?78.25-p.s:58.45)+bulbHeight(p):p.mount==='bambu'?(underLED(p)?-joint.ledge-channels(p).width:joint.plate)+(p.ledH??mh001.height):0}
 function headroom(p){return p.h-2*p.s-p.gap-fit(p)-sourceTop(p)}
 function raised(p){return p.mount==='e27'||p.mount==='e14'}
 function validate(p){
@@ -421,17 +423,18 @@ function postMesh(a,flat){
 // LED dimensions are measured at the housing rim, from the bearing surface.
 // Polygon apothems (not vertex radii) define the gap across opposite claws.
 function clipProfile(p){
-  const height=p.ledH??mh001.height, gap=fit(p), r=p.bore/2, z=joint.plate+height+gap;
+  const height=p.ledH??mh001.height, gap=fit(p), r=p.bore/2, deck=underLED(p)?2.4:joint.plate, z=deck+height+gap;
   const factor=1/Math.cos(Math.PI/128);
-  const reach=height<12?.45:.75, wall=height<12?1.2:1.6;
-  const levels=[[joint.plate,0],[z,0],[z+reach,-reach],
+  const reach=height<12?Math.max(.45,gap+.15):.75, wall=height<12?1.2:1.6;
+  const levels=[[deck,0],[z,0],[z+reach,-reach],
     [z+reach+.4,-reach],[z+2*reach+.8,.4]].map(([z,d])=>[z,(r+gap+d)*factor]);
-  return {height,diameter:p.bore,outer:(r+gap+wall)*factor,hole:p.bore-8,
+  return {height,deck,diameter:p.bore,outer:(r+gap+wall)*factor,hole:p.bore-8,
     levels,top:levels.at(-1)[0],gap,centres:[0,32,64,96]};
 }
 function clipKey(p){return 'bambu-4claw-D'+p.bore+'-H'+p.ledH+'-fit-'+fit(p)}
 function testRing(p){
   const ring=adapter(p),r=ring.clip.outer;
+  delete ring.under;
   ring.corners=[];ring.w=ring.d=2*r;
   ring.outer=ring.inner.map(v=>v.map(x=>x*2*r/ring.clip.hole));
   return ring;
@@ -445,6 +448,15 @@ function adapter(p){
   }
   if(raised(p)){a.raised=true;a.h+=30}
   if(a.raised||a.clip)spokeOutline(a);
+  if(underLED(p)){
+    const {B,z}=layout60(p);
+    a.under={B,hole:p.s-3.2+2*fit(p)};
+    a.w=p.w-2*joint.setback;a.d=p.d-2*joint.setback;
+    a.z=z-p.reach;
+    const k=Math.max(5,Math.min(27,Math.round(Math.atan2(a.d/2-B,a.w/2-B)*64/Math.PI)));
+    a.corners=[k,64-k,64+k,128-k];
+    a.outer=a.inner.map(v=>v.map(x=>x*2*a.clip.outer/a.clip.hole));
+  }
   return a;
 }
 // A round seat with four narrow arms terminating on the corner ledges.
@@ -464,11 +476,66 @@ function spokeOutline(a){
 }
 // Each arm shares a short chord of the centre ring. Split the chord into
 // four edges matching the circular bore. This also works for long, narrow frames.
+// Sweep each arm from the ring chord to the inside corner of a full
+// square pad. The slot follows the post axis even on long rectangles.
+function ledArm(a,index,low,top,point,faces,quad){
+  const {B,hole}=a.under,deck=a.clip.deck;
+  const turn=a.corners.indexOf(index);
+  const [X,Y]=turn%2?[a.d/2-B,a.w/2-B]:[a.w/2-B,a.d/2-B];
+  const place=(x,y,z)=>{
+    for(let i=0;i<turn;i++)[x,y]=[-y,x];
+    return point([x,y],z);
+  };
+  const pair=(x,y)=>[place(x,y,0),place(x,y,deck)];
+  const wall=(a,b)=>quad(a[0],b[0],b[1],a[1]);
+  function tile(a,b,c,d){
+    faces.push([a[1],b[1],c[1]],[c[0],b[0],a[0]]);
+    if(d)faces.push([c[1],d[1],a[1]],[a[0],d[0],c[0]]);
+  }
+  const r=a.clip.outer,angle=(index-32*turn)*Math.PI/64;
+  const x0=r*Math.cos(angle),y0=r*Math.sin(angle);
+  const len=Math.hypot(X-x0,Y-y0),ux=(X-x0)/len,uy=(Y-y0)/len;
+  // Taper the central stiffener down before either rail. Keep its full
+  // width clear of the LED housing and the four pin holes.
+  let prev=[-2,-1,0,1,2].map(k=>[low[index+k],top[index+k]]);
+  let ridge=prev.map(v=>v[1]);
+  for(const [s,w,h] of [[1.8,4.6,0],[4,3.8,1.8],[len-8,3.8,1.8],[len-5,4.3,0]]){
+    const xy=[-w,-1.1,0,1.1,w].map(t=>[x0+s*ux-t*uy,y0+s*uy+t*ux]);
+    const row=xy.map(([x,y],j)=>[place(x,y,0),place(x,y,deck+(j===2?h:0))]);
+    const next=row.map((v,j)=>h&&(j===1||j===3)?place(...xy[j],deck+h):v[1]);
+    for(let j=0;j<4;j++){
+      if(j===1||j===2){
+        quad(ridge[j],next[j],next[j+1],ridge[j+1]);
+        quad(prev[j+1][0],row[j+1][0],row[j][0],prev[j][0]);
+      }else tile(prev[j],row[j],row[j+1],prev[j+1]);
+    }
+    for(const j of [1,3]){
+      const poly=[prev[j][1],row[j][1],next[j],ridge[j]];
+      if(j===3)poly.reverse();
+      const ids=[...new Set(poly)];
+      if(ids.length>=3)faces.push(ids.slice(0,3));
+      if(ids.length===4)faces.push([ids[2],ids[3],ids[0]]);
+    }
+    wall(prev[0],row[0]);wall(row[4],prev[4]);
+    prev=row;ridge=next;
+  }
+  const pad=[pair(X,Y),pair(X+B,Y),pair(X+B,Y+B),pair(X,Y+B)];
+  const inner=rectangle(hole,hole).map(([x,y])=>pair(X+B/2+x,Y+B/2+y));
+  for(let j=0;j<4;j++){
+    const k=(j+1)%4;
+    tile(prev[j],pad[0],prev[j+1]);
+    tile(pad[j],pad[k],inner[k],inner[j]);
+    wall(inner[k],inner[j]);
+    if(j===1||j===2)wall(pad[j],pad[k]);
+  }
+  tile(prev[0],pad[1],pad[0]);tile(prev[4],pad[0],pad[3]);
+  wall(prev[0],pad[1]);wall(pad[3],prev[4]);
+}
 function spokeMesh(a,flat){
   const vertices=[],faces=[],n=a.inner.length;
   const point=([x,y],z)=>vertices.push(flat?[x+a.w/2,a.d/2+(a.raised?-y:y),a.raised?a.h-z:z]:[x,y,z+a.z])-1;
   const quad=(i,j,k,l)=>faces.push([i,j,k],[k,l,i]);
-  const ring=a.outer.slice(),omit=new Set(),base=a.raised?30:0,deck=base+joint.plate;
+  const ring=a.outer.slice(),omit=new Set(),base=a.raised?30:0,deck=base+(a.clip?.deck??joint.plate);
   for(const i of a.corners){
     for(let k=-2;k<2;k++)omit.add(i+k);
     for(let k=1;k<4;k++)ring[i-2+k]=ring[i-2].map((x,j)=>x+(ring[i+2][j]-x)*k/4);
@@ -509,6 +576,7 @@ function spokeMesh(a,flat){
     quad(low[j],low[i],lower[i],lower[j]);
   }
   for(const i of a.corners){
+    if(a.under){ledArm(a,i,low,top,point,faces,quad);continue}
     const [A,T,B]=a.outer.slice(i-1,i+2);
     const l=point(A,base),r=point(B,base),L=point(A,deck),R=point(B,deck);
     const tip=point(T,deck),foot=point(T,0);
@@ -1603,7 +1671,7 @@ function joineryFrame(p){
   // Keep the slotted post and panel datums. Centre all joints on its body.
   const X=(w-B)/2-joint.setback,Y=(d-B)/2-joint.setback,overhang=e+joint.setback;
   const K=s-3.2,c=K/2+f;
-  const lift=a60(p)?2.4:0;
+  const lift=keyedSeat(p)?2.4:0;
   const short=mid+extra-B-lift,length=h-s-mid-B;
   const seat=p.tierSeat??Math.min(joint.seat,capHeight-1,short/2-.7),pocket=seat+.2;
   const frame=[],levels=[-extra,mid,h-s];
@@ -1663,7 +1731,7 @@ function levelsFor(p){
 function stackedParts(p,plan){
   const {count,stride,unit}=plan,parts=[];
   for(let i=0;i<count;i++){
-    const tier=assembly({...unit,tierSeat:a60(unit)?layout60(unit).seat:undefined,mount:i?'none':unit.mount,lid:i===count-1&&p.lid});
+    const tier=assembly({...unit,tierSeat:keyedSeat(unit)?layout60(unit).seat:undefined,mount:i?'none':unit.mount,lid:i===count-1&&p.lid});
     for(const a of tier){
       if(a.jointPart){
         if(i&&a.level===0||i<count-1&&a.level===2)continue;
@@ -1701,6 +1769,21 @@ function layout60(p){
 function note60(p){
   const n=layout60(p).pin;
   return a60Note.replace(/21[.,]4/,v=>String(n).replace('.',v[2]));
+}
+const lowLabel=L('Under-rail tray','橫木下托板','横木下托板','横木下の受け板','가로대 아래 받침판','橫木下裝托板','Bandeja bajo travesaños','Plateau sous traverses','Träger unter den Leisten');
+const lowNote=L(
+ 'Clips up. Fit the four square holes over the middle pins before the four rails. Test the LED unpowered.',
+ '卡爪朝上，四角方孔套在中層方榫上，再裝四支橫木。LED 只供斷電試拼。',
+ '卡爪朝上，四角方孔套在中层方榫上，再装四根横木。LED 仅供断电试装。',
+ '爪を上にして四隅の角穴を中段のピンに通し、横木4本を取り付けます。LEDは通電せずに試してください。',
+ '클립을 위로 향하게 하고 네 모서리 구멍을 중간 핀에 끼운 뒤 가로대 4개를 설치하세요. LED는 전원을 끄고 시험하세요.',
+ '卡爪向上，四角方孔套落中層方榫，先至裝四支橫木。LED 只供斷電試拼。',
+ 'Con las pinzas hacia arriba, encaja los cuatro orificios en los pasadores centrales antes de montar los cuatro travesaños. Prueba el LED sin corriente.',
+ 'Griffes vers le haut, enfiler les quatre trous carrés sur les chevilles du milieu avant les quatre traverses. Essayer la LED hors tension.',
+ 'Die vier Vierkantlöcher mit den Krallen nach oben auf die mittleren Stifte stecken. Danach vier Leisten aufsetzen. LED stromlos testen.');
+function lowGuide(p){
+  const {short,pin}=layout60(p);
+  return timberText['short-post']+' '+short+' mm × 4 → '+timberText['square-key']+' '+pin+' mm × 4 → '+lowLabel+' 2.4 mm · '+lowNote;
 }
 const a60Note=L(
  'A +60 mm · Print the ring and four arms as one, face down. Fit four shoes to the 21.4 mm middle pins below the rails, sockets inward. Seat all four arms. No lift lock. Unpowered tests only.',
@@ -2101,7 +2184,7 @@ function printList(model){
       list.push({a,id,label:timberText[a.middle60?"square-key":id],count,sizes:a.sizes,dims:a.sizes.join(' × '),filename:id+'-print-'+count+'.stl'});
       continue;
     }
-    const label=a.name==='a60-shoe'?a60Shoe:a.individual!=null?faceNames[a.individual]+' · '+a.name:a.clip?clipName:a.lid?L('Top diffuser',"透光頂片",'透光顶片','天板','윗덮개',
+    const label=a.name==='a60-shoe'?a60Shoe:a.individual!=null?faceNames[a.individual]+' · '+a.name:a.under?lowLabel:a.clip?clipName:a.lid?L('Top diffuser',"透光頂片",'透光顶片','天板','윗덮개',
     "透光頂片",
     "Difusor superior",
     "Diffuseur supérieur",
@@ -2199,7 +2282,7 @@ function assemblySteps(p){
     "Glissez les quatre panneaux dans les rainures intérieures, relief vers l’extérieur. Gardez les autres pour les grilles.",
     "Alle vier Platten mit dem Muster nach außen in die inneren Nuten schieben. Die äußeren Nuten bleiben für die Gitter.")];
   if(isVase(p))list[2]=vaseStep;
-  if(p.mount!=='none'&&!a60(p))list.push(L('Place the tray inside the shade so it rests on the four corner ledges. ',"從燈罩內部放入托板，置於四角承托位上。",'由罩内放入托板，坐在罩底四个托角上。','シェードの内側からトレイを入れ、底の四隅の受けに載せます。','갓 안쪽으로 트레이를 넣어 네 모서리 받침턱에 올립니다. ',
+  if(p.mount!=='none'&&!keyedSeat(p))list.push(L('Place the tray inside the shade so it rests on the four corner ledges. ',"從燈罩內部放入托板，置於四角承托位上。",'由罩内放入托板，坐在罩底四个托角上。','シェードの内側からトレイを入れ、底の四隅の受けに載せます。','갓 안쪽으로 트레이를 넣어 네 모서리 받침턱에 올립니다. ',
     "由罩內放入托板，坐喺罩底四個托角上。",
     "Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas. ",
     "Posez le support à l’intérieur de l’abat-jour sur les quatre appuis d’angle. ",
@@ -2222,6 +2305,12 @@ function assemblySteps(p){
     const {count}=levelsFor(p);
     if(count>1)list.splice(-1,0,count+' '+timberText.stack);
     list[0]=timberText.start;list[1]=timberText.middle;list[list.length-1]=timberText.end;
+  }
+  if(underLED(p)){
+    list.splice(1,1,
+      lowGuide(p),
+      'X × 2 ↑ → Y × 2 ↓ → '+clipDims(p)+' · '+clipNote,
+      timberText['guide-post']+' × 4');
   }
   if(a60(p)){
     const pin=layout60(p).pin;
@@ -2252,8 +2341,8 @@ function guideZip(files){
 }
 // Produce the actual retrofit parts, including pins shortened for low gaps.
 function liftKit60(p){
-  if(!a60(p)||validate(p))throw Error('A60 dimensions');
-  const files={},guide=[credit,note60(p),fit(p)+' mm · '+fitWarning];
+  if(!keyedSeat(p)||validate(p))throw Error('Keyed seat dimensions');
+  const files={},guide=[credit,...(underLED(p)?[lowGuide(p),'X × 2 ↑ → Y × 2 ↓ → '+clipDims(p),clipNote]:[note60(p)]),fit(p)+' mm · '+fitWarning];
   for(const row of printList(assembly(p))){
     const a=row.a;
     if(!a.bore&&a.asset60!=='shoe'&&!['short-post','square-key'].includes(a.name))continue;
@@ -2287,6 +2376,12 @@ function sampleZip(p,files){
     samples['bambu-4claw-test-only.stl']=stl(testRing(p));
     samples['bambu-4claw.txt']=clipDims(p)+'\n'+clipNote;
   }
+  if(underLED(p)&&!validate(p)){
+    const parts=assembly(p);
+    samples['middle-pin.stl']=stl(parts.find(a=>a.middle60));
+    samples['lower-post.stl']=stl(parts.find(a=>a.name==='short-post'));
+    samples['LED-under.txt']=lowGuide(p);
+  }
   if(a60(p)&&!validate(p)){
     const parts=assembly(p);
     samples['a60-shoe.stl']=stl(parts.find(a=>a.asset60==='shoe'));
@@ -2319,7 +2414,7 @@ function exportParts(p,writePart=stl){
   const parts=assembly(p);
   const screens={},guide=[surfaceNote(p),isVase(p)?vaseNote(p):wallNote,...assemblySteps(p)];
   if(fit(p)!==.1)guide.push(fit(p)+' mm · '+fitWarning);
-  if(parts.some(a=>a.corners))guide.push(seatNote);
+  if(parts.some(a=>a.corners&&!a.under))guide.push(seatNote);
   if(p.reach){
     guide.unshift(timberText.print);
     const {stride,count}=levelsFor(p);
@@ -2560,5 +2655,5 @@ function readDesign(code,nested=false){
   return design;
 }
 
-return {assembly,mesh,defaults,a60,designCode,readDesign,validate,overallHeight,woods,levelsFor,channels,joint,LANGS,LANG,L,designURL,printGuideURL};
+return {assembly,mesh,defaults,a60,designCode,readDesign,validate,overallHeight,woods,levelsFor,channels,joint,LANGS,LANG,L,lowLabel,designURL,printGuideURL};
 })();

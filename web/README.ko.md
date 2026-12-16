@@ -2,11 +2,13 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[디자이너 열기](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#JcJVRUsKUeAhaM1lA) · [조립](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#build) · [README](../README.ko.md) · [▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=ko)
+[디자이너 열기](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#JcJVRUsKUeAhaM1lA) · [조립](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#build) · [README](../README.ko.md) · [▶ 3D 조립 · 기본 모델](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=ko)
 
-[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=ko#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=ko#JcLFf6fgP60Xp7m3l5a)
+[▶ LED · 120 × 120 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=ko&step=seat#JcJVRUsKUeAhaM1lA) · [▶ LED · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=ko&step=seat#JcJFfaNkI2uhaM1Ct) · [LED 120 · STL](../docs/samples/andon-led-under-120.zip)
 
-[♫ 음악과 함께 보는 격자 · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=21&lang=ko) · [프레임 시험편 · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip?lang=ko) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=ko)
+[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=ko#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=ko#JcLFf6fgP60Xp7m3l5a)
+
+[♫ 음악과 함께 보는 격자 · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=22&lang=ko) · [프레임 시험편 · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip?lang=ko) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=ko)
 
 **V17 · 11 × 11 mm 기둥과 발, 기둥 머리가 정렬됩니다. V16의 가로대와 홈 기둥, 선택형 덮개를 교체하세요. 갓과 격자는 그대로 사용 가능합니다. 천 무늬는 미리보기 전용입니다.**
 
@@ -17,7 +19,7 @@
 
 기본 설정에서는 STL과 3MF의 프레임에 최대 0.4 mm 깊이의 나뭇결 홈이 생깁니다. 프레임 표면에서 평면을 선택하면 홈이 사라집니다. STEP은 평면이며 결합부 치수는 두 옵션이 같습니다. 나뭇결은 가로대와 기둥 각각의 길이 방향을 따릅니다. 가로대 윗면은 길이 방향 나뭇결이고 기둥 마개에는 나이테가 있습니다. 파일 방향대로 X 홈은 위로, 나뭇결이 있는 Y 홈은 아래로 인쇄하세요. 아래쪽 홈에 베드 지지대를 추가하고 마개와 상부 프레임 구멍의 브리지를 확인하세요.
 
-[나뭇결 홈](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#JcJVRUsKUeAhaM1lA) · [평면](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#FJcJVRUsKUeAhaM1_c)
+[나뭇결 홈](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#JcJVRUsKUeAhaM1lA) · [평면](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#FJcJVRUsKUeAhaM1_c)
 
 **프레임 시험편 · ↑** 프레임 전용입니다. 위쪽 한 면에만 무늬가 있습니다. 그대로 출력하고 홈이 있는 기둥 아래에 베드에서 시작하는 서포트를 추가하세요. 장부 구멍의 브리지를 확인하고 무늬가 밖을 향하게 조립하세요.
 
@@ -62,14 +64,15 @@ V19 · `cross-rail-x.stl` × 1 · `cross-rail-y.stl` × 1 · `foot.stl` × 1 · 
 | 기둥 마개 | `top-cap-print-4.stl` | 4 |
 | 하단 기둥 | `short-post-print-4.stl` | 4 |
 | 홈 기둥 | `guide-post-print-4.stl` | 4 |
-| 사각 핀 | `square-key-print-12.stl` | 12 |
+| 사각 핀 | `square-key-print-8.stl` | 8 |
+| 사각 핀 | `middle-pin-21.4-print-4.stl` | 4 |
 | 앞면 갓 | `shade-front.stl` | 1 |
 | 오른쪽 갓 | `shade-right.stl` | 1 |
 | 뒷면 갓 | `shade-back.stl` | 1 |
 | 왼쪽 갓 | `shade-left.stl` | 1 |
 | 앞뒤 격자 | `grille-front-print-2.stl` | 2 |
 | 좌우 격자 | `grille-side-print-2.stl` | 2 |
-| 4발 고정 링 | `adapter-bambu.stl` | 1 |
+| 가로대 아래 받침판 | `adapter-bambu.stl` | 1 |
 
 가로대 윗면은 길이 방향 나뭇결이고 기둥 마개에는 나이테가 있습니다. 파일 방향대로 X 홈은 위로, 나뭇결이 있는 Y 홈은 아래로 인쇄하세요. 아래쪽 홈에 베드 지지대를 추가하고 마개와 상부 프레임 구멍의 브리지를 확인하세요.
 
@@ -83,7 +86,7 @@ V19 · `cross-rail-x.stl` × 1 · `cross-rail-y.stl` × 1 · `foot.stl` × 1 · 
 
 짧은 판으로 시험합니다. 안쪽은 평평하고 무늬 간격은 세 단계로 조절됩니다. 두께를 1 mm로 설정하면 양각 부분은 최대 1.4 mm입니다. 총 두께가 바뀌면 맞는 기둥도 다시 출력하세요.
 
-### [나선형 화병](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#vase)
+### [나선형 화병](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -93,23 +96,25 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 4 · 광원 트레이
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#e14)
 
 바닥 가운데는 열린 상태이며 트레이는 갓 아래쪽을 따라 움직입니다. 내부 보기의 점선은 갓 가장자리입니다. 시험용 링을 먼저 확인한 뒤 조립할 때는 전체 트레이를 사용하세요.
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
-갓 안쪽으로 트레이를 넣어 네 모서리 받침턱에 올립니다. 4발 고정 링 · LED Ø59.6 × 8 mm · 클립 안쪽 폭 Ø59.80 mm · 중앙 구멍 Ø51.6 mm · 클립을 위로 두고 평평하게 출력하세요. 외경과 바닥부터 테두리까지의 높이를 재세요. 전원을 분리하고 선을 클립 사이에 놓으세요. 끼우기 어렵거나 선이 끼면 중단하세요.
+**LED · 가로대 아래 받침판**　하단 기둥 9.4 mm × 4 → 사각 핀 21.4 mm × 4 → 가로대 아래 받침판 2.4 mm · 클립을 위로 향하게 하고 네 모서리 구멍을 중간 핀에 끼운 뒤 가로대 4개를 설치하세요. LED는 전원을 끄고 시험하세요. 기본 8 mm LED 상단은 가로대보다 3 mm 낮습니다. 같은 ZIP의 짧은 기둥과 핀을 사용하세요.
+
+4발 고정 링 · LED Ø59.6 × 8 mm · 클립 안쪽 폭 Ø59.80 mm · 중앙 구멍 Ø51.6 mm · 클립을 위로 두고 평평하게 출력하세요. 외경과 바닥부터 테두리까지의 높이를 재세요. 전원을 분리하고 선을 클립 사이에 놓으세요. 끼우기 어렵거나 선이 끼면 중단하세요.
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
 장부 결합 패널 프레임의 폭, 깊이, 기둥 두께와 하단 간격에 맞춰 A형 팔과 받침 위치가 바뀝니다. 구멍 지름과 60 mm 높이는 유지됩니다. 설계 화면의 A 버튼으로 맞춤 STL을 받으세요. 아래 키트는 기본 120 × 120 mm 프레임 전용입니다.
 
-**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=ko#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=ko#JcLFf6fgP60Xp7m3l5a)
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=ko#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=ko#JcLFf6fgP60Xp7m3l5a)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=ko#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=ko#JcLVRQWF_i6Xp7m3lDP)
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=ko#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=ko#JcLVRQWF_i6Xp7m3lDP)
 
 고리와 네 팔을 뒤집어 한 번에 출력하세요. 별도 출력한 받침 4개를 가로대 아래 21.4 mm 핀에 끼우고 팔을 7.6 mm 삽입하세요. 잠금장치 없음. 전원 없이 시험 조립만 하세요.
 
@@ -123,11 +128,11 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ## 5 · 나무 격자
 
-[등용문](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#P24JclBQAy-M9F1.10.10Zc)
+[등용문](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [달빛 후지산](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#P24JclBQAy-M9F1.10.10Zc)
 
 면을 눌러 개별 편집하세요. 가는 선, 좁은 틈, 분리된 부분의 표시는 추정치입니다. 위치를 눌러 테두리 2 mm가 있는 실물 크기 샘플을 저장하세요. 달빛 모드는 두께 차이 0.4 mm인 평판 4장을 사용합니다. 먼저 투광성을 시험하세요.
 
-[청해파](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#S5JclBQUsKUeAhaM16M) · [벚꽃 물결](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#SaJclBQUsKUeAhaM1Ad) · [벚꽃 가지](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#SfJclBQUsKUeAhaM1iP) · [모서리 장식](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#lattice) · [아사노하](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#K8759mz)
+[청해파](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#S5JclBQUsKUeAhaM16M) · [벚꽃 물결](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#SaJclBQUsKUeAhaM1Ad) · [벚꽃 가지](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#SfJclBQUsKUeAhaM1iP) · [모서리 장식](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#lattice) · [아사노하](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#K8759mz)
 
 [01 비단잉어](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#W9JclBQUsKUeAhaM1US) · [02 용](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WiJclBQUsKUeAhaM1Aq) · [03 호랑이](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WrJclBQUsKUeAhaM192) · [04 한냐](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WAJclBQUsKUeAhaM1Gc) · [05 봉황](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WJJclBQUsKUeAhaM1-e) · [06 백사](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#WSJclBQUsKUeAhaM1Yp) · [07 구미호](https://ondondon.github.io/design-soul-lamps/?v=9&lang=ko#W_JclBQUsKUeAhaM1uB)
 
@@ -145,17 +150,20 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 한 단의 틀에 X 가로대 2개, Y 가로대 2개와 사각 핀 4개를 씁니다. 두 단은 경계의 틀을 공유하고 격자 무늬는 반복됩니다.
 
+**LED · 120 × 120 mm**
+
 1. 발에 핀을 꽂고 X 홈은 위로, Y 홈은 아래로 끼우세요.
-2. 짧은 기둥 위에 핀과 가로대를 반복하고 받침이 아래 안쪽으로 오게 홈 기둥을 끼우세요.
-3. 갓 네 장을 무늬가 바깥쪽을 향하도록 안쪽 홈에 끼우세요. 바깥쪽 홈은 격자용입니다.
-4. 갓 안쪽으로 트레이를 넣어 네 모서리 받침턱에 올립니다.
-5. 격자를 기둥의 홈에 맞춘 뒤 위에서 끝까지 밀어 넣습니다.
-6. 위에 같은 십자 이음을 만들고 마개를 씌우세요. 위에서 분해하세요.
-7. **윗덮개 선택 시** · `shade-lid.stl` · 덮개 테두리를 아래로 놓으세요.
+2. 하단 기둥 9.4 mm × 4 → 사각 핀 21.4 mm × 4 → 가로대 아래 받침판 2.4 mm · 클립을 위로 향하게 하고 네 모서리 구멍을 중간 핀에 끼운 뒤 가로대 4개를 설치하세요. LED는 전원을 끄고 시험하세요.
+3. X × 2 ↑ → Y × 2 ↓ → 4발 고정 링 · LED Ø59.6 × 8 mm · 클립 안쪽 폭 Ø59.80 mm · 중앙 구멍 Ø51.6 mm · 클립을 위로 두고 평평하게 출력하세요. 외경과 바닥부터 테두리까지의 높이를 재세요. 전원을 분리하고 선을 클립 사이에 놓으세요. 끼우기 어렵거나 선이 끼면 중단하세요.
+4. 홈 기둥 × 4
+5. 갓 네 장을 무늬가 바깥쪽을 향하도록 안쪽 홈에 끼우세요. 바깥쪽 홈은 격자용입니다.
+6. 격자를 기둥의 홈에 맞춘 뒤 위에서 끝까지 밀어 넣습니다.
+7. 위에 같은 십자 이음을 만들고 마개를 씌우세요. 위에서 분해하세요.
+8. **윗덮개 선택 시** · `shade-lid.stl` · 덮개 테두리를 아래로 놓으세요.
 
 ### 분할 출력
 
-[예제 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#K8759mz)
+[예제 · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#K8759mz)
 
 브림과 클립 공간을 뺀 출력 가능 크기를 선택하세요. 틀 높이는 최대 960 mm이며 동일한 높이로 나뉩니다. 가로대는 분할되지 않으므로 폭과 깊이에 각 끝의 돌출부 7.8–17.8 mm를 포함하세요.
 
@@ -163,7 +171,7 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 높이 616 mm 예제의 출력 가능 크기는 250 mm입니다. 네 틀의 아랫면은 탁자에서 8, 104.8, 350.4, 596 mm 높이에 있습니다. 홈 기둥 길이는 각각 233.6 mm입니다.
 
-### [기본](https://ondondon.github.io/design-soul-lamps/?v=21&lang=ko#AA1uN)
+### [기본](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#AA1uN)
 
 1. 하부 프레임을 홈이 위로 오게 놓습니다. 가운데는 비워 두며 조명을 놓지 않습니다.
 2. 기둥 네 개의 짧은 쪽을 하부 프레임에 끼웁니다. 받침턱은 안쪽, 긴 홈은 위쪽을 향하게 합니다.

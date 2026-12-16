@@ -2,11 +2,13 @@
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
-[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=es)
+[Abrir el diseñador](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#JcJVRUsKUeAhaM1lA) · [Montaje](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#build) · [README](../README.es.md) · [▶ Montaje 3D · Diseño inicial](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=es)
 
-[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=es#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=es#JcLFf6fgP60Xp7m3l5a)
+[▶ LED · 120 × 120 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=es&step=seat#JcJVRUsKUeAhaM1lA) · [▶ LED · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=es&step=seat#JcJFfaNkI2uhaM1Ct) · [LED 120 · STL](../docs/samples/andon-led-under-120.zip)
 
-[♫ Celosías con música · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=21&lang=es) · [Muestras del marco · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip?lang=es) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=es)
+[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=es#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=es#JcLFf6fgP60Xp7m3l5a)
+
+[♫ Celosías con música · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=22&lang=es) · [Muestras del marco · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip?lang=es) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=es)
 
 **V17 · Pilares, patas y remates de 11 × 11 mm alineados. Sustituye los travesaños, los postes ranurados y la tapa opcional de V16. Los paneles y las celosías siguen encajando. El lino solo se ve en pantalla.**
 
@@ -17,7 +19,7 @@ Al restablecer el diseño aparecen cuatro paneles lisos sin tapa, celosías de e
 
 El marco incluye por defecto vetas grabadas de hasta 0,4 mm en STL y 3MF. Elige «Lisa» para omitirlas. STEP conserva las superficies lisas. Las uniones mantienen sus medidas. Las vetas siguen la longitud de cada travesaño y poste. Vetas en la cara superior y anillos en los remates. Respeta la orientación del archivo, muesca X arriba y muesca Y con vetas abajo. Apoya las muescas inferiores desde la base y comprueba los puentes de remates y marco superior.
 
-[Vetas grabadas](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#JcJVRUsKUeAhaM1lA) · [Lisa](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#FJcJVRUsKUeAhaM1_c)
+[Vetas grabadas](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#JcJVRUsKUeAhaM1lA) · [Lisa](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#FJcJVRUsKUeAhaM1_c)
 
 **Muestras del marco · ↑** Solo el marco. Únicamente la cara superior lleva vetas. Conserva la orientación. Usa soportes desde la base bajo los postes ranurados. Revisa los puentes de los encajes y monta las vetas hacia fuera.
 
@@ -62,14 +64,15 @@ La tabla indica el total por archivo para el diseño inicial. Si cambias el dise
 | Remate | `top-cap-print-4.stl` | 4 |
 | Poste corto | `short-post-print-4.stl` | 4 |
 | Poste ranurado | `guide-post-print-4.stl` | 4 |
-| Espiga cuadrada | `square-key-print-12.stl` | 12 |
+| Espiga cuadrada | `square-key-print-8.stl` | 8 |
+| Espiga cuadrada | `middle-pin-21.4-print-4.stl` | 4 |
 | Panel frontal | `shade-front.stl` | 1 |
 | Panel derecho | `shade-right.stl` | 1 |
 | Panel trasero | `shade-back.stl` | 1 |
 | Panel izquierdo | `shade-left.stl` | 1 |
 | Celosía frontal y trasera | `grille-front-print-2.stl` | 2 |
 | Celosía lateral | `grille-side-print-2.stl` | 2 |
-| Aro de 4 pinzas | `adapter-bambu.stl` | 1 |
+| Bandeja bajo travesaños | `adapter-bambu.stl` | 1 |
 
 Vetas en la cara superior y anillos en los remates. Respeta la orientación del archivo, muesca X arriba y muesca Y con vetas abajo. Apoya las muescas inferiores desde la base y comprueba los puentes de remates y marco superior.
 
@@ -83,7 +86,7 @@ Bambú · Shoji · Rombos · Estrías · Nervios · Lisa
 
 Prueba primero un panel corto. La cara interior queda lisa. Hay tres separaciones para repetir motivos enteros. Con una pared de 1 mm el relieve llega a 1,4 mm. Si cambia el grosor total, vuelve a imprimir los postes correspondientes.
 
-### [Jarrón en espiral](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#vase)
+### [Jarrón en espiral](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#vase)
 
 Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-only.stl`
 
@@ -93,23 +96,25 @@ Usa postes de una sola ranura. Baja el tubo entre los postes y reserva las ranur
 
 ## 4 · Soporte de luz
 
-[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#e14)
+[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#e14)
 
 La base queda abierta. El soporte se desplaza con el borde inferior de la pantalla, señalado con una línea discontinua en la vista interior. Prueba primero el aro suelto y sustitúyelo por el soporte completo.
 
-### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
+### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
 
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
-Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas. Aro de 4 pinzas · LED Ø59.6 × 8 mm · Luz interior Ø59.80 mm · Orificio Ø51.6 mm · Imprime en plano con las pinzas hacia arriba. Mide el diámetro exterior y la altura del borde desde la base. Prueba sin corriente con el cable entre dos pinzas. No fuerces el encaje ni aprietes el cable.
+**LED · Bandeja bajo travesaños**　Poste corto 9.4 mm × 4 → Espiga cuadrada 21.4 mm × 4 → Bandeja bajo travesaños 2.4 mm · Con las pinzas hacia arriba, encaja los cuatro orificios en los pasadores centrales antes de montar los cuatro travesaños. Prueba el LED sin corriente. El LED de 8 mm queda 3 mm por debajo del borde superior de los travesaños. Usa los postes cortos y los pasadores del mismo ZIP.
+
+Aro de 4 pinzas · LED Ø59.6 × 8 mm · Luz interior Ø59.80 mm · Orificio Ø51.6 mm · Imprime en plano con las pinzas hacia arriba. Mide el diámetro exterior y la altura del borde desde la base. Prueba sin corriente con el cable entre dos pinzas. No fuerces el encaje ni aprietes el cable.
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
 En marcos de paneles con espigas, los brazos y apoyos A se ajustan al ancho, fondo, grosor de poste y hueco inferior. El diámetro y la elevación de 60 mm se mantienen. Descarga los STL a medida con el botón A. Los kits siguientes son para el marco estándar de 120 × 120 mm.
 
-**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=es#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=es#JcLFf6fgP60Xp7m3l5a)
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=es#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=es#JcLFf6fgP60Xp7m3l5a)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=es#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=21&view=fixture&lang=es#JcLVRQWF_i6Xp7m3lDP)
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=es#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=22&view=fixture&lang=es#JcLVRQWF_i6Xp7m3lDP)
 
 Imprime el aro y los cuatro brazos juntos boca abajo. Coloca las cuatro bases bajo los travesaños en los pasadores de 21,4 mm. Inserta los brazos 7,6 mm. Sin bloqueo. Prueba sin corriente.
 
@@ -123,11 +128,11 @@ Imprime los soportes elevados de cuatro brazos boca abajo. La placa de 3 mm tien
 
 ## 5 · Celosías
 
-[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#P24JclBQAy-M9F1.10.10Zc)
+[Puerta del dragón](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji bajo la luna](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#P24JclBQAy-M9F1.10.10Zc)
 
 Elige cada cara por separado. El mapa estima líneas finas, huecos y piezas sueltas. Toca para obtener una muestra a escala real con marco de 2 mm. El modo lunar usa cuatro paneles planos y 0,4 mm de relieve. Comprueba la transmisión de luz.
 
-[Olas](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#S5JclBQUsKUeAhaM16M) · [Flor y ola](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#SaJclBQUsKUeAhaM1Ad) · [Cerezos](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#SfJclBQUsKUeAhaM1iP) · [Esquinas](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#K8759mz)
+[Olas](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#S5JclBQUsKUeAhaM16M) · [Flor y ola](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#SaJclBQUsKUeAhaM1Ad) · [Cerezos](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#SfJclBQUsKUeAhaM1iP) · [Esquinas](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#lattice) · [Asanoha](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#K8759mz)
 
 [01 Koi](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#W9JclBQUsKUeAhaM1US) · [02 Dragón](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WiJclBQUsKUeAhaM1Aq) · [03 Tigre](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WrJclBQUsKUeAhaM192) · [04 Hannya](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WAJclBQUsKUeAhaM1Gc) · [05 Fénix](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WJJclBQUsKUeAhaM1-e) · [06 Serpiente blanca](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#WSJclBQUsKUeAhaM1Yp) · [07 Zorro de nueve colas](https://ondondon.github.io/design-soul-lamps/?v=9&lang=es#W_JclBQUsKUeAhaM1uB)
 
@@ -145,17 +150,20 @@ Amplía las uniones de pétalos, ramas y olas en el laminador. El trazo mínimo 
 
 Cada marco lleva dos travesaños X, dos Y y cuatro espigas. Dos niveles contiguos comparten un marco. Se repite la misma celosía.
 
+**LED · 120 × 120 mm**
+
 1. Inserta las espigas en los pies. Encaja X con muescas arriba y luego Y con muescas abajo.
-2. Monta los postes cortos. Repite las espigas y listones. Coloca los postes ranurados con los apoyos abajo y hacia dentro.
-3. Desliza los cuatro paneles por las guías interiores, con el relieve hacia fuera. Reserva las exteriores para las celosías.
-4. Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas.
-5. Alinea cada celosía con las guías y deslízala hasta el fondo.
-6. Repite arriba y coloca los cuatro remates. Desmonta desde arriba.
-7. **Tapa opcional** · `shade-lid.stl` · Coloca la tapa con el borde hacia abajo.
+2. Poste corto 9.4 mm × 4 → Espiga cuadrada 21.4 mm × 4 → Bandeja bajo travesaños 2.4 mm · Con las pinzas hacia arriba, encaja los cuatro orificios en los pasadores centrales antes de montar los cuatro travesaños. Prueba el LED sin corriente.
+3. X × 2 ↑ → Y × 2 ↓ → Aro de 4 pinzas · LED Ø59.6 × 8 mm · Luz interior Ø59.80 mm · Orificio Ø51.6 mm · Imprime en plano con las pinzas hacia arriba. Mide el diámetro exterior y la altura del borde desde la base. Prueba sin corriente con el cable entre dos pinzas. No fuerces el encaje ni aprietes el cable.
+4. Poste ranurado × 4
+5. Desliza los cuatro paneles por las guías interiores, con el relieve hacia fuera. Reserva las exteriores para las celosías.
+6. Alinea cada celosía con las guías y deslízala hasta el fondo.
+7. Repite arriba y coloca los cuatro remates. Desmonta desde arriba.
+8. **Tapa opcional** · `shade-lid.stl` · Coloca la tapa con el borde hacia abajo.
 
 ### Por tramos
 
-[Ejemplos · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#K8759mz)
+[Ejemplos · 201 × 201 × 616 mm](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#M37VK87nTVvHoBK2tU) · [136 × 136 × 256 mm](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#K8759mz)
 
 Descuenta el borde de adherencia y las pinzas. La altura del marco, hasta 960 mm, se divide en tramos iguales. Los travesaños se imprimen enteros y deben caber en ambos ejes incluidos los salientes de 7.8–17.8 mm por extremo.
 
@@ -163,7 +171,7 @@ niveles · Repite listones, espigas, postes y paneles desde abajo. Soporte solo 
 
 El ejemplo de 616 mm usa 250 mm de espacio útil. Los cuatro marcos empiezan a 8, 104,8, 350,4 y 596 mm sobre la mesa. Cada poste ranurado mide 233,6 mm.
 
-### [Liso](https://ondondon.github.io/design-soul-lamps/?v=21&lang=es#AA1uN)
+### [Liso](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#AA1uN)
 
 1. Coloca la base con los alojamientos hacia arriba. El centro queda libre, sin luz.
 2. Encaja el extremo corto de cada poste en la base, con los apoyos hacia dentro y las ranuras largas hacia arriba.

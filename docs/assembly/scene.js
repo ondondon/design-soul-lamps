@@ -20,7 +20,7 @@ function hardware(p,seat){
   if(seat.clip){
     const r=p.bore/2,h=p.ledH;
     return [turned('led',[[r-.5,0],[r,.5],[r,h-.6],[r-.6,h-.1],[r-2,h-.1],[r-2.4,h-.4],
-      [r-2.8,h-.4],[r-3.2,h]],seat.z+Andon.joint.plate)];
+      [r-2.8,h-.4],[r-3.2,h]],seat.z+seat.clip.deck)];
   }
   if(!seat.raised)return [];
   const small=p.mount==='e14',r=small?14:20,R=small?22:28,plate=seat.asset60?2.4:3;
