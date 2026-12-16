@@ -55,8 +55,12 @@ for(const p of [defaults(),{...defaults(),reach:0},{...defaults(),h:612,bed:250}
       continue;
     }
     if(a.jointPart){
-      const up=a.axes[2];
-      for(const [long] of jointGrain(a))assert.equal(long,Math.abs(up)-1);
+      const worldAxis=a.name==='beam-x'?1:a.name==='beam-y'?2:3;
+      for(const faceUp of [false,true]){
+        const patches=jointGrain({...a,faceUp});
+        assert.ok(patches.length);
+        for(const [long] of patches)assert.equal(Math.abs(a.axes[worldAxis-1]),long+1,a.name);
+      }
     }
     const oriented=faceUpMesh(a),{bounds,vol}=measure(oriented);
     const height=bounds[5];
@@ -83,7 +87,7 @@ assert.ok(export3mf(defaults()).size>export3mf(smooth).size);
 console.log('Timber surface profiles, share links, closed meshes, unchanged bounds and printable exports passed');
 const kit=await faceUpZip(defaults()).text();
 assert.ok(kit.includes(upNote)&&kit.includes('guide-post-print-4.stl')&&!kit.includes('shade-front.stl'));
-console.log('Vertical knot profiles and face-up frame STL passed');
+console.log('Lengthwise knot profiles and face-up frame STL passed');
 
 // Rail, cap and short-post stock follow the slotted body (not its tray shelf).
 for(const opts of [{},{s:16,reach:6,gap:30},{s:9,h:612,bed:250,lid:true},
@@ -138,3 +142,23 @@ for(const opts of [{},{s:16,reach:6,gap:30},{s:9,h:612,bed:250,lid:true},
   if(p.lid)near(by('shade-lid')[0].z+1.6,top.origin[2]+width);
 }
 console.log('Matched timber, shared tiers, cap seating, pin centres and lid datums passed');
+
+// Read the slopes on all four sides of the flush rings. A longitudinal
+// groove changes depth faster across the strip than along its length.
+for(const a of assembly({...defaults(),reach:0,w:150,d:110}).slice(0,2)){
+  const {vertices,faces}=mesh(a);
+  for(const axis of [0,1])for(const sign of [-1,1]){
+    const plane=sign*(axis?a.d:a.w)/2;
+    let across=0,along=0;
+    for(const f of faces){
+      const [v,b,c]=f.map(i=>vertices[i]);
+      if([v,b,c].some(q=>Math.abs(q[axis]-plane)>.40001))continue;
+      const d=b.map((x,i)=>x-v[i]),e=c.map((x,i)=>x-v[i]);
+      const n=d.map((_,i)=>d[(i+1)%3]*e[(i+2)%3]-d[(i+2)%3]*e[(i+1)%3]);
+      if(Math.abs(n[axis])<1e-9)continue;
+      across+=Math.abs(n[2]);along+=Math.abs(n[1-axis]);
+    }
+    assert.ok(across>3*along,a.name+' axis '+axis+' sign '+sign);
+  }
+}
+console.log('Lengthwise grooves on all four sides of both flush rings passed');

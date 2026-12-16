@@ -22,13 +22,19 @@ const data=all.map((style,i)=>{
 const page=file('showcase/index.html'),source=readFileSync(page,'utf8');
 const audio=readFileSync(file('showcase/woodlight.mp3'));
 assert.ok(audio.length>400000);
-const fixed=source.replace(/^const patterns=.*;$/m,'const patterns='+JSON.stringify(data)+';')
+// Keep the standalone film's millimetre profile and stroke rendering in sync.
+const profile=geo.slice(geo.indexOf('function grainProfile('),geo.indexOf('// Replace a rectangular group'));
+const brush=main.slice(main.indexOf('  function drawGrooves('),main.indexOf('  function paintPart('));
+assert.ok(profile.length>1000&&brush.length>300);
+const grain=geo.match(/const grainDepth=.*;/)[0]+'\n'+profile+brush.replace('drawGrooves(length','drawGrooves(ctx,length');
+const fixed=source.replace(/\/\/ BEGIN GRAIN[\s\S]*?\/\/ END GRAIN/,'// BEGIN GRAIN\n'+grain+'// END GRAIN').replace(/^const patterns=.*;$/m,'const patterns='+JSON.stringify(data)+';')
  .replace(/atob\('[A-Za-z0-9+/=]{100000,}'\)/,"atob('"+audio.toString('base64')+"')");
 if(process.argv.includes('--refresh'))writeFileSync(page,fixed);
 else assert.ok(source===fixed,'Run node web/showcase-test.mjs --refresh');
-assert.ok(main.includes('href="./showcase/?v=17"'));
+assert.ok(main.includes('href="./showcase/?v=18"'));
 const js=fixed.split('<script>')[1].split('</script>')[0];
 Function(js);
+assert.ok(js.includes(grain));
 const {timeline,story,num,stops}=Function(js.slice(js.indexOf('const timeline='),js.indexOf('function type('))+';return {timeline,story,num,stops}')();
 assert.deepEqual(timeline,[0,8,11.5,22,28,31.5,36,40]);
 assert.deepEqual(story.map(i=>all[i]),m.chapters);

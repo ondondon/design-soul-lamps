@@ -316,7 +316,7 @@ header{position:relative;z-index:4}
 <p id="fitNote"></p>
 </div>
 <div id="latticePage" hidden>
-<a id="showcase" href="./showcase/?v=17" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
+<a id="showcase" href="./showcase/?v=18" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
 <div class="row"><h2>Wood lattice</h2><button class="plain" id="example">Corner sample</button></div>
 <div class="row" style="margin-top:12px"><span>Apply to</span>
 <div class="segment" id="target" role="group" aria-label="Apply to"><button data-target="both">All</button><button data-target="front">Front/back</button><button data-target="side">Sides</button></div></div>
@@ -531,15 +531,15 @@ function boxesMesh(boxes,transform){
 // preview and both printable formats. The original solid is kept for STEP.
 const grainDepth=.4;
 const surfaceText=L(
-  ['Frame surface','Wood grooves','Smooth',"Vertical grain with small knots, up to 0.4 mm deep. Standard STL and 3MF have grain on multiple faces. STEP stays smooth."],
-  ['木框表面','木坑紋','平面',"直向木坑紋帶小樹眼，最深 0.4 mm。一般 STL 和 3MF 有多面木紋。STEP 保留平面。"],
-  ['木框表面','木纹凹槽','平面',"竖向木纹带小树节，最深 0.4 mm。常规 STL 和 3MF 有多面木纹。STEP 保留平面。"],
-  ['枠の表面','木目の溝','平滑',"小さな節のある縦の木目。深さ最大 0.4 mm。通常の STL と 3MF は複数面に木目が入り、STEP は平滑です。"],
-  ['프레임 표면','나뭇결 홈','평면',"작은 옹이가 있는 세로 나뭇결로 최대 깊이는 0.4 mm입니다. 기본 STL과 3MF에는 여러 면에 무늬가 있고 STEP은 평면입니다."],
-  ['木框表面','木坑紋','平面',"直向木坑紋加細樹眼，最深 0.4 mm。一般 STL 同 3MF 有多面木紋。STEP 保留平面。"],
-  ['Superficie del marco','Vetas grabadas','Lisa',"Vetas verticales con nudos pequeños de hasta 0,4 mm de profundidad en varias caras del STL normal y del 3MF. STEP liso."],
-  ['Surface du cadre','Veines gravées','Lisse',"Veines verticales et petits nœuds de 0,4 mm maximum sur plusieurs faces en STL standard et 3MF. STEP lisse."],
-  ['Rahmenfläche','Holzrillen','Glatt',"Senkrechte Maserung mit kleinen Astaugen, bis 0,4 mm tief. Standard-STL und 3MF mit mehreren gemaserten Flächen. STEP bleibt glatt."]);
+  ['Frame surface','Wood grooves','Smooth',"Grain runs along each rail and post, with small knots, up to 0.4 mm deep. Standard STL and 3MF have grain on multiple faces. STEP stays smooth."],
+  ['木框表面','木坑紋','平面',"木坑紋沿每條木料的長度延伸，帶小樹眼，最深 0.4 mm。一般 STL 和 3MF 有多面木紋。STEP 保留平面。"],
+  ['木框表面','木纹凹槽','平面',"木纹沿各根木条的长度延伸，带小树节，最深 0.4 mm。常规 STL 和 3MF 有多面木纹。STEP 保留平面。"],
+  ['枠の表面','木目の溝','平滑',"横桟と柱の長手方向に沿った、小さな節のある木目。深さ最大 0.4 mm。通常の STL と 3MF は複数面に木目が入り、STEP は平滑です。"],
+  ['프레임 표면','나뭇결 홈','평면',"가로대와 기둥의 길이 방향을 따르는 작은 옹이가 있는 나뭇결로 최대 깊이는 0.4 mm입니다. 기본 STL과 3MF에는 여러 면에 무늬가 있고 STEP은 평면입니다."],
+  ['木框表面','木坑紋','平面',"木坑紋順住每條木嘅長度走，橫木橫紋、直柱直紋，帶細樹眼，最深 0.4 mm。一般 STL 同 3MF 有多面木紋。STEP 保留平面。"],
+  ['Superficie del marco','Vetas grabadas','Lisa',"Vetas a lo largo de cada travesaño y poste con nudos pequeños de hasta 0,4 mm de profundidad en varias caras del STL normal y del 3MF. STEP liso."],
+  ['Surface du cadre','Veines gravées','Lisse',"Veines dans le sens de chaque traverse et montant et petits nœuds de 0,4 mm maximum sur plusieurs faces en STL standard et 3MF. STEP lisse."],
+  ['Rahmenfläche','Holzrillen','Glatt',"Maserung längs der Leisten und Pfosten mit kleinen Astaugen, bis 0,4 mm tief. Standard-STL und 3MF mit mehreren gemaserten Flächen. STEP bleibt glatt."]);
 const upLabel=L(
   "Frame STL · grain face up",
   "木框 STL · 紋面朝上",
@@ -687,14 +687,14 @@ function jointGrain(a){
   const patches=[];
   if(!a.grain||a.name==='square-key')return patches;
   const [stock,second]=a.boxes,[,,,x,y,z]=stock;
-  // In the assembled lamp the long direction of every groove is world Z.
+  // Local X follows the rail or laid-down post. Caps stand on local Z.
   // For face-up printing use only one show face on each member.
   const sides=a.faceUp?[-1]:[-1,1];
   if(a.name.startsWith('beam')){
     const spans=[[0,second[0]],[second[3],a.boxes[3]?.[0]??x]];
     if(a.boxes[3])spans.push([a.boxes[3][3],x]);
     for(const [lo,hi] of spans)for(const sign of sides)
-      patches.push([2,0,sign,sign<0?0:y,0,z,lo,hi]);
+      patches.push([0,2,sign,sign<0?0:y,lo,hi,0,z]);
   }else if(a.name==='guide-post'){
     const [lo,,,hi,b,c]=second;
     patches.push([0,2,-1,0,lo,hi,0,c]);
@@ -736,7 +736,7 @@ function frameMesh(a,flat){
     if(a.faceUp){
       const x=sign<0?-X:X-hole,y=sign<0?-Y:Y-hole;
       patches.push([0,1,1,s,-X+hole,X-hole,y,y+hole],[1,0,1,s,-Y+hole,Y-hole,x,x+hole]);
-    }else patches.push([2,0,sign,sign*Y,0,s,-X,X],[2,1,sign,sign*X,0,s,-Y,Y]);
+    }else patches.push([0,2,sign,sign*Y,-X,X,0,s],[1,2,sign,sign*X,-Y,Y,0,s]);
   }
   return timberSolid(boxes,(x,y,z)=>flat?[x+X,y+Y,z]:crown?[x,-y,a.z+s-z]:[x,y,z],patches);
 }
@@ -3168,9 +3168,22 @@ function render(){
         if(p.grain&&!inside&&!a.bore&&!a.raised&&!a.noGrain&&a.name!=='ledge'&&
           (a.beamAxis==null||a.beamAxis===i%2)){
           ctx.save();
-          ctx.translate(i>=2?length:0,a.h);
-          ctx.transform(0,-1,i>=2?-1:1,0,0,0);
-          drawGrooves(a.h,length,(i%2?0:1)+(i===1||i===2?.4:-.4));ctx.restore();
+          const rail=a.beamAxis!=null||a.name==='base'||a.name==='crown';
+          const side=i===1||i===2?1:-1;
+          if(rail){
+            // Recover local millimetres on the two visible faces. Y rails
+            // and the flush crown are turned over during assembly.
+            const flip=a.beamAxis===1||a.name==='crown';
+            ctx.translate(i>=2?length:0,flip?0:a.h);
+            ctx.scale(i>=2?-1:1,flip?1:-1);
+            const axis=a.beamAxis!=null?1:1-i%2;
+            drawGrooves(length,a.h,axis+side*(a.name==='crown'&&axis===1?-.4:.4));
+          }else{
+            ctx.translate(i>=2?length:0,a.h);
+            ctx.transform(0,-1,i>=2?-1:1,0,0,0);
+            drawGrooves(a.h,length,(i%2?0:1)+side*.4);
+          }
+          ctx.restore();
         }else if(a.bore&&!a.raised&&!inside){
           ctx.save();ctx.translate(0,a.h);ctx.rotate(-Math.PI/2);
           ctx.drawImage(tex.wood,0,0,Math.min(a.h*7,512),512,0,0,a.h,length);ctx.restore();

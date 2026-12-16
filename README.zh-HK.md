@@ -6,27 +6,27 @@
 
 在瀏覽器設計日式行燈，再下載分件模型做 3D 打印。
 
-[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA)
+[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 [▶ 3D 組裝示範 · 預設款](https://ondondon.github.io/design-soul-lamps/assembly/?lang=zh-HK) · [試印及組裝指南](web/README.zh-HK.md) · [發展路線](docs/roadmap.md) · [參與貢獻](CONTRIBUTING.md)
 
-[♫ 木格柵配樂動畫 · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=17&lang=zh-HK) · [木框試片 · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v17.zip?lang=zh-HK) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=zh-HK)
+[♫ 木格柵配樂動畫 · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=18&lang=zh-HK) · [木框試片 · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v18.zip?lang=zh-HK) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=zh-HK)
 
 **第 17 版 · 11 × 11 mm 側柱、腳柱及柱頭對齊。請更換第 16 版的橫木、滑槽柱及選配頂蓋。罩片和格柵可沿用。布紋僅供預覽。**
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="墨黑・回角 · 144 × 144 × 280 mm" width="32%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="淺楓木・麻之葉 · 136 × 136 × 256 mm" width="32%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="櫻桃木・雙層燈 · 201 × 201 × 616 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="墨黑・回角 · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="淺楓木・麻之葉 · 136 × 136 × 256 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="櫻桃木・雙層燈 · 201 × 201 × 616 mm" width="32%"></a>
 
-**[墨黑・回角](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[淺楓木・麻之葉](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#K8759mz)** &nbsp; · &nbsp; **[櫻桃木・雙層燈](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#M37VK87nTVvHoBK2tU)**
+**[墨黑・回角](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[淺楓木・麻之葉](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#K8759mz)** &nbsp; · &nbsp; **[櫻桃木・雙層燈](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#M37VK87nTVvHoBK2tU)**
 
 *設計器 3D 預覽・點選圖片開啟對應設計*
 
 </div>
 
-[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#P24JclBQAy-M9F1.10.10Zc)
+[錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [月夜富士](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#P24JclBQAy-M9F1.10.10Zc)
 
 ## 床頭還剩多少空間？
 
@@ -44,7 +44,7 @@
 
 短柱插入角槽時是否順暢，效果圖無法告訴我們。歡迎試印一個角，分享線材、配合鬆緊和無電試拼照片，幫助我們改良下一版的接合細節。
 
-**[試用回角款](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#lattice)** · **[探索花瓶罩](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK&mode=vase&lid=1)** · **[分享試印結果](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+**[試用回角款](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#lattice)** · **[探索花瓶罩](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK&mode=vase&lid=1)** · **[分享試印結果](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
 
 > [!WARNING]
 > **原型階段，未經實物試印。** 模型已通過自動幾何檢查，但未做過實物打印、負重、耐熱或電氣測試，亦未有走線槽與電氣固定件。檔案只供無電試拼。
@@ -57,23 +57,23 @@
 
 留意燈罩中央的橫線。淺楓木的線條幾乎融入燈光，墨黑則勾勒出回角的輪廓。下方五張圖片均為同一款 **144 × 144 × 280 mm** 行燈，點選即可試色。
 
-| [淺楓木](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JctZRUsKUeAhaM1vX) | [白橡木](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcRTRUsKUeAhaM1Fd) | [櫻桃木](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcBXRUsKUeAhaM1fX) | [胡桃木](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcZRRUsKUeAhaM1Wm) | [墨黑](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA) |
+| [淺楓木](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JctZRUsKUeAhaM1vX) | [白橡木](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcRTRUsKUeAhaM1Fd) | [櫻桃木](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcBXRUsKUeAhaM1fX) | [胡桃木](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcZRRUsKUeAhaM1Wm) | [墨黑](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA) |
 | :---: | :---: | :---: | :---: | :---: |
-| [![淺楓木](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JctZRUsKUeAhaM1vX) | [![白橡木](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcRTRUsKUeAhaM1Fd) | [![櫻桃木](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcBXRUsKUeAhaM1fX) | [![胡桃木](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcZRRUsKUeAhaM1Wm) | [![墨黑](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA) |
+| [![淺楓木](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JctZRUsKUeAhaM1vX) | [![白橡木](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcRTRUsKUeAhaM1Fd) | [![櫻桃木](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcBXRUsKUeAhaM1fX) | [![胡桃木](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcZRRUsKUeAhaM1Wm) | [![墨黑](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA) |
 
-**木紋會打印出來嗎？** 木框預設打印木坑紋，STL 和 3MF 的凹槽最深 0.4 mm。在「木框表面」選「平面」可取消坑紋。STEP 保留平面，兩款榫位尺寸相同。
+**木紋會打印出來嗎？** 木框預設打印木坑紋，STL 和 3MF 的凹槽最深 0.4 mm。在「木框表面」選「平面」可取消坑紋。STEP 保留平面，兩款榫位尺寸相同。 木紋沿每條木料的長度延伸，橫木呈橫紋，直柱呈直紋。
 
-[木坑紋](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA) · [平面](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#FJcJVRUsKUeAhaM1_c)
+[木坑紋](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA) · [平面](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#FJcJVRUsKUeAhaM1_c)
 
 **木框試片 · ↑** 只含木框，每件只有朝上的一面有紋。按檔案方向打印，槽柱下方需從底板加支撐。檢查榫孔橋接，組裝時將紋面朝外。
 
 ### 由一個榫位，砌到一盞高燈
 
-**[出頭榫架](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA)** · 新設計及重設均採用墨黑出頭榫架、四面疏排回角格柵、四片素面燈罩及 Bambu LED 托板，頂部開放。框身 120 × 120 × 256 mm，橫木每端伸出 13.8 mm，整體尺寸為 **144 × 144 × 280 mm**。
+**[出頭榫架](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA)** · 新設計及重設均採用墨黑出頭榫架、四面疏排回角格柵、四片素面燈罩及 Bambu LED 托板，頂部開放。框身 120 × 120 × 256 mm，橫木每端伸出 13.8 mm，整體尺寸為 **144 × 144 × 280 mm**。
 
-**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#K8759mz)** · 橫木每端可伸出 7.8–17.8 mm，以十字半搭接交疊，插入方榫定位。在「麻之葉」點選三角格，讓葉紋由一角漸漸展開。每面格柵整片平印。
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#K8759mz)** · 橫木每端可伸出 7.8–17.8 mm，以十字半搭接交疊，插入方榫定位。在「麻之葉」點選三角格，讓葉紋由一角漸漸展開。每面格柵整片平印。
 
-**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#M37VK87nTVvHoBK2tU)** · 「大型分段」將高度平均分層，框高最高 960 mm，另加腳座及柱頭。選擇可用打印尺寸，整體闊度及深度須放得下。每層重複圖案，托板只放在最下層燈罩。
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#M37VK87nTVvHoBK2tU)** · 「大型分段」將高度平均分層，框高最高 960 mm，另加腳座及柱頭。選擇可用打印尺寸，整體闊度及深度須放得下。每層重複圖案，托板只放在最下層燈罩。
 
 設計參考 · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood) · [Mythic Printer — Modular Shoji Lamp](https://makerworld.com/en/models/2301251-modular-shoji-lamp-interchangeable-custom-panels)
 
@@ -112,13 +112,13 @@
 
 按頁頂的**「複製連結」**，即可分享尺寸、燈罩、格柵、木色、間隙與燈座設定。任何持有連結的人均可直接開啟，無須密碼。各自修改不會改變原連結的設計。[試開花瓶罩連頂片、回角格柵及 Bambu LED 托座](https://ondondon.github.io/design-soul-lamps/?v=7#AEk1uO)。
 
-1. 開啟 **[設計器](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA)**，選擇直身、方形或橫長預設。
+1. 開啟 **[設計器](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA)**，選擇直身、方形或橫長預設。
 2. 調整尺寸，再選擇罩壁紋與木框效果。
 3. 如有需要，可在「木色間格」加格柵，在「燈座接口」選擇托板。
 4. 按「拆裝打印」，先打印試插小樣，確認插槽鬆緊。
 5. 下載 **STL 分件包**進行切片，或用 **3MF 組裝檔**查看裝配效果。
 
-直接連結：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#e14) · [回角間格示範](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#lattice) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#build)
+直接連結：[Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#bambu) · [E27](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#e27) · [E14](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#e14) · [回角間格示範](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#lattice) · [拆裝打印](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#build)
 
 ## 尺寸及範圍
 
@@ -143,7 +143,7 @@
 
 ## 罩壁打印與頂片
 
-[開啟花瓶模式示例](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK&mode=vase&lid=1#bambu)
+[開啟花瓶模式示例](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK&mode=vase&lid=1#bambu)
 
 - **四片平印** — 預設四片平印，紋理朝上，插內槽。如選擇一體式燈罩，請改用配套的單槽柱與格柵。罩筒由柱之間放入，柱槽只插格柵。尺寸相同的底框、頂框與托板可以共用。
 - **花瓶模式** — 只將實心外形的 shade-vase STL 獨立一盤直印。在 Bambu Studio 啟用螺旋花瓶，單牆、無填充、無支撐，頂底層數均設為 0。外牆線寬與設計器一致（預設 0.45 mm）。預覽應見上下通空的連續單壁。先印 10 mm 試圈。其他零件全部用普通模式。3MF 只示範中空組裝效果。
@@ -169,15 +169,15 @@
 
 ## 木色間格
 
-**[試用回角款示範](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#lattice)**
+**[試用回角款示範](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#lattice)**
 
 <div align="center">
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#S5JclBQUsKUeAhaM16M"><img src="images/andon-seigaiha.png" alt="青海波" width="26%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#SaJclBQUsKUeAhaM1Ad"><img src="images/andon-hanami.png" alt="櫻花青海波" width="26%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#SfJclBQUsKUeAhaM1iP"><img src="images/andon-sakura.png" alt="櫻花枝" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#S5JclBQUsKUeAhaM16M"><img src="images/andon-seigaiha.png" alt="青海波" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#SaJclBQUsKUeAhaM1Ad"><img src="images/andon-hanami.png" alt="櫻花青海波" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#SfJclBQUsKUeAhaM1iP"><img src="images/andon-sakura.png" alt="櫻花枝" width="26%"></a>
 
-**[青海波](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#S5JclBQUsKUeAhaM16M)** &nbsp; · &nbsp; **[櫻花青海波](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#SaJclBQUsKUeAhaM1Ad)** &nbsp; · &nbsp; **[櫻花枝](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#SfJclBQUsKUeAhaM1iP)**
+**[青海波](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#S5JclBQUsKUeAhaM16M)** &nbsp; · &nbsp; **[櫻花青海波](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#SaJclBQUsKUeAhaM1Ad)** &nbsp; · &nbsp; **[櫻花枝](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#SfJclBQUsKUeAhaM1iP)**
 
 </div>
 
@@ -206,7 +206,7 @@
 | **自訂圓孔** | 自行輸入孔徑 | 8 至 200 mm | 自行量度 |
 | **無接口** | 通底，無托板 | 不適用 | 不適用 |
 
-**[四爪托環](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+**[四爪托環](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1836767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 廠方 CAD 的燈盤尺寸為 Ø59.6 × 8 mm，每邊間隙 0.1 mm，爪內距為 59.8 mm。請先量度實物外徑和底面至外緣頂部的高度。試環以普通模式平放打印，四爪朝上。請斷電試拼，電線置於兩爪之間，過緊時停止。試環與托座分開使用。
 
@@ -219,14 +219,14 @@
 
 <div align="center">
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#build"><img src="images/andon-ink-build.jpg" alt="拆件圖・49 件" width="45%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=zh-HK#bambu"><img src="images/andon-ink-inside.jpg" alt="罩內透視・Bambu LED 托板" width="45%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#build"><img src="images/andon-ink-build.jpg" alt="拆件圖・49 件" width="45%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=zh-HK#bambu"><img src="images/andon-ink-inside.jpg" alt="罩內透視・Bambu LED 托板" width="45%"></a>
 
-**[拆件圖・49 件](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#build)** &nbsp; · &nbsp; **[罩內透視・Bambu LED 托板](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#bambu)**
+**[拆件圖・49 件](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#build)** &nbsp; · &nbsp; **[罩內透視・Bambu LED 托板](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#bambu)**
 
 </div>
 
-> [出頭榫架](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#JcJVRUsKUeAhaM1lA) · 預設榫架請依照「拆裝與打印」清單。以下零件及步驟適用於平框。 [平框](https://ondondon.github.io/design-soul-lamps/?v=17&lang=zh-HK#AA1uN)
+> [出頭榫架](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#JcJVRUsKUeAhaM1lA) · 預設榫架請依照「拆裝與打印」清單。以下零件及步驟適用於平框。 [平框](https://ondondon.github.io/design-soul-lamps/?v=18&lang=zh-HK#AA1uN)
 
 | 零件 | 件數 | 打印方向 |
 |---|---|---|

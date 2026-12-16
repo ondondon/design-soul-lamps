@@ -2,9 +2,9 @@
 
 The [40-second page](../docs/showcase/index.html) contains the grille outlines and the soundtrack. It runs offline. The [assembly page](../docs/assembly/index.html) remains silent and uses its own geometry.
 
-The animation draws each frame using projected rail faces, post geometry and cutouts derived from the designer. It illustrates the patterns and wood tones. Use the designer exports to inspect groove depth, joinery, dimensions and print orientation.
+The animation draws each frame using projected rail faces, post geometry and cutouts derived from the designer. Grooves use the designer’s profile and strokes in local coordinates. The film caches the projected surface textures and omits them on miniature thumbnails. Use the designer exports to inspect groove depth, joinery, dimensions and print orientation.
 
-Run the following from the repository root after a grille or audio change.
+Run the following from the repository root after a grille, grain profile, groove renderer or audio change.
 
 ```sh
 node web/showcase-test.mjs --refresh

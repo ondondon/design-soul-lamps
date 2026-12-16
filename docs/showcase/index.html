@@ -118,6 +118,116 @@ function poly(p,fill,stroke){
 function halo(x,y,w,h,colour){
  ctx.save();ctx.translate(x,y);ctx.scale(w,h);let a=ctx.createRadialGradient(0,0,0,0,0,1);a.addColorStop(0,colour);a.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=a;ctx.fillRect(-1,-1,2,2);ctx.restore()
 }
+// BEGIN GRAIN
+const grainDepth=.4;
+function grainProfile(length,width,seed){
+  const n=Math.max(2,Math.floor((width-1)/1.92)),pitch=(width-1)/n;
+  const knots=[],span=length-1;
+  if(length>=6&&width>=5.8&&Math.max(length,width)>=11){
+    const across=Math.max(1,Math.floor(width/56)),along=Math.max(1,Math.floor(length/85));
+    for(let k=0;k<across;k++)for(let j=0;j<along;j++){
+      const phase=seed*4.13+k*5.23+j*2.21;
+      const lane=Math.min(n-1,Math.max(1,Math.round(n*(k+.5+.19*Math.sin(seed*4.13+k*5.23))/across)));
+      const radius=Math.min(span*.45,3.65+.48*Math.sin(phase));
+      const x=.5+span*(j+.5+.16*Math.cos(phase)*Math.max(0,1-9/span))/along;
+      knots.push({lane,radius,x});
+    }
+  }
+  const lanes=new Set(knots.map(q=>q.lane));
+  // Refine only around the eyes. Keep all cross sections strictly ordered.
+  const steps=Math.max(2,Math.ceil(span/1.9)),samples=Array.from({length:steps+1},(_,j)=>span*j/steps);
+  for(const {radius,x} of knots)for(let j=-8;j<=8;j++){
+    const u=x-.5+j*radius/7;
+    if(u>.1&&u<span-.1&&!samples.some(v=>Math.abs(u-v)<.1))samples.push(u);
+  }
+  return samples.sort((a,b)=>a-b).map(u=>{
+    const x=u+.5,t=x+seed*11,row=[[x,.5,0]];
+    const fade=Math.max(0,Math.min(1,u/.65,(span-u)/.65));
+    const active=knots.filter(q=>Math.abs(x-q.x)<q.radius*1.9);
+    const lines=[];
+    for(let i=0;i<n;i++){
+      const phase=seed+i*2.39;
+      let y=.5+pitch*(i+.5+.074*Math.sin(t*.24+i*.53)+.056*Math.sin(t*.49+phase)+.044*Math.sin(t*.11-i*.8));
+      let half=Math.min(.65,pitch*(.255+.025*Math.sin(t*.162+phase)));
+      const strength=.5+.5*Math.cos(t*.092+phase+.6*Math.sin(t*.19));
+      let depth=grainDepth*Math.min(1,.52+strength*.64);
+      for(const knot of active){
+        const offset=i+.5-knot.lane,d=Math.abs(offset);
+        if(d>2.5)continue;
+        const v=(x-knot.x)/knot.radius;
+        const bend=Math.exp(-Math.pow(v*1.16,4)),neck=Math.exp(-(((Math.abs(v)-.92)/.28)**2));
+        const mix=Math.min(1,bend+neck);
+        const center=.5+pitch*knot.lane+.105*Math.sin(3*v+seed);
+        if(d===.5){
+          const r=Math.min(1.47,pitch*.68)*(1-.06*v);
+          y=y*(1-mix)+(center+Math.sign(offset)*(r*bend+.43*neck)/Math.max(bend+neck,.00001))*mix;
+          half=half*(1-mix)+mix*(.34+.07*bend);
+          depth=depth*(1-mix)+mix*.38;
+        }else y+=Math.sign(offset)*(d===1.5?.38:.13)*bend;
+      }
+      lines.push({y,half,depth});
+    }
+    for(let i=0;i<n;i++){
+      const {y,half,depth}=lines[i],next=lines[i+1];
+      // Leave a land between cuts even at the narrow ends of each knot.
+      const left=i?(y-lines[i-1].y)/2:y-.5;
+      const right=next?(next.y-y)/2:width-.5-y;
+      const r=Math.min(half,left-.065,right-.065);
+      row.push([x,y-r,0],[x,y,depth*fade],[x,y+r,0]);
+      const lane=i+1;
+      if(!lanes.has(lane))continue;
+      const knot=active.find(q=>q.lane===lane);
+      const v=knot?(x-knot.x)/knot.radius:2;
+      const shape=Math.sqrt(Math.max(0,1-(v/.59)**2));
+      const center=(y+next.y)/2;
+      const pit=Math.max(.03,Math.min(.03+.62*shape,right-Math.max(r,next.half)-.025));
+      row.push([x,center-pit,0],[x,center,grainDepth*Math.min(1,1.55*shape)*fade],[x,center+pit,0]);
+    }
+    row.push([x,width-.5,0]);
+    return row;
+  });
+}
+  function drawGrooves(ctx,length,width,seed){
+    if(length<5||width<5)return;
+    const rows=grainProfile(length,width,seed);
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    for(let i=2;i<rows[0].length;i+=3){
+      for(const [shift,color,weight] of [[.32,'#ffdb9c58',.36],[0,'#10070596',.52]]){
+        ctx.strokeStyle=color;ctx.lineWidth=weight;
+        ctx.beginPath();
+        let on=false;
+        for(const row of rows){
+          const [x,y,d]=row[i];
+          if(d<.015){on=false;continue}
+          if(on)ctx.lineTo(x,y+shift);else ctx.moveTo(x,y+shift);
+          on=true;
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+// END GRAIN
+// Project each cached strip from the member's own coordinates. Leave rail
+// ends and half-lap contact areas clear, including during size changes.
+const strips=new Map();
+function timberStrip(length,seed,rail){
+ const key=[length.toFixed(2),seed,rail].join('/');
+ if(strips.has(key))return strips.get(key);
+ const tile=document.createElement('canvas');
+ tile.width=Math.ceil(length*4);tile.height=44;
+ const g=tile.getContext('2d');
+ g.scale(tile.width/length,4);
+ if(rail){
+  const end=13.7,stop=24.9;
+  for(const [lo,hi] of [[0,end],[stop,length-stop],[length-end,length]]){
+   g.save();g.translate(lo,0);drawGrooves(g,hi-lo,11,seed);g.restore();
+  }
+ }else drawGrooves(g,length,11,seed);
+ if(strips.size>=32)strips.delete(strips.keys().next().value);
+ strips.set(key,tile);
+ return tile;
+}
 function lamp(X,Y,H,az,wood,ids,lit,ratio=1,small=false,tilt=12,size=null){
  const a=rad*az,A=Math.cos(a),B=Math.sin(a),E=tilt*rad,F=Math.cos(E),S=Math.sin(E);
  const dx=size?(size.w-120)/2:0,dy=size?(size.d-120)/2:0;
@@ -138,6 +248,24 @@ function lamp(X,Y,H,az,wood,ids,lit,ratio=1,small=false,tilt=12,size=null){
   face(B>=0?[1,3,7,5]:[0,2,6,4],blend(finish,'#0e0a09',B>=0?.25:.05));
   face(A>=0?[0,1,5,4]:[2,3,7,6],blend(finish,'#0d0808',A>=0?.04:.3));
   face([4,5,7,6],blend(finish,'#fff1cc',.33-.16*lit));
+  if(!small&&finish===woodColor){
+   const rail=w>11||d>11;
+   function grainFace(i,j,k,length,seed){
+    const [u,v]=pts[i], [r,s]=pts[j], [t,q]=pts[k];
+    if(Math.abs((r-u)*(q-v)-(s-v)*(t-u))<.01)return;
+    ctx.save();
+    ctx.transform((r-u)/length,(s-v)/length,(t-u)/11,(q-v)/11,u,v);
+    ctx.drawImage(timberStrip(length,seed,rail),0,0,length,11);
+    ctx.restore();
+   }
+   const xFace=B>=0?1:0,yFace=A>=0?0:2;
+   if(w>11)grainFace(yFace,yFace+1,yFace+4,w,yFace?1.4:.6);
+   else if(d>11)grainFace(xFace+4,xFace+6,xFace,d,xFace?1.4:.6);
+   else{
+    grainFace(xFace,xFace+4,xFace+2,h,xFace?.4:-.4);
+    grainFace(yFace,yFace+4,yFace+1,h,yFace?1.4:.6);
+   }
+  }
   if(!small&&h>60){
    const [x0,y0]=pts[4], [x1,y1]=pts[7];
    const gleam=ctx.createLinearGradient(x0,y0,x0,y0+h*.97);
@@ -603,7 +731,7 @@ function renderSize(skip){
  }
  $('info').textContent=dimensions(current).tray?'橫木同柱 11 mm · Bambu LED 托板':'90 mm 放唔落預設燈盤，會套用無托板款。';
  if(style==='none')$('info').textContent+=' · 布紋只供預覽，打印面平滑。';
- $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=17&lang=yue-HK#'+transfer(current,style);
+ $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=18&lang=yue-HK#'+transfer(current,style);
  $('grille').value=style;$('lit').setAttribute('aria-pressed',String(light));$('lit').textContent=light?'熄燈':'開燈';
  update()
 }

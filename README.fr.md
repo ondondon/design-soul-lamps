@@ -6,27 +6,27 @@
 
 Dessinez votre lanterne en 3D dans le navigateur et téléchargez les pièces à imprimer.
 
-[![Ouvrir le créateur](https://img.shields.io/badge/Ouvrir%20le%20créateur-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA)
+[![Ouvrir le créateur](https://img.shields.io/badge/Ouvrir%20le%20créateur-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
 [▶ Montage 3D · Modèle par défaut](https://ondondon.github.io/design-soul-lamps/assembly/?lang=fr) · [Guide d’impression et de montage](web/README.fr.md)
 
-[♫ Treillis en musique · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=17&lang=fr) · [Échantillons du cadre · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v17.zip?lang=fr) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=fr)
+[♫ Treillis en musique · 40 s](https://ondondon.github.io/design-soul-lamps/showcase/?v=18&lang=fr) · [Échantillons du cadre · STL](https://ondondon.github.io/design-soul-lamps/samples/wood-v18.zip?lang=fr) · [錦鯉躍龍門 V8 · STL + SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip?lang=fr)
 
 **V17 · Montants, pieds et chapiteaux de 11 × 11 mm alignés. Remplacez les traverses, les montants rainurés et le couvercle en option de la V16. Les panneaux et les treillis restent compatibles. Le lin est simulé à l’écran.**
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Noir d’encre · Angles · 144 × 144 × 280 mm" width="32%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Érable clair · Asanoha · 136 × 136 × 256 mm" width="32%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="Cerisier · Deux étages · 201 × 201 × 616 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#JcJVRUsKUeAhaM1lA"><img src="images/andon-ink-corners.jpg" alt="Noir d’encre · Angles · 144 × 144 × 280 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#K8759mz"><img src="images/andon-maple-asanoha.jpg" alt="Érable clair · Asanoha · 136 × 136 × 256 mm" width="32%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#M37VK87nTVvHoBK2tU"><img src="images/andon-cherry-tall.jpg" alt="Cerisier · Deux étages · 201 × 201 × 616 mm" width="32%"></a>
 
-**[Noir d’encre · Angles](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[Érable clair · Asanoha](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#K8759mz)** &nbsp; · &nbsp; **[Cerisier · Deux étages](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#M37VK87nTVvHoBK2tU)**
+**[Noir d’encre · Angles](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA)** &nbsp; · &nbsp; **[Érable clair · Asanoha](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#K8759mz)** &nbsp; · &nbsp; **[Cerisier · Deux étages](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#M37VK87nTVvHoBK2tU)**
 
 *Aperçus 3D · Cliquez sur une lampe pour ouvrir son modèle*
 
 </div>
 
-[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#P24JclBQAy-M9F1.10.10Zc)
+[Porte du dragon](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#P14JclBQAy-M9F1.j0.k0.l0.m06N) · [Fuji au clair de lune](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#P24JclBQAy-M9F1.10.10Zc)
 
 ## Combien de place reste-t-il sur votre table de nuit ?
 
@@ -44,7 +44,7 @@ Choisissez le mode vase pour une surface continue. Ou imprimez quatre panneaux e
 
 Une image ne dit rien du geste qui permet d’emboîter un montant. Imprimez un angle, puis partagez le filament utilisé, la qualité de l’ajustement et une photo du montage hors tension. Vos essais guideront la prochaine version.
 
-**[Essayer la grille](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#lattice)** · **[Voir le mode vase](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr&mode=vase&lid=1)** · **[Partager un essai](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
+**[Essayer la grille](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#lattice)** · **[Voir le mode vase](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr&mode=vase&lid=1)** · **[Partager un essai](https://github.com/ondondon/design-soul-lamps/issues/new?template=test-print.md)**
 
 > [!WARNING]
 > **Prototype sans essai d’impression.** Montage à blanc hors tension uniquement. Aucun essai de charge, de chaleur ou de sécurité électrique. Aucun passage de câble ni dispositif de maintien électrique.
@@ -57,23 +57,23 @@ Une image ne dit rien du geste qui permet d’emboîter un montant. Imprimez un 
 
 Observez les traverses. En érable clair, elles se fondent dans la lumière. En noir d’encre, elles dessinent les angles. Chaque image ouvre la même lampe de **144 × 144 × 280 mm** dans une finition différente.
 
-| [Érable clair](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JctZRUsKUeAhaM1vX) | [Chêne blanc](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcRTRUsKUeAhaM1Fd) | [Cerisier](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcBXRUsKUeAhaM1fX) | [Noyer](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcZRRUsKUeAhaM1Wm) | [Noir d’encre](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA) |
+| [Érable clair](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JctZRUsKUeAhaM1vX) | [Chêne blanc](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcRTRUsKUeAhaM1Fd) | [Cerisier](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcBXRUsKUeAhaM1fX) | [Noyer](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcZRRUsKUeAhaM1Wm) | [Noir d’encre](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA) |
 | :---: | :---: | :---: | :---: | :---: |
-| [![Érable clair](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JctZRUsKUeAhaM1vX) | [![Chêne blanc](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcRTRUsKUeAhaM1Fd) | [![Cerisier](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcBXRUsKUeAhaM1fX) | [![Noyer](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcZRRUsKUeAhaM1Wm) | [![Noir d’encre](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA) |
+| [![Érable clair](images/andon-finish-maple.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JctZRUsKUeAhaM1vX) | [![Chêne blanc](images/andon-finish-oak.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcRTRUsKUeAhaM1Fd) | [![Cerisier](images/andon-finish-cherry.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcBXRUsKUeAhaM1fX) | [![Noyer](images/andon-finish-walnut.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcZRRUsKUeAhaM1Wm) | [![Noir d’encre](images/andon-finish-ink.jpg)](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA) |
 
-**Le veinage du bois est-il imprimé ?** Par défaut, le cadre comporte des veines gravées de 0,4 mm de profondeur maximale en STL et 3MF. Choisissez « Lisse » pour les retirer. Le STEP reste lisse et les dimensions des assemblages restent identiques.
+**Le veinage du bois est-il imprimé ?** Par défaut, le cadre comporte des veines gravées de 0,4 mm de profondeur maximale en STL et 3MF. Choisissez « Lisse » pour les retirer. Le STEP reste lisse et les dimensions des assemblages restent identiques. Les veines suivent la longueur de chaque traverse et de chaque montant.
 
-[Veines gravées](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA) · [Lisse](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#FJcJVRUsKUeAhaM1_c)
+[Veines gravées](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA) · [Lisse](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#FJcJVRUsKUeAhaM1_c)
 
 **Échantillons du cadre · ↑** Cadre seul. Seule la face du dessus est gravée. Gardez cette orientation et ajoutez des supports depuis le plateau sous les montants rainurés. Vérifiez les ponts des mortaises et orientez le décor vers l’extérieur au montage.
 
 ### Montez la lampe étage par étage
 
-**[Traverses saillantes](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA)** · Au démarrage et après réinitialisation, la lampe comporte quatre panneaux unis sans couvercle, des grilles noir encre à angles espacés et un support Bambu LED. Le cadre de 120 × 120 × 256 mm dépasse de 13.8 mm à chaque extrémité et mesure **144 × 144 × 280 mm** hors tout.
+**[Traverses saillantes](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA)** · Au démarrage et après réinitialisation, la lampe comporte quatre panneaux unis sans couvercle, des grilles noir encre à angles espacés et un support Bambu LED. Le cadre de 120 × 120 × 256 mm dépasse de 13.8 mm à chaque extrémité et mesure **144 × 144 × 280 mm** hors tout.
 
-**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#K8759mz)** · Laissez dépasser les traverses de 7.8 à 17.8 mm de chaque côté. Croisez les mi-bois et insérez les chevilles carrées. Touchez les triangles du motif Asanoha pour dessiner les feuilles. Chaque grille s’imprime à plat en une pièce.
+**[136 × 136 × 256 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#K8759mz)** · Laissez dépasser les traverses de 7.8 à 17.8 mm de chaque côté. Croisez les mi-bois et insérez les chevilles carrées. Touchez les triangles du motif Asanoha pour dessiner les feuilles. Chaque grille s’imprime à plat en une pièce.
 
-**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#M37VK87nTVvHoBK2tU)** · Le mode par étages divise la hauteur en sections égales, jusqu’à 960 mm hors pieds et embouts. La largeur et la profondeur totales doivent tenir sur le plateau. Chaque étage reprend le même motif. Seul le premier reçoit le support.
+**[201 × 201 × 616 mm ↗](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#M37VK87nTVvHoBK2tU)** · Le mode par étages divise la hauteur en sections égales, jusqu’à 960 mm hors pieds et embouts. La largeur et la profondeur totales doivent tenir sur le plateau. Chaque étage reprend le même motif. Seul le premier reçoit le support.
 
 Références · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/2558934-japanese-lamp-fun-assembly) · [Foxwood — Kumiko Lantern](https://makerworld.com/en/models/1358686-customizable-kumiko-lantern-lamp-by-foxwood) · [Mythic Printer — Modular Shoji Lamp](https://makerworld.com/en/models/2301251-modular-shoji-lamp-interchangeable-custom-panels)
 
@@ -91,11 +91,11 @@ Les quatre panneaux se déclinent en bambou, shoji, losanges, cannelures, stries
 
 <div align="center">
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#S5JclBQUsKUeAhaM16M"><img src="images/andon-seigaiha.png" alt="Vagues" width="26%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#SaJclBQUsKUeAhaM1Ad"><img src="images/andon-hanami.png" alt="Fleurs et vagues" width="26%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#SfJclBQUsKUeAhaM1iP"><img src="images/andon-sakura.png" alt="Cerisiers" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#S5JclBQUsKUeAhaM16M"><img src="images/andon-seigaiha.png" alt="Vagues" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#SaJclBQUsKUeAhaM1Ad"><img src="images/andon-hanami.png" alt="Fleurs et vagues" width="26%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#SfJclBQUsKUeAhaM1iP"><img src="images/andon-sakura.png" alt="Cerisiers" width="26%"></a>
 
-**[Vagues](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#S5JclBQUsKUeAhaM16M)** &nbsp; · &nbsp; **[Fleurs et vagues](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#SaJclBQUsKUeAhaM1Ad)** &nbsp; · &nbsp; **[Cerisiers](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#SfJclBQUsKUeAhaM1iP)**
+**[Vagues](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#S5JclBQUsKUeAhaM16M)** &nbsp; · &nbsp; **[Fleurs et vagues](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#SaJclBQUsKUeAhaM1Ad)** &nbsp; · &nbsp; **[Cerisiers](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#SfJclBQUsKUeAhaM1iP)**
 
 </div>
 
@@ -109,9 +109,9 @@ Imprimez chaque grille à plat en une seule pièce. Essayez les vagues sur les c
 - **Vase spirale** pour un volume lisse ou cannelé. Testez d’abord l’anneau de 10 mm. Tranchez chaque STL plein de l’anneau ou de l’abat-jour debout, seul sur son plateau. Choisissez 1 paroi, 0 couche en haut et en bas, 0 % de remplissage et aucun support. Largeur externe initiale de 0,45 mm. Vérifiez que les deux bouts sont ouverts. Utilisez les montants à une rainure et les grilles correspondantes.
 - **Couvercle** en option pour les deux méthodes. Imprimez-le en mode normal, face lisse contre le plateau. Il ajoute 1,2 mm. Le dessus est ouvert par défaut.
 
-Imprimez toutes les autres pièces en mode normal. Choisissez un support rond pour [Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#e27) ou [E14](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#e14). Le trou sur mesure conserve la plaque carrée. Les composants électriques sont présentés à titre indicatif.
+Imprimez toutes les autres pièces en mode normal. Choisissez un support rond pour [Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#bambu), [E27](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#e27) ou [E14](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#e14). Le trou sur mesure conserve la plaque carrée. Les composants électriques sont présentés à titre indicatif.
 
-**[Bague à quatre griffes](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1736767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
+**[Bague à quatre griffes](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1836767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 Le disque du modèle CAO mesure Ø59,6 × 8 mm. Avec 0,1 mm par côté, les griffes sont espacées de 59,8 mm et le trou central mesure Ø51,6 mm. Mesurez le diamètre et la hauteur du bord. Testez la bague séparément en mode normal, griffes en haut, hors tension et avec le câble entre deux griffes. Ne forcez pas.
 
@@ -119,16 +119,16 @@ Le disque du modèle CAO mesure Ø59,6 × 8 mm. Avec 0,1 mm par côté, les grif
 
 <div align="center">
 
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#build"><img src="images/andon-ink-build.jpg" alt="Vue éclatée · 49 pièces" width="45%"></a>
-<a href="https://ondondon.github.io/design-soul-lamps/?v=17&amp;lang=fr#bambu"><img src="images/andon-ink-inside.jpg" alt="Intérieur de l’abat-jour · Support Bambu LED" width="45%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#build"><img src="images/andon-ink-build.jpg" alt="Vue éclatée · 49 pièces" width="45%"></a>
+<a href="https://ondondon.github.io/design-soul-lamps/?v=18&amp;lang=fr#bambu"><img src="images/andon-ink-inside.jpg" alt="Intérieur de l’abat-jour · Support Bambu LED" width="45%"></a>
 
-**[Vue éclatée · 49 pièces](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#build)** &nbsp; · &nbsp; **[Intérieur de l’abat-jour · Support Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#bambu)**
+**[Vue éclatée · 49 pièces](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#build)** &nbsp; · &nbsp; **[Intérieur de l’abat-jour · Support Bambu LED](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#bambu)**
 
 </div>
 
-> [Traverses saillantes](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#JcJVRUsKUeAhaM1lA) · Pour les traverses saillantes, suivez la liste de montage du concepteur. Les étapes suivantes concernent le cadre simple. [Simple](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#AA1uN)
+> [Traverses saillantes](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#JcJVRUsKUeAhaM1lA) · Pour les traverses saillantes, suivez la liste de montage du concepteur. Les étapes suivantes concernent le cadre simple. [Simple](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#AA1uN)
 
-1. Dans [Montage](https://ondondon.github.io/design-soul-lamps/?v=17&lang=fr#build), essayez le montant de 9 mm dans le logement de 9,2 mm. Le jeu par côté est de 0,1 mm par défaut, réglable de −0,1 à 0,5 mm.
+1. Dans [Montage](https://ondondon.github.io/design-soul-lamps/?v=18&lang=fr#build), essayez le montant de 9 mm dans le logement de 9,2 mm. Le jeu par côté est de 0,1 mm par défaut, réglable de −0,1 à 0,5 mm.
 
 > ⚠ Gardez 0,1 mm par côté. Une valeur négative crée une interférence, zéro supprime le jeu et un jeu excessif risque de desserrer les pièces. Testez un échantillon.
 2. Imprimez le socle, quatre montants, le cadre haut retourné et votre abat-jour. Imprimez chaque grille choisie en double. Orientez les griffes LED vers le haut et retournez les supports surélevés.
