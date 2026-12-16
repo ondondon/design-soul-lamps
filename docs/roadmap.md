@@ -1,6 +1,6 @@
 # Andon roadmap
 
-[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=19#JcJVRUsKUeAhaM1lA)
+[Try the designer](https://ondondon.github.io/design-soul-lamps/?v=21#JcJVRUsKUeAhaM1lA)
 
 - [x] Adjustable frame and shade with live 3D preview
 - [x] Open base and customisable circular openings
@@ -25,9 +25,17 @@
 - [ ] Check mount clearances against physical hardware
 - [ ] Cable channel and electrical retention
 
+## V21 · 16 December 2026
+
+- [x] Play the current design as a silent 45-second assembly, including the A60 shoes, independent rails, one-piece seat and custom tiers.
+- [x] Open the exact design from the viewer, print package, CAD notes or 3MF description.
+- [x] Keep lamp hardware illustrative and exclude it from exported parts.
+
+[▶ E27 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=en#JcKFfsf2hq-v2T7alld) · [▶ E14 · 160 × 130 mm](https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=en#JcLFf6fgP60Xp7m3l5a)
+
 ## V19 · 16 December 2026
 
-[香港粵語進度、試印次序同待辦](STATUS.yue-HK.md) · [Showcase](https://ondondon.github.io/design-soul-lamps/showcase/?v=19) · [Assembly](https://ondondon.github.io/design-soul-lamps/assembly/) · [Animation source notes](../web/showcase.md) · [Print guide](../web/README.md)
+[香港粵語進度、試印次序同待辦](STATUS.yue-HK.md) · [Showcase](https://ondondon.github.io/design-soul-lamps/showcase/?v=21) · [Assembly](https://ondondon.github.io/design-soul-lamps/assembly/) · [Animation source notes](../web/showcase.md) · [Print guide](../web/README.md)
 
 - [x] Top view, grain on rail tops and projecting tails, curved end grain on caps, flat undersides and distinct X/Y coupons.
 - [x] Align caps, feet, rail crossings and guide posts on both axes. Update lid seating and the preview-only linen texture in the showcase.

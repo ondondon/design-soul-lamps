@@ -1,6 +1,8 @@
 # Maintaining the lattice showcase
 
-The [40-second page](../docs/showcase/index.html) contains the grille outlines and the soundtrack. It runs offline. The [assembly page](../docs/assembly/index.html) remains silent and uses its own geometry.
+The [40-second page](../docs/showcase/index.html) contains the grille outlines and the soundtrack. It runs offline. The [assembly page](../docs/assembly/index.html) is silent. It decodes the designer link and constructs the printable meshes from the same geometry as the exports. The socket, bulb and LED are separate illustrations. The software renderer omits timber grooves for speed.
+
+After a change to the geometry script in `docs/index.html`, run `node web/assembly-model.mjs` and `node web/assembly-test.mjs`. The first command regenerates the viewer’s static copy of the engine. The second checks synchronisation, placement order, print links and motion at 30 fps.
 
 The animation draws each frame using projected rail faces, post geometry and cutouts derived from the designer. Grooves use the designer’s profile and strokes in local coordinates. The film caches the projected surface textures and omits them on miniature thumbnails. Use the designer exports to inspect groove depth, joinery, dimensions and print orientation.
 

@@ -28,12 +28,29 @@ aside{position:absolute;inset:0;display:grid;place-content:center;gap:20px;justi
 aside[hidden],nav[hidden]{display:none}
 a{color:inherit}
 @media(max-height:460px){nav{bottom:calc(5px + env(safe-area-inset-bottom));padding:2px 5px;width:min(400px,96vw)}button{height:38px;width:38px}}
+header,section{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#271d16e8;border:1px solid #fff2;border-radius:23px;padding:4px;color:#fff4dc;white-space:nowrap;max-width:95vw;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 4px 22px #1a0d0522}
+header{top:calc(12px + env(safe-area-inset-top))}
+header a,section button{padding:9px 12px;border-radius:18px;text-decoration:none}
+header a:hover,section button:hover{background:#ffffff21}
+header a[aria-current=true]{background:#ffe2ac;color:#442817}
+header a[aria-disabled=true]{opacity:.45;pointer-events:none}
+#size{font:500 12px ui-monospace,monospace;padding:0 9px;color:#eed7bb}
+section{bottom:calc(78px + env(safe-area-inset-bottom));padding:4px 6px 4px 14px}
+section button{font:inherit;color:#ffdb9e;width:auto;height:auto;background:#ffffff12}
+#stage{overflow:hidden;text-overflow:ellipsis}
+#stamp{font:500 11px ui-monospace,monospace;color:#f6ca83}
+#stage:not(:empty){padding:0 7px}
+[hidden]{display:none!important}
+@media(max-width:420px){header a,section button{padding:9px 8px}header,section{font-size:12px}#size{font-size:11px;padding:0 4px}}
+@media(max-height:460px){header{top:4px}section{bottom:calc(52px + env(safe-area-inset-bottom));font-size:11px;padding:1px 5px}header a,section button{padding:6px 8px}}
 </style>
 </head>
 <body>
 <main>
 <canvas id="view" role="img"></canvas>
-<nav>
+<header hidden><a id="design">↗</a><span id="size"></span><a id="bambu">LED</a><a id="e27">E27</a><a id="e14">E14</a></header>
+<section hidden><span id="stamp"></span><span id="stage"></span><button id="detail"></button></section>
+<nav hidden>
 <button id="prev"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0v14L8 12z"/></svg></button>
 <button id="play"><svg viewBox="0 0 24 24"><path/></svg></button>
 <button id="next"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
@@ -42,9 +59,10 @@ a{color:inherit}
 </nav>
 <aside hidden><span></span><a></a></aside>
 </main>
-<script src="model.js?v=19"></script>
-<script src="motion.js?v=19"></script>
-<script src="render.js?v=19"></script>
-<script src="player.js?v=19"></script>
+<script src="model.js?v=21"></script>
+<script src="scene.js?v=21"></script>
+<script src="motion.js?v=21"></script>
+<script src="render.js?v=21"></script>
+<script src="player.js?v=21"></script>
 </body>
 </html>

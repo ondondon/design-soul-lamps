@@ -18,6 +18,48 @@ const canvas=$('#view'),slider=$('#time'),play=$('#play');
 function label(el,n){el.setAttribute('aria-label',labels[n]);}
 label(canvas,0);label($('#prev'),1);label($('#next'),5);label(slider,6);label($('#reset'),7);
 
+const names=Andon.L(
+  'Overview|Feet|Pins|X rails|Y rails|Lower posts|Four shoes|One-piece seat|Socket preview|Bulb preview|Guide posts|Shade|Grilles|Caps|Lid|Tray|LED|Seat|Edit',
+  '全景|底腳|方榫|X 橫木|Y 橫木|短柱|四個腳座|一體四臂托|燈座示意|燈膽示意|滑槽柱|燈罩|格柵|柱頭|頂片|托板|燈盤|燈托|設計',
+  '全景|底脚|方榫|X 横木|Y 横木|短柱|四个脚座|一体四臂托|灯座示意|灯泡示意|滑槽柱|灯罩|格栅|柱头|顶片|托板|灯盘|灯托|设计',
+  '全体|脚|角ピン|横木 X|横木 Y|短柱|受け 4 個|一体型の腕|ソケット例|電球例|溝付き柱|シェード|格子|柱頭|天板|受け板|LED|受け|設計',
+  '전체|발|핀|가로대 X|가로대 Y|짧은 기둥|받침 4개|일체형 팔|소켓 예시|전구 예시|홈 기둥|갓|격자|마개|덮개|받침판|LED|받침|설계',
+  '全景|底腳|方榫|X 橫木|Y 橫木|短柱|四個腳座|一體四臂托|燈座示意|燈膽示意|滑槽長柱|燈罩|格柵|柱頭|頂片|托板|燈盤|睇燈托|設計',
+  'Vista|Pies|Pasadores|Listones X|Listones Y|Postes bajos|Cuatro bases|Aro y brazos|Casquillo|Bombilla|Guías|Pantalla|Celosías|Tapas|Cubierta|Placa|LED|Soporte|Editar',
+  'Vue|Pieds|Chevilles|Traverses X|Traverses Y|Montants bas|Quatre pieds|Anneau et bras|Douille|Ampoule|Glissières|Abat-jour|Grilles|Embouts|Couvercle|Plateau|LED|Support|Modifier',
+  'Ansicht|Füße|Stifte|Leisten X|Leisten Y|Kurzpfosten|Vier Aufnahmen|Ring und Arme|Fassung|Birne|Nutpfosten|Schirm|Gitter|Kappen|Deckel|Platte|LED|Halter|Entwurf'
+).split('|');
+const labelsByStage=Object.fromEntries(['','feet','pins','railx','raily','short','shoes','arms','socket','bulb','posts','shade','grille','cap','lid','tray','led'].map((v,i)=>[v,names[i]]));
+let scene,pose,chapters,stage,software=false;
+function setup(){
+  const code=location.hash.slice(1),p=code?Andon.readDesign(code):Andon.defaults();
+  scene=makeScene(p);
+  const motion=sequence(scene);
+  ({pose,chapters,stage}=motion);
+  const entry=motion.shots?.find(s=>['shoes','tray'].includes(s.key))?.start??22;
+  const jumpToSeat=new URLSearchParams(location.search).get('step')==='seat';
+  if(jumpToSeat)t=entry;
+  $('#detail').hidden=!scene.tray;
+  $('#detail').textContent='↦ '+names[17];
+  $('#detail').onclick=()=>{t=entry;playing=true;last=0;reset();icon()};
+  $('#design').href=(location.protocol==='file:'?'https://ondondon.github.io/design-soul-lamps/':'../')+'?v=21&lang='+lang+'&view=build#'+scene.code;
+  $('#design').textContent='‹ '+names[18];
+  $('#size').textContent=p.w+' × '+p.d+' mm';
+  document.title='Andon · '+p.mount.toUpperCase()+' · '+$('#size').textContent+' · Design Soul';
+  for(const mount of ['bambu','e27','e14']){
+    const link=$('#'+mount),lift=p.mode==='panels'&&p.reach;
+    const bore=mount==='bambu'?p.ledD:mount==='e27'?(lift?40.2:40.5):(lift?28.2:29.5);
+    const next=mount===p.mount?p:{...p,mount,bore,bulb:mount==='e14'?44:60};
+    const error=Andon.validate(next);
+    link.setAttribute('aria-current',String(mount===p.mount));
+    link.setAttribute('aria-disabled',String(!!error));
+    if(error)link.title=error;
+    else if(mount===p.mount)link.href=location.href;
+    else link.href='?v=21&lang='+lang+(jumpToSeat?'&step=seat':'')+'#'+Andon.designCode(next);
+  }
+  $('header').hidden=$('section').hidden=false;
+}
+window.addEventListener('hashchange',()=>location.reload());
 let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 let draw,frame=0,last=0,yaw=0,pitch=0,zoom=1;
 function queue(){
@@ -37,6 +79,10 @@ function update(now){
   last=now;
   if(t>=duration&&playing){playing=false;icon();}
   slider.value=t;
+  const label=labelsByStage[stage(t)]||'';
+  if($('#stage').textContent!==label)$('#stage').textContent=label;
+  const stamp=String(Math.floor(t)).padStart(2,'0')+' / '+duration+' s';
+  if($('#stamp').textContent!==stamp)$('#stamp').textContent=stamp;
   $('#seek').style.setProperty('--at',100*t/duration+'%');
   draw(pose(t),yaw,pitch,zoom);
   if(playing)queue();
@@ -103,23 +149,25 @@ document.addEventListener('visibilitychange',()=>{
 });
 function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
-  const scale=Math.min(2,devicePixelRatio,Math.sqrt(2200000/(w*h)));
+  const scale=Math.min(2,devicePixelRatio,Math.sqrt((software?600000:2200000)/(w*h)));
   canvas.width=Math.max(1,Math.round(w*scale));
   canvas.height=Math.max(1,Math.round(h*scale));
   queue();
 }
 function init(){
   try{
+    if(!scene)setup();
     const gl=canvas.getContext('webgl',{alpha:false,antialias:true});
-    if(!gl)throw Error('WebGL');
-    draw=renderer(gl);
+    software=!gl;
+    draw=gl?renderer(gl,scene):raster(canvas,scene);
+    canvas.dataset.renderer=gl?'webgl':'cpu';
     $('aside').hidden=true;$('nav').hidden=false;
     icon();resize();
   }catch(err){
     console.error(err);
     $('nav').hidden=true;$('aside').hidden=false;
-    $('aside span').textContent=labels[8];$('aside a').textContent=labels[9];
-    $('aside a').href='https://github.com/ondondon/design-soul-lamps/blob/main/web/README'+(lang==='en'?'':'.'+lang)+'.md';
+    $('aside span').textContent=scene?labels[8]:String(err.message);$('aside a').textContent=labels[9];
+    $('aside a').href=Andon.printGuideURL;
   }
 }
 window.addEventListener('resize',resize);

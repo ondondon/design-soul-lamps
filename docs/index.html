@@ -151,8 +151,8 @@ input[type=number]{font-size:16px}.slider{min-height:42px}.choices{margin:9px 0}
 #inventory .sizes{font:12px ui-monospace,monospace;color:var(--muted)}
 .fit{margin:10px 0;font-size:13px}
 #buildViews{margin:10px 0}
-#showcase,#assemblyDemo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:9px 12px;margin:12px 0;border-radius:10px;background:#92462e;color:#fff9ef;text-decoration:none;font-size:14px;text-align:center;line-height:1.4}
-#showcase:hover,#assemblyDemo:hover{background:#713621}
+#showcase,.assemblyLink{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:9px 12px;margin:12px 0;border-radius:10px;background:#92462e;color:#fff9ef;text-decoration:none;font-size:14px;text-align:center;line-height:1.4}
+#showcase:hover,.assemblyLink:hover{background:#713621}
 #assemblyDemo svg{flex:none}
 #cadPanel{margin:12px 0;background:#efece3;border-radius:8px;padding:12px 14px}
 #cadPanel button{background:#faf8f3;font-size:13px;padding:7px 10px}
@@ -296,6 +296,7 @@ header{position:relative;z-index:4}
 <button data-view="fixture">Inside</button><button data-view="orbit">Full shade</button><button data-view="base">Opening</button></div>
 <label id="inFrame"><input id="showHolder" type="checkbox" checked> Show preview hardware in the exploded view</label>
 </div>
+<a class="assemblyLink" id="seatDemo" target="_blank" rel="noopener" hidden></a>
 <a class="liftKit" download hidden></a>
 <a class="lockGuide" href="./lock/?v=1" target="_blank" rel="noopener" hidden></a>
 <p id="holderHint" aria-live="polite"></p>
@@ -303,7 +304,7 @@ header{position:relative;z-index:4}
 </div>
 <div id="buildPage" hidden>
 <div class="row"><h2>Assembly and printing</h2><button class="plain" id="sample">↓ Fit coupon</button></div>
-<a id="assemblyDemo" href="./assembly/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2v14l12-7z"/></svg><span>3D assembly · Default design</span></a>
+<a id="assemblyDemo" class="assemblyLink" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2v14l12-7z"/></svg><span>3D assembly · Current design</span></a>
 <div class="row fit"><label for="fit"></label><select id="fit" aria-describedby="fitWarning"></select></div>
 <div id="clearBox"><p id="fitWarning" role="status"></p><button id="normalFit">↺ 0.1 mm</button></div>
 <div class="segment" id="buildViews">
@@ -322,7 +323,7 @@ header{position:relative;z-index:4}
 <p id="fitNote"></p>
 </div>
 <div id="latticePage" hidden>
-<a id="showcase" href="./showcase/?v=19" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
+<a id="showcase" href="./showcase/?v=21" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
 <div class="row"><h2>Wood lattice</h2><button class="plain" id="example">Corner sample</button></div>
 <div class="row" style="margin-top:12px"><span>Apply to</span>
 <div class="segment" id="target" role="group" aria-label="Apply to"><button data-target="both">All</button><button data-target="front">Front/back</button><button data-target="side">Sides</button></div></div>
@@ -404,8 +405,11 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='20';
+const linkVersion='21';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
+function assemblyURL(p,seat=false){
+  return designerBase+'assembly/?v='+linkVersion+'&lang='+LANGS[LANG]+(seat?'&step=seat':'')+'#'+designCode(p);
+}
 function designURL(code,base=designerBase){
   const url=new URL(base);
   for(const key of ['mode','lid'])url.searchParams.delete(key);
@@ -2606,7 +2610,14 @@ function assemblySteps(p){
   if(p.reach){
     const {count}=levelsFor(p);
     if(count>1)list.splice(-1,0,count+' '+timberText.stack);
-    list[0]=timberText.start;list[1]=a60(p)?note60(p)+' '+timberText.middle:timberText.middle;list[list.length-1]=timberText.end;
+    list[0]=timberText.start;list[1]=timberText.middle;list[list.length-1]=timberText.end;
+  }
+  if(a60(p)){
+    const pin=layout60(p).pin;
+    list.splice(1,1,
+      timberText['short-post']+' × 4 → '+timberText['square-key']+' '+pin+' mm × 4 → '+a60Shoe+' × 4',
+      'X × 2 ↑ → Y × 2 ↓ · '+note60(p),
+      timberText['guide-post']+' × 4');
   }
   if(p.lid)list.push(p.reach?timberText.lid:lidNote);
   return list;
@@ -2620,6 +2631,12 @@ const guideNote=L('Test the short dual-track post with the shade strip in the in
     "Kurzen Pfosten mit dem Schirmstreifen in der inneren und dem Gitterstreifen in der äußeren Nut testen.");
 // Share one localized destination across the footer, fit kit, STL and CAD bundles.
 function guideZip(files){
+  const data=files['dimensions-mm.json'];
+  const design=data&&JSON.parse(data);
+  if(design?.front&&design.side&&!validate(design)){
+    files['README.txt']+='\n3D · '+assemblyURL(design);
+    files['assembly.url']='[InternetShortcut]\r\nURL='+assemblyURL(design)+'\r\n';
+  }
   return zip({...files,'README.txt':files['README.txt']+'\n\n'+printGuideURL+'\n'});
 }
 // Produce the actual retrofit parts, including pins shortened for low gaps.
@@ -2726,6 +2743,7 @@ function exportParts(p,writePart=stl){
 function export3mf(p,geometry=mesh){
   const parts=assembly(p);
   const group=parts.length+1;
+  const animation=p.front&&p.side&&!validate(p)?'<metadata name="Description">'+assemblyURL(p).replaceAll('&','&amp;')+'</metadata>':'';
   const colors=[...woods,['Shade','#ffe2b0']];
   const materials='<basematerials id="1000">'+colors.map(([name,color])=>'<base name="'+name+'" displaycolor="'+color.toUpperCase()+'"/>').join('')+'</basematerials>';
   const objects=parts.map((part,i)=>{
@@ -2738,7 +2756,7 @@ function export3mf(p,geometry=mesh){
   const refs=parts.map((_,i)=>'<component objectid="'+(i+1)+'"/>').join('');
   return zip({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
   '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rId1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
-  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(isVase(p)?'spiral-vase '+p.vaseStyle:(p.pattern??'plain')+' '+(p.density??'normal'))+(p.lid?' lid':' open')+'</metadata><metadata name="Designer">'+credit+'</metadata><resources>'+materials+objects+'<object id="'+group+'" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="'+group+'"/></build></model>'});
+  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Andon '+(isVase(p)?'spiral-vase '+p.vaseStyle:(p.pattern??'plain')+' '+(p.density??'normal'))+(p.lid?' lid':' open')+'</metadata><metadata name="Designer">'+credit+'</metadata>'+animation+'<resources>'+materials+objects+'<object id="'+group+'" type="model" name="Andon"><components>'+refs+'</components></object></resources><build><item objectid="'+group+'"/></build></model>'});
 }
 // Stable URL format A. These enum orders, ranges and offsets belong to v1,
 // independent of future UI defaults. Most common edits occupy the low digits.
@@ -2993,13 +3011,13 @@ const I18N={
   "7 parts":["7 件組裝","7 件组装","7 点","7개 부품","7 件組裝","7 piezas","7 pièces","7 Teile"],
   "↓ STL parts":["↓ STL 分件包","↓ STL 分件包","↓ STL 部品一式","↓ STL 부품 묶음","↓ STL 分件包","↓ STL sueltos","↓ Pièces STL","↓ STL-Teile"],
   "↓ 3MF assembly":["↓ 3MF 組裝","↓ 3MF 组装","↓ 3MF 組立","↓ 3MF 조립","↓ 3MF 組裝","↓ Conjunto 3MF","↓ Montage 3MF","↓ Aufbau 3MF"],
-  "3D assembly · Default design":["3D 組裝示範 · 預設款", "3D 组装演示 · 默认款", "3D 組み立て · 標準モデル", "3D 조립 · 기본 모델", "睇 3D 組裝 · 預設款", "Montaje 3D · Diseño inicial", "Montage 3D · Modèle par défaut", "3D-Aufbau · Standardmodell"],
+  "3D assembly · Current design":["3D 組裝 · 目前設計","3D 组装 · 当前设计","3D 組み立て · 現在のデザイン","3D 조립 · 현재 디자인","睇呢款嘅 3D 組裝","Montaje 3D · Diseño actual","Montage 3D · Modèle actuel","3D-Aufbau · Aktueller Entwurf"],
   "▶ Lattice showcase with music · 40 s":["▶ 木格柵配樂動畫 · 40 s", "▶ 木格栅配乐动画 · 40 s", "▶ 格子の紹介・音楽付き · 40 s", "▶ 음악과 함께 보는 격자 · 40 s", "▶ 木格柵配樂動畫 · 40 s", "▶ Celosías con música · 40 s", "▶ Treillis en musique · 40 s", "▶ Gitter mit Musik · 40 s"],
   "Print guide ↗":["試印指南 ↗","试印指南 ↗","印刷ガイド ↗","출력 가이드 ↗","點樣試印 ↗","Guía de impresión ↗","Guide d’impression ↗","Druckanleitung ↗"]
 };
 document.documentElement.lang=LANGS[LANG];
 $('#printGuide').href=printGuideURL;
-$('#assemblyDemo').href='./assembly/?v=19&lang='+LANGS[LANG];
+
 if(LANG){
   const tr=t=>I18N[t.replace(/\s+/g,' ').trim()]?.[LANG-1];
   document.title=tr(document.title)||document.title;
@@ -4049,6 +4067,16 @@ function acceptsSlideKeys(p){
     p.ledH===8&&p.bore===59.6&&fit(p)===.1&&!p.bed&&p.grain&&p.h===256&&p.gap===26;
 }
 function frameUI(){
+  const invalid=!!validate(p);
+  for(const link of all('.assemblyLink')){
+    const seat=link.id==='seatDemo';
+    link.hidden=invalid||(seat&&(!p.mount||p.mount==='none'));
+    if(link.hidden){link.removeAttribute('href');continue}
+    const url=new URL(assemblyURL(p,seat));
+    link.href=offline?url.href:'./assembly/'+url.search+url.hash;
+    if(seat)link.textContent='▶ '+(p.mount==='bambu'?'LED':p.mount.toUpperCase())+
+      (a60(p)?' · A +60 mm':'')+' · '+$('#assemblyDemo span').textContent;
+  }
   for(const link of all('.liftKit')){
     const stock=stock60(p)&&!offline;
     link.hidden=!a60(p)||!!validate(p);
@@ -4097,7 +4125,7 @@ function frameUI(){
   $('#stackNote').textContent=count+' '+timberText.stack+' · '+(stride-stock).toFixed(1)+' mm';
   for(const input of controls.h)input.max=p.bed?960:450;
   for(const input of controls.gap)input.min=e?p.s+14:4;
-  for(const [selector,text] of [['#buildViews + p',timberText.print],['#cadNote',timberText.cad.replace('40',String(40+12*(count-1)))]]){
+  for(const [selector,text] of [['#buildViews + p',timberText.print],['#cadNote',timberText.cad.replace('40',String(40+12*(count-1)))+(a60(p)?' + '+a60Shoe+' × 4':'')]]){
     const el=$(selector);el.dataset.original??=el.textContent;
     el.textContent=(e?text:el.dataset.original)+(selector==='#cadNote'&&p.grain?' '+surfaceText[3]:'');
   }
@@ -4799,7 +4827,8 @@ function loadEntry(saved){
     let invalid=false;
     try{p=readDesign(entry)}catch{invalid=true}
     selectEditor(p.back||p.moon||faceList(p).some(ornate)?'lattice':'shape');setView(query.get('view')==='top'?'top':'orbit');update();
-    if(a60(p)&&query.get('view')==='fixture'){selectEditor('holder');setView('fixture');update()}
+    if(query.get('view')==='build'){selectEditor('build');update()}
+    else if(holders[p.mount]&&query.get('view')==='fixture'){selectEditor('holder');setView('fixture');update()}
     if(invalid)showShare(shareStrings[3]);
     return;
   }

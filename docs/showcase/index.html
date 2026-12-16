@@ -41,6 +41,8 @@ main.edit{width:min(100vw,max(340px,calc((100dvh - 271px)*.767)),620px)}
  main.edit{display:grid;width:min(100vw,1030px);grid-template-columns:minmax(0,1fr) min(45%,410px);align-items:center;padding:0 12px}
  main.edit canvas{width:min(100%,76dvh);justify-self:center}
 }
+#studio .tail{flex-wrap:wrap;justify-content:center}
+#studio .tail a,#studio .tail button{font-size:12px;padding:0 8px}
 </style>
 <main id="main"><canvas id="frame" width="990" height="1290" aria-label="行燈七幕動畫，撳畫面暫停，左右拖動旋轉行燈"></canvas>
 <nav id="nav" aria-label="動畫控制">
@@ -55,7 +57,7 @@ main.edit{width:min(100vw,max(340px,calc((100dvh - 271px)*.767)),620px)}
 <div class="topbar"><button id="close">‹ 返動畫</button><label>款式 <select id="grille" aria-label="木格柵款式"><option value="none">素面</option><option value="asanoha">麻之葉</option><option value="corner">回角</option><option value="slats">直櫺</option><option value="offset">錯落</option><option value="bands">橫格</option><option value="twin">雙線</option><option value="well">井字</option><option value="shoji">障子</option></select></label><button id="lit" aria-pressed="true">熄燈</button></div>
 <div class="presets"><button id="tall">直身</button><button id="square">方形</button><button id="wide">橫長</button><button id="reset">重設</button></div>
 <form id="dims" autocomplete="off"></form>
-<div class="tail"><button id="demo">▷ 尺寸動畫</button><a id="apply" target="_blank" rel="noopener">套用到設計器 ↗</a></div>
+<div class="tail"><button id="demo">▷ 尺寸動畫</button><a id="buildNow" target="_blank" rel="noopener">3D 組裝 ↗</a><a id="apply" target="_blank" rel="noopener">套用到設計器 ↗</a></div>
 <small id="info"></small>
 </section>
 </main>
@@ -751,7 +753,9 @@ function renderSize(skip){
  }
  $('info').textContent=dimensions(current).tray?'橫木同柱 11 mm · Bambu LED 托板':'90 mm 放唔落預設燈盤，會套用無托板款。';
  if(style==='none')$('info').textContent+=' · 布紋只供預覽，打印面平滑。';
- $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#'+transfer(current,style);
+ const code=transfer(current,style);
+ $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=21&lang=yue-HK#'+code;
+ $('buildNow').href='https://ondondon.github.io/design-soul-lamps/assembly/?v=21&lang=yue-HK#'+code;
  $('grille').value=style;$('lit').setAttribute('aria-pressed',String(light));$('lit').textContent=light?'熄燈':'開燈';
  update()
 }
