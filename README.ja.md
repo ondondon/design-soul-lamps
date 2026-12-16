@@ -6,7 +6,7 @@
 
 ブラウザで和風の行灯をデザインし、3D プリント用の部品データをダウンロードできます。
 
-[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ja#JcJVRUsKUeAhaM1lA)
+[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=ja#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 

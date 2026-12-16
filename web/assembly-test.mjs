@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 execFileSync(process.execPath,[fileURLToPath(new URL('assembly-model.mjs',import.meta.url)),'--check']);
 const read=file=>readFileSync(new URL('../docs/assembly/'+file,import.meta.url),'utf8');
 const scripts=['model.js','scene.js','motion.js','render.js','player.js'];
-for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=22"'));
+for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=23"'));
 Function(scripts.map(read).join('\n'));
 const {Andon,makeScene,sequence,duration,triangles,raster}=Function(scripts.slice(0,-1).map(read).join('\n')+
   ';return {Andon,makeScene,sequence,duration,triangles,raster}')();

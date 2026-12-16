@@ -1,10 +1,12 @@
-# 行燈設計器｜第 22 版進度同待辦
+# 行燈設計器｜第 23 版進度同待辦
 
 2026 年 12 月 16 日 · 原型階段 · **未經實物試印，只供無電試拼。**
 
-[設計器](https://ondondon.github.io/design-soul-lamps/?v=22&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [木格柵動畫](https://ondondon.github.io/design-soul-lamps/showcase/?v=21) · [45 秒組裝示範](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=yue-HK) · [試印指南](../web/README.yue-HK.md) · [英文功能清單](roadmap.md)
+[設計器](https://ondondon.github.io/design-soul-lamps/?v=23&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [木格柵動畫](https://ondondon.github.io/design-soul-lamps/showcase/?v=21) · [45 秒組裝示範](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=yue-HK) · [試印指南](../web/README.yue-HK.md) · [英文功能清單](roadmap.md)
 
 ## 今版做咗啲咩
+
+- **預計打印時間**　撳開「預計打印時間」睇木框、燈罩、格柵同燈托各自要幾耐。「拆裝打印」每行已計齊同款件數。時間按 PLA、0.4 mm 噴嘴、0.2 mm 層高估算，未計預熱同換盤，以切片為準。 [切片設定同參考時間](../web/print-time.md)
 
 - **LED 下裝托板**　[睇方孔套榫](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=yue-HK&step=seat#JcJVRUsKUeAhaM1lA) · [120 mm 換件包](samples/andon-led-under-120.zip)。出頭榫架先裝 2.4 mm 托板，再逐支裝橫木。預設 9.4 mm 短柱配 21.4 mm 中層方榫，8 mm 燈盤頂面低過橫木 3 mm。平框繼續用托角。
 

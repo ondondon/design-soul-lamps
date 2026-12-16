@@ -6,7 +6,7 @@
 
 Design a Japanese andon lantern in your browser, then download the parts for 3D printing.
 
-[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=22&lang=en#JcJVRUsKUeAhaM1lA)
+[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=en#JcJVRUsKUeAhaM1lA)
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 

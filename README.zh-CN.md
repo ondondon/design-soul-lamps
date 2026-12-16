@@ -6,7 +6,7 @@
 
 在浏览器里设计日式行灯，再下载分件模型进行 3D 打印。
 
-[![打开设计器](https://img.shields.io/badge/打开-实时%203D%20设计器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=22&lang=zh-CN#JcJVRUsKUeAhaM1lA)
+[![打开设计器](https://img.shields.io/badge/打开-实时%203D%20设计器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=zh-CN#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 

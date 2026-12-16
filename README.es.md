@@ -6,7 +6,7 @@
 
 Diseña tu farol en 3D en el navegador y descarga las piezas para imprimirlas.
 
-[![Abrir el diseñador](https://img.shields.io/badge/Abrir%20el%20diseñador-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=22&lang=es#JcJVRUsKUeAhaM1lA)
+[![Abrir el diseñador](https://img.shields.io/badge/Abrir%20el%20diseñador-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=es#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 

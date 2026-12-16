@@ -6,7 +6,7 @@
 
 브라우저에서 일본식 등롱 ‘안돈’을 디자인하고, 3D 프린팅용 부품 파일을 내려받으세요.
 
-[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=22&lang=ko#JcJVRUsKUeAhaM1lA)
+[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=ko#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 

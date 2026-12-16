@@ -16,7 +16,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='22';
+const linkVersion='23';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function assemblyURL(p,seat=false){
   return designerBase+'assembly/?v='+linkVersion+'&lang='+LANGS[LANG]+(seat?'&step=seat':'')+'#'+designCode(p);

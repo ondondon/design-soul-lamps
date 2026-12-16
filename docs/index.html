@@ -227,6 +227,22 @@ header{position:relative;z-index:4}
 
 .liftKit:not([hidden]),.lockGuide:not([hidden]){display:block;background:#e5eee6;border-radius:8px;padding:10px 12px;color:#235043;text-decoration:none;font-weight:600;font-size:13px;margin:10px 0}
 .lockGuide:hover{text-decoration:underline}
+#printTime{margin:0 0 13px;background:#f0e9de;border:1px solid #e1d5c4;border-radius:10px;color:#503927}
+#printTime summary{display:flex;gap:7px;align-items:center;cursor:pointer;list-style:none;padding:10px 12px;font-size:13px}
+#printTime summary::-webkit-details-marker{display:none}
+#printTime summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:9px}
+#printTime summary::after{content:'';width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg);flex:none;margin:-3px 2px 0}
+#printTime[open] summary::after{transform:rotate(225deg);margin-top:3px}
+#printTime svg{color:var(--red);flex:none}
+#timeTitle{flex:1;overflow-wrap:anywhere;font-weight:500}
+#timeTotal{color:#8c391e;font-size:15px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+#timeGroups{display:grid;gap:6px;margin:0 12px;font-size:12px;font-variant-numeric:tabular-nums}
+#timeGroups div{display:grid;grid-template-columns:minmax(0,1fr) 28% minmax(0,1fr);gap:8px;align-items:center}
+#timeGroups span:last-child{text-align:right}
+#timeGroups i{display:block;height:4px;border-radius:4px;background:linear-gradient(to right,#a35432 var(--share),#ded2c1 var(--share))}
+#timeNote{margin:9px 12px 11px;line-height:1.5;color:#655445}
+#inventory .rowTime{display:block;color:#8c391e;font-size:11px;font-variant-numeric:tabular-nums}
+@media(max-width:390px){#printTime summary{padding:9px;font-size:12px}#timeTotal{font-size:13px}#timeGroups div{grid-template-columns:1fr 20% 1fr}}
 </style>
 </head>
 <body>
@@ -265,6 +281,11 @@ header{position:relative;z-index:4}
 </div>
 </section>
 <section class="panel">
+<details id="printTime" hidden>
+<summary><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 5.3V10l3 2"/></svg>
+<span id="timeTitle"></span><output id="timeTotal" aria-live="polite" aria-atomic="true"></output></summary>
+<div id="timeGroups"></div><p id="timeNote"></p>
+</details>
 <div id="editors" role="group" aria-label="Editor sections">
 <button data-page="shape">Shape</button><button data-page="lattice">Lattice</button><button data-page="holder">Light</button><button data-page="build">Build</button>
 </div>
@@ -405,7 +426,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='22';
+const linkVersion='23';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function assemblyURL(p,seat=false){
   return designerBase+'assembly/?v='+linkVersion+'&lang='+LANGS[LANG]+(seat?'&step=seat':'')+'#'+designCode(p);
@@ -3352,6 +3373,145 @@ $('label[for="fit"]').textContent=L('Clearance per side',"每邊間隙",'每边�
 for(const value of clearanceSteps)$('#fit').add(new Option(value+' mm',value));
 $('#normalFit').onclick=()=>{p.fit=.1;update()};
 $('#fit').onchange=()=>{p.fit=Number($('#fit').value);update()};
+// Sum the current print inventory once, including repeated tiers. Seconds
+// are calibrated against the single-part and grouped plates in web/print-time.md.
+// No STL generation or network calls on slider input.
+function grilleSeconds(a){
+  let area=0,edge=0;
+  if(a.kumiko){
+    // The holes are disjoint in the printable outlines. Traverse each once.
+    area=a.w*a.h;edge=2*(a.w+a.h);
+    for(const loop of a.kumiko.holes){
+      let [x,y]=loop.at(-1),twice=0;
+      for(const [u,v] of loop){
+        twice+=x*v-y*u;edge+=Math.sqrt((u-x)**2+(v-y)**2);
+        x=u;y=v;
+      }
+      area-=Math.abs(twice)/2;
+    }
+    // Triangular hemp leaves and short curved paths slice differently.
+    if(a.kumiko.cells)return area*(.505+Math.max(0,Math.min(.36,(area/edge-.754)*.73)));
+    return .57*area+.24*edge+1.5*a.kumiko.holes.length;
+  }
+  // Count each crossing once by sweeping the intervals between bar edges.
+  const stops=[...new Set(a.rects.flatMap(r=>[r[0],r[2]]))].sort((x,y)=>x-y);
+  for(let i=1;i<stops.length;i++){
+    const x=stops[i-1],dx=stops[i]-x;
+    let end=0;
+    for(const [,lo,,hi] of a.rects.filter(r=>r[0]<=x&&r[2]>x).sort((u,v)=>u[1]-v[1])){
+      area+=dx*Math.max(0,hi-Math.max(lo,end));
+      end=Math.max(end,hi);
+    }
+  }
+  return area*(.582+.004*(a.rects.length-10));
+}
+function partSeconds(p,row){
+  const {a,id,sizes:[x,y,z]}=row;
+  const stock=channels(p).width,ratio=stock/11,grain=p.grain!==false;
+  if(a.rects)return grilleSeconds(a);
+  if(a.wall){
+    const layers=Math.max(1,Math.round(p.t/.2));
+    const base=.1151*Math.pow(layers/4,.76);
+    const extra=a.moon ? .044:({plain:0,bamboo:.0655,shoji:.0266,diamond:.0952,flute:.077,ripple:.0785}[a.pattern]??.07);
+    return a.w*a.h*(base+extra/Math.sqrt(densities[a.density]||1));
+  }
+  if(a.vase){
+    // A vase has a single continuous wall, not a filled rectangular section.
+    return 2*(a.bodyW+a.bodyD)*a.h*.0658*(a.rib?1.018:1)*Math.max(1,a.line/.625);
+  }
+  if(a.lid)return .159*x*y+ .32*(x+y)*2;
+  if(a.name==='a60-shoe')return 431*Math.pow(ratio,1.35);
+  if(a.bore){
+    if(a.asset60)return (p.mount==='e14'?4719:4745)+14*(Math.hypot(x,y)-122.32);
+    if(a.raised)return 2700+8*Math.hypot(x,y);
+    if(a.clip){
+      const span=Math.hypot(x,y);
+      const clips=45*(a.clip.height-8)+16*(a.bore-59.6);
+      return a.under?1766+9.45*(span-164.61)+35*(stock-11)+clips:1306+6*(span-133.22)+clips;
+    }
+    return Math.max(180,.267*(x*y-Math.PI*(a.bore/2)**2)+.6*(x+y));
+  }
+  if(a.name==='base'||a.name==='crown'){
+    const ref=a.name==='base'?(grain?3633:3104):(grain?4088:3366);
+    return ref*(x+y)/240*Math.pow(p.s/7,1.38);
+  }
+  if(a.name==='post')return (grain?3498:3227)*x/250*Math.pow(p.s/7,1.13);
+  // Joint hardware shares a plate. A layer takes less time per small piece
+  // when the slicer can cool one part while printing its neighbours.
+  if(a.name==='guide-post')return .985*(270+(grain?13.96:12.96)*x*Math.pow(ratio,1.04));
+  if(a.name==='square-key')return .96*126*Math.pow(x/19,.75)*Math.pow(y/3.8,.93);
+  if(a.name==='short-post'){
+    const length=a.asset60?z:x;
+    return .96*(grain?396:372)*Math.pow(ratio,.85)*Math.pow(length/9.4,.58);
+  }
+  if(a.name==='end-block')return .96*(id==='top-cap'?372:grain?359:315)*Math.pow(ratio,.56)*Math.pow(z/8,.78);
+  if(a.name==='beam-x'||a.name==='beam-y'){
+    const rail=grain?360+9.56*x:260+8.87*x;
+    return .96*(rail+(grain&&a.name==='beam-y'?109:0))*Math.pow(ratio,1.24);
+  }
+  return Math.max(1,x*y*z*.085);
+}
+function printEstimate(p,rows){
+  const groups=[0,0,0,0];
+  const seconds=rows.map(row=>{
+    const {a,count}=row;
+    const group=a.rects?2:a.wall||a.vase||a.lid?1:a.bore||a.name==='a60-shoe'?3:0;
+    const time=Math.max(1,partSeconds(p,row))*count;
+    groups[group]+=time;
+    return time;
+  });
+  return {seconds,groups,total:groups.reduce((sum,value)=>sum+value,0)};
+}
+const timeLabels=L(
+ 'Estimated print time|Frame|Shade & lid|Grilles|Light tray|h|min',
+ '預計打印時間|木框|燈罩及頂片|格柵|燈托|小時|分鐘',
+ '预计打印时间|木框|灯罩及顶片|格栅|灯托|小时|分钟',
+ '印刷時間の目安|フレーム|シェード・蓋|格子|受け板|時間|分',
+ '예상 출력 시간|프레임|갓과 덮개|격자|받침판|시간|분',
+ '預計打印時間|木框|燈罩同頂片|格柵|燈托|小時|分鐘',
+ 'Tiempo de impresión estimado|Marco|Pantalla y tapa|Celosías|Soporte|h|min',
+ 'Durée d’impression estimée|Cadre|Abat-jour et couvercle|Grilles|Support|h|min',
+ 'Geschätzte Druckzeit|Rahmen|Schirm und Deckel|Gitter|Halter|Std.|Min.'
+).split('|');
+const timeNote=L(
+ 'All copies, one printer. Assumes a 0.4 mm nozzle, 0.2 mm layers, 2 walls and 15% infill. Spiral shades use one wall. Excludes heating and plate changes. Check the time in your slicer.',
+ '以一部打印機完成全部零件估算。噴嘴 0.4 mm、層高 0.2 mm、2 圈牆、15% 填充。花瓶罩用單壁。不計預熱及換盤，實際時間以切片為準。',
+ '按一台打印机打印全部零件估算。喷嘴 0.4 mm、层高 0.2 mm、2 圈墙、15% 填充。花瓶罩用单壁。不含预热和换盘，实际时间以切片为准。',
+ '全パーツを1台で印刷。ノズル0.4 mm、積層0.2 mm、外周2本、充填15%。花瓶モードは外周1本。予熱・プレート交換を除きます。スライサーでご確認ください。',
+ '한 대로 모든 부품을 출력하는 기준입니다. 노즐 0.4 mm, 층 높이 0.2 mm, 벽 2겹, 채움 15%. 꽃병 모드는 벽 1겹입니다. 예열과 판 교체는 제외하며 슬라이서에서 확인하세요.',
+ '一部機印齊全套，計埋重複件。0.4 mm 噴嘴、0.2 mm 層高、2 圈牆、15% 填充，花瓶罩用單壁。未計預熱同換盤，實際時間以切片為準。',
+ 'Todas las piezas en una impresora. Boquilla de 0,4 mm, capas de 0,2 mm, 2 paredes y 15 % de relleno. Una pared en modo jarrón. No incluye calentamiento ni cambios de placa. Comprueba el tiempo en el laminador.',
+ 'Toutes les pièces sur une imprimante. Buse de 0,4 mm, couches de 0,2 mm, 2 parois et remplissage de 15 %. Une paroi en mode vase. Hors chauffe et changement de plateau. Vérifier dans le trancheur.',
+ 'Alle Teile auf einem Drucker. Düse 0,4 mm, Schicht 0,2 mm, 2 Wände und 15 % Füllung. Im Vasenmodus eine Wand. Ohne Vorheizen und Plattenwechsel. Zeit im Slicer prüfen.'
+);
+function printDuration(minutes){
+  const hours=Math.floor(minutes/60),rest=minutes%60;
+  return [hours&&hours+' '+timeLabels[5],rest&&rest+' '+timeLabels[6]].filter(Boolean).join(' ');
+}
+function showPrintTime(rows){
+  const box=$('#printTime'),list=$('#timeGroups'),total=$('#timeTotal');
+  list.replaceChildren();
+  box.hidden=!rows.length;
+  if(!rows.length){total.textContent='';return []}
+  const {seconds,groups,total:sum}=printEstimate(p,rows);
+  $('#timeTitle').textContent=timeLabels[0];
+  $('#timeNote').textContent='PrusaSlicer · PLA · '+timeNote;
+  // Round cumulative subtotals so the visible groups sum to the headline.
+  let used=0;
+  for(const [i,value] of groups.entries()){
+    if(!value)continue;
+    const line=document.createElement('div'),name=document.createElement('span');
+    const duration=document.createElement('span'),track=document.createElement('i');
+    name.textContent=timeLabels[i+1];
+    duration.textContent=printDuration(Math.round((used+value)/60)-Math.round(used/60));
+    used+=value;
+    track.setAttribute('aria-hidden','true');
+    track.style.setProperty('--share',(value/sum*100).toFixed(2)+'%');
+    line.append(name,track,duration);list.append(line);
+  }
+  total.textContent='≈ '+printDuration(Math.round(sum/60));
+  return seconds;
+}
 function buildInfo(){
   $('#fit').value=fit(p);
   $('#fitWarning').textContent='⚠ '+fitWarning;
@@ -3389,9 +3549,10 @@ function buildInfo(){
   else if(['e27','e14','bambu'].includes(p.mount))$('#partNote').textContent+=' '+seatNote;
   if(p.reach)$('#wallNote').textContent=isVase(p)?vaseNote(p):wallNote;
   const container=$('#inventory');container.innerHTML='';
-  for(const row of rows){
+  const times=showPrintTime(rows);
+  for(const [i,row] of rows.entries()){
     const b=document.createElement('button');
-    b.innerHTML='<span>'+row.label+' × '+row.count+'</span><span class="sizes">'+row.dims+'</span><span>↓</span>';
+    b.innerHTML='<span>'+row.label+' × '+row.count+'<span class="rowTime">≈ '+printDuration(Math.max(1,Math.round(times[i]/60)))+'</span></span><span class="sizes">'+row.dims+'</span><span>↓</span>';
     b.onclick=()=>download('part',row);container.append(b);
   }
   $('#steps').innerHTML=assemblySteps(p).map(t=>'<li>'+t+'</li>').join('');

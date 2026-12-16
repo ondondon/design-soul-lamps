@@ -43,7 +43,7 @@ function setup(){
   $('#detail').hidden=!scene.tray;
   $('#detail').textContent='↦ '+names[17];
   $('#detail').onclick=()=>{t=entry;playing=true;last=0;reset();icon()};
-  $('#design').href=(location.protocol==='file:'?'https://ondondon.github.io/design-soul-lamps/':'../')+'?v=22&lang='+lang+'&view=build#'+scene.code;
+  $('#design').href=(location.protocol==='file:'?'https://ondondon.github.io/design-soul-lamps/':'../')+'?v=23&lang='+lang+'&view=build#'+scene.code;
   $('#design').textContent='‹ '+names[18];
   $('#size').textContent=p.w+' × '+p.d+' mm';
   document.title='Andon · '+(p.mount==='bambu'?'LED':p.mount.toUpperCase())+' · '+$('#size').textContent+' · Design Soul';
@@ -56,7 +56,7 @@ function setup(){
     link.setAttribute('aria-disabled',String(!!error));
     if(error)link.title=error;
     else if(mount===p.mount)link.href=location.href;
-    else link.href='?v=22&lang='+lang+(jumpToSeat?'&step=seat':'')+'#'+Andon.designCode(next);
+    else link.href='?v=23&lang='+lang+(jumpToSeat?'&step=seat':'')+'#'+Andon.designCode(next);
   }
   $('header').hidden=$('section').hidden=false;
 }

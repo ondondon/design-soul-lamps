@@ -6,7 +6,7 @@
 
 Dessinez votre lanterne en 3D dans le navigateur et téléchargez les pièces à imprimer.
 
-[![Ouvrir le créateur](https://img.shields.io/badge/Ouvrir%20le%20créateur-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=22&lang=fr#JcJVRUsKUeAhaM1lA)
+[![Ouvrir le créateur](https://img.shields.io/badge/Ouvrir%20le%20créateur-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=fr#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
