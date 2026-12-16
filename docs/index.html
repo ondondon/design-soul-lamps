@@ -225,6 +225,8 @@ header{position:relative;z-index:4}
 #clearBox.changed #fitWarning{color:#902700;font-weight:600}
 #normalFit{font-size:12px;margin-top:8px;min-height:28px}
 
+.lockGuide:not([hidden]){display:block;background:#e5eee6;border-radius:8px;padding:10px 12px;color:#235043;text-decoration:none;font-weight:600;font-size:13px;margin:10px 0}
+.lockGuide:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -294,6 +296,7 @@ header{position:relative;z-index:4}
 <button data-view="fixture">Inside</button><button data-view="orbit">Full shade</button><button data-view="base">Opening</button></div>
 <label id="inFrame"><input id="showHolder" type="checkbox" checked> Show preview hardware in the exploded view</label>
 </div>
+<a class="lockGuide" href="./lock/?v=1" target="_blank" rel="noopener" hidden></a>
 <p id="holderHint" aria-live="polite"></p>
 <p>The hardware is shown for scale only and its details are illustrative. The STL and 3MF include the removable tray, not the socket, bulb or any electrical parts.</p>
 </div>
@@ -306,6 +309,7 @@ header{position:relative;z-index:4}
 <button data-view="parts">Exploded view</button><button data-view="layout">Orientation</button><button data-view="orbit">Assembled</button>
 </div>
 <p>Click a part to download its STL. Length, width and height follow the print orientation, in mm. The crown prints upside down, and raised trays print face down too.</p>
+<a class="lockGuide" href="./lock/?v=1" target="_blank" rel="noopener" hidden></a>
 <div id="cadPanel">
 <div class="row"><strong>Sculta <small>0.4.6</small></strong><button id="cad">↓ STEP + SVG</button></div>
 <p id="cadNote"></p>
@@ -3780,7 +3784,17 @@ for(const [i,id] of ['surfaceLabel','grooved','smooth'].entries()){
   el.textContent=surfaceText[i];
   if(i)el.onclick=()=>{p.grain=i===1;update()};
 }
+// This independently sliced retrofit uses the V19 stock, frame and LED datums.
+function acceptsSlideKeys(p){
+  return p.mount==='bambu'&&p.mode==='panels'&&p.pattern==='plain'&&!p.moon&&
+    p.w===120&&p.d===120&&p.s===7&&p.reach===12&&p.t===.8&&
+    p.ledH===8&&p.bore===59.6&&fit(p)===.1&&!p.bed&&p.grain&&p.h===256&&p.gap===26;
+}
 function frameUI(){
+  for(const link of all('.lockGuide')){
+    link.hidden=!acceptsSlideKeys(p);
+    link.textContent=L('Optional · printed slide locks / separate STL (粵語) ↗','選配 · 零五金雙插銷燈座 · 另下載 STL ↗','选配 · 双插销灯座 · 单独下载 STL ↗','追加部品 · スライドピン式台座 · 別途 STL ↗','선택 · 슬라이드 핀 받침 · 별도 STL ↗','選配 · 零五金雙插銷燈座 · 另下載 STL ↗','Opcional · pasadores impresos · STL aparte ↗','Option · clavettes imprimées · STL séparé ↗','Optional · gedruckte Riegel · separate STL ↗');
+  }
   pressed($('#grooved'),p.grain);
   pressed($('#smooth'),!p.grain);
   $('#surfaceHint').textContent=surfaceText[3];

@@ -97,6 +97,8 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ### [Bambu LED Lamp Kit 001](https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#claws) · [MH001 CAD](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539)
 
+**選配雙插銷款**　[放大睇裝拆步驟](https://ondondon.github.io/design-soul-lamps/lock/?v=1&lang=yue-HK) · [試印同換件檔](../docs/samples/andon-lock-120.zip)。只適用第 19 版預設四片素面罩。照包內次序，先裝兩條加固 X 橫木，兩個凸榫分別喺左前同右後。套好托板，再由左右向內插入兩支銷，最後先放左右罩片擋住銷頭。拆時先移除左右罩片，抽銷再抬起托板。呢款同下面普通重力托板嘅次序唔同。
+
 `bambu-4claw-test-only.stl` → `adapter-bambu.stl`
 
 由罩內放入托板，坐喺罩底四個托角上。四爪托環 · LED Ø59.6 × 8 mm · 爪內距 Ø59.80 mm · 中間個窿 Ø51.6 mm · 四隻爪向上平印。度燈盤外徑，同埋由底面到外邊頂嘅高度。唔好接電，條線放喺兩隻爪中間。太緊或者夾線就停，唔好硬撳。

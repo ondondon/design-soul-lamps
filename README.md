@@ -206,6 +206,8 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | **Custom** | Round opening of your own size | 8 to 200 mm | Your own measurement |
 | **None** | Open base, no tray | n/a | n/a |
 
+[Optional printed tray locks · Cantonese 3D guide](https://ondondon.github.io/design-soul-lamps/lock/?v=1) · [Fit sample and retrofit](docs/samples/andon-lock-120.zip). Default V19 projecting frame, four plain shade panels and Bambu LED only. Replace the two shade-level X rails and tray. Insert the two keys from the sides before fitting the side panels that retain them. Standard exports still use the gravity seat. Unpowered fit test only.
+
 **[Four-claw ring](https://ondondon.github.io/design-soul-lamps/?v=19&lang=en#claws)** · [Bambu MH001 CAD ↗](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/MH001_3d_model.zip?v=1936767539) · [Henlor · MakerWorld 626426 ↗](https://makerworld.com/zh/models/626426-led-lamp-kit-001-cad-model-step-f3d-files#profileId-555898)
 
 The MH001 disc measures Ø59.6 × 8 mm in the manufacturer’s CAD. At 0.1 mm clearance per side the claws span 59.8 mm. Measure your disc and rim height first. Print the test ring flat, claws up, in normal mode. Try it without power, with the cable between two claws. Stop if it binds. Remove the test ring before fitting the four-arm tray.

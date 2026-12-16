@@ -196,6 +196,8 @@
 
 ## 燈座托板
 
+[零五金雙插銷 · 互動裝拆圖](https://ondondon.github.io/design-soul-lamps/lock/?v=1&lang=yue-HK) · [試印同換件包](docs/samples/andon-lock-120.zip)　只適用第 19 版預設出頭榫架同 Bambu LED。先裝托板同插銷，再裝左右罩片。一般匯出仍然係重力托板，未實物試印。
+
 托板放喺罩底內側，罩壁會遮住燈源，下面保持通空。撳「睇罩底」睇內部，撳「完整燈罩」睇成品外觀。
 
 | 托板 | 設計 | 預設開孔 | 參考配件 |

@@ -6,6 +6,8 @@
 
 ## 今版做咗啲咩
 
+- **選配雙插銷**　[試印同換件](samples/andon-lock-120.zip) · [互動示範](https://ondondon.github.io/design-soul-lamps/lock/?v=1&lang=yue-HK)。換罩底兩條 X 橫木同托板，加兩支橫插銷，左右罩片止退。只適用預設四片素面罩、Bambu LED、0.1 mm 間隙。
+
 - [白橡木俯視](https://ondondon.github.io/design-soul-lamps/?v=19&view=top&lang=yue-HK#JctzQUsKUeAhaM1zk)　橫木頂面同伸出兩端加順紋，底面同榫位留平。四粒柱頭加 0.24 mm 弧形年輪，腳底照舊平滑。
 - 第 18 版預設出頭榫架淨換頂層就印 X、Y 各兩條同四粒柱頭。三層都要頂面木紋就印 X、Y 各六條同四粒柱頭。平框換上下框。
 - 木紋版 X 槽向上，Y 槽向下。照檔案方向印，Y 槽由打印板加支撐，柱頭同平框頂框榫孔朝下，檢查橋接。平面款保留原方向。一般版頂面同側面有紋，單面向上版橫木只印頂紋。

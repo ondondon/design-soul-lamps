@@ -59,3 +59,19 @@ const drawHolder=Function(ui.slice(ui.indexOf('function drawHolder('),ui.indexOf
 const gradient={addColorStop(t){assert.ok(Number.isFinite(t)&&t>=0&&t<=1)}};
 const ctx=new Proxy({}, {get:()=>()=>gradient});
 for(const height of [7,8,20])drawHolder(ctx,'bambu',0,0,2,.52,.4,true,{diameter:59.6,height,ring:0});
+
+// The fastener-free retrofit is deliberately separate from the standard tray.
+// Reject incompatible frame, shade, light and pin clearances before linking.
+const gate=ui.slice(ui.indexOf('function acceptsSlideKeys('),ui.indexOf('function frameUI('));
+const eligible=Function(src+';'+gate+';return acceptsSlideKeys')();
+assert.ok(eligible(defaults()));
+for(const change of [{w:130},{d:110},{h:260},{reach:0},{gap:30},{t:1},{fit:.2},{mode:'vase'},
+  {mount:'e14'},{bore:58},{s:9},{grain:false},{pattern:'bamboo'},{bed:256}])
+  assert.ok(!eligible({...defaults(),...change}));
+const guide=readFileSync(new URL('../docs/lock/index.html',import.meta.url),'utf8');
+Function(guide.split('<script>')[1].split('</script>')[0]);
+assert.ok(guide.includes('andon-lock-120.zip'));
+const upgrade=readFileSync(new URL('../docs/samples/andon-lock-120.zip',import.meta.url));
+for(const file of ['A-rail-X-x2.stl','B-tray-x1.stl','C-slide-key-x2.stl','test.stl','retrofit.stl','Andon-51.3mf'])
+ assert.ok(upgrade.includes(file));
+console.log('Default-only dual-key retrofit, guide and bundled parts passed');
