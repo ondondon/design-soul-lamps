@@ -206,7 +206,11 @@ The tray sits inside the bottom of the shade, so the shade covers the light sour
 | **Custom** | Round opening of your own size | 8 to 200 mm | Your own measurement |
 | **None** | Open base, no tray | n/a | n/a |
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=en#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=en#JcLVRQWF_i6Xp7m3lDP)
+For keyed panel frames, the A arms and shoes follow width, depth, post size and lower gap. The opening and 60 mm rise stay fixed. Download matching STLs with the A button in the designer. The kits below fit the default 120 × 120 mm frame only.
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=en#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=en#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=en#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=en#JcLVRQWF_i6Xp7m3lDP)
 
 Print the seat with all four arms upside down in one piece. The four separate shoes sit on the 21.4 mm middle pins under the rails. Insert the arms 7.6 mm. No lift lock. Unpowered fit test only.
 

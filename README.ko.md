@@ -206,7 +206,11 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 | **사용자 지정 구멍** | 원하는 지름의 둥근 구멍 | 8~200 mm | 직접 측정 |
 | **없음** | 바닥 없음, 트레이 없음 | 해당 없음 | 해당 없음 |
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ko#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ko#JcLVRQWF_i6Xp7m3lDP)
+장부 결합 패널 프레임의 폭, 깊이, 기둥 두께와 하단 간격에 맞춰 A형 팔과 받침 위치가 바뀝니다. 구멍 지름과 60 mm 높이는 유지됩니다. 설계 화면의 A 버튼으로 맞춤 STL을 받으세요. 아래 키트는 기본 120 × 120 mm 프레임 전용입니다.
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ko#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ko#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ko#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ko#JcLVRQWF_i6Xp7m3lDP)
 
 고리와 네 팔을 뒤집어 한 번에 출력하세요. 별도 출력한 받침 4개를 가로대 아래 21.4 mm 핀에 끼우고 팔을 7.6 mm 삽입하세요. 잠금장치 없음. 전원 없이 시험 조립만 하세요.
 

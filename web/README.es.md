@@ -103,13 +103,17 @@ Introduce el soporte en la pantalla y apóyalo en las cuatro esquinas. Aro de 4 
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=es#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=es#JcLVRQWF_i6Xp7m3lDP)
+En marcos de paneles con espigas, los brazos y apoyos A se ajustan al ancho, fondo, grosor de poste y hueco inferior. El diámetro y la elevación de 60 mm se mantienen. Descarga los STL a medida con el botón A. Los kits siguientes son para el marco estándar de 120 × 120 mm.
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=es#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=es#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=es#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=es#JcLVRQWF_i6Xp7m3lDP)
 
 Imprime el aro y los cuatro brazos juntos boca abajo. Coloca las cuatro bases bajo los travesaños en los pasadores de 21,4 mm. Inserta los brazos 7,6 mm. Sin bloqueo. Prueba sin corriente.
 
 [E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
 
-#### Otros marcos y aberturas anteriores
+#### Marcos enrasados, modo jarrón y aberturas anteriores
 
 Apoya los cuatro brazos diagonales del asiento redondo en los salientes de los postes. Prueba el ajuste sin corriente.
 

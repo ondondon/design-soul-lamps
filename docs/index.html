@@ -404,7 +404,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='19';
+const linkVersion='20';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -442,7 +442,7 @@ function fit(p){return p.fit??joint.slack}
 function trayMargin(p){return joint.setback+p.s+joint.extension+fit(p)}
 function plateLimit(p){return Math.floor((Math.min(p.w,p.d)-2*trayMargin(p)-4)*10+.0001)/10}
 function bulbHeight(p){return p.bulb??(p.mount==='e14'?44:60)}
-function sourceTop(p){return raised(p)?(a60(p)?71.25:58.45)+bulbHeight(p):p.mount==='bambu'?joint.plate+(p.ledH??mh001.height):0}
+function sourceTop(p){return raised(p)?(a60(p)?78.25-p.s:58.45)+bulbHeight(p):p.mount==='bambu'?joint.plate+(p.ledH??mh001.height):0}
 function headroom(p){return p.h-2*p.s-p.gap-fit(p)-sourceTop(p)}
 function raised(p){return p.mount==='e27'||p.mount==='e14'}
 function validate(p){
@@ -1988,8 +1988,9 @@ function joineryFrame(p){
   // Keep the slotted post and panel datums. Centre all joints on its body.
   const X=(w-B)/2-joint.setback,Y=(d-B)/2-joint.setback,overhang=e+joint.setback;
   const K=s-3.2,c=K/2+f;
-  const short=mid+extra-B,length=h-s-mid-B;
-  const seat=Math.min(joint.seat,capHeight-1,short/2-.7),pocket=seat+.2;
+  const lift=a60(p)?2.4:0;
+  const short=mid+extra-B-lift,length=h-s-mid-B;
+  const seat=p.tierSeat??Math.min(joint.seat,capHeight-1,short/2-.7),pocket=seat+.2;
   const frame=[],levels=[-extra,mid,h-s];
   const round=x=>+x.toFixed(5);
   function add(name,level,origin,axes,sizes,boxes){
@@ -2025,8 +2026,12 @@ function joineryFrame(p){
       sideways([[0,0,0,B,B,short],socket(0,pocket),socket(short-pocket,short)]));
     add('guide-post',1,[x+a*offset,y+b*offset,mid+B],[[2,3,1],[-3,2,1],[-2,-3,1],[3,-2,1]][i],
       [length,s+7,s+7],sideways(guide));
-    for(const [level,z] of levels.entries())add('square-key',level,[x-K/2,y-K/2,z-seat],
-      [2,3,1],[B+2*seat,K,K],[[0,0,0,B+2*seat,K,K]]);
+    for(const [level,z] of levels.entries()){
+      const pad=level===1?lift:0,pin=B+2*seat+pad;
+      add('square-key',level,[x-K/2,y-K/2,z-seat-pad],
+        [2,3,1],[pin,K,K],[[0,0,0,pin,K,K]]);
+      if(pad)frame.at(-1).middle60=true;
+    }
   }
   return frame;
 }
@@ -2043,7 +2048,7 @@ function levelsFor(p){
 function stackedParts(p,plan){
   const {count,stride,unit}=plan,parts=[];
   for(let i=0;i<count;i++){
-    const tier=assembly({...unit,mount:i?'none':unit.mount,lid:i===count-1&&p.lid});
+    const tier=assembly({...unit,tierSeat:a60(unit)?layout60(unit).seat:undefined,mount:i?'none':unit.mount,lid:i===count-1&&p.lid});
     for(const a of tier){
       if(a.jointPart){
         if(i&&a.level===0||i<count-1&&a.level===2)continue;
@@ -2059,11 +2064,28 @@ function stackedParts(p,plan){
   if(tray>=0)parts.push(...parts.splice(tray,1));
   return parts;
 }
-// The A60 kit is dimensioned for the stock 120 mm keyed rail frame.
-// Keep old shared bore sizes and non-matching frames on the parametric tray.
+// The A60 interface belongs to keyed panel frames. Preserve the legacy
+// double-ring openings stored in existing links and the flush frame.
 function a60(p){
-  return raised(p)&&p.mode==='panels'&&p.w===120&&p.d===120&&p.gap===26&&
-    p.s===7&&p.reach===12&&fit(p)===.1&&!p.bed&&!p.tierUnit&&p.bore===(p.mount==='e27'?40.2:28.2);
+  return raised(p)&&p.mode==='panels'&&p.reach>0&&p.bore===(p.mount==='e27'?40.2:28.2);
+}
+function stock60(p){
+  return a60(p)&&p.w===120&&p.d===120&&p.gap===26&&p.s===7&&p.reach===12&&fit(p)===.1;
+}
+function layout60(p){
+  const B=channels(p).width;
+  const short=+(p.gap-joint.ledge-B-2.4).toFixed(4);
+  const seat=Math.min(joint.seat,p.reach-(B-p.s)-1,short/2-.7);
+  const pin=+(B+2.4+2*seat).toFixed(4);
+  // All four shoes point at 45 degrees even on rectangular frames. Keep
+  // the socket at the same offset from the two inner rail faces as the kit.
+  const inset=47.2-53*Math.SQRT1_2;
+  const x=p.w/2-joint.setback-B-inset,y=p.d/2-joint.setback-B-inset;
+  return {B,short,seat,pin,x,y,z:p.reach+p.s+short,span:(inset+B/2)*Math.SQRT2};
+}
+function note60(p){
+  const n=layout60(p).pin;
+  return a60Note.replace(/21[.,]4/,v=>String(n).replace('.',v[2]));
 }
 const a60Note=L(
  'A +60 mm · Print the ring and four arms as one, face down. Fit four shoes to the 21.4 mm middle pins below the rails, sockets inward. Seat all four arms. No lift lock. Unpowered tests only.',
@@ -2097,36 +2119,142 @@ function a60Raw(id){
   }
   return a60Cache.get(id);
 }
+// Each loop is counterclockwise from the print bed. Stitch adjacent loops
+// at shared indices so there are no overlapping bodies or buried faces.
+function builder60(){
+  const vertices=[],faces=[];
+  const vertex=(x,y,z)=>vertices.push([x,y,z])-1;
+  const loop=(points,z)=>points.map(([x,y])=>vertex(x,y,z));
+  const quad=(a,b,c,d)=>faces.push([a,b,c],[c,d,a]);
+  function band(a,b,omit=-1){
+    for(let i=0;i<a.length;i++)if(i!==omit){
+      const j=(i+1)%a.length;
+      quad(a[i],a[j],b[j],b[i]);
+    }
+  }
+  return {vertices,faces,loop,quad,band};
+}
+function shoe60(g,f){
+  const {vertices,faces,loop,band,quad}=builder60();
+  const D=g.span,R=g.B*Math.SQRT1_2,r=(g.B-7.2+2*f)*Math.SQRT1_2;
+  const pad=z=>loop(rectangle(10,12.8),z);
+  const hole=z=>loop(rectangle(4+2*f,6+2*f),z);
+  const base=pad(0),deck=pad(2.4),rim=pad(8),lo=hole(0),hi=hole(8);
+  band(lo,base);band(hi,lo);band(rim,hi);band(base,deck,1);band(deck,rim);
+  // The diamond is a square aligned with the post after assembly.
+  function flange(z,pad){
+    const [u,v,w]=loop([[D,-R],[D+R,0],[D,R]],z);
+    const outer=[u,v,w,pad[2],pad[1]];
+    const inner=loop([[D,-r],[D+r,0],[D,r],[D-r,0]],z);
+    const start=faces.length;
+    for(let i=0;i<3;i++)quad(outer[i],outer[i+1],inner[i+1],inner[i]);
+    faces.push([pad[2],pad[1],inner[3]]);
+    quad(pad[1],u,inner[0],inner[3]);
+    if(!z)for(let i=start;i<faces.length;i++)faces[i].reverse();
+    return {outer,inner};
+  }
+  const a=flange(0,base),b=flange(2.4,deck);
+  band(a.outer,b.outer,3);band(b.inner,a.inner);
+  return {vertices,faces};
+}
+function crown60(g,bore){
+  const {vertices,faces,loop,quad,band}=builder60();
+  const large=bore>32,R=large?29.6:23.6,N=192;
+  const circle=r=>Array.from({length:N},(_,i)=>[r*Math.cos(2*Math.PI*i/N),r*Math.sin(2*Math.PI*i/N)]);
+  const inner=circle(bore/2/Math.cos(Math.PI/N)),outer=circle(R);
+  const omitted=new Set(),arms=[];
+  for(let i=0;i<4;i++){
+    const c=24+48*i,l=c-8,r=c+8;
+    arms.push({i,c,l,r});
+    for(let j=l;j<r;j++){
+      omitted.add(j);
+      outer[j]=outer[l].map((v,k)=>v+(outer[r][k]-v)*(j-l)/16);
+    }
+  }
+  const bottom=loop(outer,0),top=loop(outer,2.4),lo=loop(inner,0),hi=loop(inner,2.4);
+  band(lo,bottom);band(top,hi);band(hi,lo);
+  for(let i=0;i<N;i++)if(!omitted.has(i)){
+    const j=(i+1)%N;
+    quad(bottom[i],bottom[j],top[j],top[i]);
+  }
+  for(const {i,c,l,r} of arms){
+    // Limit horizontal travel over the sloped section. On wide frames
+    // extend the tab on the print bed instead of steepening the overhang.
+    const root=(large?33:27)*Math.SQRT1_2;
+    const dx=(i%2?g.y:g.x)-root,dy=(i%2?g.x:g.y)-root;
+    const k=Math.min(1,32/Math.hypot(dx,dy));
+    function section(z,t,width,depth){
+      return loop(rectangle(width,depth).map(([u,v])=>{
+        const q=1-k*(1-t);
+        let x=root+q*dx+(u-v)*Math.SQRT1_2,y=root+q*dy+(u+v)*Math.SQRT1_2;
+        for(let n=0;n<i;n++)[x,y]=[-y,x];
+        return [x,y];
+      }),z);
+    }
+    const foot=section(0,0,7.2,10),shoulder=section(2.4,0,7.2,10);
+    function tab(ring,pad,up){
+      const start=faces.length;
+      for(let j=l;j<r;j++)faces.push([ring[j],j<c?pad[0]:pad[3],ring[j+1]]);
+      faces.push([ring[c],pad[0],pad[3]]);
+      if(!up){
+        quad(...pad);
+        for(let j=start;j<faces.length;j++)faces[j].reverse();
+      }
+    }
+    tab(bottom,foot,false);tab(top,shoulder,true);
+    quad(bottom[l],foot[0],shoulder[0],top[l]);
+    quad(foot[3],bottom[r],top[r],shoulder[3]);
+    band(foot,shoulder,3);
+    let previous=shoulder;
+    for(const dims of [[4.4,0,7.2,10],[12.4,.15,5,8.2],[44.4,.85,5,8.2],
+      [52.4,1,7.2,10],[54.4,1,7.2,10],[54.4,1,4,6],[61.6,1,4,6],[62,1,3.4,5.4]]){
+      const next=section(...dims);
+      band(previous,next);previous=next;
+    }
+    quad(...previous);
+  }
+  return {vertices,faces};
+}
 function a60Mesh(a,flat){
-  const {vertices,faces}=a60Raw(a.asset60);
+  const {vertices,faces}=a.local60||a60Raw(a.asset60);
   const map=([x,y,z])=>{
     if(flat)return [x,y,z];
     if(a.bore)return [x-a.w/2,a.d/2-y,a.z+a.h-z];
-    if(a.jointPart){x-=58.2;y-=58.2;z+=19}
+    if(a.jointPart){x-=5.5;y-=5.5}
     else{
-      const along=x+48.2,across=y-a.d/2;
-      x=(along-across)*Math.SQRT1_2;y=(along+across)*Math.SQRT1_2;z+=a.z;
+      const along=x-a.socket,across=y-a.d/2;
+      x=(along-across)*Math.SQRT1_2;y=(along+across)*Math.SQRT1_2;
     }
     for(let i=0;i<a.turn;i++)[x,y]=[-y,x];
-    return [x,y,z];
+    return [x+a.x,y+a.y,z+a.z];
   };
   return {vertices:vertices.map(map),faces};
 }
 function mount60(frame,p){
+  const g=layout60(p),standard=g.B===11&&fit(p)===.1;
   let turn=0;
   for(const a of frame){
-    if(a.name==='short-post'){
+    if(a.name==='short-post'&&standard&&g.short===9.4&&g.seat===4){
+      // Retain the original upright post with its tapered pocket stops.
       a.asset60=p.grain===false?'flat':'grain';a.turn=turn++;
+      [a.x,a.y,a.z]=[a.origin[0]+5.5,a.origin[1]+5.5,a.origin[2]];
       a.sizes=[11,11,9.4];a.axes=[1,2,3];a.boxes=[[0,0,0,11,11,9.4]];
-    }else if(a.name==='square-key'&&a.level===1){
-      a.middle60=true;a.origin[2]=24.4;a.sizes[0]=21.4;a.boxes[0][3]=21.4;
     }
   }
-  for(let i=0;i<4;i++)frame.push({name:'a60-shoe',asset60:'shoe',turn:i,cadId:'shoe'+i,
-    x:0,y:0,z:28.4,w:34.10722733,d:15.5563488,h:8});
-  const width=86.49423218;
+  const shoe=standard?null:shoe60(g,fit(p)),socket=standard?4.8:5;
+  const width=standard?34.10722733:g.span+g.B*Math.SQRT1_2+socket;
+  const depth=standard?15.5563488:g.B*Math.SQRT2;
+  if(shoe)shoe.vertices=shoe.vertices.map(([x,y,z])=>[x+socket,y+depth/2,z]);
+  for(const [i,[sx,sy]] of [[1,1],[-1,1],[-1,-1],[1,-1]].entries()){
+    frame.push({name:'a60-shoe',asset60:'shoe',turn:i,cadId:'shoe'+i,local60:shoe,socket,
+      x:sx*g.x,y:sy*g.y,z:g.z,w:width,d:depth,h:8});
+  }
+  const tray=standard&&p.w===120&&p.d===120?null:crown60(g,p.bore);
+  const extent=i=>tray?2*Math.max(...tray.vertices.map(v=>Math.abs(v[i]))):86.49423218;
+  const w=extent(0),d=extent(1);
+  if(tray)tray.vertices=tray.vertices.map(([x,y,z])=>[x+w/2,y+d/2,z]);
   frame.push({name:'adapter-'+p.mount,asset60:p.mount,cadId:'tray',bore:p.bore,raised:true,
-    x:0,y:0,z:28.8,w:width,d:width,h:62});
+    local60:tray,x:0,y:0,z:g.z+.4,w,d,h:62});
   return frame;
 }
 function a60Assets(parts){
@@ -2346,7 +2474,7 @@ const timberText={
 function pCount(a,model){
   return model.filter(q=>a.rects?q.rects&&q.axis===a.axis:q.name===a.name).length;
 }
-const timberID=a=>a.middle60?"middle-pin-21.4":a.grain&&a.name==='end-block'?(topCap(a)?'top-cap':'foot'):a.name;
+const timberID=a=>a.middle60?"middle-pin-"+a.sizes[0]:a.grain&&a.name==='end-block'?(topCap(a)?'top-cap':'foot'):a.name;
 function printList(model){
   const list=[];
   for(const a of model){
@@ -2478,7 +2606,7 @@ function assemblySteps(p){
   if(p.reach){
     const {count}=levelsFor(p);
     if(count>1)list.splice(-1,0,count+' '+timberText.stack);
-    list[0]=timberText.start;list[1]=a60(p)?a60Note+' '+timberText.middle:timberText.middle;list[list.length-1]=timberText.end;
+    list[0]=timberText.start;list[1]=a60(p)?note60(p)+' '+timberText.middle:timberText.middle;list[list.length-1]=timberText.end;
   }
   if(p.lid)list.push(p.reach?timberText.lid:lidNote);
   return list;
@@ -2493,6 +2621,19 @@ const guideNote=L('Test the short dual-track post with the shade strip in the in
 // Share one localized destination across the footer, fit kit, STL and CAD bundles.
 function guideZip(files){
   return zip({...files,'README.txt':files['README.txt']+'\n\n'+printGuideURL+'\n'});
+}
+// Produce the actual retrofit parts, including pins shortened for low gaps.
+function liftKit60(p){
+  if(!a60(p)||validate(p))throw Error('A60 dimensions');
+  const files={},guide=[credit,note60(p),fit(p)+' mm · '+fitWarning];
+  for(const row of printList(assembly(p))){
+    const a=row.a;
+    if(!a.bore&&a.asset60!=='shoe'&&!['short-post','square-key'].includes(a.name))continue;
+    files[row.filename]=stl(a);
+    guide.push(row.filename+' × '+row.count+' · '+row.dims+' mm');
+  }
+  guide.push(designURL(designCode(p)).href);
+  return guideZip({...files,'dimensions-mm.json':JSON.stringify(p,null,2),'README.txt':guide.join('\n')});
 }
 function cornerKit(p,extras){
   const frame=joineryFrame(p),first=name=>frame.find(a=>a.name===name);
@@ -2517,6 +2658,11 @@ function sampleZip(p,files){
   if(p.mount==='bambu'&&!validate(p)){
     samples['bambu-4claw-test-only.stl']=stl(testRing(p));
     samples['bambu-4claw.txt']=clipDims(p)+'\n'+clipNote;
+  }
+  if(a60(p)&&!validate(p)){
+    const parts=assembly(p);
+    samples['a60-shoe.stl']=stl(parts.find(a=>a.asset60==='shoe'));
+    samples['middle-pin.stl']=stl(parts.find(a=>a.middle60));
   }
   if(p.reach)return cornerKit(p,{...samples,'grille-strip.stl':encodeStl(strip)});
   const block=boxesMesh([[0,0,0,b,b,s],[c,c,s-joint.seat,b-c,b-c,s,true]],(x,y,z)=>[x,y,z]);
@@ -3125,7 +3271,7 @@ function buildInfo(){
     "Consulta cantidades y orientación en Montaje. Usa los STL individuales para laminar. El 3MF sirve de referencia. Los elementos eléctricos de la vista previa no se exportan.",
     "Consultez les quantités et orientations dans Montage. Tranchez les STL séparés. Le 3MF sert de référence. Les composants électriques affichés ne sont pas exportés.",
     "Anzahl und Ausrichtung unter Aufbau prüfen. Einzelne STL-Dateien slicen. Die 3MF dient als Montageansicht. Elektrische Teile der Vorschau werden nicht exportiert.");
-  if(a60(p))$('#partNote').textContent+=' '+a60Note;
+  if(a60(p))$('#partNote').textContent+=' '+note60(p);
   else if(['e27','e14','bambu'].includes(p.mount))$('#partNote').textContent+=' '+seatNote;
   if(p.reach)$('#wallNote').textContent=isVase(p)?vaseNote(p):wallNote;
   const container=$('#inventory');container.innerHTML='';
@@ -3657,8 +3803,8 @@ function render(){
       }
       ctx.stroke();ctx.fillText(value,0,0);ctx.restore();
     }
-    dim(cx,Y-14,(base&&insert?(insert.asset60?116.4:insert.w):w)*zoom,(base&&insert?(insert.asset60?116.4:+insert.w.toFixed(1)):+w.toFixed(2))+' mm',false);
-    dim(X-16,cy,(base&&insert?(insert.asset60?116.4:insert.d)*zoom:(cy-Y)*2),(base?(insert?(insert.asset60?116.4:+insert.d.toFixed(1)):+d.toFixed(2)):overallHeight(p))+' mm',true);
+    dim(cx,Y-14,(base&&insert?(insert.asset60?+(p.w-2*joint.setback).toFixed(2):insert.w):w)*zoom,(base&&insert?(insert.asset60?+(p.w-2*joint.setback).toFixed(2):+insert.w.toFixed(1)):+w.toFixed(2))+' mm',false);
+    dim(X-16,cy,(base&&insert?(insert.asset60?+(p.d-2*joint.setback).toFixed(2):insert.d)*zoom:(cy-Y)*2),(base?(insert?(insert.asset60?+(p.d-2*joint.setback).toFixed(2):+insert.d.toFixed(1)):+d.toFixed(2)):overallHeight(p))+' mm',true);
     if(base){
       const label=insert?(insert.clip?clipGapText+' Ø'+(p.bore+2*fit(p)).toFixed(2)+' mm':'Ø '+p.bore+' mm'):L('Open base',"通底",'通底','底なし','바닥 없음',
     "通底",
@@ -3839,7 +3985,7 @@ function holderUI(){
     "Proporciones del kit de doble aro de Creative Cables. Soporte elevado 30 mm y hueco por debajo. Comprueba medidas y posición de los aros.",
     "Modèle inspiré du kit à double bague Creative Cables. Support surélevé de 30 mm et creux dessous. Vérifiez les dimensions et la position des bagues.",
     "Proportionen des Doppelring-Sets von Creative Cables. Halter um 30 mm erhöht und unten hohl. Maße und Ringpositionen am Original prüfen.");
-    if(a60(p))hint=a60Note;
+    if(a60(p))hint=note60(p);
     if(validate(p))hint=validate(p);
   }
   $('#bulbSize').hidden=!raised(p);
@@ -3904,10 +4050,22 @@ function acceptsSlideKeys(p){
 }
 function frameUI(){
   for(const link of all('.liftKit')){
-    link.hidden=!a60(p)||offline;
+    const stock=stock60(p)&&!offline;
+    link.hidden=!a60(p)||!!validate(p);
+    link.onclick=null;link.removeAttribute('href');
     if(!link.hidden){
-      link.href='./samples/andon-a60-'+p.mount+'.zip';
-      link.textContent='↓ A · '+p.mount.toUpperCase()+' · +60 mm · '+a60Shoe+' × 4 · STL + 3MF';
+      const label='↓ A · '+p.mount.toUpperCase()+' · +60 mm · '+a60Shoe+' × 4 · ';
+      if(stock){
+        link.href='./samples/andon-a60-'+p.mount+'.zip';
+        link.textContent=label+'STL + 3MF';
+      }else{
+        link.href='#';
+        link.textContent=label+p.w+' × '+p.d+' mm · STL';
+        link.onclick=e=>{
+          e.preventDefault();
+          saveFile(liftKit60(p),'andon-A60-'+p.mount+'-'+p.w+'x'+p.d+'-'+designCode(p)+'.zip');
+        };
+      }
     }
   }
   for(const link of all('.lockGuide')){

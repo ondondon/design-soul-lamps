@@ -103,13 +103,17 @@ Bambu Studio · `shade-vase-test-10mm-spiral-only.stl` → `shade-vase-spiral-on
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=zh-CN#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=zh-CN#JcLVRQWF_i6Xp7m3lDP)
+榫接四片罩的宽度、深度、柱宽及底部留空会联动 A 款四臂和脚座，孔径及升高 60 mm 保持不变。请在设计器点击 A 款下载配套 STL。下方固定包仅适用于默认 120 × 120 mm 木框。
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-CN#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-CN#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-CN#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-CN#JcLVRQWF_i6Xp7m3lDP)
 
 圆托连四臂倒置一体打印，另印四个脚座。脚座套在横木下的 21.4 mm 中层方榫，长方孔朝内。装好横木再插入四臂，插深 7.6 mm。无防拔锁，仅供断电试拼。
 
 [E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
 
-#### 其他框架尺寸及旧孔径
+#### 齐平框、花瓶罩及旧孔径
 
 圆座有四根斜臂，四个末端需放稳在角柱托位。仅供断电试装。
 

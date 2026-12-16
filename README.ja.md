@@ -206,7 +206,11 @@ URL で言語を指定しない限り、初期画面とコピーしたリンク�
 | **カスタム丸穴** | 任意の直径の丸穴 | 8〜200 mm | ご自身で採寸 |
 | **なし** | 底なし、トレイなし | 該当なし | 該当なし |
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ja#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=ja#JcLVRQWF_i6Xp7m3lDP)
+ほぞ組みのパネル式では、幅・奥行き・柱幅・下部の間隔に合わせて A の腕と受けが移動します。穴径と高さ 60 mm は一定です。設計画面の A から専用 STL を取得してください。下のキットは標準の 120 × 120 mm 枠用です。
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ja#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ja#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ja#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=ja#JcLVRQWF_i6Xp7m3lDP)
 
 リングと4本の腕を一体で裏返して印刷します。別刷りの受け4個を横木の下の21.4 mm角ピンに取り付け、腕を7.6 mm差し込みます。抜け止めなし。通電せず仮組みのみ。
 

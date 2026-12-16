@@ -103,13 +103,17 @@ Halter im Schirm auf die vier Eckauflagen legen. Vierkrallenring · LED Ø59.6 �
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=de#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=de#JcLVRQWF_i6Xp7m3lDP)
+Bei Paneelrahmen mit Zapfen passen sich die Arme und Füße der Variante A an Breite, Tiefe, Pfostenstärke und unteren Abstand an. Bohrung und Erhöhung um 60 mm bleiben gleich. Die passenden STL-Dateien gibt es über die Schaltfläche A. Die folgenden Pakete gelten nur für den Standardrahmen mit 120 × 120 mm.
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=de#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=de#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=de#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=de#JcLVRQWF_i6Xp7m3lDP)
 
 Ring und vier Arme zusammen kopfüber drucken. Vier separate Füße unter den Leisten auf die 21,4-mm-Stifte setzen. Arme 7,6 mm einstecken. Ohne Auszugssicherung. Nur stromlos testen.
 
 [E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
 
-#### Andere Rahmen und bisherige Öffnungen
+#### Bündige Rahmen, Vasenmodus und bisherige Öffnungen
 
 Alle vier Diagonalarme des runden Halters auf die Pfostenauflagen setzen. Nur stromlos anprobieren.
 

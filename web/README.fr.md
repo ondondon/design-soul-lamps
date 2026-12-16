@@ -103,13 +103,17 @@ Posez le support à l’intérieur de l’abat-jour sur les quatre appuis d’an
 
 ### Creative Cables · [E27](https://www.creative-cables.com/products/kit-socket-e27-in-thermoplastic-with-double-ring-for-lampshade-white) · [E14](https://www.creative-cables.co.uk/products/socket-kit-e14-in-thermoplastic-with-double-ring-for-lampshade-white)
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=fr#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=fr#JcLVRQWF_i6Xp7m3lDP)
+Sur les cadres à tenons et panneaux, les bras et pieds A suivent la largeur, la profondeur, la section des montants et le vide inférieur. Le diamètre et la hausse de 60 mm restent fixes. Le bouton A fournit les STL sur mesure. Les kits ci-dessous sont réservés au cadre standard de 120 × 120 mm.
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=fr#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=fr#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=fr#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=fr#JcLVRQWF_i6Xp7m3lDP)
 
 Imprimer la bague et les quatre bras en une pièce retournée. Placer les quatre pieds sous les traverses sur les chevilles de 21,4 mm. Insérer les bras sur 7,6 mm. Sans verrou. Essai hors tension.
 
 [E27 STL + 3MF](../docs/samples/andon-a60-e27.zip) · [E14 STL + 3MF](../docs/samples/andon-a60-e14.zip)
 
-#### Autres cadres et anciens diamètres
+#### Cadres affleurants, mode vase et anciens diamètres
 
 Posez les quatre bras diagonaux du support rond sur les appuis des montants. Essai à blanc hors tension uniquement.
 

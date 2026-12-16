@@ -206,7 +206,11 @@
 | **自訂圓孔** | 自行輸入孔徑 | 8 至 200 mm | 自行量度 |
 | **無接口** | 通底，無托板 | 不適用 | 不適用 |
 
-**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=zh-HK#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=a60&view=fixture&lang=zh-HK#JcLVRQWF_i6Xp7m3lDP)
+榫接四片罩的寬度、深度、柱寬及底部留空會連動 A 款四臂和腳座，孔徑及升高 60 mm 維持不變。請在設計器按 A 款下載配套 STL。下方固定包僅適用於預設 120 × 120 mm 木框。
+
+**A · 160 × 130 mm**　[E27](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-HK#JcKFfsf2hq-v2T7alld) · [E14](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-HK#JcLFf6fgP60Xp7m3l5a)
+
+**A · 120 × 120 mm · +60 mm · 2.4 mm**　[E27 Ø40.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-HK#JcKVRaXrtC4w2T7alFI) · [E14 Ø28.2](https://ondondon.github.io/design-soul-lamps/?v=20&view=fixture&lang=zh-HK#JcLVRQWF_i6Xp7m3lDP)
 
 圓托連四支斜臂反轉一體打印，另印四個腳座。腳座套在橫木下的 21.4 mm 中層方榫，長方孔向內。裝好橫木再插入四臂，插深 7.6 mm。無防拔鎖，只供斷電試拼。
 
