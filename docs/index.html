@@ -33,7 +33,7 @@ button{justify-content:center;gap:7px;background:transparent;border:1px solid va
 button:hover,select:hover{border-color:var(--red)}
 button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #d27a4b}
 .views{gap:5px;background:#291f19b8;border:1px solid #ffffff25;backdrop-filter:blur(8px);border-radius:25px;padding:4px;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
-.views button,#light{border:0;border-radius:20px;color:inherit;font-size:13px;padding:8px 15px}
+.views{max-width:98%;overflow-x:auto}.views button{flex-shrink:0}.views button,#light{border:0;border-radius:20px;color:inherit;font-size:13px;padding:8px 15px}
 .views button[aria-pressed=true],#light[aria-pressed=true]{background:#fff5e1;color:#513c2e}
 .views button:hover{background-color:#ffffff26}
 #light{pointer-events:auto;background:#2f241b88}
@@ -259,7 +259,7 @@ header{position:relative;z-index:4}
 </div>
 <div class="hint">Drag to rotate · arrow keys to nudge</div>
 <div class="views" role="group" aria-label="View">
-<button data-view="orbit" aria-pressed="true">3D</button><button data-view="front">Front</button><button data-view="parts">Exploded</button><button data-view="base">Tray</button>
+<button data-view="orbit" aria-pressed="true">3D</button><button data-view="front">Front</button><button data-view="top"></button><button data-view="parts">Exploded</button><button data-view="base">Tray</button>
 </div>
 </section>
 <section class="panel">
@@ -316,7 +316,7 @@ header{position:relative;z-index:4}
 <p id="fitNote"></p>
 </div>
 <div id="latticePage" hidden>
-<a id="showcase" href="./showcase/?v=18" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
+<a id="showcase" href="./showcase/?v=19" target="_blank" rel="noopener">▶ Lattice showcase with music · 40 s</a>
 <div class="row"><h2>Wood lattice</h2><button class="plain" id="example">Corner sample</button></div>
 <div class="row" style="margin-top:12px"><span>Apply to</span>
 <div class="segment" id="target" role="group" aria-label="Apply to"><button data-target="both">All</button><button data-target="front">Front/back</button><button data-target="side">Sides</button></div></div>
@@ -398,7 +398,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='16';
+const linkVersion='19';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function designURL(code,base=designerBase){
   const url=new URL(base);
@@ -530,6 +530,16 @@ function boxesMesh(boxes,transform){
 // Recess the grain into the stock. The millimetre profile drives the shaded
 // preview and both printable formats. The original solid is kept for STEP.
 const grainDepth=.4;
+const topNote=L(
+  "Grain follows the tops of the rails. Caps show growth rings. Print as supplied, X notch up, grooved Y notch down. Support downward notches from the bed and check cap and crown socket bridges. Grooved crown sockets down, smooth crown sockets up.",
+  "橫木頂面有順紋，柱頭有年輪。按檔案方向打印，X 槽向上，木紋版 Y 槽向下。向下的槽口從底板加支撐，檢查柱頭及頂框榫孔橋接。 木紋頂框槽向下，平面頂框槽向上。",
+  "横梁顶面有顺纹，柱头有年轮。按文件方向打印，X 槽朝上，木纹版 Y 槽朝下。向下的槽口从底板加支撑，检查柱头和顶框榫孔桥接。 木纹顶框槽朝下，平面顶框槽朝上。",
+  "横桟上面に木目、柱頭に年輪が入ります。データの向きのまま、X の切り欠きは上、木目付き Y は下にして印刷。下向きの切り欠きはプレートから支え、柱頭と上枠の穴のブリッジを確認してください。 上枠の穴は木目付きなら下、平滑なら上。",
+  "가로대 윗면은 길이 방향 나뭇결이고 기둥 마개에는 나이테가 있습니다. 파일 방향대로 X 홈은 위로, 나뭇결이 있는 Y 홈은 아래로 인쇄하세요. 아래쪽 홈에 베드 지지대를 추가하고 마개와 상부 프레임 구멍의 브리지를 확인하세요. 상부 프레임 홈은 나뭇결이 있으면 아래로, 평면이면 위로.",
+  "橫木頂面有順紋，柱頭有年輪。照檔案方向印，X 槽向上，木紋版 Y 槽向下。向下嘅槽口由打印板加支撐，檢查柱頭同頂框榫孔橋接。 木紋頂框槽向下，平面頂框槽向上。",
+  "Vetas en la cara superior y anillos en los remates. Respeta la orientación del archivo, muesca X arriba y muesca Y con vetas abajo. Apoya las muescas inferiores desde la base y comprueba los puentes de remates y marco superior. Marco superior con vetas, huecos abajo. Liso, arriba.",
+  "Veines sur le dessus et cernes sur les chapeaux. Respectez le fichier, encoche X en haut et encoche Y avec veines en bas. Soutenez les encoches inférieures depuis le plateau et vérifiez les ponts des chapeaux et du cadre supérieur. Cadre supérieur veiné, logements en bas. Lisse, en haut.",
+  "Maserung oben und Jahresringe auf den Pfostenkappen. Dateiausrichtung beibehalten, X-Kerbe oben, bei gemasertem Y unten. Kerben von der Druckplatte aus abstützen und Brücken an Kappen und Oberrahmen prüfen. Oberrahmen mit Maserung mit Löchern nach unten, glatt nach oben.");
 const surfaceText=L(
   ['Frame surface','Wood grooves','Smooth',"Grain runs along each rail and post, with small knots, up to 0.4 mm deep. Standard STL and 3MF have grain on multiple faces. STEP stays smooth."],
   ['木框表面','木坑紋','平面',"木坑紋沿每條木料的長度延伸，帶小樹眼，最深 0.4 mm。一般 STL 和 3MF 有多面木紋。STEP 保留平面。"],
@@ -540,6 +550,7 @@ const surfaceText=L(
   ['Superficie del marco','Vetas grabadas','Lisa',"Vetas a lo largo de cada travesaño y poste con nudos pequeños de hasta 0,4 mm de profundidad en varias caras del STL normal y del 3MF. STEP liso."],
   ['Surface du cadre','Veines gravées','Lisse',"Veines dans le sens de chaque traverse et montant et petits nœuds de 0,4 mm maximum sur plusieurs faces en STL standard et 3MF. STEP lisse."],
   ['Rahmenfläche','Holzrillen','Glatt',"Maserung längs der Leisten und Pfosten mit kleinen Astaugen, bis 0,4 mm tief. Standard-STL und 3MF mit mehreren gemaserten Flächen. STEP bleibt glatt."]);
+surfaceText[3]+=' '+topNote;
 const upLabel=L(
   "Frame STL · grain face up",
   "木框 STL · 紋面朝上",
@@ -562,7 +573,24 @@ const upLabel=L(
 const surfaceNote=p=>surfaceText[0]+' · '+surfaceText[p.grain===false?2:1]+(p.grain===false?'':' · '+surfaceText[3]);
 // Use two neighbouring growth lines as the rim. They bend around a small
 // blind depression, taper together, then return to their original spacing.
+// Shallow curved growth lines on the exposed cross-cut end only.
+// Keep the same half-millimetre border as the longitudinal grooves.
+function endGrain(length,width){
+  const n=Math.max(3,Math.floor((width-1)/1.95)),pitch=(width-1)/n;
+  const steps=Math.ceil(length/.55);
+  return Array.from({length:steps+1},(_,j)=>{
+    const t=j/steps,x=.5+(length-1)*t,row=[[x,.5,0]];
+    for(let i=0;i<n;i++){
+      const f=(i+.5)/n,bend=(1-4*(t-.46)**2)*Math.sin(Math.PI*f);
+      const y=.5+pitch*(i+.5+.82*bend+.04*Math.sin(8*t+i));
+      const d=.24*Math.min(1,j/2,(steps-j)/2);
+      row.push([x,y-.39,0],[x,y,d],[x,y+.39,0]);
+    }
+    row.push([x,width-.5,0]);return row;
+  });
+}
 function grainProfile(length,width,seed){
+  if(seed==='rings')return endGrain(length,width);
   const n=Math.max(2,Math.floor((width-1)/1.92)),pitch=(width-1)/n;
   const knots=[],span=length-1;
   if(length>=6&&width>=5.8&&Math.max(length,width)>=11){
@@ -634,7 +662,7 @@ function grainProfile(length,width,seed){
 function engrave(solid,patches){
   const {vertices:v}=solid,faces=[];
   let rest=solid.faces;
-  for(const [u,w,sign,plane,x0,x1,y0,y1] of patches){
+  for(const [u,w,sign,plane,x0,x1,y0,y1,seed] of patches){
     if(x1-x0<2||y1-y0<5)continue;
     const z=3-u-w,ids=new Set(),keep=[];
     for(const f of rest){
@@ -645,7 +673,7 @@ function engrave(solid,patches){
     rest=keep;
     const forward=((u+1)%3===w)===(sign>0);
     const tri=(a,b,c)=>faces.push(forward?[a,b,c]:[c,b,a]);
-    const grid=grainProfile(x1-x0,y1-y0,z+sign*.4).map(row=>row.map(([x,y,d])=>{
+    const grid=grainProfile(x1-x0,y1-y0,seed??(z+sign*.4)).map(row=>row.map(([x,y,d])=>{
       const q=[];q[u]=x0+x;q[w]=y0+y;q[z]=plane-sign*d;
       return v.push(q)-1;
     }));
@@ -683,6 +711,8 @@ function timberSolid(boxes,transform,patches){
   return m;
 }
 // [long axis, transverse axis, outward sign, plane, longitudinal and transverse limits]
+const topCap=a=>a.name==='end-block'&&a.level===2;
+const topPrint=a=>a.name.startsWith('beam')||topCap(a);
 function jointGrain(a){
   const patches=[];
   if(!a.grain||a.name==='square-key')return patches;
@@ -693,8 +723,16 @@ function jointGrain(a){
   if(a.name.startsWith('beam')){
     const spans=[[0,second[0]],[second[3],a.boxes[3]?.[0]??x]];
     if(a.boxes[3])spans.push([a.boxes[3][3],x]);
-    for(const [lo,hi] of spans)for(const sign of sides)
-      patches.push([0,2,sign,sign<0?0:y,lo,hi,0,z]);
+    // The Y rail is inverted in the assembled lamp. Skip every lap
+    // and key seat on both members, including the underside of Y.
+    const up=a.name==='beam-y'?-1:1;
+    for(const [lo,hi] of spans){
+      if(!a.faceUp)for(const sign of sides)
+        patches.push([0,2,sign,sign<0?0:y,lo,hi,0,z]);
+      patches.push([0,1,up,up<0?0:z,lo,hi,0,y]);
+    }
+  }else if(topCap(a)&&a.faceUp){
+    patches.push([0,1,-1,0,0,x,0,y,'rings']);
   }else if(a.name==='guide-post'){
     const [lo,,,hi,b,c]=second;
     patches.push([0,2,-1,0,lo,hi,0,c]);
@@ -708,13 +746,14 @@ function jointGrain(a){
       if(!a.faceUp)patches.push([0,1,sign,sign<0?0:z,0,x,0,y]);
     }
   }
+  if(topCap(a)&&!a.faceUp)patches.push([0,1,-1,0,0,x,0,y,'rings']);
   return patches;
 }
 // Roll the selected -Y surface up. The shelf extends below the post body
 // in this orientation, so the face-up kit explicitly requires bed supports.
 function faceUpMesh(a){
   const m=mesh({...a,faceUp:true},true);
-  if((a.jointPart&&a.grain)||a.name==='post'){
+  if((a.jointPart&&a.grain&&!topPrint(a))||a.name==='post'){
     const width=a.jointPart?a.sizes[1]:a.w+7;
     m.vertices=m.vertices.map(([x,y,z])=>[x,z,width-y]);
   }
@@ -730,15 +769,16 @@ function frameMesh(a,flat){
     const x=i<0?-X+m:X-n,y=j<0?-Y+m:Y-n;
     boxes.push([x,y,s-joint.seat,x+n-m,y+n-m,s,true]);
   }
-  // Both print pocket side up. Rotate the crown around X for assembly.
+  // Grooved crowns print in assembly orientation, sockets facing the bed.
   const patches=[];
   if(a.grain)for(const sign of [-1,1]){
-    if(a.faceUp){
-      const x=sign<0?-X:X-hole,y=sign<0?-Y:Y-hole;
-      patches.push([0,1,1,s,-X+hole,X-hole,y,y+hole],[1,0,1,s,-Y+hole,Y-hole,x,x+hole]);
-    }else patches.push([0,2,sign,sign*Y,-X,X,0,s],[1,2,sign,sign*X,-Y,Y,0,s]);
+    const x=sign<0?-X:X-hole,y=sign<0?-Y:Y-hole;
+    const plane=crown?0:s,up=crown?-1:1;
+    const span=crown?X:X-hole;
+    patches.push([0,1,up,plane,-span,span,y,y+hole],[1,0,up,plane,-Y+hole,Y-hole,x,x+hole]);
+    if(!a.faceUp)patches.push([0,2,sign,sign*Y,-X,X,0,s],[1,2,sign,sign*X,-Y,Y,0,s]);
   }
-  return timberSolid(boxes,(x,y,z)=>flat?[x+X,y+Y,z]:crown?[x,-y,a.z+s-z]:[x,y,z],patches);
+  return timberSolid(boxes,(x,y,z)=>flat?(crown&&a.grain?[x+X,Y-y,s-z]:[x+X,y+Y,z]):crown?[x,-y,a.z+s-z]:[x,y,z],patches);
 }
 function postMesh(a,flat){
   const s=a.w,k=joint.seat+a.gap,end=a.h+joint.seat;
@@ -2035,7 +2075,11 @@ function assembly(p){
   return parts;
 }
 function mesh(p,flat=false){
-  if(p.jointPart)return timberSolid(p.boxes,(...xyz)=>flat?xyz:timberPoint(p,...xyz),jointGrain(p));
+  if(p.jointPart){
+    const flip=p.grain&&(p.name==='beam-y'||topCap(p));
+    return timberSolid(p.boxes,(x,y,z)=>flat?
+      (flip?[x,p.sizes[1]-y,p.sizes[2]-z]:[x,y,z]):timberPoint(p,x,y,z),jointGrain(p));
+  }
   if(p.vase)return vaseMesh(p,flat);
   if(p.lid)return lidMesh(p,flat);
   if(p.name==='base'||p.name==='crown')return frameMesh(p,flat);
@@ -2178,6 +2222,8 @@ const timberText={
   'reach':L("Rail overhang", "橫木每端伸出", "横木每端伸出", "端の出幅", "끝 돌출 길이", "橫木每頭伸出", "Saliente por extremo", "Saillie par bout", "Je Ende"),
   'beam-x':L("Front/back rail", "前後橫木", "前后横木", "前後の桟", "앞뒤 가로대", "前後橫木", "Listón frontal y trasero", "Traverse avant et arrière", "Leiste vorn/hinten"),
   'beam-y':L("Side rail", "側橫木", "侧横木", "側面の桟", "옆 가로대", "左右橫木", "Listón lateral", "Traverse latérale", "Seitenleiste"),
+  'foot':L("Foot","腳座","脚座","脚","발","腳座","Pie","Pied","Fuß"),
+  'top-cap':L("Cap","柱頭","柱头","柱頭","기둥 마개","柱頭","Remate","Chapeau","Pfostenkopf"),
   'end-block':L("Foot / cap", "腳座／柱頭", "脚座／柱头", "脚・柱頭", "발 / 마개", "腳座／柱頭", "Pie / remate", "Pied / embout", "Fuß / Kappe"),
   'short-post':L("Lower post", "下短柱", "下短柱", "下の短柱", "하단 기둥", "下短柱", "Poste corto", "Montant court", "Kurzpfosten"),
   'guide-post':L("Slotted post", "導槽柱", "导槽柱", "溝付き柱", "홈 기둥", "滑槽柱", "Poste ranurado", "Montant rainuré", "Nutpfosten"),
@@ -2187,7 +2233,7 @@ const timberText={
   'end':L("Repeat the cross joints on top and press on four caps. Disassemble from the top.", "頂部重複十字搭接，裝上四個柱頭。由頂部拆卸。", "顶部重复十字搭接，装上四个柱头。从顶部拆卸。", "上段も同様に組み、柱頭を付けます。上から分解します。", "위에 같은 십자 이음을 만들고 마개를 씌우세요. 위에서 분해하세요.", "頂層照樣十字搭接，冚上四粒柱頭。拆就由頂開始。", "Repite arriba y coloca los cuatro remates. Desmonta desde arriba.", "Répétez en haut et posez les quatre embouts. Démontez par le haut.", "Oben wiederholen und vier Kappen aufsetzen. Von oben abbauen."),
   'lid':L("Lay the diffuser rim down between the caps.", "頂片定位邊朝下置於柱頭之間。", "顶片定位边朝下放在柱头之间。", "天板の段差を下にして載せます。", "덮개 테두리를 아래로 놓으세요.", "頂片凸邊向下，放喺柱頭中間。", "Coloca la tapa con el borde hacia abajo.", "Posez le couvercle, rebord en bas.", "Deckel mit Rand nach unten auflegen."),
   'fit':L("Per side · No latch. Support the base. Unprinted, unpowered fit test only.", "每側・無鎖扣，移動請托底。未經試印，只供無電試拼。", "每侧・无锁扣，移动请托底。未经试印，仅供断电试装。", "片側・ロックなし。底を支えてください。未印刷、通電せず仮組みのみ。", "한쪽 간격 · 잠금 없음. 바닥을 받치세요. 미출력, 무전원 조립 시험용.", "每邊・冇鎖扣，拎嗰陣托底。未試印，只供無電試拼。", "Por lado · Sin cierre. Sujeta la base. Sin imprimir, solo prueba sin corriente.", "Par côté · Sans verrou. Soutenez la base. Non imprimé, essai hors tension uniquement.", "Je Seite · Ohne Sperre. Boden stützen. Ungedruckt, nur stromlose Anprobe."),
-  'print':L("Print rails flat, notches up. Check bridges over the post sockets. Tap a part for its STL.", "橫木平印，缺口向上。檢查柱榫孔橋接。點選零件下載 STL。", "横木平印，缺口向上。检查柱榫孔桥接。点击零件下载 STL。", "桟は切り欠きを上に寝かせ、柱穴のブリッジを確認。部品を押して STL を取得。", "홈이 위로 오게 가로대를 눕히고 구멍 브리지를 확인하세요. 부품을 눌러 STL 다운로드.", "橫木平印，缺口向上。睇吓柱榫窿嘅橋接。撳零件下載 STL。", "Imprime los listones planos con muescas arriba. Revisa los puentes. Pulsa para descargar el STL.", "Imprimez à plat, encoches vers le haut. Vérifiez les ponts. Cliquez pour le STL.", "Leisten flach mit Kerben oben drucken. Brücken prüfen. Teil für STL anklicken."),
+  'print':L("Print as oriented. Check bridges and add supports under downward notches.","按原方向打印，檢查橋接，朝下的缺口加支撐。","按原方向打印，检查桥接，向下的缺口加支撑。","指定の向きで印刷し、ブリッジを確認して下向きの切り欠きを支えてください。","파일 방향대로 출력하고 브리지 확인 후 아래 홈에 지지대를 추가하세요.","照檔案方向印，檢查橋接，槽口向下嘅位置加支撐。","Respeta la orientación, revisa los puentes y apoya las muescas inferiores.","Respectez l’orientation, vérifiez les ponts et soutenez les encoches inférieures.","Ausrichtung beibehalten, Brücken prüfen und Kerben unten abstützen."),
   'cad':L("40 frame parts and optional tray. Use STL for the grilles and shade.", "40 件框架及所選托板。格柵及罩片請用 STL。", "40 件框架和所选托板。格栅和罩片请用 STL。", "枠40点とトレイ。格子とシェードは STL。", "프레임 40개와 선택 트레이. 격자와 갓은 STL.", "40 件木框同所選托板。格柵同燈罩用 STL。", "40 piezas de marco y soporte opcional. Usa STL para celosía y pantalla.", "40 pièces du cadre et support en option. Grille et abat-jour en STL.", "40 Rahmenteile und optionaler Halter. Gitter und Schirm als STL."),
   'tile':L("Tap triangles to add or remove leaves. One print per panel. Changing the grid resets edits.", "點選三角格增減麻葉。每面整片打印。改變格數會重設編排。", "点击三角格增减麻叶。每面整片打印。改变格数会重置编排。", "三角形を押して麻の葉を切り替えます。面ごとに一体印刷。マス数変更で編集はリセット。", "삼각형을 눌러 무늬를 바꾸세요. 한 면씩 통째로 출력합니다. 격자 수 변경 시 초기화됩니다.", "撳三角格加減麻葉。每面一整片印。改格數會重設排位。", "Toca triángulos para alternar hojas. Un panel por pieza. Cambiar la cuadrícula reinicia el dibujo.", "Touchez les triangles pour modifier les feuilles. Une pièce par face. Changer le maillage efface les retouches.", "Dreiecke zum Ändern antippen. Pro Seite ein Druckteil. Neue Rastergröße löscht Änderungen."),
   'full':L("Full", "全滿", "铺满", "全面", "전체", "鋪滿", "Lleno", "Plein", "Voll"),
@@ -2215,14 +2261,15 @@ const timberText={
 function pCount(a,model){
   return model.filter(q=>a.rects?q.rects&&q.axis===a.axis:q.name===a.name).length;
 }
+const timberID=a=>a.grain&&a.name==='end-block'?(topCap(a)?'top-cap':'foot'):a.name;
 function printList(model){
   const list=[];
   for(const a of model){
     const post=a.name==='post',plate=a.name.startsWith('adapter-');
-    const id=a.rects&&a.individual==null?'grille-'+a.axis:a.name;
+    const id=a.rects&&a.individual==null?'grille-'+a.axis:timberID(a);
     if(list.some(row=>row.id===id))continue;
     if(a.jointPart){
-      const count=model.filter(q=>q.name===id).length;
+      const count=model.filter(q=>timberID(q)===id).length;
       list.push({a,id,label:timberText[id],count,sizes:a.sizes,dims:a.sizes.join(' × '),filename:id+'-print-'+count+'.stl'});
       continue;
     }
@@ -2366,9 +2413,13 @@ function cornerKit(p,extras){
   const frame=joineryFrame(p),first=name=>frame.find(a=>a.name===name);
   const beam=first('beam-x'),length=p.reach+joint.setback+channels(p).width+10;
   const piece={...beam,boxes:beam.boxes.slice(0,3).map(b=>[...b.slice(0,3),Math.min(b[3],length),...b.slice(4)])};
-  const samples={'cross-rail-print-2.stl':stl(piece),'square-key.stl':stl(first('square-key')),
+  const samples=beam.grain?{
+    'cross-rail-x.stl':stl(piece),'cross-rail-y.stl':stl({...piece,name:'beam-y'}),
+    'foot.stl':stl(first('end-block')),'top-cap.stl':stl(frame.find(topCap)),
+    'square-key.stl':stl(first('square-key'))
+  }:{'cross-rail-print-2.stl':stl(piece),'square-key.stl':stl(first('square-key')),
     'end-block-print-2.stl':stl(first('end-block'))};
-  return guideZip({...extras,...samples,'README.txt':[credit,surfaceNote(p),'1 × X + 1 × Y + 1 × square-key + 2 × end-block',
+  return guideZip({...extras,...samples,'README.txt':[credit,surfaceNote(p),beam.grain?'1 × X + 1 × Y + 1 × square-key + 1 × foot + 1 × top-cap':'1 × X + 1 × Y + 1 × square-key + 2 × end-block',
     timberText.print,timberText.start,timberText.end,fit(p)+' mm '+timberText.fit,
     isVase(p)?vaseTest+' '+vaseNote(p):guideNote].join('\n')});
 }
@@ -2396,7 +2447,7 @@ function sampleZip(p,files){
 // An optional set of replacement frame STLs. Do not mix print transforms
 // with the assembled 3MF or reuse the notch-up instructions from the main set.
 function faceUpZip(p){
-  const files={},guide=[credit,upLabel,upNote,fit(p)+' mm',fitWarning];
+  const files={},guide=[credit,upLabel,upNote,topNote,fit(p)+' mm',fitWarning];
   for(const {a,filename,count,label} of printList(assembly(p))){
     if(!a.jointPart&&!a.grain)continue;
     files[filename]=encodeStl(faceUpMesh(a));
@@ -2717,7 +2768,7 @@ const I18N={
 };
 document.documentElement.lang=LANGS[LANG];
 $('#printGuide').href=printGuideURL;
-$('#assemblyDemo').href='./assembly/?lang='+LANGS[LANG];
+$('#assemblyDemo').href='./assembly/?v=19&lang='+LANGS[LANG];
 if(LANG){
   const tr=t=>I18N[t.replace(/\s+/g,' ').trim()]?.[LANG-1];
   document.title=tr(document.title)||document.title;
@@ -3042,7 +3093,7 @@ function layoutPreview(model,W,H){
         if((b[0]-a[0])*(c[1]-a[1])>(c[0]-a[0])*(b[1]-a[1]))trace([a,b,c]);
       }
       ctx.fill();
-      if(row.a.name==='base'||row.a.name==='crown'){
+      if(row.a.name==='base'||row.a.name==='crown'&&!row.a.grain){
         ctx.fillStyle='#765035';
         for(const i of [joint.setback,w-row.a.h-joint.setback])for(const j of [joint.setback,d-row.a.h-joint.setback])
           ctx.fillRect(i-fit(row.a),j-fit(row.a),row.a.h+2*fit(row.a),row.a.h+2*fit(row.a));
@@ -3199,6 +3250,28 @@ function render(){
       ctx.save();ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.clip('evenodd');
       ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
       ctx.fillStyle=lit&&a.name==='base'?'#ffc07855':'#ffd6a32d';ctx.fillRect(0,0,W,H);
+      if(p.grain&&!a.noGrain){
+        // Project the local top rectangle, using the same offsets and
+        // mirror rotations as the exposed patches in the assembled model.
+        const strip=(x,y,dx,dy,ux,uy,length,width,seed)=>{
+          const at=(i,j)=>project(a.x+i,a.y+j,a.z+a.h);
+          const [ox,oy]=at(x,y),[r,t]=at(x+dx,y+dy),[u,v]=at(x+ux,y+uy);
+          ctx.save();ctx.transform(r-ox,t-oy,u-ox,v-oy,ox,oy);
+          drawGrooves(length,width,seed);ctx.restore();
+        };
+        const X=a.w/2,Y=a.d/2;
+        if(a.beamAxis===0)strip(-X,-Y,1,0,0,1,a.w,a.d,2.4);
+        if(a.beamAxis===1)strip(-X,-Y,0,1,1,0,a.d,a.w,1.6);
+        if(a.cap)strip(-X,Y,1,0,0,-1,a.w,a.d,'rings');
+        if(a.name==='base'||a.name==='crown'){
+          const crown=a.name==='crown',b=a.h+joint.skirt+(crown?1.5:0);
+          const span=crown?X:X-b,flip=crown?-1:1,seed=crown?1.6:2.4;
+          for(const side of [-1,1]){
+            strip(-span,flip*(side<0?-Y:Y-b),1,0,0,flip,2*span,b,seed);
+            strip(side<0?-X:X-b,flip*(-Y+b),0,flip,1,0,2*(Y-b),b,seed);
+          }
+        }
+      }
       ctx.restore();
       ctx.beginPath();trace(oTop);if(iTop.length)trace(iTop);ctx.lineWidth=.65;ctx.strokeStyle='#ffe5b954';ctx.stroke();
     }
@@ -3257,6 +3330,7 @@ function render(){
       const boxes=timberBoxes({...a,origin:u});
       function block([x,y,z,r,t,v],kind='wood'){
         const piece=part(kind,(x+r)/2,(y+t)/2,z,r-x,t-y,v-z);
+        piece.cap=topCap(a);
         if(beam)piece.beamAxis=a.name==='beam-x'?0:1;
         piece.noGrain=key||beam&&v-z<a.sizes[2]-.001||a.name==='guide-post'&&v-z<=joint.ledge;
         blocks.push(piece);
@@ -3712,7 +3786,7 @@ function frameUI(){
   $('#surfaceHint').textContent=surfaceText[3];
   $('#surfaceHint').hidden=$('#upKit').hidden=!p.grain;
   $('#upSTL').textContent='↓ '+upLabel;
-  $('#upHint').textContent=upNote;
+  $('#upHint').textContent=upNote+' '+topNote;
   const e=p.reach||0;
   pressed($('#flush'),!e);pressed($('#projecting'),!!e&&!p.bed);pressed($('#tall'),!!p.bed);
   $('#reachRow').hidden=!e;$('#reach').value=e||defaultReach;
@@ -4223,9 +4297,10 @@ function markView(){
     "Glissez pour tourner · flèches pour ajuster",
     "Ziehen zum Drehen · Pfeiltasten zur Feinjustierung");
 }
+$('[data-view=top]').textContent=L('Top','俯視','俯视','上面','위','俯視','Arriba','Dessus','Oben');
 function setView(v){
-  view=v;yaw=v==='clips'?.55:v==='front'||v==='base'?0:v==='fixture'?.25:.73;
-  pitch=v==='clips'?.47:v==='fixture'?.12:v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
+  view=v;yaw=v==='top'?.18:v==='clips'?.55:v==='front'||v==='base'?0:v==='fixture'?.25:.73;
+  pitch=v==='top'?1.31:v==='clips'?.47:v==='fixture'?.12:v==='base'?Math.PI/2:v==='front'?0:v==='parts'?.37:.16;
   markView();draw();
 }
 all('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
@@ -4233,13 +4308,13 @@ $('#mount').onchange=e=>chooseHolder(e.target.value);
 $('#light').onclick=()=>{lit=!lit;update()};
 $('#reset').onclick=()=>{
   const url=new URL(location.href);
-  url.searchParams.delete('mode');url.searchParams.delete('lid');url.hash='';
+  url.searchParams.delete('mode');url.searchParams.delete('lid');url.searchParams.delete('view');url.hash='';
   history.replaceState(null,'',url);
   p=defaults();lit=true;scope='both';$('#showHolder').checked=true;setView('orbit');update()};
 function orbit(dx,dy){
   if(view==='base'||view==='layout')return;
-  if(view==='front'){view='orbit';markView()}
-  yaw+=dx;pitch=Math.max(0,Math.min(1.42,pitch+dy));draw();
+  if(view==='front'||view==='top'){view='orbit';markView()}
+  yaw+=dx;pitch=Math.max(0,Math.min(Math.PI/2,pitch+dy));draw();
 }
 let dragging;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);dragging=[e.clientX,e.clientY]};
@@ -4432,7 +4507,7 @@ function loadEntry(saved){
   if(/^[FAJKMSWP]/.test(entry)){
     let invalid=false;
     try{p=readDesign(entry)}catch{invalid=true}
-    selectEditor(p.back||p.moon||faceList(p).some(ornate)?'lattice':'shape');setView('orbit');update();
+    selectEditor(p.back||p.moon||faceList(p).some(ornate)?'lattice':'shape');setView(query.get('view')==='top'?'top':'orbit');update();
     if(invalid)showShare(shareStrings[3]);
     return;
   }

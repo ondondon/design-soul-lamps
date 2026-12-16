@@ -1,10 +1,19 @@
-# 行燈設計器｜第 18 版進度同待辦
+# 行燈設計器｜第 19 版進度同待辦
 
 2026 年 12 月 16 日 · 原型階段 · **未經實物試印，只供無電試拼。**
 
-[設計器](https://ondondon.github.io/design-soul-lamps/?v=18&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [木格柵動畫](https://ondondon.github.io/design-soul-lamps/showcase/?v=18) · [45 秒組裝示範](https://ondondon.github.io/design-soul-lamps/assembly/?lang=yue-HK) · [試印指南](../web/README.yue-HK.md) · [英文功能清單](roadmap.md)
+[設計器](https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [木格柵動畫](https://ondondon.github.io/design-soul-lamps/showcase/?v=19) · [45 秒組裝示範](https://ondondon.github.io/design-soul-lamps/assembly/?lang=yue-HK) · [試印指南](../web/README.yue-HK.md) · [英文功能清單](roadmap.md)
 
 ## 今版做咗啲咩
+
+- [白橡木俯視](https://ondondon.github.io/design-soul-lamps/?v=19&view=top&lang=yue-HK#JctzQUsKUeAhaM1zk)　橫木頂面同伸出兩端加順紋，底面同榫位留平。四粒柱頭加 0.24 mm 弧形年輪，腳底照舊平滑。
+- 第 18 版預設出頭榫架淨換頂層就印 X、Y 各兩條同四粒柱頭。三層都要頂面木紋就印 X、Y 各六條同四粒柱頭。平框換上下框。
+- 木紋版 X 槽向上，Y 槽向下。照檔案方向印，Y 槽由打印板加支撐，柱頭同平框頂框榫孔朝下，檢查橋接。平面款保留原方向。一般版頂面同側面有紋，單面向上版橫木只印頂紋。
+- 新版試插小樣分 X、Y、腳座、柱頭同方榫，木紋版每款各印一件。
+
+![頂面順紋同柱頭年輪](../images/andon-top-v19.png)
+
+## 第 18 版
 
 - **木紋跟木條方向**　出頭榫架前後橫木沿闊度起紋，左右橫木沿深度起紋，平框沿四邊起紋。直柱、腳柱同柱頭保留直紋。兩款動畫、設計器、STL 同 3MF 都用返呢個方向。
 - **由第 17 版換件**　為咗轉紋，預設單層出頭榫架只需換 6 條 X 橫木同 6 條 Y 橫木。平框標準版只需換上下框，平框紋面向上版同平面款都毋須換件。榫位同尺寸不變。
@@ -17,7 +26,7 @@
 - **四角對齊**　保留滑槽柱位置，令腳柱、腳座、柱頭同橫木十字榫中心跟返主柱。四角正面同側面外沿嘅 3MF 切面偏差由 1.8 mm 降到 0.00 mm。預設框身輸入闊深各 120 mm，柱外沿相距 116.4 mm，連橫木伸出共 144 mm。
 - **換件**　同尺寸嘅第 16 版請換 12 條橫木、4 條滑槽柱，有頂蓋亦要換。短柱、腳座、柱頭、19 mm 方榫、托板、格柵同罩片可沿用。由更早版本升級請重新匯出整套框件。
 - **素面布紋**　動畫頭 8 秒同自訂素面模式沿用設計器嘅布紋，右下角有放大細節。打印面保持平滑。
-- **素面同尺寸**　[直接睇素面](https://ondondon.github.io/design-soul-lamps/?v=18&lang=yue-HK#JclBQUsKUeAhaM1yM)。動畫頭 8 秒示範直身、方形、橫長。撳「自訂尺寸」輸入闊、深 90–300 mm，高 95–450 mm，可揀素面或八款格柵、開關燈、旋轉、播放尺寸變化，再套用到設計器。闊或深為 90 mm 時用無托板款。
+- **素面同尺寸**　[直接睇素面](https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#JclBQUsKUeAhaM1yM)。動畫頭 8 秒示範直身、方形、橫長。撳「自訂尺寸」輸入闊、深 90–300 mm，高 95–450 mm，可揀素面或八款格柵、開關燈、旋轉、播放尺寸變化，再套用到設計器。闊或深為 90 mm 時用無托板款。
 
 ![上下柱外沿對比](../images/andon-align-v17.png)
 
@@ -25,17 +34,17 @@
 - **木格柵展示**　40 秒七幕，有 11 款木格柵，直線款有正面對照，花紋款有放大細節。48 款組合由 11 款格柵加一款麻之葉變奏，配四種木色組成。九尾狐佔 1.5 秒，「錦鯉躍龍門」佔 3 秒。最後三盞燈一齊亮起。
 - **互動同音樂**　撳「♫ 開聲」聽原創配樂，撳「揀款」可以停低睇單款，左右拖動轉角度。「連畫」直接跳去四面圖案。組裝示範獨立保留，維持無聲。
 - **木框**　預設木坑紋沿木條長度延伸，帶細樹眼，最深 0.4 mm，亦可以揀平面。一般 STL 同 3MF 有多面木紋。「木框 STL · 紋面向上」只包含替換框件，每件只得一個朝上展示面有紋，方榫保持平滑。STEP 保留平面。
-- **四面連畫**　[第八版錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=18&lang=yue-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) 調整第一面錦鯉同櫻花比例，保留第二至四面、第三面完整龍門、龍頸、腹甲同下背鰭修正，以及 29 道首尾接紋。已印第七版只需換正面。
+- **四面連畫**　[第八版錦鯉躍龍門](https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#P14JclBQAy-M9F1.j0.k0.l0.m06N) 調整第一面錦鯉同櫻花比例，保留第二至四面、第三面完整龍門、龍頸、腹甲同下背鰭修正，以及 29 道首尾接紋。已印第七版只需換正面。
 - **燈罩內壁**　冇頂蓋時，從上面望落去可以見到兩邊燈罩背面。設計器保留四面獨立編輯、和彫比例限制、月夜富士透光浮雕、局部試片同分享連結。
 
-[![七幕畫面預覽](../images/andon-showcase.png)](https://ondondon.github.io/design-soul-lamps/showcase/?v=18)
+[![七幕畫面預覽](../images/andon-showcase.png)](https://ondondon.github.io/design-soul-lamps/showcase/?v=19)
 
 ## 建議試印次序
 
-1. [下載木框試片同預設紋面向上框件](https://ondondon.github.io/design-soul-lamps/samples/wood-v18.zip)。先印兩塊 2 mm 厚嘅樹眼試片，平面貼板，保持 100%。記低打印機、噴嘴、層高同物料，揀清晰又唔起毛邊嘅設定。
+1. [下載木框試片同預設紋面向上框件](https://ondondon.github.io/design-soul-lamps/samples/wood-v19.zip)。先印兩塊 2 mm 厚嘅樹眼試片，平面貼板，保持 100%。記低打印機、噴嘴、層高同物料，揀清晰又唔起毛邊嘅設定。
 2. 用設計器匯出試插小樣。先試每邊 0.1 mm 間隙，檢查方榫、內槽罩片同外槽格柵。未試插前唔好批量印。自訂尺寸要重新匯出框件。
 3. [下載四面格柵 STL 同 SVG](https://ondondon.github.io/design-soul-lamps/samples/dragon-gate-v8.zip)。每面 97.4 × 215.9 × 2 mm。先試最幼嘅背鰭、櫻花同浪線，再跟逆流、湧浪、躍門、化龍嘅順序圍合，檢查實物轉角。
-4. 紋面向上版嘅預設滑槽柱，托角令柱身離板約 3 mm。要由打印板加支撐，檢查槽底同榫孔橋接。一般版同紋面向上版嘅橫木打印方向唔同，按各自檔案擺放。替換框件唔使重複印。
+4. 紋面向上版嘅預設滑槽柱，托角令柱身離板約 3 mm。要由打印板加支撐，檢查槽底同榫孔橋接。木紋版橫木按檔案方向擺放。替換框件唔使重複印。
 
 ## 優先處理
 

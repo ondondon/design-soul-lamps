@@ -120,7 +120,22 @@ function halo(x,y,w,h,colour){
 }
 // BEGIN GRAIN
 const grainDepth=.4;
+function endGrain(length,width){
+  const n=Math.max(3,Math.floor((width-1)/1.95)),pitch=(width-1)/n;
+  const steps=Math.ceil(length/.55);
+  return Array.from({length:steps+1},(_,j)=>{
+    const t=j/steps,x=.5+(length-1)*t,row=[[x,.5,0]];
+    for(let i=0;i<n;i++){
+      const f=(i+.5)/n,bend=(1-4*(t-.46)**2)*Math.sin(Math.PI*f);
+      const y=.5+pitch*(i+.5+.82*bend+.04*Math.sin(8*t+i));
+      const d=.24*Math.min(1,j/2,(steps-j)/2);
+      row.push([x,y-.39,0],[x,y,d],[x,y+.39,0]);
+    }
+    row.push([x,width-.5,0]);return row;
+  });
+}
 function grainProfile(length,width,seed){
+  if(seed==='rings')return endGrain(length,width);
   const n=Math.max(2,Math.floor((width-1)/1.92)),pitch=(width-1)/n;
   const knots=[],span=length-1;
   if(length>=6&&width>=5.8&&Math.max(length,width)>=11){
@@ -259,9 +274,14 @@ function lamp(X,Y,H,az,wood,ids,lit,ratio=1,small=false,tilt=12,size=null){
     ctx.restore();
    }
    const xFace=B>=0?1:0,yFace=A>=0?0:2;
-   if(w>11)grainFace(yFace,yFace+1,yFace+4,w,yFace?1.4:.6);
-   else if(d>11)grainFace(xFace+4,xFace+6,xFace,d,xFace?1.4:.6);
-   else{
+   if(w>11){
+    grainFace(yFace,yFace+1,yFace+4,w,yFace?1.4:.6);
+    grainFace(4,5,6,w,2.4);
+   }else if(d>11){
+    grainFace(xFace+4,xFace+6,xFace,d,xFace?1.4:.6);
+    grainFace(4,6,5,d,1.6);
+   }else{
+    if(z===top+11)grainFace(6,7,4,w,'rings');
     grainFace(xFace,xFace+4,xFace+2,h,xFace?.4:-.4);
     grainFace(yFace,yFace+4,yFace+1,h,yFace?1.4:.6);
    }
@@ -731,7 +751,7 @@ function renderSize(skip){
  }
  $('info').textContent=dimensions(current).tray?'橫木同柱 11 mm · Bambu LED 托板':'90 mm 放唔落預設燈盤，會套用無托板款。';
  if(style==='none')$('info').textContent+=' · 布紋只供預覽，打印面平滑。';
- $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=18&lang=yue-HK#'+transfer(current,style);
+ $('apply').href='https://ondondon.github.io/design-soul-lamps/?v=19&lang=yue-HK#'+transfer(current,style);
  $('grille').value=style;$('lit').setAttribute('aria-pressed',String(light));$('lit').textContent=light?'熄燈':'開燈';
  update()
 }

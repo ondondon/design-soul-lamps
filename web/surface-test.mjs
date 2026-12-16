@@ -162,3 +162,43 @@ for(const a of assembly({...defaults(),reach:0,w:150,d:110}).slice(0,2)){
   }
 }
 console.log('Lengthwise grooves on all four sides of both flush rings passed');
+
+// Inspect real slopes, including the two tails and both assembly rotations.
+// No groove may run under a crossing or face the bed on the pre-oriented STL.
+for(const overrides of [{},{s:16,gap:38,w:192,d:150,reach:6,fit:.5},
+  {mode:'vase',line:.42,fit:.05},{h:612,bed:250,fit:-.1}]){
+  const seen=new Set();
+  for(const a of assembly({...defaults(),...overrides})){
+    const rail=a.name.startsWith('beam'),cap=a.name==='end-block'&&a.level===2;
+    if(!rail&&!cap||seen.has(a.name))continue;
+    seen.add(a.name);
+    for(const [m,world] of [[mesh(a),true],[mesh(a,true),false],[faceUpMesh(a),false]]){
+      const {vertices:v,faces}=m;
+      const axis=world&&a.name==='beam-y'?1:0;
+      const min=k=>Math.min(...v.map(q=>q[k])),max=k=>Math.max(...v.map(q=>q[k]));
+      const z=max(2),start=min(axis),hits=new Set(),lower=[min(0),min(1)],upper=[max(0),max(1)];
+      let depth=0;
+      for(const f of faces){
+        const [p,q,r]=f.map(i=>v[i]);
+        const nz=(q[0]-p[0])*(r[1]-p[1])-(r[0]-p[0])*(q[1]-p[1]);
+        if(Math.abs(nz)<1e-8||p[2]===q[2]&&p[2]===r[2])continue;
+        // Side grooves stay within the outer 0.4 mm. Top grooves start
+        // 0.5 mm in, so these sets never overlap.
+        if([0,1].some(k=>[p,q,r].every(v=>v[k]<=lower[k]+.40001)||
+                            [p,q,r].every(v=>v[k]>=upper[k]-.40001)))continue;
+        assert.ok(nz>0&&Math.min(p[2],q[2],r[2])>=z-.40001,a.name);
+        depth=Math.max(depth,z-p[2],z-q[2],z-r[2]);
+        if(rail){
+          const u=(p[axis]+q[axis]+r[axis])/3-start;
+          const [,l,,h]=a.boxes;
+          const i=u<l[0]?0:u>=l[3]&&u<h[0]?1:u>=h[3]?2:-1;
+          assert.notEqual(i,-1);hits.add(i);
+        }
+      }
+      assert.ok(Math.abs(depth-(cap?.24:.4))<1e-5);
+      if(rail)assert.equal(hits.size,3);
+    }
+  }
+  assert.equal(seen.size,3);
+}
+console.log('Exposed rail tops, flat undersides, clear lap seats and cap end grain passed');

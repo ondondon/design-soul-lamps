@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 execFileSync(process.execPath,[fileURLToPath(new URL('assembly-model.mjs',import.meta.url)),'--check']);
 const read=file=>readFileSync(new URL('../docs/assembly/'+file,import.meta.url),'utf8');
 const scripts=['model.js','motion.js','render.js','player.js'];
-for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=18"'));
+for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=19"'));
 Function(scripts.map(read).join('\n'));
 const {pose,chapters,duration,vertices,parts}=Function(scripts.slice(0,3).map(read).join('\n')+
   ';return {pose,chapters,duration,...unpack(meshData)}')();
