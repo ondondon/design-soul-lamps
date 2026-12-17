@@ -6,7 +6,7 @@
 
 Design a Japanese andon lantern in your browser, then download the parts for 3D printing.
 
-[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=en#JcJVRUsKUeAhaM1lA)
+[![Open the designer](https://img.shields.io/badge/Open-live%203D%20designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=en#JcJVRUsKUeAhaM1lA)
 
 **English** · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -102,7 +102,7 @@ References · [Japanese Lamp — Fun Assembly](https://makerworld.com/en/models/
 |---|---|
 | 🏮 **Live 3D preview** | Drag to orbit with a warm lit-shade effect, and switch between front, base and exploded views. |
 | 📐 **Fully parametric** | Set width, depth, height, lower gap, post size and wall thickness in millimetres. |
-| 🎋 **6 shade textures** | Bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs and plain. |
+| 🎋 **7 shade textures** | Bamboo blind, shoji grid, diamond folds, vertical flutes, horizontal ribs, plain and woven. |
 | 🪵 **11 lattice layouts** | Separate wood-tone panels for the front/back and left/right pairs. |
 | 💡 **3 light trays** | Bambu LED, E27 and E14 trays that swap without changing the frame. |
 | 🧩 **Glue-free assembly** | Drop-in posts, a lift-off crown and slide-in grilles. |
@@ -165,6 +165,7 @@ The lower gap is the distance from the top of the base frame to the bottom edge 
 | **Vertical flutes 直坑** | Upright grooves |
 | **Horizontal ribs 橫坑** | Stacked horizontal bands |
 | **Plain 素面** (default) | Smooth shade |
+| **[Woven](https://ondondon.github.io/design-soul-lamps/?v=24&lang=en#JcJVRYRiWwp7MC-dz6nOof)** | Alternating raised threads add 0.4 mm. Print face up with the flat back on the bed. Use the matching wider slots when switching from Plain. [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=en#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip) |
 
 - Every raised texture comes in open, medium and fine spacing. Whole repeats are fitted to each panel.
 - The relief is real geometry in both the STL and the 3MF.

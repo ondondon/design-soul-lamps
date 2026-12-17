@@ -6,7 +6,7 @@
 
 브라우저에서 일본식 등롱 ‘안돈’을 디자인하고, 3D 프린팅용 부품 파일을 내려받으세요.
 
-[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=ko#JcJVRUsKUeAhaM1lA)
+[![디자이너 열기](https://img.shields.io/badge/열기-3D%20디자이너-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=ko#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -102,7 +102,7 @@
 |---|---|
 | 🏮 **실시간 3D 미리보기** | 드래그로 회전할 수 있고 따뜻한 점등 효과가 있습니다. 정면, 트레이 위, 분해 보기로 전환할 수 있습니다. |
 | 📐 **완전 파라메트릭** | 너비, 깊이, 전체 높이, 아래 여백, 기둥 굵기, 갓 두께를 mm 단위로 설정합니다. |
-| 🎋 **갓 무늬 6종** | 대나무 발, 쇼지 격자, 마름모, 세로 홈, 가로 골, 민무늬. |
+| 🎋 **갓 무늬 7종** | 대나무 발, 쇼지 격자, 마름모, 세로 홈, 가로 골, 민무늬, 직물 무늬. |
 | 🪵 **나무 격자 11종** | 앞뒤와 좌우의 디자인과 나무 색을 따로 고를 수 있습니다. |
 | 💡 **조명 트레이 3종** | Bambu LED, E27, E14. 프레임은 그대로 두고 트레이만 바꿉니다. |
 | 🧩 **접착제 없는 조립** | 끼움식 기둥, 들어 올리는 상부 프레임, 밀어 넣는 격자. |
@@ -165,6 +165,7 @@ URL에 언어를 지정하지 않으면 첫 화면과 복사한 링크는 영어
 | **세로 홈** | 세로 방향 홈 |
 | **가로 골** | 층층이 쌓인 가로 띠 |
 | **민무늬**(기본) | 매끈한 면 |
+| **[직물 무늬](https://ondondon.github.io/design-soul-lamps/?v=24&lang=ko#JcJVRYRiWwp7MC-dz6nOof)** | 가로와 세로가 번갈아 0.4 mm 솟습니다. 평평한 뒷면을 아래로 놓고 민무늬에서 바꿀 때는 홈이 더 넓은 전용 기둥을 사용하세요. [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=ko#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip) |
 
 - 입체 무늬는 성김, 보통, 촘촘 세 단계로 고를 수 있으며, 면 크기에 맞춰 무늬가 온전히 들어가도록 조정됩니다.
 - 무늬는 STL과 3MF 모두에 실제 형상으로 출력됩니다.

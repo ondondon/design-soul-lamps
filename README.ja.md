@@ -6,7 +6,7 @@
 
 ブラウザで和風の行灯をデザインし、3D プリント用の部品データをダウンロードできます。
 
-[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=ja#JcJVRUsKUeAhaM1lA)
+[![デザイナーを開く](https://img.shields.io/badge/開く-3D%20デザイナー-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=ja#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -102,7 +102,7 @@
 |---|---|
 | 🏮 **リアルタイム 3D プレビュー** | ドラッグで回転でき、暖かい点灯表現付き。正面、トレイ上面、分解の各ビューに切り替えられます。 |
 | 📐 **完全パラメトリック** | 幅、奥行、全高、下の空き、柱の太さ、シェード厚をミリ単位で設定できます。 |
-| 🎋 **シェードの模様 6 種** | 竹すだれ、障子格子、菱紋、縦溝、横リブ、無地。 |
+| 🎋 **シェードの模様 7 種** | 竹すだれ、障子格子、菱紋、縦溝、横リブ、無地、織り目。 |
 | 🪵 **木格子 11 種** | 前後と左右で、デザインと木の色を別々に選べます。 |
 | 💡 **照明トレイ 3 種** | Bambu LED、E27、E14。フレームはそのままで交換できます。 |
 | 🧩 **接着剤不要** | 差し込み式の柱、取り外せる上枠、スライド式の格子。 |
@@ -165,6 +165,7 @@ URL で言語を指定しない限り、初期画面とコピーしたリンク�
 | **縦溝** | 縦方向の溝 |
 | **横リブ** | 積み重なった横帯 |
 | **無地**（既定） | 滑らかな面 |
+| **[織り目](https://ondondon.github.io/design-soul-lamps/?v=24&lang=ja#JcJVRYRiWwp7MC-dz6nOof)** | 縦糸と横糸が交互に 0.4 mm 浮き上がります。平らな裏面を下にし、無地から切り替える場合は溝の広い専用の柱を使います。 [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=ja#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip) |
 
 - 凹凸のある模様は、粗・中・密の 3 段階から選べます。パネルごとに模様がきれいに収まるよう調整されます。
 - 凹凸は STL と 3MF の両方に実際の形状として出力されます。

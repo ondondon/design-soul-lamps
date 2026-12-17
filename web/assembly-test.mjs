@@ -5,12 +5,27 @@ import {fileURLToPath} from 'node:url';
 execFileSync(process.execPath,[fileURLToPath(new URL('assembly-model.mjs',import.meta.url)),'--check']);
 const read=file=>readFileSync(new URL('../docs/assembly/'+file,import.meta.url),'utf8');
 const scripts=['model.js','scene.js','motion.js','render.js','player.js'];
-for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=23"'));
+for(const name of scripts)assert.ok(read('index.html').includes('src="'+name+'?v=24"'));
 Function(scripts.map(read).join('\n'));
 const {Andon,makeScene,sequence,duration,triangles,raster}=Function(scripts.slice(0,-1).map(read).join('\n')+
   ';return {Andon,makeScene,sequence,duration,triangles,raster}')();
 const main=read('../index.html'),geo=main.split('<script id="geometry">')[1].split('</script>')[0];
 const {assemblyURL,liftKit60,exportParts,export3mf}=Function(geo+';return {assemblyURL,liftKit60,exportParts,export3mf}')();
+// The four relief panels in the animation must use the new mesh and matching tracks.
+const woven=Andon.readDesign('JcJVRYRiWwp7MC-dz6nOof');
+assert.deepEqual(woven,{...Andon.defaults(),pattern:'weave'});
+const panels=makeScene(woven).parts.filter(a=>a.wall);
+assert.equal(panels.length,4);
+assert.ok(panels.every(a=>a.pattern==='weave'&&Math.abs(a.depth-1.2)<1e-8));
+const [low,high]=Andon.channels(woven).tracks[1];
+assert.ok(Math.abs(high-low-1.4)<1e-8);
+const reliefMesh=Andon.mesh(panels[0],true);
+const top=reliefMesh.vertices.filter(v=>v[2]>0);
+const stride=top.findIndex(v=>v[1]>0);
+const at=(x,y)=>top[(1+y)*stride+1+x][2];
+assert.ok(at(1,2)>at(2,1)&&at(5,2)<at(6,1)&&at(1,6)<at(2,5));
+assert.ok(triangles(panels[0]).every(Number.isFinite));
+assert.equal(Andon.defaults().pattern,'plain');
 const led=makeScene(Andon.defaults());
 assert.equal(led.parts.length,50);
 for(const p of [Andon.defaults(),Andon.readDesign('JcJFfaNkI2uhaM1Ct'),

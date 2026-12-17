@@ -6,7 +6,7 @@
 
 Dessinez votre lanterne en 3D dans le navigateur et téléchargez les pièces à imprimer.
 
-[![Ouvrir le créateur](https://img.shields.io/badge/Ouvrir%20le%20créateur-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=fr#JcJVRUsKUeAhaM1lA)
+[![Ouvrir le créateur](https://img.shields.io/badge/Ouvrir%20le%20créateur-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=fr#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md)
 
@@ -94,6 +94,10 @@ Cliquez sur **Copier le lien** pour partager les dimensions, l’abat-jour, les 
 ![Six motifs pour les panneaux](images/andon-shades.jpg)
 
 Les quatre panneaux se déclinent en bambou, shoji, losanges, cannelures, stries et finition unie. Essayez les onze grilles et les cinq teintes de bois. Vous pouvez distinguer les faces avant et arrière des côtés. Le filament détermine la couleur réelle.
+
+**[Tissage](https://ondondon.github.io/design-soul-lamps/?v=24&lang=fr#JcJVRYRiWwp7MC-dz6nOof)** · [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=fr#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip)
+
+Les fils alternent en relief de 0,4 mm. Imprimez le dos plat contre le plateau. En passant du modèle uni au tissage, utilisez les montants à rainures élargies.
 
 <div align="center">
 

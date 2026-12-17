@@ -125,6 +125,7 @@ function renderer(gl,assembly){
         vec3 paper=vec3(1.,.966,.89)*(.77+.24*key+.04*rim)*(.90+.1*smoothstep(${pivot.toFixed(3)},${H.toFixed(3)},local.z))*(1.-.09*s);
         vec3 light=mix(vec3(.87,.44,.17),vec3(1.09,.989,.762),warm)*(.96+.08*key);
         c=mix(paper,light,lit)*(1.-.09*a)+.029*grain(floor(vec2(center,local.z)*5.));
+        ${p.pattern==='weave'&&p.mode==='panels'?'c*=1.+.44*n.z+.27*n.x*n.y;':''}
       }else if(part==49.){
         c=vec3(1.,.97,.90)*(.67+.33*key+.09*rim-.14*s);
         if(local.z>${(pivot+3+p.ledH-.25).toFixed(3)}&&length(local.xy)<${(p.bore/2-2.8).toFixed(3)})
@@ -233,7 +234,7 @@ function raster(canvas,scene){
     }
     const color=({16:[187,117,56],40:[249,237,206],41:[249,237,206],48:[223,143,68],
       50:[78,134,112],49:[251,248,230],51:[235,225,203],52:[255,249,224]})[id]||tint(a,scene.p).map(x=>x*255);
-    return {id,points,screen,indices,light,color};
+    return {id,points,screen,indices,light,color,woven:a.wall&&a.pattern==='weave'};
   });
   let pixels,depth;
   return function draw(c,yaw,pitch,zoom){
@@ -254,7 +255,7 @@ function raster(canvas,scene){
     }
     for(let j=0;j<parts.length;j++){
       if(c.z[j]===null)continue;
-      const {points,screen:q,indices,light,id,color}=parts[j];
+      const {points,screen:q,indices,light,id,color,woven}=parts[j];
       const mask=id===40||id===41||id===52||id===49;
       for(let k=0;k<points.length;k+=3){
         const x=points[k]-tx,y=points[k+1]-ty,z=points[k+2]+c.z[j]-tz;
@@ -268,7 +269,7 @@ function raster(canvas,scene){
         if(det>=-1e-7)continue;
         const l=Math.max(0,Math.ceil(x+Math.min(0,ax,bx))),r=Math.min(w-1,Math.floor(x+Math.max(0,ax,bx)));
         const top=Math.max(0,Math.ceil(y+Math.min(0,ay,by))),bottom=Math.min(h-1,Math.floor(y+Math.max(0,ay,by)));
-        const f=light[i/3],lit=mask?c.lit:0,g=f*(1-lit)+lit;
+        const f=light[i/3],lit=mask?c.lit:0,g=woven?f:f*(1-lit)+lit;
         const R=color[0]*g,G=color[1]*g*(1-.14*lit),B=color[2]*g*(1-.36*lit);
         for(let t=top;t<=bottom;t++)for(let b=l;b<=r;b++){
           const A=((b-x)*by-(t-y)*bx)/det,C=((t-y)*ax-(b-x)*ay)/det;

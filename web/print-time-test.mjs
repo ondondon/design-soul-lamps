@@ -22,6 +22,9 @@ const calc=p=>{
 const ref=calc(base),near=(x,y)=>assert.ok(Math.abs(x/y-1)<.05,x+' vs '+y);
 near(ref.total,26403+14855+2*4840+2*3585);
 near(ref.groups[0]+ref.groups[3],26403+14855);
+for(const [density,seconds] of Object.entries({open:4881,normal:6674,fine:8165})){
+  near(calc({...base,pattern:'weave',density}).groups[1],4*seconds);
+}
 near(ref.groups[1],9680);near(ref.groups[2],7170);
 const none={style:'none',tone:-1,spacing:0};
 const bare=calc({...base,front:none,side:none});

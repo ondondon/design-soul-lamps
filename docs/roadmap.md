@@ -5,7 +5,7 @@
 - [x] Adjustable frame and shade with live 3D preview
 - [x] Open base and customisable circular openings
 - [x] STL parts and assembled 3MF export
-- [x] Six shade textures with three spacing options
+- [x] Smooth Plain plus six printable relief textures with three spacing options, including woven threads
 - [x] Printable wood grooves or smooth frame surfaces in STL and 3MF
 - [x] Eleven wood lattice styles with adjustable tones
 - [x] Removable Bambu LED, E27 and E14 trays inside the shade

@@ -6,7 +6,7 @@
 
 Diseña tu farol en 3D en el navegador y descarga las piezas para imprimirlas.
 
-[![Abrir el diseñador](https://img.shields.io/badge/Abrir%20el%20diseñador-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=es#JcJVRUsKUeAhaM1lA)
+[![Abrir el diseñador](https://img.shields.io/badge/Abrir%20el%20diseñador-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=es#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -94,6 +94,10 @@ Pulsa **Copiar enlace** para compartir medidas, pantalla, celosías, tonos, holg
 ![Seis relieves para los paneles](images/andon-shades.jpg)
 
 Los cuatro paneles admiten bambú, shoji, rombos, estrías, nervios o acabado liso. Prueba once diseños de celosía y cinco tonos de madera, con ajustes independientes para frente y dorso y para los laterales. El filamento determina el color final.
+
+**[Tejido](https://ondondon.github.io/design-soul-lamps/?v=24&lang=es#JcJVRYRiWwp7MC-dz6nOof)** · [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=es#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip)
+
+Los hilos alternos sobresalen 0,4 mm. Imprime con el dorso plano hacia abajo. Al cambiar de la superficie lisa, usa los postes con ranuras más anchas.
 
 <div align="center">
 

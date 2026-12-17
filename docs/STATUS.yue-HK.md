@@ -1,10 +1,13 @@
-# 行燈設計器｜第 23 版進度同待辦
+# 行燈設計器｜第 24 版進度同待辦
 
-2026 年 12 月 16 日 · 原型階段 · **未經實物試印，只供無電試拼。**
+2026 年 12 月 17 日 · 原型階段 · **未經實物試印，只供無電試拼。**
 
-[設計器](https://ondondon.github.io/design-soul-lamps/?v=23&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [木格柵動畫](https://ondondon.github.io/design-soul-lamps/showcase/?v=21) · [45 秒組裝示範](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=yue-HK) · [試印指南](../web/README.yue-HK.md) · [英文功能清單](roadmap.md)
+[設計器](https://ondondon.github.io/design-soul-lamps/?v=24&lang=yue-HK#JcJVRUsKUeAhaM1lA) · [木格柵動畫](https://ondondon.github.io/design-soul-lamps/showcase/?v=21) · [45 秒組裝示範](https://ondondon.github.io/design-soul-lamps/assembly/?v=22&lang=yue-HK) · [試印指南](../web/README.yue-HK.md) · [英文功能清單](roadmap.md)
 
 ## 今版做咗啲咩
+
+- **[凹凸布紋](https://ondondon.github.io/design-soul-lamps/?v=24&lang=yue-HK#JcJVRYRiWwp7MC-dz6nOof)**　四片平印，經緯交錯，底厚預設 0.8 mm，凸起 0.4 mm。每邊預留 0.1 mm，柱槽闊 1.4 mm。轉款要配返闊槽柱。素面照舊平滑。[三款疏密試片](samples/andon-weave-40.zip)
+- 用 0.4 mm 噴嘴、0.2 mm 層高同 PLA 切片，試片同 97.4 × 215.9 mm 罩片三款都冇生成支撐。中密度試片預計 9 分 11 秒，完整單片約 1 小時 51 分鐘。
 
 - **預計打印時間**　撳開「預計打印時間」睇木框、燈罩、格柵同燈托各自要幾耐。「拆裝打印」每行已計齊同款件數。時間按 PLA、0.4 mm 噴嘴、0.2 mm 層高估算，未計預熱同換盤，以切片為準。 [切片設定同參考時間](../web/print-time.md)
 

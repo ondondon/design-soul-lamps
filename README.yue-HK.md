@@ -6,7 +6,7 @@
 
 喺瀏覽器設計日式行燈，再下載分件模型做 3D 打印。
 
-[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=yue-HK#JcJVRUsKUeAhaM1lA)
+[![開啟設計器](https://img.shields.io/badge/開啟-即時%203D%20設計器-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=yue-HK#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · **香港粵語** · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -102,7 +102,7 @@
 |---|---|
 | 🏮 **即時 3D 預覽** | 拖動旋轉，有暖色亮燈效果，可以切換正面、托板俯視同拆件視角。 |
 | 📐 **全參數化** | 外闊、外深、總高、下方留空、柱粗同罩壁厚度，全部以毫米設定。 |
-| 🎋 **6 款罩壁紋** | 竹簾、障子格、菱紋、直坑、橫坑、素面。 |
+| 🎋 **7 款罩壁紋** | 竹簾、障子格、菱紋、直坑、橫坑、素面、凹凸布紋。 |
 | 🪵 **11 款木色間格** | 前後、左右兩組可以分開揀款同木色。 |
 | 💡 **3 款燈座托板** | Bambu LED、E27、E14，換款唔使改外框。 |
 | 🧩 **免膠組裝** | 角柱插槽、可揭頂框、滑入式格柵。 |
@@ -165,6 +165,7 @@
 | **直坑** | 直身坑紋 |
 | **橫坑** | 層疊橫帶 |
 | **素面**（預設） | 平滑罩面 |
+| **[凹凸布紋](https://ondondon.github.io/design-soul-lamps/?v=24&lang=yue-HK#JcJVRYRiWwp7MC-dz6nOof)** | 經緯紋一橫一直交錯，凸起 0.4 mm。背面平放，布紋向上。由素面轉過嚟，要用返配套嘅闊槽柱。 [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=yue-HK#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip) |
 
 - 立體紋可以揀疏、中、密，會按每塊罩壁嘅尺寸排成完整花紋。
 - STL 同 3MF 都有實際浮雕。

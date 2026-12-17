@@ -16,7 +16,7 @@ const bores={none:0,bambu:mh001.diameter,e27:40.5,e14:29.5,custom:45};
 const defaultReach=12;
 // Use a short release key so a shared design opens with a compatible decoder.
 // Keep the design itself in the fragment, including for offline exports.
-const linkVersion='23';
+const linkVersion='24';
 const designerBase='https://ondondon.github.io/design-soul-lamps/';
 function assemblyURL(p,seat=false){
   return designerBase+'assembly/?v='+linkVersion+'&lang='+LANGS[LANG]+(seat?'&step=seat':'')+'#'+designCode(p);
@@ -642,7 +642,8 @@ const patterns={
     "素面",
     "Lisa",
     "Uni",
-    "Glatt"),x:0,z:0}
+    "Glatt"),x:0,z:0},
+  weave:{label:L('Woven','凹凸布紋','凹凸布纹','織り目','직물 무늬','凹凸布紋','Tejido','Tissage','Gewebe'),x:3.6,z:3.6}
 };
 const densities={open:1.45,normal:1,fine:.75};
 const relief=.4;
@@ -676,9 +677,24 @@ function profile(plan,kind){
   knots.push([1+span,count?1:0],[span+2,1]);
   return knots;
 }
+// A tabby crossing alternates over and under at the next thread.
+// Sample a quarter of the crossing, mirrored across its two midlines.
+// The two boundary profiles coincide after rotation so adjoining threads meet.
+const weaveQuarter=[[0,.32,.5],[.32,.63,.67],[.5,1,1]];
+function weaveHeight(i,j){
+  const u=2-Math.abs(i%4-2),v=2-Math.abs(j%4-2);
+  return ((i>>2)+(j>>2))%2?weaveQuarter[u][v]:weaveQuarter[v][u];
+}
+function weaveKnots({count,step,span}){
+  const knots=[[0,1]];
+  for(let i=0;i<4*count;i++)knots.push([1+i*step/4,1]);
+  knots.push([1+span,1],[2+span,1]);
+  return knots;
+}
 function panelPlan(a,length){
   const spec=patterns[a.pattern];
   const x=repeatPlan(length,spec.x,a.density),z=repeatPlan(a.h,spec.z,a.density);
+  if(a.pattern==='weave')return {x,z,us:weaveKnots(x),vs:weaveKnots(z)};
   const kind=a.pattern==='shoji'?'bar':a.pattern==='diamond'?'fold':'round';
   return {x,z,us:profile(x,a.pattern==='bamboo'?'fold':kind),
     vs:profile(z,a.pattern==='bamboo'?'cord':kind)};
@@ -988,12 +1004,13 @@ function wallMesh(a,flat){
     const row=us.map(([u,ru],i)=>{
       const edge=!i||!r||i===us.length-1||r===vs.length-1;
       let h=Math.max(ru,rz);
+      if(a.pattern==='weave'&&i>1&&r>1&&i<us.length-2&&r<vs.length-2)h=weaveHeight(i-1,r-1);
       if(a.pattern==='bamboo')h=.55*ru+.45*rz;
       if(a.pattern==='diamond')h=ru===rz?0:1;
       return point(u,v,a.depth-(edge?0:relief*(1-h)));
     });
     if(prev)for(let i=1;i<row.length;i++)
-      quad(prev[i-1],prev[i],row[i],row[i-1],a.pattern==='diamond'&&(i+r)%2===0);
+      quad(prev[i-1],prev[i],row[i],row[i-1],a.pattern==='weave'?(((i-2)^(r-2))&2)!==0:a.pattern==='diamond'&&(i+r)%2===0);
     if(!r)rim.push(...row);
     else rim.push(row.at(-1));
     if(r===vs.length-1)rim.push(...row.slice(0,-1).reverse());
@@ -2483,6 +2500,9 @@ const shareFields=[
 // Mixed radix eliminates padding. A zero digit means the historical default.
 function shareState(design,number){
   const reading=design===null;
+  // Preserve the radix of every existing URL. The extra high digit qualifies Plain only.
+  const woven=design?.pattern==='weave';
+  if(woven)design={...design,pattern:'plain'};
   // Version A links always describe a flush frame, even after the UI default changes.
   const out={front:{},side:{},reach:0,grain:true};
   let mul=1n,value=number??0n;
@@ -2505,6 +2525,8 @@ function shareState(design,number){
     }
     obj[prop]=list?min[digit]:(Math.round(min*scale)+digit)/scale;
   }
+  if(woven)value+=mul;
+  if(reading&&value===1n&&out.pattern==='plain'){out.pattern='weave';value=0n}
   if(reading&&value!==0n)throw Error('Excess data');
   if((out.mount==='none'&&out.bore!==0)||(out.mount==='bambu'&&out.bore!==out.ledD)||
      (out.mount!=='none'&&out.bore<8)||out.gap>out.h-2*out.s-24||

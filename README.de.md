@@ -6,7 +6,7 @@
 
 Gestalte deine Laterne im Browser in 3D und lade die Teile für den Druck herunter.
 
-[![Zum Designer](https://img.shields.io/badge/Zum%20Designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=23&lang=de#JcJVRUsKUeAhaM1lA)
+[![Zum Designer](https://img.shields.io/badge/Zum%20Designer-994a31?style=for-the-badge)](https://ondondon.github.io/design-soul-lamps/?v=24&lang=de#JcJVRUsKUeAhaM1lA)
 
 [English](README.md) · [香港粵語](README.yue-HK.md) · [繁體中文](README.zh-HK.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch**
 
@@ -94,6 +94,10 @@ Mit **Link kopieren** teilst du Maße, Schirm, Gitter, Holztöne, Spiel und Halt
 ![Sechs Muster für die Schirmplatten](images/andon-shades.jpg)
 
 Für die vier Platten stehen Bambus, Shoji, Rauten, Rillen, Rippen und eine glatte Fläche zur Wahl. Kombiniere elf Gittermuster mit fünf Holztönen. Vorder- und Rückseite lassen sich getrennt von den Seiten gestalten. Die tatsächliche Farbe bestimmt das Filament.
+
+**[Gewebe](https://ondondon.github.io/design-soul-lamps/?v=24&lang=de#JcJVRYRiWwp7MC-dz6nOof)** · [▶ 3D](https://ondondon.github.io/design-soul-lamps/assembly/?v=24&lang=de#JcJVRYRiWwp7MC-dz6nOof) · [40 × 40 mm · STL](docs/samples/andon-weave-40.zip)
+
+Abwechselnde Längs- und Querfäden stehen 0,4 mm vor. Mit der flachen Rückseite nach unten drucken. Beim Wechsel von Glatt auf Gewebe die Pfosten mit breiteren Nuten verwenden.
 
 <div align="center">
 
